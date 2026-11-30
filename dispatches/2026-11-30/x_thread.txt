@@ -1,21 +1,21 @@
-1/6 The Org-Health Atlas, T0 baseline (2026-11-30). Certified H-1B LCAs across our 25-company roster fell 36.8% (15,921 → 10,055), but pooled HQ share at the primary listed worksite rose 53.7% → 58.4%. Mixed, net toward HQ.
+1/6 The Org-Health Atlas, T0 baseline edition (2026-11-30): across 25 companies, certified H-1B LCAs fell 36.8% (15,921 → 10,055) while pooled primary-worksite HQ share rose from 53.7% to 58.4%. Mixed, net toward HQ.
 
 ---
 
-2/6 Basis: DOL OFLC certified H-1B LCAs with decision dates in FY2025 Q1 (Oct–Dec 2024) vs FY2026 Q1 (Oct–Dec 2025). 12 of 22 comparable US-HQ filers concentrated toward HQ; 10 moved away. Big Tech led: Amazon WA share +10.0 pp to 48.3%.
+2/6 Basis: DOL OFLC certified H-1B LCAs with decision dates in FY2025 Q1 (Oct–Dec 2024) vs. FY2026 Q1 (Oct–Dec 2025), by primary listed worksite. 12 companies concentrated toward HQ; 10 moved away. Worksites don't prove relocation.
 
 ---
 
-3/6 The exceptions are Consumer/EV: Walmart AR share -19.4 pp to 38.9% (CA now 46.9%); Lucid CA -24.8 pp to 65.2% (MI 17.4%, AZ 15.9%); Nike OR -20.0 pp to 60.6% (TX 15.2%, GA/MA 9.1% each). Primary listed worksite only, not proof of relocation.
+3/6 Big Tech led the pull home: Amazon's WA share 38.3% → 48.3%, Uber's CA 59.8% → 68.6%, Netflix's CA 75.5% → 93.9%. Against the grain: Lucid CA −24.8 pp, Nike OR −20.0 pp, Walmart AR −19.4 pp (CA now 46.9%).
 
 ---
 
-4/6 Frontline vs. filings: Ford has zero Item 2.05 restructuring 8-Ks in 36 months, yet an NLRB sample since 2026-07-22 shows 24 open in a 29-case sample, plus 11 ULP (CA) charges and 3 RC petitions filed in the last 12 months.
+4/6 Meta: zero Item 2.05 8-Ks in 36 months, yet 6,145 workers across 9 state WARN clusters (CA, WA), 7.79% of 78,865 global staff. Ford: 24 open cases in a 29-case NLRB sample, zero Item 2.05 filings.
 
 ---
 
-5/6 Pay & insiders: Adobe drew 49.3% Say-on-Pay dissent (2026) as 3 officers logged $50.2M in non-10b5-1 Form 4 sales (50-filing cap). Nike: 32.2% dissent, 746:1 CEO pay ratio. Starbucks: 30 open NLRB cases in a 30-case sample.
+5/6 Adobe: $50.2M in non-10b5-1 Form 4 sales by 3 officers, 49.3% say-on-pay dissent. Starbucks: 30 open in a 30-case NLRB sample, 1,794:1 pay ratio. Nike: 32.2% say-on-pay dissent, ~$1.0B of new pre-tax charges.
 
 ---
 
-6/6 Provenance: 0 human editor notes saved; every verdict is an Atlas AI Draft (21 Managed Transition, 4 Acute Strain). Watch Nike through Feb 2027: new CA/OR WARN notices, or 10-Q/8-K charges against the ~$1.0B program approved Oct 1, 2026.
+6/6 Provenance: 0 human editor notes saved; every verdict is an Atlas AI Draft. Next run brings week-over-week deltas. Board question: does your talent plan follow where work is certified, or only where you say HQ is?

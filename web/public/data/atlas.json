@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-30T07:31:23.422174+00:00",
+  "generated_at": "2026-11-30T07:46:07.492396+00:00",
   "window_months": 36,
   "roster": {
     "slug": "flagship",
@@ -53,22 +53,30 @@
   "weekly_dispatch": {
     "dispatch_date": "2026-11-30",
     "roster_slug": "flagship",
-    "input_hash": "725631373c41ffb6",
-    "headline": "Certified H-1B LCAs Tilt Toward HQ as Volume Falls 36.8%; Nike, Lucid and Walmart Diverge",
-    "subhead": "T0 baseline edition: pooled primary-worksite HQ share rose from 53.7% to 58.4% as volume fell; Nike, Lucid and Walmart moved the other way.",
-    "substack_markdown": "# Certified H-1B LCAs Tilt Toward HQ as Volume Falls 36.8%; Nike, Lucid and Walmart Diverge\n\n*The Org-Health Atlas \u00b7 Snapshot 2026-11-30 \u00b7 T0 baseline edition*\n\n## Executive Signal\n\nThis is the **T0 baseline edition** of *The Org-Health Atlas*, locked on 2026-11-30. There are no week-over-week movers yet; the next scheduled run will emit the first deltas.\n\nAcross 25 tracked companies, the Atlas holds 323 verified signals, 122 matched WARN events covering 50,597 affected workers, and 39 detected contradictions between corporate disclosure and primary-source records, 20 of them rated high severity.\n\n**Provenance:** 0 human editor notes are saved for this edition. Every taxonomy and verdict below is an **Atlas AI Draft**: 21 companies currently sit in Managed Transition, 4 in Acute Strain, and none in Healthy Reset or Structural Rot.\n\nThe headline finding runs against a popular assumption. Certified H-1B LCAs fell 36.8% across the roster, yet the pooled share placed at a headquarters-state primary worksite *rose*. The accurate read is **mixed, net toward HQ: overall certified H-1B volume fell and pooled HQ share rose, while a smaller set of Consumer/EV names (Nike, Lucid, Walmart) diversified away from HQ.**\n\n## Three Primary-Source Divergences Worth Watching\n\n**1. Ford: a frontline docket that Item 2.05 8-Ks do not show.** Ford has recorded zero Form 8-K Item 2.05 restructuring filings over 36 months. A federal NLRB sample of 29 cases since 2026-07-22 shows 24 open, i.e. 24 open in a 29-case sample. Separately, 11 ULP (CA) charges and 3 union representation (RC) petitions were filed in the last 12 months. Atlas Turbulence Index: 56/100. A reader relying on Item 2.05 8-Ks alone would see no restructuring signal here.\n\n**2. Adobe: discretionary insider selling during a strain period.** Three executive officers recorded $50.2M in non-10b5-1 Form 4 sales (50-filing cap since 2026-01-27), against $0.0M in scheduled 10b5-1 sales. Shareholders registered 49.3% Say-on-Pay dissent in 2026, and the Form 10-K DEI & Belonging mention rate fell 89% (15 \u2192 1 mentions; 15.4 \u2192 1.6 per 1k words, FY2024 to FY2025). Turbulence Index: 52/100 (Active Transition).\n\n**3. Nike: a shareholder pay revolt alongside a disclosure retreat.** Shareholders recorded 32.2% dissent on executive compensation in Form 8-K Item 5.07 (2026-09-08), against a 746:1 CEO-to-median worker pay ratio. The 10-K DEI & Belonging mention rate declined 79% (5 \u2192 1 mentions; 4.2 \u2192 0.9 per 1k words, FY2025 to FY2026). Turbulence Index: 85/100. These signals are co-observed, not causally linked.\n\n## The H-1B Worksite Map (DOL OFLC Decision Dates: FY2025 Q1 \u2192 FY2026 Q1)\n\n**Basis:** certified H-1B LCAs with decision dates in FY2025 Q1 (Oct\u2013Dec 2024) vs. FY2026 Q1 (Oct\u2013Dec 2025), by primary listed worksite state.\n\nAcross all 25 companies, certified LCAs fell 36.8% (15,921 \u2192 10,055). Among the 22 comparable US-HQ filers, volume fell 36.9% (15,907 \u2192 10,037), while the **pooled HQ share rose 4.7 pp, from 53.7% to 58.4%**. Twelve companies concentrated toward HQ; ten moved away; none were flat. Big Tech led the concentration.\n\n| Company | HQ | Certified LCAs | Volume \u0394 | HQ-state share | Shift | Top non-HQ states (latest) |\n|---|---|---|---|---|---|---|\n| **22 comparable US-HQ (pooled)** | \u2014 | 15,907 \u2192 10,037 | -36.9% | 53.7% \u2192 58.4% | **+4.7 pp** | \u2014 |\n| Amazon | WA | 5,040 \u2192 3,363 | -33.3% | 38.3% \u2192 48.3% | +10.0 pp | CA 18.7%, TX 10.6% |\n| Salesforce | CA | 391 \u2192 320 | -18.2% | 39.1% \u2192 45.9% | +6.8 pp | WA 17.5%, TX 12.8% |\n| Uber | CA | 239 \u2192 118 | -50.6% | 59.8% \u2192 68.6% | +8.8 pp | NY 13.6%, WA 13.6% (tied) |\n| Netflix | CA | 53 \u2192 66 | +24.5% | 75.5% \u2192 93.9% | +18.5 pp | WA 4.5%, CO 1.5% |\n| Walmart | AR | 861 \u2192 311 | -63.9% | 58.3% \u2192 38.9% | -19.4 pp | CA 46.9%, WA 5.5% |\n| Lucid | CA | 90 \u2192 69 | -23.3% | 90.0% \u2192 65.2% | -24.8 pp | MI 17.4%, AZ 15.9% |\n| Nike | OR | 98 \u2192 33 | -66.3% | 80.6% \u2192 60.6% | -20.0 pp | TX 15.2%, GA 9.1%, MA 9.1% (tied) |\n| Target | MN | 60 \u2192 30 | -50.0% | 75.0% \u2192 66.7% | -8.3 pp | CA 16.7%, GA 6.7% |\n\nAmazon, the roster's largest filer, lifted its Washington share 10.0 pp to 48.3% even as volume fell 33.3%. Netflix was the rare company to grow certified volume (+24.5%) while concentrating to 93.9% in California.\n\nThe counter-trend is Consumer/EV. Walmart's California share (46.9%) now exceeds its Arkansas HQ share (38.9%). Lucid's California share fell 24.8 pp as Michigan and Arizona grew. Nike's Oregon share fell 20.0 pp on a much smaller filing base.\n\n**Method caveat:** these are primary listed worksites. Multi-worksite applications cannot prove that any employee relocated.\n\n## Bull vs. Bear Desk Split\n\n**Lucid Group (Turbulence 86 \u00b7 Atlas AI Draft: Acute Strain)**  \n711 WARN-affected workers in 36 months; 2 restructurings and 3 departures in 12 months; NLRB 0 open in a 7-case sample.  \n*Bull:* Napoli became CEO effective June 1, 2026, De Bock was named CFO, and 10-K headcount grew 32.4%.  \n*Bear:* Two Item 2.05 plans in 12 months plus exits of the CEO, COO, CFO and senior finance and product leaders.  \n*Watch:* any new Item 2.05 or Item 5.02 8-K through Feb 2027, and the FY2026 10-K headcount against FY2025's 9,000.\n\n**Nike (Turbulence 85 \u00b7 Atlas AI Draft: Acute Strain)**  \n817 WARN-affected workers in 36 months; 2 restructurings and 5 departures in 12 months; NLRB 2 open in a 5-case sample.  \n*Bull:* finance seats refilled on dated schedules (new CFO Aug 16, new CAO Nov 9, 2026); net insider buying.  \n*Bear:* a $300M plan, then ~$1.0B of new pre-tax charges, a 6.2% headcount drop and 32.2% Say-on-Pay dissent.  \n*Watch:* through Feb 2027, any new CA/OR WARN notices, or 10-Q/8-K disclosures quantifying charges recognized against the ~$1.0B program approved Oct 1, 2026.\n\n**Starbucks (Turbulence 77 \u00b7 Atlas AI Draft: Acute Strain)**  \n2,589 WARN-affected workers in 36 months; 0 departures in 12 months; NLRB 30 open in a 30-case sample.  \n*Bull:* no officer or board exits in 12 months, a reinstated COO, and an orderly CFO succession to Cathy Smith in 2025.  \n*Bear:* three Item 2.05 plans, a 19.7% headcount drop and a 1,794:1 CEO-to-median pay ratio.  \n*Watch:* the next 10-Q for remaining charges under the Sept 22, 2026 closure plan and any new WA WARN clusters, plus any 8-K that addresses Pilar Ramos's role.\n\n## Primary Sources\n\n- [DOL OFLC FY2026 Q1 LCA Disclosure Data (.xlsx)](https://www.dol.gov/sites/dolgov/files/ETA/oflc/pdfs/LCA_Disclosure_Data_FY2026_Q1.xlsx)\n- [Lucid Form 8-K (2026-08-24): SVP Finance & Accounting exit](https://www.sec.gov/Archives/edgar/data/1811210/000162828026059385/lcid-20260824.htm)\n- [Nike Form 8-K Item 5.07 (2026-09-08): Say-on-Pay Vote](https://www.sec.gov/Archives/edgar/data/320187/000032018726000143/nke-20260908.htm)\n- [Nike FY2026 Form 10-K Human Capital](https://www.sec.gov/Archives/edgar/data/320187/000032018726000088/nke-20260531.htm)\n- [Starbucks FY2026 Form 10-K Human Capital](https://www.sec.gov/Archives/edgar/data/829224/000082922426000162/sbux-20260927.htm)\n- [Starbucks Form 8-K (2026-09-22): Restructuring & Workforce Exit Filing](https://www.sec.gov/Archives/edgar/data/829224/000082922426000145/sbux-20260922.htm)\n- [Adobe Form 8-K Item 5.07 (2026-04-15): Say-on-Pay Vote](https://www.sec.gov/Archives/edgar/data/796343/000079634326000101/adbe-20260415.htm)\n- [Adobe FY2025 Form 10-K Human Capital](https://www.sec.gov/Archives/edgar/data/796343/000079634326000003/adbe-20251128.htm)",
-    "linkedin_text": "The Org-Health Atlas | T0 baseline edition (2026-11-30)\n\nThe assumption: H-1B work is leaving headquarters. The primary-source data says something more nuanced.\n\nDOL OFLC certified H-1B LCAs with decision dates in FY2025 Q1 (Oct\u2013Dec 2024) vs. FY2026 Q1 (Oct\u2013Dec 2025), by primary listed worksite:\n\n\u2022 Volume across our 25-company roster fell 36.8% (15,921 \u2192 10,055)\n\u2022 Pooled HQ share across 22 comparable US-HQ filers rose from 53.7% to 58.4%\n\u2022 12 companies concentrated toward HQ; 10 moved away, with Big Tech leading the concentration (Amazon's WA share +10.0 pp to 48.3%)\n\u2022 The exceptions: Nike, Lucid and Walmart diversified away from HQ. Walmart's CA share (46.9%) now exceeds its AR share (38.9%)\n\nMixed, net toward HQ. One caveat matters: a primary listed worksite cannot prove anyone relocated.\n\nThree more divergences in this issue:\n\u2022 Ford: zero Item 2.05 restructuring 8-Ks in 36 months, yet 24 open in a 29-case NLRB sample\n\u2022 Adobe: 49.3% Say-on-Pay dissent alongside $50.2M in non-10b5-1 officer Form 4 sales\n\u2022 Starbucks: 30 open in a 30-case NLRB sample and a 1,794:1 CEO-to-median pay ratio\n\nProvenance: 0 human editor notes are saved. Every verdict is an Atlas AI Draft.\n\nFor CHROs and boards: if certified H-1B volume at your peers is falling and consolidating toward headquarters, is your talent footprint still built for the distributed hiring model you planned around?\n\n#HumanCapital #CorporateGovernance #FutureOfWork",
+    "input_hash": "3aa275f61f574787",
+    "headline": "Fewer H-1B Filings, More of Them at HQ: Nike, Lucid and Walmart Swim Against a Net Pull Home",
+    "subhead": "Certified H-1B LCAs across 25 companies fell 36.8% while pooled HQ share rose 4.7 pp. A T0 baseline edition; every verdict is an Atlas AI Draft.",
+    "substack_markdown": "## Executive Signal\n\nThis is the **T0 baseline edition** of *The Org-Health Atlas*, locked on 2026-11-30. There are no week-over-week movers yet; the next scheduled run will emit deltas. Across 25 tracked companies the Atlas holds 323 verified signals, 122 matched WARN events covering 50,597 affected workers, and 39 detected contradictions, 20 of them high severity.\n\nA note on provenance: **0 human editor notes are saved.** Every taxonomy label and verdict below is an **Atlas AI Draft**. On that draft basis, 21 companies read as Managed Transition and 4 as Acute Strain; none currently read as Healthy Reset or Structural Rot.\n\nThe headline finding concerns where foreign-national talent is being placed. Certified H-1B volume fell 36.8% across the roster, and what remained concentrated toward headquarters: pooled primary-worksite HQ share rose from 53.7% to 58.4%. The pattern is mixed and net toward HQ. It is not a dispersal.\n\n## Three Primary-Source Divergences Worth Watching\n\n**1. Meta: state WARN layoffs without an Item 2.05 8-K.** Meta recorded zero Form 8-K Item 2.05 restructuring filings in the active 36-month window. Over the same period, 6,145 affected workers appear across 9 official U.S. state WARN notice clusters (CA, WA), equivalent to 7.79% of 78,865 global staff. A board that benchmarks workforce actions from Item 2.05 8-Ks alone would not see this.\n\n**2. Ford: a frontline docket below the SEC line.** Ford recorded zero Item 2.05 filings over 36 months (Atlas Index 56/100). A federal NLRB sample of 29 cases since 2026-07-22 shows 24 open. Separately, 11 ULP (CA) charges and 3 union representation (RC) petitions were filed in the last 12 months.\n\n**3. Adobe: discretionary insider sales beside a pay revolt.** Three executive officers recorded $50.2M in non-10b5-1 Form 4 sales (50-filing cap since 2026-01-27), against $0.0M in scheduled 10b5-1 sales. Shareholders registered 49.3% dissent on executive pay in the Item 5.07 8-K of 2026-04-15, alongside a 217:1 CEO-to-median pay ratio. Adobe's 10-K DEI & Belonging mention rate fell 89% (15 \u2192 1 mentions, FY2024 to FY2025).\n\n## The H-1B Worksite Map (DOL OFLC Decision Dates: FY2025 Q1 \u2192 FY2026 Q1)\n\nPooled across the roster, certified H-1B LCAs with decision dates in FY2025 Q1 (Oct\u2013Dec 2024) totalled 15,921; those with decision dates in FY2026 Q1 (Oct\u2013Dec 2025) totalled 10,055, a 36.8% decline. Among the 22 comparable U.S.-HQ companies, volume fell 36.9% (15,907 \u2192 10,037), and the pooled HQ share of the primary listed worksite rose 4.7 pp, from 53.7% to 58.4%. Twelve companies concentrated toward HQ, ten moved away, none held flat.\n\n**Mixed, net toward HQ: overall certified H-1B volume fell and pooled HQ share rose, while a smaller set of Consumer/EV names (Nike, Lucid, Walmart) diversified away from HQ.**\n\n| Company | HQ | Certified LCAs | HQ share | Shift | Top non-HQ states (latest) |\n|---|---|---|---|---|---|\n| Amazon | WA | 5,040 \u2192 3,363 | 38.3% \u2192 48.3% | +10.0 pp | CA 18.7%, TX 10.6% |\n| Salesforce | CA | 391 \u2192 320 | 39.1% \u2192 45.9% | +6.8 pp | WA 17.5%, TX 12.8% |\n| Uber | CA | 239 \u2192 118 | 59.8% \u2192 68.6% | +8.8 pp | NY 13.6%, WA 13.6% (tied) |\n| Netflix | CA | 53 \u2192 66 | 75.5% \u2192 93.9% | +18.5 pp | WA 4.5% |\n| Walmart | AR | 861 \u2192 311 | 58.3% \u2192 38.9% | \u221219.4 pp | CA 46.9% |\n| Lucid | CA | 90 \u2192 69 | 90.0% \u2192 65.2% | \u221224.8 pp | MI 17.4%, AZ 15.9% |\n| Nike | OR | 98 \u2192 33 | 80.6% \u2192 60.6% | \u221220.0 pp | TX 15.2%; GA 9.1%, MA 9.1% (tied) |\n| Target | MN | 60 \u2192 30 | 75.0% \u2192 66.7% | \u22128.3 pp | CA 16.7% |\n\nBig Tech filers set the direction. Amazon alone accounts for 3,363 of the 10,055 latest certifications, and its Washington share rose 10.0 pp. Netflix was the only highlighted filer whose volume rose (+24.5%), and it now places 93.9% of certified LCAs at its California HQ. The counter-current sits in Consumer and EV: Walmart's California share (46.9%) now exceeds its Arkansas HQ share (38.9%), and Lucid's non-HQ placements run to Michigan and Arizona.\n\nOne caveat governs every row. These are **primary listed worksites**; multi-worksite applications cannot prove that any employee relocated.\n\n## Bull vs. Bear Desk Split\n\n**Lucid (Atlas AI Draft: Acute Strain, index 86).** *Bull:* Napoli became CEO effective June 1, 2026, De Bock was named CFO, and 10-K headcount grew 32.4%. *Bear:* two Item 2.05 plans in 12 months and the exits of the CEO, COO, CFO and senior finance and product leaders. *Watch:* any new Item 2.05 or Item 5.02 8-K through Feb 2027, and the FY2026 10-K headcount against FY2025's 9,000.\n\n**Nike (Acute Strain, 85).** *Bull:* finance seats refilled on dated schedules (new CFO Aug 16, new CAO Nov 9, 2026), net insider buying and a quiet 12-month NLRB docket. *Bear:* two Item 2.05 restructurings in 12 months (a $300M plan, then ~$1.0B of new pre-tax charges), a 6.2% headcount drop, 32.2% say-on-pay dissent and a 746:1 pay ratio. *Watch:* through Feb 2027, any new CA/OR WARN notices, or 10-Q/8-K disclosures quantifying charges recognized against the ~$1.0B program approved Oct 1, 2026.\n\n**Starbucks (Acute Strain, 77).** *Bull:* no officer or board exits in 12 months, a reinstated COO and an orderly CFO succession to Cathy Smith in 2025. *Bear:* three Item 2.05 plans, a 19.7% headcount drop, 30 open NLRB cases in a 30-case sample and a 1,794:1 pay ratio. *Watch:* the next 10-Q for remaining charges under the Sept 22, 2026 closure plan and any new WA WARN clusters, plus any 8-K that addresses Pilar Ramos's role.\n\nThe question for CHROs and boards is direct: if your certified H-1B placements are re-centering on headquarters, are your workforce plan, comp bands and retention strategy built for where the work is actually being placed?\n\n## Primary Sources\n\n- [DOL OFLC FY2026 Q1 LCA Disclosure Data (.xlsx)](https://www.dol.gov/sites/dolgov/files/ETA/oflc/pdfs/LCA_Disclosure_Data_FY2026_Q1.xlsx)\n- [DOL OFLC FY2025 Q1 LCA Disclosure Data (.xlsx)](https://www.dol.gov/sites/dolgov/files/ETA/oflc/pdfs/LCA_Disclosure_Data_FY2025_Q1.xlsx)\n- [LCID 8-K (2026-08-24): Senior Vice President of Finance and Accounting departure](https://www.sec.gov/Archives/edgar/data/1811210/000162828026059385/lcid-20260824.htm)\n- [NKE Form 8-K Item 5.07 (2026-09-08): Say-on-Pay Vote](https://www.sec.gov/Archives/edgar/data/320187/000032018726000143/nke-20260908.htm)\n- [NKE FY2026 Form 10-K Human Capital](https://www.sec.gov/Archives/edgar/data/320187/000032018726000088/nke-20260531.htm)\n- [SBUX FY2026 Form 10-K Human Capital](https://www.sec.gov/Archives/edgar/data/829224/000082922426000162/sbux-20260927.htm)\n- [SBUX (2026-09-22): Restructuring & Workforce Exit Filing](https://www.sec.gov/Archives/edgar/data/829224/000082922426000145/sbux-20260922.htm)\n- [ADBE Form 8-K Item 5.07 (2026-04-15): Say-on-Pay Vote](https://www.sec.gov/Archives/edgar/data/796343/000079634326000101/adbe-20260415.htm)\n- [ADBE FY2025 Form 10-K Human Capital](https://www.sec.gov/Archives/edgar/data/796343/000079634326000003/adbe-20251128.htm)",
+    "linkedin_text": "Fewer H-1B filings. More of them at headquarters.\n\nThe Org-Health Atlas T0 baseline edition (snapshot 2026-11-30) tracks 25 companies. Comparing DOL OFLC certified H-1B LCAs with decision dates in FY2025 Q1 (Oct\u2013Dec 2024) vs. FY2026 Q1 (Oct\u2013Dec 2025):\n\n\u2022 Certified volume fell 36.8% (15,921 \u2192 10,055)\n\u2022 Pooled primary-worksite HQ share rose from 53.7% to 58.4% (+4.7 pp)\n\u2022 12 companies concentrated toward HQ; 10 moved away\n\u2022 Big Tech led: Amazon's WA share went 38.3% \u2192 48.3%; Netflix's CA share 75.5% \u2192 93.9%\n\u2022 Against the grain: Lucid (CA \u221224.8 pp), Nike (OR \u221220.0 pp), Walmart (AR \u221219.4 pp)\n\nMixed, net toward HQ. Not a dispersal. And these are primary listed worksites: multi-worksite applications cannot prove anyone relocated.\n\nThree divergences worth a board's attention:\n\u2022 Meta: 6,145 workers across 9 state WARN clusters, zero Item 2.05 8-Ks in 36 months\n\u2022 Ford: 24 open cases in a 29-case NLRB sample, zero Item 2.05 filings\n\u2022 Adobe: $50.2M in non-10b5-1 officer Form 4 sales alongside 49.3% say-on-pay dissent\n\nProvenance: 0 human editor notes are saved. Every taxonomy and verdict is an Atlas AI Draft.\n\nFor CHROs and boards: if your certified H-1B placements are re-centering on headquarters, are your workforce plan, comp bands and retention strategy built for where the work is actually being placed?\n\n#HumanCapital #H1B #CorporateGovernance",
     "model_id": "claude-sonnet-dispatch_v2_pooled_truth",
-    "generated_at": "2026-11-30T07:31:23.309784+00:00",
+    "generated_at": "2026-11-30T07:46:07.374493+00:00",
     "x_thread": [
-      "1/6 The Org-Health Atlas, T0 baseline (2026-11-30). Certified H-1B LCAs across our 25-company roster fell 36.8% (15,921 \u2192 10,055), but pooled HQ share at the primary listed worksite rose 53.7% \u2192 58.4%. Mixed, net toward HQ.",
-      "2/6 Basis: DOL OFLC certified H-1B LCAs with decision dates in FY2025 Q1 (Oct\u2013Dec 2024) vs FY2026 Q1 (Oct\u2013Dec 2025). 12 of 22 comparable US-HQ filers concentrated toward HQ; 10 moved away. Big Tech led: Amazon WA share +10.0 pp to 48.3%.",
-      "3/6 The exceptions are Consumer/EV: Walmart AR share -19.4 pp to 38.9% (CA now 46.9%); Lucid CA -24.8 pp to 65.2% (MI 17.4%, AZ 15.9%); Nike OR -20.0 pp to 60.6% (TX 15.2%, GA/MA 9.1% each). Primary listed worksite only, not proof of relocation.",
-      "4/6 Frontline vs. filings: Ford has zero Item 2.05 restructuring 8-Ks in 36 months, yet an NLRB sample since 2026-07-22 shows 24 open in a 29-case sample, plus 11 ULP (CA) charges and 3 RC petitions filed in the last 12 months.",
-      "5/6 Pay & insiders: Adobe drew 49.3% Say-on-Pay dissent (2026) as 3 officers logged $50.2M in non-10b5-1 Form 4 sales (50-filing cap). Nike: 32.2% dissent, 746:1 CEO pay ratio. Starbucks: 30 open NLRB cases in a 30-case sample.",
-      "6/6 Provenance: 0 human editor notes saved; every verdict is an Atlas AI Draft (21 Managed Transition, 4 Acute Strain). Watch Nike through Feb 2027: new CA/OR WARN notices, or 10-Q/8-K charges against the ~$1.0B program approved Oct 1, 2026."
+      "1/6 The Org-Health Atlas, T0 baseline edition (2026-11-30): across 25 companies, certified H-1B LCAs fell 36.8% (15,921 \u2192 10,055) while pooled primary-worksite HQ share rose from 53.7% to 58.4%. Mixed, net toward HQ.",
+      "2/6 Basis: DOL OFLC certified H-1B LCAs with decision dates in FY2025 Q1 (Oct\u2013Dec 2024) vs. FY2026 Q1 (Oct\u2013Dec 2025), by primary listed worksite. 12 companies concentrated toward HQ; 10 moved away. Worksites don't prove relocation.",
+      "3/6 Big Tech led the pull home: Amazon's WA share 38.3% \u2192 48.3%, Uber's CA 59.8% \u2192 68.6%, Netflix's CA 75.5% \u2192 93.9%. Against the grain: Lucid CA \u221224.8 pp, Nike OR \u221220.0 pp, Walmart AR \u221219.4 pp (CA now 46.9%).",
+      "4/6 Meta: zero Item 2.05 8-Ks in 36 months, yet 6,145 workers across 9 state WARN clusters (CA, WA), 7.79% of 78,865 global staff. Ford: 24 open cases in a 29-case NLRB sample, zero Item 2.05 filings.",
+      "5/6 Adobe: $50.2M in non-10b5-1 Form 4 sales by 3 officers, 49.3% say-on-pay dissent. Starbucks: 30 open in a 30-case NLRB sample, 1,794:1 pay ratio. Nike: 32.2% say-on-pay dissent, ~$1.0B of new pre-tax charges.",
+      "6/6 Provenance: 0 human editor notes saved; every verdict is an Atlas AI Draft. Next run brings week-over-week deltas. Board question: does your talent plan follow where work is certified, or only where you say HQ is?"
     ],
     "sources": [
+      {
+        "label": "DOL OFLC FY2026 Q1 LCA Disclosure Data (.xlsx)",
+        "url": "https://www.dol.gov/sites/dolgov/files/ETA/oflc/pdfs/LCA_Disclosure_Data_FY2026_Q1.xlsx"
+      },
+      {
+        "label": "DOL OFLC FY2025 Q1 LCA Disclosure Data (.xlsx)",
+        "url": "https://www.dol.gov/sites/dolgov/files/ETA/oflc/pdfs/LCA_Disclosure_Data_FY2025_Q1.xlsx"
+      },
       {
         "label": "LCID (2026-08-24): Senior Vice President of Finance and Accounting (Gagan Dhingra) \u2014 Le",
         "url": "https://www.sec.gov/Archives/edgar/data/1811210/000162828026059385/lcid-20260824.htm"
@@ -108,14 +116,6 @@
       {
         "label": "ADBE (2026-09-02): President, Creativity & Productivity Business (David Wadhwani) \u2014 Lea",
         "url": "https://www.sec.gov/Archives/edgar/data/796343/000079634326000144/adbe-20260902.htm"
-      },
-      {
-        "label": "UAA (2026-05-11): Restructuring & Workforce Exit Filing ($255 million, $50 million)",
-        "url": "https://www.sec.gov/Archives/edgar/data/1336917/000133691726000059/ua-20260511.htm"
-      },
-      {
-        "label": "DOL OFLC FY2026 Q1 LCA Disclosure Data (.xlsx)",
-        "url": "https://www.dol.gov/sites/dolgov/files/ETA/oflc/pdfs/LCA_Disclosure_Data_FY2026_Q1.xlsx"
       }
     ]
   },
@@ -1943,12 +1943,12 @@
         "company_id": "lcid",
         "snapshot_date": "2026-11-30",
         "source_url": "https://ir.lucidmotors.com/corporate-governance/management",
-        "status": "blocked_bot",
+        "status": "access_denied",
         "http_status": 403,
         "content_hash": null,
         "executive_count": 0,
         "prior_snapshot_date": null,
-        "fetched_at": "2026-11-30T07:29:33.123463+00:00",
+        "fetched_at": "2026-11-30T07:44:16.024448+00:00",
         "executives": [],
         "added": [],
         "removed": [],
@@ -3672,7 +3672,7 @@
         "content_hash": null,
         "executive_count": 0,
         "prior_snapshot_date": null,
-        "fetched_at": "2026-11-30T07:29:33.123463+00:00",
+        "fetched_at": "2026-11-30T07:44:16.024448+00:00",
         "executives": [],
         "added": [],
         "removed": [],
@@ -5706,12 +5706,12 @@
         "company_id": "sbux",
         "snapshot_date": "2026-11-30",
         "source_url": "https://about.starbucks.com/leadership/",
-        "status": "blocked_bot",
+        "status": "access_denied",
         "http_status": 403,
         "content_hash": null,
         "executive_count": 0,
         "prior_snapshot_date": null,
-        "fetched_at": "2026-11-30T07:29:33.123463+00:00",
+        "fetched_at": "2026-11-30T07:44:16.024448+00:00",
         "executives": [],
         "added": [],
         "removed": [],
@@ -7368,7 +7368,7 @@
         "content_hash": null,
         "executive_count": 0,
         "prior_snapshot_date": null,
-        "fetched_at": "2026-11-30T07:29:33.123463+00:00",
+        "fetched_at": "2026-11-30T07:44:16.024448+00:00",
         "executives": [],
         "added": [],
         "removed": [],
@@ -8919,7 +8919,7 @@
         "content_hash": null,
         "executive_count": 0,
         "prior_snapshot_date": null,
-        "fetched_at": "2026-11-30T07:29:33.123463+00:00",
+        "fetched_at": "2026-11-30T07:44:16.024448+00:00",
         "executives": [],
         "added": [],
         "removed": [],
@@ -10385,7 +10385,7 @@
         "content_hash": null,
         "executive_count": 0,
         "prior_snapshot_date": null,
-        "fetched_at": "2026-11-30T07:29:33.123463+00:00",
+        "fetched_at": "2026-11-30T07:44:16.024448+00:00",
         "executives": [],
         "added": [],
         "removed": [],
@@ -11760,7 +11760,7 @@
         "content_hash": "adebce6866cd8229",
         "executive_count": 10,
         "prior_snapshot_date": null,
-        "fetched_at": "2026-11-30T07:29:33.123463+00:00",
+        "fetched_at": "2026-11-30T07:44:16.024448+00:00",
         "executives": [
           {
             "name": "Andrew Macdonald",
@@ -13376,7 +13376,7 @@
         "content_hash": null,
         "executive_count": 0,
         "prior_snapshot_date": null,
-        "fetched_at": "2026-11-30T07:29:33.123463+00:00",
+        "fetched_at": "2026-11-30T07:44:16.024448+00:00",
         "executives": [],
         "added": [],
         "removed": [],
@@ -14836,10 +14836,10 @@
         "source_url": "https://www.apple.com/leadership/",
         "status": "live",
         "http_status": 200,
-        "content_hash": "4d0a7c318e98d85b",
-        "executive_count": 14,
+        "content_hash": "0f30bc9e27631e9b",
+        "executive_count": 15,
         "prior_snapshot_date": null,
-        "fetched_at": "2026-11-30T07:29:33.123463+00:00",
+        "fetched_at": "2026-11-30T07:44:16.024448+00:00",
         "executives": [
           {
             "name": "Craig Federighi",
@@ -14892,6 +14892,10 @@
           {
             "name": "Steve Lemay",
             "title": "Vice President Human Interface Design"
+          },
+          {
+            "name": "Tim Cook",
+            "title": "Executive Chair"
           },
           {
             "name": "Tor Myhren",
@@ -16473,7 +16477,7 @@
         "content_hash": "cd54904a6e283e2d",
         "executive_count": 5,
         "prior_snapshot_date": null,
-        "fetched_at": "2026-11-30T07:29:33.123463+00:00",
+        "fetched_at": "2026-11-30T07:44:16.024448+00:00",
         "executives": [
           {
             "name": "Anil Chakravarthy",
@@ -18029,7 +18033,7 @@
         "content_hash": "e124595176ac5f4a",
         "executive_count": 6,
         "prior_snapshot_date": null,
-        "fetched_at": "2026-11-30T07:29:33.123463+00:00",
+        "fetched_at": "2026-11-30T07:44:16.024448+00:00",
         "executives": [
           {
             "name": "Chris A. Malachowsky",
@@ -19621,7 +19625,7 @@
         "content_hash": "fff3f4cdd5b2eed0",
         "executive_count": 7,
         "prior_snapshot_date": null,
-        "fetched_at": "2026-11-30T07:29:33.123463+00:00",
+        "fetched_at": "2026-11-30T07:44:16.024448+00:00",
         "executives": [
           {
             "name": "Andrew Bosworth",
@@ -21163,7 +21167,7 @@
         "content_hash": "49bd9fdf8f79400e",
         "executive_count": 11,
         "prior_snapshot_date": null,
-        "fetched_at": "2026-11-30T07:29:33.123463+00:00",
+        "fetched_at": "2026-11-30T07:44:16.024448+00:00",
         "executives": [
           {
             "name": "Adrienne Costanzo",
@@ -22759,7 +22763,7 @@
         "content_hash": null,
         "executive_count": 0,
         "prior_snapshot_date": null,
-        "fetched_at": "2026-11-30T07:29:33.123463+00:00",
+        "fetched_at": "2026-11-30T07:44:16.024448+00:00",
         "executives": [],
         "added": [],
         "removed": [],
@@ -24174,7 +24178,7 @@
         "content_hash": null,
         "executive_count": 0,
         "prior_snapshot_date": null,
-        "fetched_at": "2026-11-30T07:29:33.123463+00:00",
+        "fetched_at": "2026-11-30T07:44:16.024448+00:00",
         "executives": [],
         "added": [],
         "removed": [],
@@ -25398,7 +25402,7 @@
         "content_hash": "a0407c951d55715e",
         "executive_count": 27,
         "prior_snapshot_date": null,
-        "fetched_at": "2026-11-30T07:29:33.123463+00:00",
+        "fetched_at": "2026-11-30T07:44:16.024448+00:00",
         "executives": [
           {
             "name": "Alain Tascan",
@@ -27240,7 +27244,7 @@
         "content_hash": "30795d948193b917",
         "executive_count": 6,
         "prior_snapshot_date": null,
-        "fetched_at": "2026-11-30T07:29:33.123463+00:00",
+        "fetched_at": "2026-11-30T07:44:16.024448+00:00",
         "executives": [
           {
             "name": "Amy Coleman",
@@ -29111,10 +29115,10 @@
         "source_url": "https://www.salesforce.com/company/leadership/",
         "status": "live",
         "http_status": 200,
-        "content_hash": "b115dab9f66d9ad2",
-        "executive_count": 14,
+        "content_hash": "df47f6f9e710cfee",
+        "executive_count": 12,
         "prior_snapshot_date": null,
-        "fetched_at": "2026-11-30T07:29:33.123463+00:00",
+        "fetched_at": "2026-11-30T07:44:16.024448+00:00",
         "executives": [
           {
             "name": "Alexa Vignone",
@@ -29133,16 +29137,8 @@
             "title": "CEO of Government Cloud"
           },
           {
-            "name": "Laura Alber",
-            "title": "President & CEO"
-          },
-          {
             "name": "Marc Benioff",
             "title": "Chair, CEO & Co-Founder"
-          },
-          {
-            "name": "Mason Morfit",
-            "title": "CEO & Chief Investment Officer"
           },
           {
             "name": "Miguel Milano",
@@ -30415,7 +30411,7 @@
         "content_hash": null,
         "executive_count": 0,
         "prior_snapshot_date": null,
-        "fetched_at": "2026-11-30T07:29:33.123463+00:00",
+        "fetched_at": "2026-11-30T07:44:16.024448+00:00",
         "executives": [],
         "added": [],
         "removed": [],
@@ -31685,7 +31681,7 @@
         "content_hash": null,
         "executive_count": 0,
         "prior_snapshot_date": null,
-        "fetched_at": "2026-11-30T07:29:33.123463+00:00",
+        "fetched_at": "2026-11-30T07:44:16.024448+00:00",
         "executives": [],
         "added": [],
         "removed": [],
@@ -33477,12 +33473,12 @@
         "company_id": "wmt",
         "snapshot_date": "2026-11-30",
         "source_url": "https://corporate.walmart.com/about/leadership",
-        "status": "blocked_bot",
+        "status": "bot_challenge",
         "http_status": 200,
         "content_hash": null,
         "executive_count": 0,
         "prior_snapshot_date": null,
-        "fetched_at": "2026-11-30T07:29:33.123463+00:00",
+        "fetched_at": "2026-11-30T07:44:16.024448+00:00",
         "executives": [],
         "added": [],
         "removed": [],
@@ -35314,7 +35310,7 @@
         "content_hash": null,
         "executive_count": 0,
         "prior_snapshot_date": null,
-        "fetched_at": "2026-11-30T07:29:33.123463+00:00",
+        "fetched_at": "2026-11-30T07:44:16.024448+00:00",
         "executives": [],
         "added": [],
         "removed": [],
@@ -36542,12 +36538,12 @@
         "company_id": "tsla",
         "snapshot_date": "2026-11-30",
         "source_url": "https://ir.tesla.com/corporate",
-        "status": "blocked_bot",
+        "status": "access_denied",
         "http_status": 403,
         "content_hash": null,
         "executive_count": 0,
         "prior_snapshot_date": null,
-        "fetched_at": "2026-11-30T07:29:33.123463+00:00",
+        "fetched_at": "2026-11-30T07:44:16.024448+00:00",
         "executives": [],
         "added": [],
         "removed": [],
@@ -38030,7 +38026,7 @@
         "content_hash": null,
         "executive_count": 0,
         "prior_snapshot_date": null,
-        "fetched_at": "2026-11-30T07:29:33.123463+00:00",
+        "fetched_at": "2026-11-30T07:44:16.024448+00:00",
         "executives": [],
         "added": [],
         "removed": [],
@@ -39193,7 +39189,7 @@
         "content_hash": "125148703ca2ffb8",
         "executive_count": 12,
         "prior_snapshot_date": null,
-        "fetched_at": "2026-11-30T07:29:33.123463+00:00",
+        "fetched_at": "2026-11-30T07:44:16.024448+00:00",
         "executives": [
           {
             "name": "Amy Thompson",

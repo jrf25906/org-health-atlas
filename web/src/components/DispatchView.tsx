@@ -35,10 +35,11 @@ export const DispatchView: React.FC<DispatchViewProps> = ({
   }, [companies]);
 
   const lpStats = useMemo(() => {
-    const counts = { live: 0, unparsed_or_js: 0, partial_parse: 0, blocked_bot: 0, http_error: 0 };
+    const counts = { live: 0, unparsed_or_js: 0, partial_parse: 0, access_denied: 0, bot_challenge: 0, http_error: 0 };
     for (const c of companies) {
       const st = c.leadership_page_snapshot?.status;
       if (st === 'js_rendered') counts.unparsed_or_js += 1;
+      else if (st === 'blocked_bot') counts.access_denied += 1;
       else if (st && st in counts) counts[st as keyof typeof counts] += 1;
     }
     return counts;
@@ -417,8 +418,8 @@ export const DispatchView: React.FC<DispatchViewProps> = ({
         <div className="section-kicker">
           <span className="kicker-title">Weekly Corporate `/leadership` Page Snapshots</span>
           <span className="kicker-sub">
-            {lpStats.live} Live HTML · {lpStats.unparsed_or_js} Unparsed/JS · {lpStats.blocked_bot} Bot-Gated ·{' '}
-            {lpStats.http_error} HTTP Error (polite HTTP only; outside directors &amp; bios excluded)
+            {lpStats.live} Live HTML · {lpStats.unparsed_or_js} Unparsed/JS · {lpStats.access_denied} Access Denied ·{' '}
+            {lpStats.bot_challenge} Bot Challenge · {lpStats.http_error} HTTP Error (polite HTTP only; outside directors &amp; bios excluded)
           </span>
         </div>
 

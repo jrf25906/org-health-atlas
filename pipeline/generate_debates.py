@@ -551,6 +551,15 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description="Generate source-linked Bull vs. Bear debates.")
     p.add_argument("--roster", default=None, help="Optional client roster JSON path")
     p.add_argument("--batch-size", type=int, default=5)
+    p.add_argument(
+        "--allow-external-llm",
+        action="store_true",
+        help="Explicit opt-in required to send private client roster data to external Claude CLI",
+    )
     args = p.parse_args()
     ctx = resolve_roster(args.roster)
+    if not ctx.is_flagship and not args.allow_external_llm:
+        raise PermissionError(
+            f"Refusing to send private client roster '{ctx.slug}' to external LLM without --allow-external-llm."
+        )
     run_debate_generation(batch_size=args.batch_size, db_path=ctx.db_path, atlas_json_path=ctx.atlas_json_path)

@@ -43,7 +43,7 @@ from ingest_sec import (
 )
 from ingest_warn import dedupe_raw_notices, match_company
 from export_board_dossier import render_board_dossier_html, safe_url
-from generate_dispatch import build_dispatch_packet, validate_dispatch_entry
+from generate_dispatch import build_dispatch_packet, run_dispatch_generation, validate_dispatch_entry
 from ingest_dol_lca import annualize_wage, match_dol_employer
 from ingest_leadership_pages import diff_leadership_snapshots, extract_executives_from_html
 from roster_config import resolve_roster
@@ -816,14 +816,23 @@ class LiveAtlasSnapshotInvariants(unittest.TestCase):
         self.assertIn("lca_hub_shift", {x["code"] for x in self.by_id["nke"]["contradictions"]})
         self.assertNotIn("lca_hub_shift", {x["code"] for x in self.by_id["gap"]["contradictions"]})
 
-        # Live /leadership snapshots must contain zero nav/bio/outside-director junk
+        # Live /leadership snapshots must contain zero nav/bio/outside-director junk (incl. Salesforce outside directors)
         self.assertGreaterEqual(self.atlas["summary"]["leadership_pages_live"], 8)
+        crm_names = {e["name"] for e in (self.by_id["crm"].get("leadership_page_snapshot") or {}).get("executives") or []}
+        self.assertNotIn("Laura Alber", crm_names)
+        self.assertNotIn("Mason Morfit", crm_names)
+        aapl_names = {e["name"] for e in (self.by_id["aapl"].get("leadership_page_snapshot") or {}).get("executives") or []}
+        self.assertIn("Tim Cook", aapl_names)
         for c in self.atlas["companies"]:
             lp = c.get("leadership_page_snapshot") or {}
             for ex in lp.get("executives") or []:
                 self.assertNotEqual(ex["name"].lower(), "linkedin profile")
                 self.assertNotIn("revlon", ex["title"].lower())
                 self.assertNotIn("former ", ex["title"].lower())
+
+        # Standalone client dispatch MUST refuse external LLM transmission without explicit opt-in
+        with self.assertRaises(PermissionError):
+            run_dispatch_generation(roster_arg=str(ROOT / "rosters" / "examples" / "consumer_board_pack.example.json"))
 
         # Live Weekly Dispatch & hardened validator enforcement
         disp = self.atlas.get("weekly_dispatch")
@@ -834,7 +843,8 @@ class LiveAtlasSnapshotInvariants(unittest.TestCase):
         packet, ihash = build_dispatch_packet(self.atlas, "flagship")
         self.assertEqual(disp["input_hash"], ihash)
         validate_dispatch_entry(disp, packet, ihash)
-        # Validator MUST reject >280 char X post, unnumbered X post, out-of-packet URL, impossible date, fabricated numbers, and fake editor approval
+        # Validator MUST reject >280 char X post, unnumbered X post, out-of-packet URL, impossible date,
+        # fabricated numbers, wrong company dissent (48.3% Adobe), HQ-direction reversal, and fake editor sign-off
         with self.assertRaises(ValueError):
             validate_dispatch_entry({**disp, "x_thread": ["1/6 " + "x" * 285, *disp["x_thread"][1:]]}, packet, ihash)
         with self.assertRaises(ValueError):
@@ -845,9 +855,13 @@ class LiveAtlasSnapshotInvariants(unittest.TestCase):
             validate_dispatch_entry({**disp, "substack_markdown": disp["substack_markdown"] + "\nFiled on 2026-02-31."}, packet, ihash)
         with self.assertRaises(ValueError):
             validate_dispatch_entry({**disp, "linkedin_text": disp["linkedin_text"] + " Company cut 987,654 roles."}, packet, ihash)
+        with self.assertRaises(ValueError):
+            validate_dispatch_entry({**disp, "linkedin_text": disp["linkedin_text"] + " Adobe faced 48.3% say-on-pay dissent."}, packet, ihash)
+        with self.assertRaises(ValueError):
+            validate_dispatch_entry({**disp, "linkedin_text": disp["linkedin_text"] + " Nike HQ share rose to 60.6%."}, packet, ihash)
         if not packet["human_editor_notes"]:
             with self.assertRaises(ValueError):
-                validate_dispatch_entry({**disp, "linkedin_text": disp["linkedin_text"] + " Editor-approved ratings show Nike."}, packet, ihash)
+                validate_dispatch_entry({**disp, "linkedin_text": disp["linkedin_text"] + " Our editor signed off on these ratings."}, packet, ihash)
 
 
 if __name__ == "__main__":

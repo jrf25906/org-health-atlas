@@ -1,23 +1,22 @@
-The Org-Health Atlas | T0 baseline edition (2026-11-30)
+Fewer H-1B filings. More of them at headquarters.
 
-The assumption: H-1B work is leaving headquarters. The primary-source data says something more nuanced.
+The Org-Health Atlas T0 baseline edition (snapshot 2026-11-30) tracks 25 companies. Comparing DOL OFLC certified H-1B LCAs with decision dates in FY2025 Q1 (Oct–Dec 2024) vs. FY2026 Q1 (Oct–Dec 2025):
 
-DOL OFLC certified H-1B LCAs with decision dates in FY2025 Q1 (Oct–Dec 2024) vs. FY2026 Q1 (Oct–Dec 2025), by primary listed worksite:
+• Certified volume fell 36.8% (15,921 → 10,055)
+• Pooled primary-worksite HQ share rose from 53.7% to 58.4% (+4.7 pp)
+• 12 companies concentrated toward HQ; 10 moved away
+• Big Tech led: Amazon's WA share went 38.3% → 48.3%; Netflix's CA share 75.5% → 93.9%
+• Against the grain: Lucid (CA −24.8 pp), Nike (OR −20.0 pp), Walmart (AR −19.4 pp)
 
-• Volume across our 25-company roster fell 36.8% (15,921 → 10,055)
-• Pooled HQ share across 22 comparable US-HQ filers rose from 53.7% to 58.4%
-• 12 companies concentrated toward HQ; 10 moved away, with Big Tech leading the concentration (Amazon's WA share +10.0 pp to 48.3%)
-• The exceptions: Nike, Lucid and Walmart diversified away from HQ. Walmart's CA share (46.9%) now exceeds its AR share (38.9%)
+Mixed, net toward HQ. Not a dispersal. And these are primary listed worksites: multi-worksite applications cannot prove anyone relocated.
 
-Mixed, net toward HQ. One caveat matters: a primary listed worksite cannot prove anyone relocated.
+Three divergences worth a board's attention:
+• Meta: 6,145 workers across 9 state WARN clusters, zero Item 2.05 8-Ks in 36 months
+• Ford: 24 open cases in a 29-case NLRB sample, zero Item 2.05 filings
+• Adobe: $50.2M in non-10b5-1 officer Form 4 sales alongside 49.3% say-on-pay dissent
 
-Three more divergences in this issue:
-• Ford: zero Item 2.05 restructuring 8-Ks in 36 months, yet 24 open in a 29-case NLRB sample
-• Adobe: 49.3% Say-on-Pay dissent alongside $50.2M in non-10b5-1 officer Form 4 sales
-• Starbucks: 30 open in a 30-case NLRB sample and a 1,794:1 CEO-to-median pay ratio
+Provenance: 0 human editor notes are saved. Every taxonomy and verdict is an Atlas AI Draft.
 
-Provenance: 0 human editor notes are saved. Every verdict is an Atlas AI Draft.
+For CHROs and boards: if your certified H-1B placements are re-centering on headquarters, are your workforce plan, comp bands and retention strategy built for where the work is actually being placed?
 
-For CHROs and boards: if certified H-1B volume at your peers is falling and consolidating toward headquarters, is your talent footprint still built for the distributed hiring model you planned around?
-
-#HumanCapital #CorporateGovernance #FutureOfWork
+#HumanCapital #H1B #CorporateGovernance

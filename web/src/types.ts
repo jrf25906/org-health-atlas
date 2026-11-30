@@ -275,7 +275,7 @@ export interface LeadershipPageSnapshot {
   company_id: string;
   snapshot_date: string;
   source_url: string;
-  status: 'live' | 'unparsed_or_js' | 'partial_parse' | 'js_rendered' | 'blocked_bot' | 'http_error';
+  status: 'live' | 'unparsed_or_js' | 'partial_parse' | 'access_denied' | 'bot_challenge' | 'js_rendered' | 'blocked_bot' | 'http_error';
   http_status: number | null;
   content_hash: string | null;
   executive_count: number;

@@ -67,7 +67,7 @@ def main() -> None:
         print(f"✓ Sliced isolated client pack '{ctx.slug}' ({info['companies']} companies) -> {info['atlas_json_path']}")
         lock_snapshot_and_diff(ctx)
         if args.allow_external_dispatch and not args.skip_dispatch:
-            run_dispatch_generation(roster_arg=args.roster)
+            run_dispatch_generation(roster_arg=args.roster, allow_external_dispatch=True)
         else:
             print("  (Skipped external LLM dispatch for private client pack; pass --allow-external-dispatch to opt in.)")
         print(f"\n✓ Client roster pipeline complete in {time.time() - t0:.1f}s")

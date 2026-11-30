@@ -425,6 +425,8 @@ def parse_dol_xlsx(xlsx_path: Path, allowed_ids: set[str]) -> tuple[dict[str, di
                     row_idx += 1
                     el.clear()
 
+    if row_idx == 0 or not col_to_name:
+        raise ValueError(f"DOL workbook {xlsx_path.name} contains no header row")
     date_range = f"{min_dec}..{max_dec}" if min_dec and max_dec else "unknown"
     return stats, date_range
 

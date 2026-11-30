@@ -580,7 +580,7 @@ def render_board_dossier_html(atlas: dict) -> str:
     {''.join(top_contra_items) if top_contra_items else '<p class="muted">No cross-signal contradictions detected for this pack.</p>'}
 
     <div class="footer-note">
-      <span>Methodology: 100% verifiable primary public sources (SEC EDGAR 8-K/10-K/DEF 14A/Form 4, 6-State WARN, Public ATS, NLRB, DOL OFLC LCA, Corporate Leadership Pages). Zero anonymous sentiment.</span>
+      <span>Methodology: Primary public filings (SEC EDGAR 8-K/10-K/DEF 14A/Form 4, 6-State WARN, Public ATS, NLRB, DOL OFLC LCA, Corporate Leadership Pages). Zero anonymous sentiment.</span>
       <span>★ Editor = Human EX Override · AI Draft = Cached Grounded Synthesis</span>
     </div>
   </section>
@@ -639,8 +639,9 @@ def export_board_dossier(
             pdf_raw = tmp_pdf.read_bytes()
             if not pdf_raw.startswith(b"%PDF-") or b"%%EOF" not in pdf_raw[-1024:] or len(pdf_raw) < 2000:
                 raise RuntimeError("Generated PDF failed structural header/EOF/size verification")
-            os.replace(tmp_html, html_path)
+            # Publish PDF FIRST so a PDF rename error NEVER leaves new HTML beside a stale PDF!
             os.replace(tmp_pdf, target_pdf)
+            os.replace(tmp_html, html_path)
             pdf_path = target_pdf
             pdf_bytes = target_pdf.stat().st_size
         else:

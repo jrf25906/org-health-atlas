@@ -195,17 +195,23 @@ def slice_roster_from_flagship(
             f"Run full ingestion with --roster {ctx.roster_file} instead of --from-flagship."
         )
 
-    # Preserve any existing client-owned tables (editorial_notes, editorial_dispatches, leadership_page_snapshots)
-    # so re-slicing flagship updates NEVER discards client history!
+    # Preserve existing client-owned history; if companies were removed from the roster under this slug,
+    # drop stale editorial_dispatches so removed companies' commentary cannot leak into the revised pack.
     preserved_client_rows: dict[str, list[dict]] = {}
+    prior_company_ids: set[str] = set()
     if ctx.db_path.exists():
         old_conn = sqlite3.connect(ctx.db_path)
         old_conn.row_factory = sqlite3.Row
         old_tables = {r[0] for r in old_conn.execute("SELECT name FROM sqlite_master WHERE type='table'").fetchall()}
+        if "companies" in old_tables:
+            prior_company_ids = {r["id"] for r in old_conn.execute("SELECT id FROM companies").fetchall()}
         for tbl in ("editorial_notes", "editorial_dispatches", "leadership_page_snapshots"):
             if tbl in old_tables:
                 preserved_client_rows[tbl] = [dict(r) for r in old_conn.execute(f"SELECT * FROM {tbl}").fetchall()]
         old_conn.close()
+    removed_companies = prior_company_ids - set(target_ids)
+    if removed_companies:
+        preserved_client_rows.pop("editorial_dispatches", None)
 
     # Rebuild isolated client DB cleanly via temp file + atomic rename
     tmp_db = ctx.db_path.with_name(f".{ctx.db_path.name}.{os.getpid()}.tmp")

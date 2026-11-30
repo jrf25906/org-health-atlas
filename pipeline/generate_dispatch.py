@@ -48,7 +48,9 @@ FORBIDDEN_DISPATCH_RE = re.compile(
 
 FAKE_EDITOR_CLAIM_RE = re.compile(
     r"\b(?:my\s+editor\s+notes?|editor\s+overrides?\s+(?:flag|call|classify|show|confirm)|"
-    r"editor[- ](?:approved|verified|locked)|james'?s\s+(?:notes?|overrides?))\b",
+    r"editor[- ](?:approved|verified|locked)|our\s+editor\s+(?:signed|approved|verified|rated|classified)|"
+    r"editor\s+signed\s+off|human\s+editor\s+(?:approved|signed|verified)|"
+    r"james'?s\s+(?:notes?|overrides?))\b",
     flags=re.I,
 )
 
@@ -286,36 +288,33 @@ def build_dispatch_packet(atlas: dict, roster_slug: str) -> tuple[dict, str]:
             seen_urls.add(url)
             verified_sources.append({"label": label, "url": url})
 
-    for tkr in featured_tickers[:6]:
-        c = by_ticker.get(tkr)
-        if not c:
-            continue
-        pg = c.get("proxy_governance") or {}
-        hc = c.get("human_capital_diff") or {}
-        # Prefer say-on-pay vote URL when dissent >= 15%
-        if pg.get("say_on_pay_dissent_pct") and float(pg["say_on_pay_dissent_pct"]) >= 15.0 and pg.get("say_on_pay_url"):
-            _add_src(f"{tkr} Form 8-K Item 5.07 ({pg.get('say_on_pay_date', '')}): Say-on-Pay Vote", pg["say_on_pay_url"])
-        # Latest 10-K URL when DEI decline contradiction exists
-        if any(x["code"] == "rhetoric_retreat" for x in (c.get("contradictions") or [])) and hc.get("latest_url"):
-            _add_src(f"{tkr} {hc.get('latest_fy', 'Latest')} Form 10-K Human Capital", hc["latest_url"])
-        # Top verified SEC 8-K (Item 2.05 or 5.02)
-        for ev in c.get("events") or []:
-            if ev.get("source_type") == "sec_8k" and ev.get("skeptic_status") in ("verified_turbulence", "verified_transition"):
-                _add_src(f"{tkr} ({ev['occurred_at']}): {ev['title'][:68]}", ev.get("primary_source_url"))
-                break
-        # Specific CA EDD WARN PDF/XLSX URL if WARN contradiction exists (skip generic WA search URL)
-        if any(x["code"] == "silent_shrink" for x in (c.get("contradictions") or [])):
-            for ev in c.get("events") or []:
-                if ev.get("signal_category") == "layoff_warn" and "edd.ca.gov" in str(ev.get("primary_source_url") or ""):
-                    _add_src(f"{tkr} California EDD WARN Filing ({ev['occurred_at']})", ev.get("primary_source_url"))
-                    break
-
+    # Put both official DOL OFLC workbooks FIRST so [:12] never clips FY2025 Q1!
     for c in companies:
         lca = c.get("dol_lca") or {}
         if lca.get("latest_source_url"):
             _add_src(f"DOL OFLC {lca.get('latest_quarter')} LCA Disclosure Data (.xlsx)", lca["latest_source_url"])
             _add_src(f"DOL OFLC {lca.get('prior_quarter')} LCA Disclosure Data (.xlsx)", lca.get("prior_source_url"))
             break
+
+    for tkr in featured_tickers[:6]:
+        c = by_ticker.get(tkr)
+        if not c:
+            continue
+        pg = c.get("proxy_governance") or {}
+        hc = c.get("human_capital_diff") or {}
+        if pg.get("say_on_pay_dissent_pct") and float(pg["say_on_pay_dissent_pct"]) >= 15.0 and pg.get("say_on_pay_url"):
+            _add_src(f"{tkr} Form 8-K Item 5.07 ({pg.get('say_on_pay_date', '')}): Say-on-Pay Vote", pg["say_on_pay_url"])
+        if any(x["code"] == "rhetoric_retreat" for x in (c.get("contradictions") or [])) and hc.get("latest_url"):
+            _add_src(f"{tkr} {hc.get('latest_fy', 'Latest')} Form 10-K Human Capital", hc["latest_url"])
+        for ev in c.get("events") or []:
+            if ev.get("source_type") == "sec_8k" and ev.get("skeptic_status") in ("verified_turbulence", "verified_transition"):
+                _add_src(f"{tkr} ({ev['occurred_at']}): {ev['title'][:68]}", ev.get("primary_source_url"))
+                break
+        if any(x["code"] == "silent_shrink" for x in (c.get("contradictions") or [])):
+            for ev in c.get("events") or []:
+                if ev.get("signal_category") == "layoff_warn" and "edd.ca.gov" in str(ev.get("primary_source_url") or ""):
+                    _add_src(f"{tkr} California EDD WARN Filing ({ev['occurred_at']})", ev.get("primary_source_url"))
+                    break
 
     packet = {
         "prompt_version": DISPATCH_PROMPT_VERSION,
@@ -336,7 +335,7 @@ def build_dispatch_packet(atlas: dict, roster_slug: str) -> tuple[dict, str]:
         },
         "weekly_diff": atlas.get("weekly_diff") or {"is_baseline": True, "summary_line": "Initial baseline snapshot locked."},
         "human_editor_notes": editor_notes,
-        "top_contradictions": all_contras[:8],
+        "top_contradictions": all_contras[:10],
         "top_ai_draft_debates": top_debates,
         "dol_lca_roster_summary": dol_roster_summary,
         "dol_lca_highlights": lca_highlights,
@@ -426,6 +425,43 @@ def validate_dispatch_entry(raw: dict, packet: dict, input_hash: str) -> dict:
         except ValueError as exc:
             raise ValueError(f"Impossible calendar date '{iso_d}' in dispatch") from exc
 
+    # Company-bound spot checks:
+    # 1. Verify any "<N>% ... dissent" in a sentence naming a company matches that company's recorded dissent
+    dissent_by_name: dict[str, float] = {}
+    for ct in packet.get("top_contradictions") or []:
+        if ct.get("code") == "shareholder_pay_revolt":
+            m_d = re.search(r"(\d+(?:\.\d+)?)%\s+(?:shareholder\s+)?dissent", ct.get("reality_side", ""), flags=re.I)
+            if m_d:
+                dissent_by_name[ct["name"].lower()] = float(m_d.group(1))
+    # 2. Verify HQ-share direction on negative-shift DOL highlights (reject claiming a rise when actual shift < 0)
+    hq_shift_by_name = {
+        h["name"].lower(): float(h["hq_share_shift_pp"])
+        for h in (packet.get("dol_lca_highlights") or [])
+        if h.get("hq_share_shift_pp") is not None
+    }
+    for sent in re.split(r"(?<=[.!?])\s+|\n+", combined):
+        s_low = sent.lower()
+        for cname, expected_dissent in dissent_by_name.items():
+            if cname in s_low and "dissent" in s_low:
+                for m_pct in re.finditer(r"(\d+(?:\.\d+)?)%(?:\s+say[- ]on[- ]pay)?\s+dissent|dissent\s+(?:reached|of|at|was)\s+(\d+(?:\.\d+)?)%", s_low):
+                    found_d = float(m_pct.group(1) or m_pct.group(2))
+                    if abs(found_d - expected_dissent) > 0.15:
+                        raise ValueError(
+                            f"Company-bound dissent mismatch for '{cname}': found {found_d}%, expected {expected_dissent}%"
+                        )
+        for cname, expected_shift in hq_shift_by_name.items():
+            # Scope direction check strictly to the company's own subject clause (not contrast sentences like "pooled HQ share rose, while Nike fell")
+            if expected_shift < 0 and re.search(
+                rf"\b{re.escape(cname)}(?:'s)?\b[^.;,]{{0,35}}\b(?:hq|or|ca|ar|wa|mi|mn|ga|tx)\s+share\s+(?:rose|increased|grew|climbed|gained)\b",
+                s_low,
+            ):
+                raise ValueError(f"Direction reversal for '{cname}': claimed HQ share rose when shift is {expected_shift:+.1f} pp")
+            if expected_shift > 0 and re.search(
+                rf"\b{re.escape(cname)}(?:'s)?\b[^.;,]{{0,35}}\b(?:hq|or|ca|ar|wa|mi|mn|ga|tx)\s+share\s+(?:fell|dropped|declined|shrank)\b",
+                s_low,
+            ):
+                raise ValueError(f"Direction reversal for '{cname}': claimed HQ share fell when shift is {expected_shift:+.1f} pp")
+
     # Strip verified URLs & standard form tokens before tight numeric grounding check
     cleaned = re.sub(r"https?://\S+", " ", combined)
     cleaned = re.sub(
@@ -452,7 +488,7 @@ def validate_dispatch_entry(raw: dict, packet: dict, input_hash: str) -> dict:
             candidates.append(val * 1e9)
         elif unit in ("k", "thousand"):
             candidates.append(val * 1e3)
-        if not any(any(abs(c - a) <= max(0.15, abs(a) * 0.012) for a in allowed) for c in candidates):
+        if not any(any(abs(c - a) <= max(0.15, abs(a) * 0.006) for a in allowed) for c in candidates):
             raise ValueError(f"Ungrounded number '{m.group(0).strip()}' in weekly dispatch")
 
     return {
@@ -517,8 +553,13 @@ def generate_dispatch_from_packet(packet: dict, input_hash: str) -> dict:
     raise RuntimeError(f"Dispatch generation failed after retries: {last_err}")
 
 
-def run_dispatch_generation(roster_arg: str | None = None) -> dict:
+def run_dispatch_generation(roster_arg: str | None = None, allow_external_dispatch: bool = False) -> dict:
     ctx = resolve_roster(roster_arg)
+    if not ctx.is_flagship and not allow_external_dispatch:
+        raise PermissionError(
+            f"Refusing to send private client roster '{ctx.slug}' (and any editorial notes) to external LLM "
+            f"without explicit --allow-external-dispatch opt-in."
+        )
     atlas = json.loads(ctx.atlas_json_path.read_text(encoding="utf-8"))
     packet, ihash = build_dispatch_packet(atlas, ctx.slug)
     dispatch = generate_dispatch_from_packet(packet, ihash)
@@ -562,7 +603,11 @@ def run_dispatch_generation(roster_arg: str | None = None) -> dict:
 
     out_dir = ctx.dispatches_dir / dispatch["dispatch_date"]
     out_dir.mkdir(parents=True, exist_ok=True)
-    substack_full = f"# {dispatch['headline']}\n\n*{dispatch['subhead']}*\n\n{dispatch['substack_markdown']}\n"
+    body_md = dispatch["substack_markdown"].lstrip()
+    if body_md.startswith("# "):
+        substack_full = body_md + "\n"
+    else:
+        substack_full = f"# {dispatch['headline']}\n\n*{dispatch['subhead']}*\n\n{body_md}\n"
     (out_dir / "substack.md").write_text(substack_full, encoding="utf-8")
     (out_dir / "linkedin.txt").write_text(dispatch["linkedin_text"] + "\n", encoding="utf-8")
     (out_dir / "x_thread.txt").write_text("\n\n---\n\n".join(dispatch["x_thread"]) + "\n", encoding="utf-8")
@@ -596,5 +641,10 @@ def run_dispatch_generation(roster_arg: str | None = None) -> dict:
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Generate Weekly Editorial Dispatch (Substack, LinkedIn, X).")
     parser.add_argument("--roster", default=None, help="Optional client roster JSON path")
+    parser.add_argument(
+        "--allow-external-dispatch",
+        action="store_true",
+        help="Explicit opt-in required to send private client roster data/notes to external Claude CLI",
+    )
     args = parser.parse_args()
-    run_dispatch_generation(roster_arg=args.roster)
+    run_dispatch_generation(roster_arg=args.roster, allow_external_dispatch=args.allow_external_dispatch)

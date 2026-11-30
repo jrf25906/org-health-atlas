@@ -121,6 +121,7 @@ NON_PERSON_TOKENS = {
     "seattle", "supply", "chain", "share", "follow", "back", "next", "previous",
     "overview", "news", "media", "resources", "archive", "explore", "discover",
     "twitter", "facebook", "instagram", "youtube", "click", "here", "open", "modal",
+    "capital", "partners", "ventures", "holdings", "investments", "management",
 }
 
 # Only trigger bot-challenge classification on explicit interstitial challenge pages (not ordinary HTML mentioning 'captcha' in JS)
@@ -216,11 +217,47 @@ def normalize_exec_key(name: str) -> str:
     return re.sub(r"[^a-z]+", " ", name.lower()).strip()
 
 
-def extract_executives_from_html(raw_html: str) -> list[dict[str, str]]:
+def _looks_like_outside_employer_block(
+    next_tag: str,
+    next_text: str,
+    company_name: str | None,
+) -> bool:
+    """
+    Structural outside-director detector: if a leadership card has an immediate 3rd affiliation
+    block right after the title (e.g., <h3>Laura Alber</h3><div>President & CEO</div><div>Williams-Sonoma, Inc.</div>)
+    that names a different organization, classify the card as an outside board director.
+    """
+    t = next_text.strip()
+    if not t or len(t) > 70 or next_tag in ("h1", "h2", "h3", "h4", "a", "button"):
+        return False
+    low = t.lower()
+    if low in ("view bio", "read bio", "learn more", "see bio", "bio", "biography", "more", "linkedin"):
+        return False
+    # Check external corporate affiliation FIRST before person-name heuristic (catches "ValueAct Capital", "Mastercard", etc.)
+    if company_name:
+        base_tokens = {
+            w for w in re.findall(r"[a-z]{3,}", company_name.lower())
+            if w not in ("inc", "corp", "corporation", "company", "group", "holdings", "technologies", "platforms", "motor", "the")
+        }
+        if base_tokens and any(tok in low for tok in base_tokens):
+            return False
+        if re.search(
+            r"\b(?:inc\.?|corp\.?|corporation|llc|l\.p\.|lp|ltd\.?|s\.a\.|capital|partners|ventures|"
+            r"holdings|foundation|university|institute|bank|financial|group|enterprises|industries|"
+            r"sonoma|valueact|mastercard)\b",
+            low,
+        ):
+            return True
+    if _is_plausible_person_name(t) or _is_plausible_internal_exec_title(t):
+        return False
+    return False
+
+
+def extract_executives_from_html(raw_html: str, company_name: str | None = None) -> list[dict[str, str]]:
     """
     Extract deduplicated internal executive (name, title) entries from corporate leadership HTML.
-    Stops scanning when an explicit 'Board of Directors' section header is reached after executives
-    have already been captured, preventing outside directors from polluting the executive roster.
+    Uses structural Board-section cutoffs and external-employer card detection so outside board
+    directors do not pollute the internal executive baseline.
     """
     found: dict[str, dict[str, str]] = {}
 
@@ -257,8 +294,6 @@ def extract_executives_from_html(raw_html: str) -> list[dict[str, str]]:
     in_board_section = False
     for i, (tag, txt) in enumerate(blocks):
         if BOARD_SECTION_MARKER_RE.match(txt.strip()):
-            # Only enter Board section from a real heading OR after we've already captured executives
-            # (prevents top-of-page anchor/tab links like "Board of Directors" from blanking the page!)
             if tag in ("h1", "h2", "h3", "h4") or len(found) >= 3:
                 in_board_section = True
             continue
@@ -270,6 +305,12 @@ def extract_executives_from_html(raw_html: str) -> list[dict[str, str]]:
             ):
                 in_board_section = False
             else:
+                # Inside Board of Directors, only retain an internal Executive Chair (e.g., Tim Cook at Apple)
+                if _is_plausible_person_name(txt) and i + 1 < len(blocks):
+                    nxt_board = blocks[i + 1][1].strip()
+                    if re.fullmatch(r"executive\s+chair(?:man|person)?", nxt_board, flags=re.I):
+                        k = normalize_exec_key(txt)
+                        found.setdefault(k, {"name": txt.strip(), "title": nxt_board})
                 continue
 
         if not _is_plausible_person_name(txt):
@@ -279,9 +320,13 @@ def extract_executives_from_html(raw_html: str) -> list[dict[str, str]]:
         nxt = blocks[i + 1][1]
         if nxt.strip().lower() == "founder":
             continue
-        if _is_plausible_internal_exec_title(nxt):
-            k = normalize_exec_key(txt)
-            found.setdefault(k, {"name": txt.strip(), "title": nxt.strip()[:95]})
+        if not _is_plausible_internal_exec_title(nxt):
+            continue
+        # Structural check: drop outside directors whose card carries a separate external employer block
+        if i + 2 < len(blocks) and _looks_like_outside_employer_block(blocks[i + 2][0], blocks[i + 2][1], company_name):
+            continue
+        k = normalize_exec_key(txt)
+        found.setdefault(k, {"name": txt.strip(), "title": nxt.strip()[:95]})
 
     return sorted(found.values(), key=lambda x: x["name"])
 
@@ -305,8 +350,11 @@ def diff_leadership_snapshots(
     return added, removed, title_changed
 
 
-def fetch_leadership_page(url: str) -> tuple[str, int | None, list[dict[str, str]], str | None]:
-    """Fetch a corporate leadership URL politely and classify status honestly."""
+def fetch_leadership_page(
+    url: str,
+    company_name: str | None = None,
+) -> tuple[str, int | None, list[dict[str, str]], str | None]:
+    """Fetch a corporate leadership URL politely and classify HTTP/parse status honestly."""
     req = urllib.request.Request(
         url,
         headers={
@@ -322,15 +370,16 @@ def fetch_leadership_page(url: str) -> tuple[str, int | None, list[dict[str, str
             body = raw_bytes.decode("utf-8", errors="ignore")
     except urllib.error.HTTPError as exc:
         code = int(exc.code)
-        status = "blocked_bot" if code in (401, 403, 429) else "http_error"
+        # Report HTTP 401/403/429 honestly as access_denied (do not assume bot-block on plain 403)
+        status = "access_denied" if code in (401, 403, 429) else "http_error"
         return status, code, [], None
     except Exception:
         return "http_error", None, [], None
 
     if BOT_INTERSTITIAL_RE.search(body[:12000]):
-        return "blocked_bot", http_status, [], None
+        return "bot_challenge", http_status, [], None
 
-    execs = extract_executives_from_html(body)
+    execs = extract_executives_from_html(body, company_name=company_name)
     if len(execs) < 3:
         return "unparsed_or_js", http_status, [], None
 
@@ -351,7 +400,15 @@ def run_leadership_page_snapshots(
 
     today_iso = datetime.now(timezone.utc).strftime("%Y-%m-%d")
     now_iso = datetime.now(timezone.utc).isoformat()
-    counts = {"live": 0, "unparsed_or_js": 0, "partial_parse": 0, "blocked_bot": 0, "http_error": 0, "kept_existing": 0}
+    counts = {
+        "live": 0,
+        "unparsed_or_js": 0,
+        "partial_parse": 0,
+        "access_denied": 0,
+        "bot_challenge": 0,
+        "http_error": 0,
+        "kept_existing": 0,
+    }
 
     print(f"Snapshotting corporate /leadership pages for {len(ctx.companies)} companies ({today_iso})...")
     for comp in ctx.companies:
@@ -370,7 +427,7 @@ def run_leadership_page_snapshots(
             print(f"  → [{comp['ticker']:5s}] LOCKED ({existing_today['status']}, {existing_today['executive_count']} execs) | {today_iso} already stored")
             continue
 
-        status, http_code, execs, chash = fetch_leadership_page(url)
+        status, http_code, execs, chash = fetch_leadership_page(url, company_name=comp.get("name"))
 
         prior_row = conn.execute(
             """
@@ -388,8 +445,8 @@ def run_leadership_page_snapshots(
         if status == "live" and prior_row is not None:
             prior_date = prior_row["snapshot_date"]
             prior_execs = json.loads(prior_row["executives_json"] or "[]")
-            # Partial-load mass-drop guard: suppress false mass removals if > 60% of a >= 8 roster vanished at once
-            if len(prior_execs) >= 8 and len(execs) < int(len(prior_execs) * 0.4):
+            # Partial-load mass-drop guard: suppress false mass removals if >= 60% of a >= 8 roster vanished at once (e.g. 8 -> 3)
+            if len(prior_execs) >= 8 and (len(execs) / len(prior_execs)) <= 0.4:
                 status = "partial_parse"
                 execs = []
                 chash = None
@@ -451,8 +508,8 @@ def run_leadership_page_snapshots(
     print(
         f"\n✓ Locked /leadership snapshots ({today_iso}): "
         f"live={counts['live']}, unparsed_or_js={counts['unparsed_or_js']}, "
-        f"partial_parse={counts['partial_parse']}, blocked_bot={counts['blocked_bot']}, "
-        f"http_error={counts['http_error']}."
+        f"partial_parse={counts['partial_parse']}, access_denied={counts['access_denied']}, "
+        f"bot_challenge={counts['bot_challenge']}, http_error={counts['http_error']}."
     )
 
 
