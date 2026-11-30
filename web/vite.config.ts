@@ -98,36 +98,69 @@ function editorialNotesApiPlugin(): Plugin {
           if (tooLarge) return;
           let payload: Record<string, unknown>;
           try {
-            payload = JSON.parse(body || '{}');
+            const parsed = JSON.parse(body || '{}');
+            if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+              res.statusCode = 400;
+              res.end(JSON.stringify({ error: 'Request body must be a JSON object' }));
+              return;
+            }
+            payload = parsed as Record<string, unknown>;
           } catch {
             res.statusCode = 400;
             res.end(JSON.stringify({ error: 'Malformed JSON body' }));
             return;
           }
 
-          const companyId = String(payload.company_id || '').trim().toLowerCase();
+          if (typeof payload.company_id !== 'string') {
+            res.statusCode = 400;
+            res.end(JSON.stringify({ error: 'company_id must be a string' }));
+            return;
+          }
+          const companyId = payload.company_id.trim().toLowerCase();
           if (!validCompanyIds.has(companyId)) {
             res.statusCode = 400;
             res.end(JSON.stringify({ error: `Unknown company_id '${companyId}'` }));
             return;
           }
 
-          const taxonomyRaw = payload.taxonomy ? String(payload.taxonomy).trim() : null;
+          if (payload.taxonomy !== undefined && payload.taxonomy !== null && typeof payload.taxonomy !== 'string') {
+            res.statusCode = 400;
+            res.end(JSON.stringify({ error: 'taxonomy must be a string or null' }));
+            return;
+          }
+          const taxonomyRaw = typeof payload.taxonomy === 'string' && payload.taxonomy.trim()
+            ? payload.taxonomy.trim()
+            : null;
           if (taxonomyRaw !== null && !ALLOWED_TAXONOMIES.has(taxonomyRaw)) {
             res.statusCode = 400;
             res.end(JSON.stringify({ error: 'Invalid taxonomy value' }));
             return;
           }
 
-          const convictionRaw = String(payload.conviction ?? 'medium').trim().toLowerCase();
+          if (payload.conviction !== undefined && payload.conviction !== null && typeof payload.conviction !== 'string') {
+            res.statusCode = 400;
+            res.end(JSON.stringify({ error: 'conviction must be a string' }));
+            return;
+          }
+          const convictionRaw = (typeof payload.conviction === 'string' ? payload.conviction : 'medium').trim().toLowerCase();
           if (!ALLOWED_CONVICTIONS.has(convictionRaw)) {
             res.statusCode = 400;
             res.end(JSON.stringify({ error: 'Invalid conviction value' }));
             return;
           }
 
-          const headline = String(payload.headline ?? '').trim();
-          const noteBody = String(payload.note_body ?? '').trim();
+          if (payload.headline !== undefined && payload.headline !== null && typeof payload.headline !== 'string') {
+            res.statusCode = 400;
+            res.end(JSON.stringify({ error: 'headline must be a string' }));
+            return;
+          }
+          if (payload.note_body !== undefined && payload.note_body !== null && typeof payload.note_body !== 'string') {
+            res.statusCode = 400;
+            res.end(JSON.stringify({ error: 'note_body must be a string' }));
+            return;
+          }
+          const headline = (typeof payload.headline === 'string' ? payload.headline : '').trim();
+          const noteBody = (typeof payload.note_body === 'string' ? payload.note_body : '').trim();
           if (headline.length > 180) {
             res.statusCode = 400;
             res.end(JSON.stringify({ error: 'Headline exceeds 180 character limit' }));

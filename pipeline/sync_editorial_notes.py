@@ -59,17 +59,52 @@ def sync_editorial_notes(conn: sqlite3.Connection, notes_path: Path = NOTES_PATH
         unknown_keys = set(note.keys()) - ALLOWED_NOTE_KEYS
         if unknown_keys:
             raise ValueError(f"Unknown note field(s) {sorted(unknown_keys)} for '{cid}' in {notes_path}")
+        if "company_id" in note and note["company_id"] is not None:
+            if not isinstance(note["company_id"], str) or note["company_id"].strip() != cid:
+                raise ValueError(f"Mismatched or non-string company_id for '{cid}' in {notes_path}")
+
         tax = note.get("taxonomy")
-        if tax is not None and tax not in ALLOWED_TAXONOMIES:
-            raise ValueError(f"Invalid taxonomy '{tax}' for {cid}")
-        conv = str(note.get("conviction") or "medium").lower()
-        if conv not in ALLOWED_CONVICTIONS:
-            raise ValueError(f"Invalid conviction '{conv}' for {cid}")
-        headline = str(note.get("headline") or "").strip()
-        body = str(note.get("note_body") or "").strip()
+        if tax is not None:
+            if not isinstance(tax, str) or tax not in ALLOWED_TAXONOMIES:
+                raise ValueError(f"Invalid taxonomy '{tax}' for {cid}")
+
+        raw_conv = note.get("conviction")
+        if raw_conv is None:
+            conv = "medium"
+        else:
+            if not isinstance(raw_conv, str):
+                raise ValueError(f"Non-string conviction '{raw_conv}' for {cid}")
+            conv = raw_conv.strip().lower()
+            if conv not in ALLOWED_CONVICTIONS:
+                raise ValueError(f"Invalid conviction '{conv}' for {cid}")
+
+        raw_headline = note.get("headline")
+        if raw_headline is None:
+            headline = ""
+        else:
+            if not isinstance(raw_headline, str):
+                raise ValueError(f"Non-string headline '{raw_headline}' for {cid}")
+            headline = raw_headline.strip()
+
+        raw_body = note.get("note_body")
+        if raw_body is None:
+            body = ""
+        else:
+            if not isinstance(raw_body, str):
+                raise ValueError(f"Non-string note_body '{raw_body}' for {cid}")
+            body = raw_body.strip()
+
         if len(headline) > 180 or len(body) > 4000:
             raise ValueError(f"Note length exceeded for '{cid}'")
-        updated = str(note.get("updated_at") or now_iso)
+
+        raw_updated = note.get("updated_at")
+        if raw_updated is None:
+            updated = now_iso
+        else:
+            if not isinstance(raw_updated, str) or not raw_updated.strip():
+                raise ValueError(f"Invalid updated_at '{raw_updated}' for {cid}")
+            updated = raw_updated.strip()
+
         if not tax and not headline and not body:
             continue
         keep_ids.add(cid)

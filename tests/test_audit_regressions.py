@@ -399,6 +399,11 @@ class ParserRegressionTests(unittest.TestCase):
             p.write_text(json.dumps({"a": {"taxonomy": "Healthy Reset", "conviction": "high", "headline": "Partial", "note_body": "Should not commit"}, "b": "not-an-object"}), encoding="utf-8")
             with self.assertRaises(ValueError):
                 sync_editorial_notes(conn, notes_path=p)
+            # Strict field type checks: non-string headline/note_body/conviction (e.g. False) MUST reject and preserve all notes
+            for bad_entry in ({"headline": False}, {"note_body": 123}, {"conviction": False}, {"updated_at": False}):
+                p.write_text(json.dumps({"a": {"headline": "Updated"}, "b": bad_entry}), encoding="utf-8")
+                with self.assertRaises(ValueError):
+                    sync_editorial_notes(conn, notes_path=p)
             row_a = conn.execute("SELECT taxonomy, headline FROM editorial_notes WHERE company_id='a'").fetchone()
             self.assertEqual(row_a, ("Acute Strain", "Test"))
         conn.close()
