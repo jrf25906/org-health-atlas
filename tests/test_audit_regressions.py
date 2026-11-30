@@ -863,6 +863,71 @@ class LiveAtlasSnapshotInvariants(unittest.TestCase):
             with self.assertRaises(ValueError):
                 validate_dispatch_entry({**disp, "linkedin_text": disp["linkedin_text"] + " Our editor signed off on these ratings."}, packet, ihash)
 
+    def test_stage4_commercial_pivot_diligence_brief_and_buyer_trust(self) -> None:
+        # 1. Strict separation of Primary Divergences vs. Operating Context + caveats
+        divergence_codes = {"silent_shrink", "quiet_bench_drain", "insider_divergence", "shareholder_pay_revolt"}
+        seen_silent_shrink = False
+        seen_cut_reload = False
+        for c in self.atlas["companies"]:
+            for item in c.get("contradictions") or []:
+                expected_class = "divergence" if item["code"] in divergence_codes else "context"
+                self.assertEqual(item.get("signal_class"), expected_class)
+                if item["code"] == "silent_shrink":
+                    seen_silent_shrink = True
+                    self.assertIn("material charges", item["claim_side"].lower())
+                if item["code"] == "cut_and_reload":
+                    seen_cut_reload = True
+                    self.assertIn("turnover", item["reality_side"].lower())
+        self.assertTrue(seen_silent_shrink)
+        self.assertTrue(seen_cut_reload)
+
+        # 2. Nike Bull/Bear accuracy: Matthew Friend's advisor transition must never be framed as "not an exit"
+        nke_deb = self.by_id["nke"]["analyst_debate"]
+        nke_text = " ".join([
+            nke_deb["bull_thesis"],
+            *nke_deb["bull_points"],
+            nke_deb["editor_verdict"],
+        ]).lower()
+        self.assertNotIn("not an exit", nke_text)
+        self.assertNotIn("remains an advisor", nke_text)
+
+        # 3. Boardroom Diligence Brief HTML cleanliness, Page-1 agenda, --signed-by, and Tesla pay-ratio footnote
+        consumer_roster = json.loads(
+            (ROOT / "rosters" / "examples" / "consumer_board_pack.example.json").read_text(encoding="utf-8")
+        )
+        consumer_atlas = {
+            **self.atlas,
+            "roster": {
+                "slug": consumer_roster["slug"],
+                "title": consumer_roster["title"],
+                "subtitle": consumer_roster["subtitle"],
+                "client_label": consumer_roster["client_label"],
+                "is_flagship": False,
+                "brief_agenda": consumer_roster["brief_agenda"],
+            },
+            "companies": [self.by_id[cid] for cid in ("nke", "sbux", "uaa", "lulu", "vfc")],
+        }
+        draft_html = render_board_dossier_html(consumer_atlas, brief_agenda=consumer_roster["brief_agenda"])
+        for forbidden in ("AI Draft", "access_denied", "HASH ", "Chief EX Editor"):
+            self.assertNotIn(forbidden, draft_html)
+        self.assertIn("THREE MATERIAL FINDINGS", draft_html)
+        self.assertIn("MANAGEMENT &amp; BOARD CHAIR MEETING AGENDA", draft_html)
+        self.assertIn("Credible Alternative Reading", draft_html)
+        self.assertIn("Review Draft", draft_html)
+        signed_html = render_board_dossier_html(
+            consumer_atlas,
+            brief_agenda=consumer_roster["brief_agenda"],
+            signed_by="James Farmer",
+        )
+        self.assertIn("Signed Executive Brief — James Farmer", signed_html)
+
+        # Flagship brief must footnote extreme pay ratios (Tesla 2,522,203:1*)
+        flagship_html = render_board_dossier_html(self.atlas)
+        self.assertIn("2,522,203:1*", flagship_html)
+        self.assertIn("Summary Compensation Table", flagship_html)
+        for forbidden in ("AI Draft", "access_denied", "HASH ", "Chief EX Editor"):
+            self.assertNotIn(forbidden, flagship_html)
+
 
 if __name__ == "__main__":
     unittest.main()

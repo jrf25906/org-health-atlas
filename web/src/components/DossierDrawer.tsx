@@ -274,8 +274,15 @@ export const DossierDrawer: React.FC<DossierDrawerProps> = ({
               <div>
                 <div className="mini-lbl">CEO Pay Ratio</div>
                 <div className="mono" style={{ fontSize: 15, fontWeight: 600 }}>
-                  {proxy?.ceo_pay_ratio_latest ? `${proxy.ceo_pay_ratio_latest.toLocaleString('en-US')}:1` : '—'}
+                  {proxy?.ceo_pay_ratio_latest
+                    ? `${proxy.ceo_pay_ratio_latest.toLocaleString('en-US')}:1${proxy.ceo_pay_ratio_latest >= 10_000 ? '*' : ''}`
+                    : '—'}
                 </div>
+                {proxy?.ceo_pay_ratio_latest && proxy.ceo_pay_ratio_latest >= 10_000 && (
+                  <div style={{ fontSize: 10, color: 'var(--ink-muted)', marginTop: 2 }}>
+                    * SEC multi-year equity grant valuation
+                  </div>
+                )}
               </div>
               <div>
                 <div className="mini-lbl">Median Worker Pay</div>
@@ -429,16 +436,19 @@ export const DossierDrawer: React.FC<DossierDrawerProps> = ({
         {/* Stage 2: Rival Bull vs. Bear Debate, Cross-Signal Contradictions & James's EX Notes */}
         {tab === 'debate' ? (
           <div className="hc-diff-panel">
-            {/* 1. James's EX Taxonomy & Executive Notes Editor */}
+            {/* 1. Partner Sign-Off & Executive Review */}
             <div className="ex-notes-panel">
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 8 }}>
                 <div className="exec-read-label" style={{ margin: 0 }}>
-                  Chief EX Editor Taxonomy &amp; Thesis Note
+                  {notesEditable ? 'Partner Sign-Off & Executive Thesis Note' : 'Partner-Signed Executive Review'}
                 </div>
-                {effTax.label && (
+                {effTax.source === 'editor' && effTax.label ? (
                   <span className={`tax-badge tone-${taxonomyTone(effTax.label)}`}>
-                    {effTax.source === 'editor' ? '★ Editor: ' : 'AI Draft: '}
-                    {effTax.label}
+                    ★ Signed: {effTax.label}
+                  </span>
+                ) : (
+                  <span className="tax-badge tone-neutral">
+                    Unsigned Public Preview
                   </span>
                 )}
               </div>
@@ -543,38 +553,47 @@ export const DossierDrawer: React.FC<DossierDrawerProps> = ({
                     </p>
                   )}
                   <div className="mono" style={{ fontSize: 10.5, color: 'var(--ink-muted)', marginTop: 6 }}>
-                    Published Chief EX Editor note (read-only in static view)
+                    Partner-signed executive review
                   </div>
                 </div>
               ) : (
                 <p className="clause-empty">
-                  No published Chief EX Editor override yet (local editing is available in the studio dev server).
+                  Unsigned public preview — partner-signed verdicts, management-meeting questions, and internal record
+                  checklists are delivered in private 72-hour target briefs.
                 </p>
               )}
             </div>
 
-            {/* 2. Deterministic Cross-Signal Contradictions */}
+            {/* 2. Deterministic Filing Divergences & Operating Context */}
             {contradictions.length > 0 && (
               <div>
                 <div className="kicker-title" style={{ marginBottom: 8 }}>
-                  Verified Cross-Signal Contradictions ({contradictions.length})
+                  Primary-Source Divergences &amp; Operating Context ({contradictions.length})
                 </div>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-                  {contradictions.map((item) => (
-                    <div key={item.id} className={`contradiction-card sev-${item.severity}`} style={{ cursor: 'default' }}>
-                      <div className="contradiction-title">{item.title}</div>
-                      <div className="contradiction-split">
-                        <div className="contradiction-col">
-                          <span className="contradiction-lbl">Surface / Filing Claim</span>
-                          <p>{item.claim_side}</p>
+                  {contradictions.map((item) => {
+                    const isDiv = (item.signal_class ?? 'context') === 'divergence';
+                    return (
+                      <div key={item.id} className={`contradiction-card sev-${item.severity}`} style={{ cursor: 'default' }}>
+                        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8, marginBottom: 4 }}>
+                          <div className="contradiction-title" style={{ margin: 0 }}>{item.title}</div>
+                          <span className={`event-badge ${isDiv ? 'vermilion' : 'stone'}`}>
+                            {isDiv ? 'Primary Divergence' : 'Operating Context'}
+                          </span>
                         </div>
-                        <div className="contradiction-col reality">
-                          <span className="contradiction-lbl">Contradicting Primary Reality</span>
-                          <p>{item.reality_side}</p>
+                        <div className="contradiction-split">
+                          <div className="contradiction-col">
+                            <span className="contradiction-lbl">Filing / Disclosure Baseline</span>
+                            <p>{item.claim_side}</p>
+                          </div>
+                          <div className="contradiction-col reality">
+                            <span className="contradiction-lbl">Cross-Checked Primary Record</span>
+                            <p>{item.reality_side}</p>
+                          </div>
                         </div>
                       </div>
-                    </div>
-                  ))}
+                    );
+                  })}
                 </div>
               </div>
             )}
@@ -584,7 +603,7 @@ export const DossierDrawer: React.FC<DossierDrawerProps> = ({
               <>
                 <div className="debate-columns">
                   <div className="debate-box bull">
-                    <span className="debate-tag bull">BULL ANALYST · DISCIPLINE &amp; RENEWAL</span>
+                    <span className="debate-tag bull">BULL CASE · CREDIBLE ALTERNATIVE</span>
                     <p className="debate-thesis">{debate.bull_thesis}</p>
                     <ul className="debate-points">
                       {debate.bull_points.map((pt, idx) => (
@@ -593,7 +612,7 @@ export const DossierDrawer: React.FC<DossierDrawerProps> = ({
                     </ul>
                   </div>
                   <div className="debate-box bear">
-                    <span className="debate-tag bear">BEAR ANALYST · ORG-HEALTH SKEPTIC</span>
+                    <span className="debate-tag bear">BEAR CASE · DILIGENCE RISK</span>
                     <p className="debate-thesis">{debate.bear_thesis}</p>
                     <ul className="debate-points">
                       {debate.bear_points.map((pt, idx) => (
@@ -606,10 +625,10 @@ export const DossierDrawer: React.FC<DossierDrawerProps> = ({
                 <div className="editor-verdict-box">
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8, flexWrap: 'wrap', marginBottom: 6 }}>
                     <span className="exec-read-label" style={{ margin: 0 }}>
-                      Chief EX Editor Synthesis ({debate.confidence} confidence · {debate.is_stale ? '⚠ STALE — refresh needed' : `grounded in ${debate.input_hash}`})
+                      AI Bull vs. Bear Stress-Test ({debate.confidence} confidence · {debate.is_stale ? '⚠ Refresh needed' : 'Filing-grounded pre-review'})
                     </span>
                     <span className={`tax-badge tone-${taxonomyTone(debate.suggested_taxonomy)}`}>
-                      AI Draft: {debate.suggested_taxonomy}
+                      AI Stress-Test: {debate.suggested_taxonomy}
                     </span>
                   </div>
                   <p className="serif" style={{ fontSize: 16, lineHeight: 1.5, margin: 0, color: 'var(--ink)' }}>

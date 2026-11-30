@@ -52,8 +52,11 @@ export const GovernanceMoat: React.FC<GovernanceMoatProps> = ({ companies, onOpe
             </div>
             <p className="matrix-sub">
               Contrasts reported CEO-to-median-worker pay ratios, median employee pay, explicit executive bonus
-              modifiers, and Say-on-Pay shareholder dissent votes directly from SEC filings. Note: part-time retail
-              workforces and CEO mega-grants strongly affect raw ratios.
+              modifiers, and Say-on-Pay shareholder dissent votes directly from SEC filings.{' '}
+              <em>
+                * Extreme ratios (≥ 10,000:1) reflect SEC Summary Compensation Table multi-year equity grant accounting
+                rather than annual cash compensation; part-time retail workforces also lift raw ratios.
+              </em>
             </p>
           </div>
           <div className="rto-legend">
@@ -110,6 +113,7 @@ export const GovernanceMoat: React.FC<GovernanceMoatProps> = ({ companies, onOpe
                             }}
                           >
                             {p.ceo_pay_ratio_latest.toLocaleString('en-US')}:1
+                            {p.ceo_pay_ratio_latest >= 10_000 ? '*' : ''}
                           </span>
                           {p.ceo_pay_ratio_prior ? (
                             <span className="delta-chip muted">

@@ -94,9 +94,13 @@ def detect_company_contradictions(comp: dict) -> list[dict]:
                 "id": _cid(cid, "silent_shrink"),
                 "company_id": cid,
                 "code": "silent_shrink",
+                "signal_class": "divergence",
                 "title": "State WARN Layoffs Without SEC 8-K Item 2.05",
                 "severity": sev,
-                "claim_side": "Zero Form 8-K Item 2.05 restructuring filings recorded in the active 36-month window.",
+                "claim_side": (
+                    "Zero Form 8-K Item 2.05 restructuring filings recorded in the active 36-month window "
+                    "(Item 2.05 applies only to qualifying plans with material charges; flags a disclosure-channel gap, not non-compliance)."
+                ),
                 "reality_side": (
                     f"{warn_w:,} affected workers logged across {warn_e} official U.S. state WARN notice clusters "
                     f"({', '.join(warn_states)}, 36m window){pct_str}."
@@ -111,7 +115,7 @@ def detect_company_contradictions(comp: dict) -> list[dict]:
             }
         )
 
-    # 2. Active Public Hiring Alongside 36m Layoff Filings (strictly factual, no causal leap)
+    # 2. Active Public Hiring Alongside 36m Layoff Filings (operating context, not automatic contradiction)
     if (warn_w >= 500 or r36 >= 2) and (open_roles >= 1000 or (open_roles >= 250 and sampled_roles >= 30 and ai_role_pct >= 10.0)):
         layoff_desc = (
             f"{warn_w:,} state WARN workers across {warn_e} notice clusters ({', '.join(warn_states)})"
@@ -124,10 +128,14 @@ def detect_company_contradictions(comp: dict) -> list[dict]:
                 "id": _cid(cid, "cut_and_reload"),
                 "company_id": cid,
                 "code": "cut_and_reload",
+                "signal_class": "context",
                 "title": "Active Open Hiring Alongside 36m Layoff Filings",
                 "severity": "medium",
                 "claim_side": f"Current public career API ({ats.get('ats_provider', 'ATS')}) lists {open_roles:,}+ open roles{ai_note}.",
-                "reality_side": f"Inside the 36-month window, {name} also recorded {layoff_desc}.",
+                "reality_side": (
+                    f"Inside the 36-month window, {name} also recorded {layoff_desc}. "
+                    f"(Routine store/field turnover can coexist with corporate cuts; verify functional overlap.)"
+                ),
                 "evidence": {
                     "open_roles": open_roles,
                     "sampled_roles": sampled_roles,
@@ -377,7 +385,11 @@ def detect_company_contradictions(comp: dict) -> list[dict]:
             }
         )
 
-    found.sort(key=lambda x: (0 if x["severity"] == "high" else 1, x["code"]))
+    DIVERGENCE_CODES = {"silent_shrink", "quiet_bench_drain", "insider_divergence", "shareholder_pay_revolt"}
+    for item in found:
+        item.setdefault("signal_class", "divergence" if item["code"] in DIVERGENCE_CODES else "context")
+
+    found.sort(key=lambda x: (0 if x["signal_class"] == "divergence" else 1, 0 if x["severity"] == "high" else 1, x["code"]))
     return found
 
 

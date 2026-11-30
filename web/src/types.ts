@@ -228,6 +228,7 @@ export interface ContradictionItem {
   id: string;
   company_id: string;
   code: string;
+  signal_class?: 'divergence' | 'context';
   title: string;
   severity: 'high' | 'medium';
   claim_side: string;

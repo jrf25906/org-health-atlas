@@ -25,6 +25,7 @@ import re
 import sqlite3
 import statistics
 import subprocess
+import sys
 import time
 import urllib.parse
 import urllib.request

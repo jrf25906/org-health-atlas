@@ -258,13 +258,20 @@ def slice_roster_from_flagship(
         )
         copied_counts[table] = len(rows)
 
-    # Restore client-owned history on top of flagship seed (strictly scoped to target_ids where applicable)
+    # Restore client-owned history on top of flagship seed (strictly scoped to target_ids where applicable).
+    # For leadership_page_snapshots, NEVER overwrite a fresher same-date flagship snapshot with stale client cache!
     target_set = set(target_ids)
+    flagship_lp_keys = {
+        (r["company_id"], r["snapshot_date"])
+        for r in dst.execute("SELECT company_id, snapshot_date FROM leadership_page_snapshots").fetchall()
+    }
     for tbl, rows in preserved_client_rows.items():
         if not rows:
             continue
         for row_dict in rows:
             if "company_id" in row_dict and row_dict["company_id"] not in target_set:
+                continue
+            if tbl == "leadership_page_snapshots" and (row_dict.get("company_id"), row_dict.get("snapshot_date")) in flagship_lp_keys:
                 continue
             cols = [c for c in row_dict.keys() if not (tbl == "leadership_page_snapshots" and c == "id")]
             col_list = ", ".join(cols)

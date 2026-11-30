@@ -6,9 +6,22 @@ interface DispatchViewProps {
   companies: CompanyRecord[];
   dispatch: WeeklyDispatch | null | undefined;
   weeklyDiff: WeeklyDiff | null | undefined;
+  isLocalDev: boolean;
   onOpenDossier: (company: CompanyRecord) => void;
   onPrintBoardDossier: () => void;
+  onOpenCommission: () => void;
 }
+
+const LP_STATUS_LABELS: Record<string, string> = {
+  live: 'Live',
+  unparsed_or_js: 'JS-Rendered',
+  js_rendered: 'JS-Rendered',
+  partial_parse: 'Partial Parse',
+  access_denied: 'Access Restricted',
+  blocked_bot: 'Access Restricted',
+  bot_challenge: 'Bot-Gated',
+  http_error: 'Unavailable',
+};
 
 type ChannelTab = 'substack' | 'linkedin' | 'x_thread';
 
@@ -21,8 +34,10 @@ export const DispatchView: React.FC<DispatchViewProps> = ({
   companies,
   dispatch,
   weeklyDiff,
+  isLocalDev,
   onOpenDossier,
   onPrintBoardDossier,
+  onOpenCommission,
 }) => {
   const [channel, setChannel] = useState<ChannelTab>('substack');
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
@@ -94,21 +109,32 @@ export const DispatchView: React.FC<DispatchViewProps> = ({
               {weeklyDiff?.summary_line ?? 'Run pipeline/run_weekly_refresh.py to lock a longitudinal baseline snapshot.'}
             </p>
           </div>
-          <button
-            className="pill active"
-            style={{ display: 'inline-flex', alignItems: 'center', gap: 6, whiteSpace: 'nowrap' }}
-            onClick={onPrintBoardDossier}
-          >
-            <Printer size={13} />
-            Print / Save Board Dossier PDF
-          </button>
+          {isLocalDev ? (
+            <button
+              className="pill active"
+              style={{ display: 'inline-flex', alignItems: 'center', gap: 6, whiteSpace: 'nowrap' }}
+              onClick={onPrintBoardDossier}
+            >
+              <Printer size={13} />
+              Print / Save Board Dossier PDF
+            </button>
+          ) : (
+            <button
+              className="pill active"
+              style={{ display: 'inline-flex', alignItems: 'center', gap: 6, whiteSpace: 'nowrap' }}
+              onClick={onOpenCommission}
+            >
+              Commission a 72-Hour Target Brief
+              <ArrowUpRight size={13} />
+            </button>
+          )}
         </div>
 
         {weeklyDiff && !weeklyDiff.is_baseline && weeklyDiff.alert_count > 0 && (
           <div style={{ display: 'flex', gap: 14, flexWrap: 'wrap', marginTop: 12, fontSize: 12 }}>
             <span className="mono">Movers: <strong>{weeklyDiff.turbulence_movers.length}</strong></span>
             <span className="mono">New verified filings: <strong>{weeklyDiff.new_verified_events.length}</strong></span>
-            <span className="mono">New contradictions: <strong>{weeklyDiff.new_contradictions.length}</strong></span>
+            <span className="mono">New divergences: <strong>{weeklyDiff.new_contradictions.length}</strong></span>
             <span className="mono">/leadership page diffs: <strong>{weeklyDiff.leadership_page_changes.length}</strong></span>
           </div>
         )}
@@ -117,10 +143,12 @@ export const DispatchView: React.FC<DispatchViewProps> = ({
       {/* Weekly Editorial Dispatch Engine Desk */}
       <section>
         <div className="section-kicker">
-          <span className="kicker-title">Weekly Editorial Dispatch Engine</span>
+          <span className="kicker-title">Weekly Regulatory Dispatch</span>
           <span className="kicker-sub">
             {dispatch
-              ? `Edition ${dispatch.dispatch_date} · Grounded hash ${dispatch.input_hash} · Source-linked AI Draft (review before publishing)`
+              ? isLocalDev
+                ? `Edition ${dispatch.dispatch_date} · Grounded hash ${dispatch.input_hash} · Studio Draft (review before publishing)`
+                : `Edition ${dispatch.dispatch_date} · Source-linked primary-filing briefing`
               : 'No dispatch generated yet'}
           </span>
         </div>
@@ -134,68 +162,72 @@ export const DispatchView: React.FC<DispatchViewProps> = ({
                 </h2>
                 <p style={{ margin: 0, fontSize: 13.5, color: 'var(--ink-muted)' }}>{dispatch.subhead}</p>
               </div>
-              <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
-                <button
-                  className={`pill ${channel === 'substack' ? 'active' : ''}`}
-                  onClick={() => setChannel('substack')}
-                >
-                  Substack Issue
-                </button>
-                <button
-                  className={`pill ${channel === 'linkedin' ? 'active' : ''}`}
-                  onClick={() => setChannel('linkedin')}
-                >
-                  LinkedIn Post
-                </button>
-                <button
-                  className={`pill ${channel === 'x_thread' ? 'active' : ''}`}
-                  onClick={() => setChannel('x_thread')}
-                >
-                  X Thread ({dispatch.x_thread.length})
-                </button>
-              </div>
+              {isLocalDev && (
+                <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+                  <button
+                    className={`pill ${channel === 'substack' ? 'active' : ''}`}
+                    onClick={() => setChannel('substack')}
+                  >
+                    Substack Issue
+                  </button>
+                  <button
+                    className={`pill ${channel === 'linkedin' ? 'active' : ''}`}
+                    onClick={() => setChannel('linkedin')}
+                  >
+                    LinkedIn Post
+                  </button>
+                  <button
+                    className={`pill ${channel === 'x_thread' ? 'active' : ''}`}
+                    onClick={() => setChannel('x_thread')}
+                  >
+                    X Thread ({dispatch.x_thread.length})
+                  </button>
+                </div>
+              )}
             </div>
 
-            <div style={{ display: 'flex', gap: 8, marginBottom: 14, flexWrap: 'wrap' }}>
-              <button
-                className="ticker-cta"
-                style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}
-                onClick={() =>
-                  copyText(
-                    channel,
-                    channel === 'substack'
-                      ? fullSubstackText
-                      : channel === 'linkedin'
-                      ? dispatch.linkedin_text
-                      : fullThreadText,
-                  )
-                }
-              >
-                {copiedKey === channel ? <Check size={12} /> : <Copy size={12} />}
-                {copiedKey === channel ? 'Copied to Clipboard' : `Copy ${channel === 'substack' ? 'Substack Markdown' : channel === 'linkedin' ? 'LinkedIn Post' : 'X Thread'}`}
-              </button>
-              <button
-                className="ticker-cta"
-                style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}
-                onClick={() =>
-                  downloadFile(
-                    channel === 'substack'
-                      ? `org-health-dispatch-${dispatch.dispatch_date}.md`
-                      : channel === 'linkedin'
-                      ? `org-health-linkedin-${dispatch.dispatch_date}.txt`
-                      : `org-health-x-thread-${dispatch.dispatch_date}.txt`,
-                    channel === 'substack'
-                      ? fullSubstackText
-                      : channel === 'linkedin'
-                      ? dispatch.linkedin_text
-                      : fullThreadText,
-                  )
-                }
-              >
-                <Download size={12} />
-                Download File
-              </button>
-            </div>
+            {isLocalDev && (
+              <div style={{ display: 'flex', gap: 8, marginBottom: 14, flexWrap: 'wrap' }}>
+                <button
+                  className="ticker-cta"
+                  style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}
+                  onClick={() =>
+                    copyText(
+                      channel,
+                      channel === 'substack'
+                        ? fullSubstackText
+                        : channel === 'linkedin'
+                        ? dispatch.linkedin_text
+                        : fullThreadText,
+                    )
+                  }
+                >
+                  {copiedKey === channel ? <Check size={12} /> : <Copy size={12} />}
+                  {copiedKey === channel ? 'Copied to Clipboard' : `Copy ${channel === 'substack' ? 'Substack Markdown' : channel === 'linkedin' ? 'LinkedIn Post' : 'X Thread'}`}
+                </button>
+                <button
+                  className="ticker-cta"
+                  style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}
+                  onClick={() =>
+                    downloadFile(
+                      channel === 'substack'
+                        ? `org-health-dispatch-${dispatch.dispatch_date}.md`
+                        : channel === 'linkedin'
+                        ? `org-health-linkedin-${dispatch.dispatch_date}.txt`
+                        : `org-health-x-thread-${dispatch.dispatch_date}.txt`,
+                      channel === 'substack'
+                        ? fullSubstackText
+                        : channel === 'linkedin'
+                        ? dispatch.linkedin_text
+                        : fullThreadText,
+                    )
+                  }
+                >
+                  <Download size={12} />
+                  Download File
+                </button>
+              </div>
+            )}
 
             {channel === 'substack' && (
               <pre
@@ -455,7 +487,9 @@ export const DispatchView: React.FC<DispatchViewProps> = ({
                       textTransform: 'uppercase',
                     }}
                   >
-                    {isLive ? `LIVE · ${lp.executive_count} execs` : lp.status.replace('_', ' ')}
+                    {isLive
+                      ? `LIVE · ${lp.executive_count} execs`
+                      : LP_STATUS_LABELS[lp.status] ?? lp.status.replace(/_/g, ' ')}
                   </span>
                 </div>
                 <div className="mono" style={{ fontSize: 10.5, color: 'var(--ink-muted)', marginBottom: 6 }}>

@@ -1,12 +1,12 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { ArrowUpRight, Printer } from 'lucide-react';
+import { ArrowUpRight, Check, Copy, FileText, Printer } from 'lucide-react';
 import { AtlasBundle, CompanyRecord, EditorialNote, ExTaxonomy } from './types';
 import { Seismograph } from './components/Seismograph';
 import { DossierDrawer, LedgerTab } from './components/DossierDrawer';
 import { SayVsDoMatrix } from './components/SayVsDoMatrix';
 import { HiringWeather } from './components/HiringWeather';
 import { GovernanceMoat } from './components/GovernanceMoat';
-import { BriefingView, effectiveTaxonomy, taxonomyTone } from './components/BriefingView';
+import { BriefingView, disclosureProfile, effectiveTaxonomy, taxonomyTone } from './components/BriefingView';
 import { DispatchView } from './components/DispatchView';
 
 type SortKey = 'turbulence' | 'rhetoric' | 'restructurings' | 'recent' | 'name';
@@ -30,7 +30,13 @@ export const App: React.FC = () => {
   const [activeCompanyId, setActiveCompanyId] = useState<string | null>(null);
   const [drawerInitialTab, setDrawerInitialTab] = useState<LedgerTab>('debate');
   const [showMethodology, setShowMethodology] = useState<boolean>(false);
+  const [showCommission, setShowCommission] = useState<boolean>(false);
+  const [briefCopied, setBriefCopied] = useState<boolean>(false);
   const [notesApiAvailable, setNotesApiAvailable] = useState<boolean>(false);
+
+  const isLocalDev =
+    typeof window !== 'undefined' &&
+    (window.location.hostname === '127.0.0.1' || window.location.hostname === 'localhost');
 
   useEffect(() => {
     fetch('./data/atlas.json')
@@ -40,8 +46,6 @@ export const App: React.FC = () => {
       })
       .then(async (data: AtlasBundle) => {
         // Only probe local dev editorial-notes API on loopback dev server (zero 404s on static public hosting)
-        const isLocalDev =
-          window.location.hostname === '127.0.0.1' || window.location.hostname === 'localhost';
         if (isLocalDev) {
           try {
             const notesRes = await fetch('/api/editorial-notes');
@@ -163,6 +167,25 @@ export const App: React.FC = () => {
     setActiveCompanyId(comp.id);
   };
 
+  const BRIEF_REQUEST_TEMPLATE = `Subject: 72-Hour Target Diligence Brief Request
+
+Target Public Company (Ticker): [e.g., NKE]
+3–5 Public Peer Benchmarks: [e.g., LULU, UAA, VFC, GAP]
+Decision / Meeting Date: [e.g., Next Tuesday's Partner Pitch / Board Prep]
+Mandate Context: [Search / Board Advisory / PE Diligence / Governance]
+Key Workforce or Leadership Assumption to Stress-Test: [1–2 sentences]
+Requested Tier: [Founding Partner Pilot ($2,500) | Standard 72-Hour Sprint ($5,000)]`;
+
+  const copyBriefTemplate = async () => {
+    try {
+      await navigator.clipboard.writeText(BRIEF_REQUEST_TEMPLATE);
+      setBriefCopied(true);
+      window.setTimeout(() => setBriefCopied(false), 2000);
+    } catch {
+      setBriefCopied(false);
+    }
+  };
+
   return (
     <>
     <div className="atlas-shell atlas-screen-only">
@@ -170,20 +193,31 @@ export const App: React.FC = () => {
       <header className="masthead">
         <div className="masthead-dateline">
           <span>
-            ORG-HEALTH ATLAS · VOL. I · {(atlas.roster?.client_label ?? 'PUBLIC REGULATORY FILINGS EDITION').toUpperCase()}
+            ORG-HEALTH ATLAS · {(atlas.roster?.client_label ?? 'PUBLIC 25-COMPANY SAMPLE BENCHMARK').toUpperCase()}
           </span>
           <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
             <span>
-              STATIC SNAPSHOT UPDATED {generatedLabel.toUpperCase()} · {atlas.window_months}-MONTH WINDOW
+              FILINGS SNAPSHOT {generatedLabel.toUpperCase()} · {atlas.window_months}-MONTH WINDOW
             </span>
-            <button
-              className="ticker-cta"
-              style={{ padding: '2px 8px', fontSize: 10, display: 'inline-flex', alignItems: 'center', gap: 4 }}
-              onClick={() => window.print()}
-            >
-              <Printer size={11} />
-              Print Board PDF
-            </button>
+            {isLocalDev ? (
+              <button
+                className="ticker-cta"
+                style={{ padding: '2px 8px', fontSize: 10, display: 'inline-flex', alignItems: 'center', gap: 4 }}
+                onClick={() => window.print()}
+              >
+                <Printer size={11} />
+                Print Board PDF
+              </button>
+            ) : (
+              <button
+                className="ticker-cta"
+                style={{ padding: '2px 8px', fontSize: 10, display: 'inline-flex', alignItems: 'center', gap: 4 }}
+                onClick={() => setShowCommission(true)}
+              >
+                <FileText size={11} />
+                Request Signed Brief (PDF)
+              </button>
+            )}
             <button
               className="ticker-cta"
               style={{ padding: '2px 8px', fontSize: 10 }}
@@ -196,12 +230,25 @@ export const App: React.FC = () => {
 
         <div className="masthead-main">
           <div>
-            <h1 className="masthead-title">The Corporate Turbulence Seismograph</h1>
+            <h1 className="masthead-title">The Org-Health Atlas</h1>
             <p className="masthead-deck">
-              A living atlas of organizational health built exclusively from verifiable primary regulatory
-              filings. Contrasts <strong>8-K turbulence</strong> (&ldquo;Do&rdquo;) against{' '}
-              <strong>10-K Human Capital rhetoric &amp; headcount diffs</strong> (&ldquo;Say&rdquo;).
+              Filing-driven executive &amp; workforce diligence for{' '}
+              <strong>Boutique Search, Leadership Advisory, and PE Deal Partners</strong> — reconciling SEC
+              8-K/10-K/Proxy disclosures, state WARN notices, and officer rosters into meeting-ready client briefs.
             </p>
+            <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', marginTop: 14, alignItems: 'center' }}>
+              <button
+                className="pill active"
+                style={{ display: 'inline-flex', alignItems: 'center', gap: 6, padding: '8px 14px', fontSize: 12 }}
+                onClick={() => setShowCommission(true)}
+              >
+                Commission a 72-Hour Target Brief
+                <ArrowUpRight size={13} />
+              </button>
+              <span className="mono" style={{ fontSize: 11, color: 'var(--ink-muted)' }}>
+                1 public target + 3–5 peers · Signed 6-page PDF + 30-min executive readout · Founding slots $2,500
+              </span>
+            </div>
           </div>
 
           <div className="masthead-stats">
@@ -435,8 +482,10 @@ export const App: React.FC = () => {
           companies={visibleCompanies}
           dispatch={atlas.weekly_dispatch}
           weeklyDiff={atlas.weekly_diff}
+          isLocalDev={isLocalDev}
           onOpenDossier={(comp) => openDossier(comp, 'debate')}
           onPrintBoardDossier={() => window.print()}
+          onOpenCommission={() => setShowCommission(true)}
         />
       ) : viewMode === 'say_vs_do' ? (
         <SayVsDoMatrix
@@ -482,7 +531,10 @@ export const App: React.FC = () => {
               const tone = regimeTone(comp.metrics.turbulence_index);
               const hc = comp.human_capital_diff;
               const effTax = effectiveTaxonomy(comp);
-              const contrCount = (comp.contradictions ?? []).length;
+              const profile = disclosureProfile(comp);
+              const allFlags = comp.contradictions ?? [];
+              const divCount = allFlags.filter((x) => (x.signal_class ?? 'context') === 'divergence').length;
+              const ctxCount = allFlags.length - divCount;
               return (
                 <article
                   key={comp.id}
@@ -513,23 +565,27 @@ export const App: React.FC = () => {
                     </div>
                   </div>
 
-                  {(effTax.label || contrCount > 0) && (
-                    <div className="card-ex-strip">
-                      {effTax.label ? (
-                        <span className={`tax-badge tone-${taxonomyTone(effTax.label)}`}>
-                          {effTax.source === 'editor' ? '★ Editor: ' : 'AI Draft: '}
-                          {effTax.label}
-                        </span>
-                      ) : (
-                        <span />
-                      )}
-                      {contrCount > 0 && (
-                        <span className="mono" style={{ fontSize: 10.5, color: 'var(--vermilion)', fontWeight: 600 }}>
-                          {contrCount} contradiction{contrCount === 1 ? '' : 's'}
-                        </span>
-                      )}
-                    </div>
-                  )}
+                  <div className="card-ex-strip">
+                    {effTax.source === 'editor' && effTax.label ? (
+                      <span className={`tax-badge tone-${taxonomyTone(effTax.label)}`}>
+                        ★ Signed: {effTax.label}
+                      </span>
+                    ) : (
+                      <span className={`tax-badge tone-${profile.tone}`}>
+                        {profile.label}
+                      </span>
+                    )}
+                    {divCount > 0 ? (
+                      <span className="mono" style={{ fontSize: 10.5, color: 'var(--vermilion)', fontWeight: 600 }}>
+                        {divCount} divergence{divCount === 1 ? '' : 's'}
+                        {ctxCount > 0 ? ` · ${ctxCount} context` : ''}
+                      </span>
+                    ) : ctxCount > 0 ? (
+                      <span className="mono" style={{ fontSize: 10.5, color: 'var(--ink-muted)', fontWeight: 600 }}>
+                        {ctxCount} context flag{ctxCount === 1 ? '' : 's'}
+                      </span>
+                    ) : null}
+                  </div>
 
                   <Seismograph data={comp.monthly_waveform} showNoise={showNoise} height={82} />
 
@@ -650,6 +706,109 @@ export const App: React.FC = () => {
         </div>
       </footer>
 
+      {showCommission && (
+        <div
+          className="drawer-backdrop"
+          onClick={() => setShowCommission(false)}
+          role="dialog"
+          aria-modal="true"
+          aria-label="Commission a 72-Hour Target Diligence Brief"
+        >
+          <div className="drawer-panel" onClick={(e) => e.stopPropagation()}>
+            <div className="drawer-top">
+              <div>
+                <div className="mono" style={{ fontSize: 10, letterSpacing: '0.1em', color: 'var(--vermilion)', fontWeight: 700 }}>
+                  PRIVATE CLIENT DILIGENCE · 72-HOUR TURNAROUND
+                </div>
+                <h2 className="specimen-name" style={{ fontSize: 28, marginTop: 4 }}>
+                  Commission a 72-Hour Target Brief
+                </h2>
+                <div className="specimen-sub">
+                  Built for Boutique Executive Search, Leadership Advisory, and PE Deal Partners preparing for
+                  management meetings, pitch decks, or candidate briefings.
+                </div>
+              </div>
+              <button
+                className="drawer-close"
+                onClick={() => setShowCommission(false)}
+                aria-label="Close brief request modal"
+              >
+                ×
+              </button>
+            </div>
+
+            <div className="event-card" style={{ borderLeft: '3px solid var(--ink)' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', flexWrap: 'wrap', gap: 8 }}>
+                <h3 className="event-title" style={{ margin: 0 }}>1. 72-Hour Signed Diligence Sprint</h3>
+                <span className="mono" style={{ fontSize: 12.5, fontWeight: 700, color: 'var(--vermilion)' }}>
+                  $2,500 Founding Pilot (3 slots) · $5,000 List
+                </span>
+              </div>
+              <p className="event-summary" style={{ marginTop: 8 }}>
+                • <strong>Scope:</strong> 1 U.S. publicly traded target + 3–5 named public peer benchmarks (reconciled
+                across SEC 8-K, 10-K, DEF 14A, Form 4, 6-state WARN, NLRB, and DOL LCA filings).<br />
+                • <strong>Deliverable:</strong> Crisp 6-page partner-signed PDF brief — Page 1 Executive Verdict, 3
+                Material Findings paired with Credible Alternative Explanations, <strong>5 Management / Board Chair
+                Questions &amp; Exact Internal Records to Request</strong>, plus 1-page peer snapshots.<br />
+                • <strong>Advisory Readout:</strong> 30-minute private executive call with James Farmer (former
+                Fortune-500 HR/Talent/EX executive — Nike, GM, Amazon) + client-use rights.
+              </p>
+            </div>
+
+            <div className="event-card">
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', flexWrap: 'wrap', gap: 8 }}>
+                <h3 className="event-title" style={{ margin: 0 }}>2. Quarterly + Catalyst Watchtower Retainer</h3>
+                <span className="mono" style={{ fontSize: 12.5, fontWeight: 700, color: 'var(--ink)' }}>
+                  $12,000–$20,000 / year
+                </span>
+              </div>
+              <p className="event-summary" style={{ marginTop: 8 }}>
+                Available following an initial sprint. Four quarterly peer-set brief updates plus trigger-based alerts
+                when a tracked company files an Item 2.05 restructuring, Item 5.02 C-suite exit, state WARN cluster,
+                or material officer-roster change.
+              </p>
+            </div>
+
+            <div className="event-card" style={{ background: '#fbf9f5' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8, marginBottom: 8, flexWrap: 'wrap' }}>
+                <span className="mono" style={{ fontSize: 10.5, fontWeight: 700, letterSpacing: '0.08em' }}>
+                  BRIEF REQUEST TEMPLATE (COPY &amp; SEND)
+                </span>
+                <button
+                  type="button"
+                  className="pill active"
+                  style={{ display: 'inline-flex', alignItems: 'center', gap: 5, fontSize: 11 }}
+                  onClick={copyBriefTemplate}
+                >
+                  {briefCopied ? <Check size={12} /> : <Copy size={12} />}
+                  {briefCopied ? 'Template Copied' : 'Copy Request Template'}
+                </button>
+              </div>
+              <pre
+                style={{
+                  whiteSpace: 'pre-wrap',
+                  fontFamily: 'var(--font-mono)',
+                  fontSize: 11.5,
+                  lineHeight: 1.55,
+                  margin: 0,
+                  color: 'var(--ink)',
+                  background: '#ffffff',
+                  border: '1px solid var(--rule-light)',
+                  padding: '10px 12px',
+                }}
+              >
+                {BRIEF_REQUEST_TEMPLATE}
+              </pre>
+              <p style={{ margin: '10px 0 0 0', fontSize: 12, color: 'var(--ink-muted)' }}>
+                Note: Coverage applies strictly to U.S. publicly listed companies with SEC filings. Private-company
+                targets are excluded unless paired with listed comparables. All client rosters are isolated from the
+                public flagship benchmark.
+              </p>
+            </div>
+          </div>
+        </div>
+      )}
+
       {showMethodology && (
         <div
           className="drawer-backdrop"
@@ -726,17 +885,17 @@ export const App: React.FC = () => {
               </p>
             </div>
             <div className="event-card">
-              <h3 className="event-title">4. Cross-Signal Contradictions &amp; Bull vs. Bear Desk</h3>
+              <h3 className="event-title">4. Primary Divergences, Operating Context &amp; Bull vs. Bear Desk</h3>
               <p className="event-summary">
-                • <strong>Contradictions:</strong> 100% deterministic rules comparing all 10 verified layers (e.g.,
-                WARN Without 2.05: ≥1,000 WARN workers with zero Item 2.05 filings; Officer Form 4 Sales: ≥$5M
-                discretionary officer sales during active strain; DOL LCA Hub Shift: ≥10 pp HQ-state share drop YoY).<br />
-                • <strong>Rival Analyst Debate:</strong> Permanently cached per company input-hash (
-                <span className="mono">data/cache_debates/</span>) and locked strictly to verified dossier facts (zero
-                Glassdoor/Blind/stock-price fabrication).<br />
-                • <strong>EX Taxonomy:</strong> Badges distinguish <span className="mono">AI Draft</span> suggestions
-                from <span className="mono">★ Editor Locked</span> overrides persisted in SQLite and{' '}
-                <span className="mono">data/editorial_notes.json</span>.
+                • <strong>Primary Divergences vs. Operating Context:</strong> 100% deterministic rules separate strict
+                filing-vs-filing divergences (WARN without Item 2.05 — noting SEC materiality thresholds — 10-K officer
+                roster exits without Item 5.02, discretionary officer Form 4 sales into strain, high Say-on-Pay dissent)
+                from operating context (hiring-plus-layoff churn, NLRB activity, 10-K rhetoric shifts, DOL LCA hub shifts).<br />
+                • <strong>Rival Bull vs. Bear Stress-Test:</strong> Locked strictly to verified primary-source filing
+                records (zero Glassdoor, Blind, or stock-price extrapolation).<br />
+                • <strong>Attribution:</strong> Public previews display neutral filing-activity profiles and clearly
+                label automated stress-tests; <span className="mono">★ Signed</span> classifications appear strictly
+                after human partner review.
               </p>
             </div>
           </div>
@@ -793,7 +952,7 @@ export const App: React.FC = () => {
           <tbody>
             {visibleCompanies.map((c) => {
               const eff = effectiveTaxonomy(c);
-              const prefix = eff.source === 'editor' ? '★ Editor: ' : 'AI Draft: ';
+              const prefix = eff.source === 'editor' ? '★ Signed: ' : 'AI Stress-Test: ';
               return (
                 <tr key={c.id}>
                   <td>
@@ -835,8 +994,8 @@ export const App: React.FC = () => {
                 {c.name} ({c.ticker}) · {c.sector}
               </h2>
               <span className="mono" style={{ fontSize: 10 }}>
-                Turbulence {c.metrics.turbulence_index}/100 ·{' '}
-                {eff.label ? `${eff.source === 'editor' ? '★ Editor: ' : 'AI Draft: '}${eff.label}` : '—'}
+                Activity Index {c.metrics.turbulence_index}/100 ·{' '}
+                {eff.label ? `${eff.source === 'editor' ? '★ Signed: ' : 'AI Stress-Test: '}${eff.label}` : '—'}
               </span>
             </div>
             {c.editorial_note && (c.editorial_note.headline || c.editorial_note.note_body) && (
@@ -867,7 +1026,7 @@ export const App: React.FC = () => {
                   </div>
                 </div>
                 <div className="print-box">
-                  <div className="mono" style={{ fontSize: 8.5, fontWeight: 700 }}>CHIEF EX EDITOR SYNTHESIS</div>
+                  <div className="mono" style={{ fontSize: 8.5, fontWeight: 700 }}>FILING STRESS-TEST SYNTHESIS</div>
                   <p style={{ margin: '3px 0' }}>{c.analyst_debate.editor_verdict}</p>
                   <div><strong>90-Day Watch Metric:</strong> {c.analyst_debate.key_watch_metric}</div>
                 </div>

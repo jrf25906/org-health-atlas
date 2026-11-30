@@ -27,6 +27,24 @@ export function effectiveTaxonomy(c: CompanyRecord): {
   return { label: null, source: null };
 }
 
+export function disclosureProfile(c: CompanyRecord): {
+  label: string;
+  tone: 'strain' | 'transition' | 'reset';
+} {
+  const m = c.metrics;
+  const hcDelta = c.human_capital_diff?.headcount_delta_pct ?? 0;
+  const highDiv = (c.contradictions ?? []).filter(
+    (x) => x.severity === 'high' && (x.signal_class ?? 'context') === 'divergence',
+  ).length;
+  if (m.restructuring_12m >= 2 || m.departures_12m >= 4 || m.turbulence_index >= 72 || highDiv >= 2 || hcDelta <= -10) {
+    return { label: 'Elevated Filing Activity', tone: 'strain' };
+  }
+  if (m.restructuring_36m >= 1 || m.departures_12m >= 2 || m.turbulence_index >= 45) {
+    return { label: 'Active Transition', tone: 'transition' };
+  }
+  return { label: 'Routine Disclosure', tone: 'reset' };
+}
+
 export function taxonomyTone(tax: ExTaxonomy | null): string {
   switch (tax) {
     case 'Structural Rot':
@@ -56,6 +74,7 @@ const CODE_LABELS: Record<string, string> = {
 
 export const BriefingView: React.FC<BriefingViewProps> = ({ companies, onOpenDebate }) => {
   const [selectedTax, setSelectedTax] = useState<ExTaxonomy | 'ALL'>('ALL');
+  const [selectedClass, setSelectedClass] = useState<'all' | 'divergence' | 'context'>('all');
   const [selectedCode, setSelectedCode] = useState<string>('ALL');
 
   const taxCounts = useMemo(() => {
@@ -80,6 +99,9 @@ export const BriefingView: React.FC<BriefingViewProps> = ({ companies, onOpenDeb
       }
     }
     rows.sort((a, b) => {
+      const aDiv = (a.item.signal_class ?? 'context') === 'divergence' ? 0 : 1;
+      const bDiv = (b.item.signal_class ?? 'context') === 'divergence' ? 0 : 1;
+      if (aDiv !== bDiv) return aDiv - bDiv;
       if (a.item.severity !== b.item.severity) {
         return a.item.severity === 'high' ? -1 : 1;
       }
@@ -88,18 +110,29 @@ export const BriefingView: React.FC<BriefingViewProps> = ({ companies, onOpenDeb
     return rows;
   }, [companies]);
 
+  const divergenceCount = useMemo(
+    () => allContradictions.filter((r) => (r.item.signal_class ?? 'context') === 'divergence').length,
+    [allContradictions],
+  );
+  const contextCount = allContradictions.length - divergenceCount;
+
+  const classFilteredContradictions = useMemo(() => {
+    if (selectedClass === 'all') return allContradictions;
+    return allContradictions.filter((r) => (r.item.signal_class ?? 'context') === selectedClass);
+  }, [allContradictions, selectedClass]);
+
   const codeCounts = useMemo(() => {
     const map: Record<string, number> = {};
-    for (const r of allContradictions) {
+    for (const r of classFilteredContradictions) {
       map[r.item.code] = (map[r.item.code] || 0) + 1;
     }
     return map;
-  }, [allContradictions]);
+  }, [classFilteredContradictions]);
 
   const visibleContradictions = useMemo(() => {
-    if (selectedCode === 'ALL') return allContradictions;
-    return allContradictions.filter((r) => r.item.code === selectedCode);
-  }, [allContradictions, selectedCode]);
+    if (selectedCode === 'ALL') return classFilteredContradictions;
+    return classFilteredContradictions.filter((r) => r.item.code === selectedCode);
+  }, [classFilteredContradictions, selectedCode]);
 
   const visibleCompanies = useMemo(() => {
     const filtered =
@@ -124,19 +157,20 @@ export const BriefingView: React.FC<BriefingViewProps> = ({ companies, onOpenDeb
         <div className="weather-head">
           <div>
             <div className="kicker-title">
-              Executive EX Taxonomy &amp; Rival Bull vs. Bear Analyst Desk
+              Bull vs. Bear Primary-Source Stress-Test Desk
             </div>
             <p className="matrix-sub">
-              Every company is synthesized through a rival <strong>Bull vs. Bear</strong> primary-source debate and
-              assigned an EX health classification. <strong>Editor</strong> tags reflect your manual overrides saved in
-              SQLite; <strong>AI Draft</strong> tags reflect the cached synthesis until you lock your own call.
+              Every company is cross-examined through a rival <strong>Bull vs. Bear</strong> filing review.{' '}
+              <strong>★ Signed</strong> badges reflect partner-reviewed executive calls;{' '}
+              <strong>AI Stress-Test</strong> rows are automated pre-review previews (private 72-hour briefs include
+              partner sign-off and management-meeting agendas).
             </p>
           </div>
           <div className="weather-stat-box">
             <span className="mono" style={{ fontSize: 22, fontWeight: 600, color: 'var(--ink)' }}>
               {editorLockedCount}/{companies.length}
             </span>
-            <span className="mini-lbl">Editor-Locked EX Calls</span>
+            <span className="mini-lbl">Partner-Signed Reviews</span>
           </div>
         </div>
 
@@ -200,11 +234,20 @@ export const BriefingView: React.FC<BriefingViewProps> = ({ companies, onOpenDeb
                       </div>
                     </td>
                     <td style={{ whiteSpace: 'nowrap' }}>
-                      {eff.label ? (
+                      {eff.source === 'editor' && eff.label ? (
                         <div style={{ display: 'flex', flexDirection: 'column', gap: 4, alignItems: 'flex-start' }}>
                           <span className={`tax-badge tone-${tone}`}>{eff.label}</span>
+                          <span className="mono" style={{ fontSize: 10, color: 'var(--ink)' }}>
+                            ★ Partner Signed
+                          </span>
+                        </div>
+                      ) : eff.label ? (
+                        <div style={{ display: 'flex', flexDirection: 'column', gap: 4, alignItems: 'flex-start' }}>
+                          <span className={`tax-badge tone-${disclosureProfile(c).tone}`}>
+                            {disclosureProfile(c).label}
+                          </span>
                           <span className="mono" style={{ fontSize: 10, color: 'var(--ink-muted)' }}>
-                            {eff.source === 'editor' ? '★ Editor Locked' : 'AI Draft'}
+                            AI Stress-Test: {eff.label}
                           </span>
                         </div>
                       ) : (
@@ -250,25 +293,56 @@ export const BriefingView: React.FC<BriefingViewProps> = ({ companies, onOpenDeb
         </div>
       </section>
 
-      {/* Section 2: Deterministic Cross-Signal Contradictions Matrix */}
-      <section className="matrix-wrap" aria-label="Cross-Signal Contradictions">
+      {/* Section 2: Deterministic Filing Divergences & Operating Context */}
+      <section className="matrix-wrap" aria-label="Primary-Source Divergences and Operating Context">
         <div className="weather-head">
           <div>
             <div className="kicker-title">
-              Deterministic Cross-Signal Contradictions ({allContradictions.length} Verified Divergences)
+              Primary-Source Divergences ({divergenceCount}) &amp; Operating Context ({contextCount})
             </div>
             <p className="matrix-sub">
-              Rule-verified tensions across all 8 primary layers—catching silent layoffs without SEC Item 2.05 filings,
-              discretionary officer selling into strain, cut-and-reload hiring churn, and frontline NLRB spikes below
-              corporate HQ radar.
+              Separates strict filing-vs-filing <strong>Primary Divergences</strong> (WARN without Item 2.05, 10-K
+              officer roster departures without Item 5.02, discretionary officer Form 4 sales into strain, high
+              Say-on-Pay dissent) from <strong>Operating Context</strong> (hiring-plus-layoff churn, NLRB activity,
+              10-K rhetoric shifts, and DOL LCA hub shifts).
             </p>
           </div>
           <div className="weather-stat-box">
             <span className="mono" style={{ fontSize: 22, fontWeight: 600, color: 'var(--vermilion)' }}>
-              {highCount}
+              {divergenceCount}
             </span>
-            <span className="mini-lbl">High-Severity Divergences</span>
+            <span className="mini-lbl">Primary Divergences ({highCount} high-sev total)</span>
           </div>
+        </div>
+
+        <div className="filter-pills" style={{ marginBottom: 10 }}>
+          <button
+            className={`pill ${selectedClass === 'all' ? 'active' : ''}`}
+            onClick={() => {
+              setSelectedClass('all');
+              setSelectedCode('ALL');
+            }}
+          >
+            All Signals ({allContradictions.length})
+          </button>
+          <button
+            className={`pill ${selectedClass === 'divergence' ? 'active' : ''}`}
+            onClick={() => {
+              setSelectedClass('divergence');
+              setSelectedCode('ALL');
+            }}
+          >
+            Primary Divergences ({divergenceCount})
+          </button>
+          <button
+            className={`pill ${selectedClass === 'context' ? 'active' : ''}`}
+            onClick={() => {
+              setSelectedClass('context');
+              setSelectedCode('ALL');
+            }}
+          >
+            Operating Context ({contextCount})
+          </button>
         </div>
 
         <div className="filter-pills" style={{ marginBottom: 14 }}>
@@ -276,7 +350,7 @@ export const BriefingView: React.FC<BriefingViewProps> = ({ companies, onOpenDeb
             className={`pill ${selectedCode === 'ALL' ? 'active' : ''}`}
             onClick={() => setSelectedCode('ALL')}
           >
-            All ({allContradictions.length})
+            All Rules ({classFilteredContradictions.length})
           </button>
           {Object.entries(codeCounts)
             .sort((a, b) => b[1] - a[1])
@@ -292,39 +366,47 @@ export const BriefingView: React.FC<BriefingViewProps> = ({ companies, onOpenDeb
         </div>
 
         {visibleContradictions.length === 0 ? (
-          <p className="clause-empty">No cross-signal contradictions matched the current sector/filter.</p>
+          <p className="clause-empty">No cross-signal flags matched the current sector/filter.</p>
         ) : (
           <div className="contradiction-grid">
-            {visibleContradictions.map(({ company, item }) => (
-              <article
-                key={item.id}
-                className={`contradiction-card sev-${item.severity}`}
-                onClick={() => onOpenDebate(company)}
-              >
-                <div className="contradiction-top">
-                  <div className="matrix-comp">
-                    <span className="serif" style={{ fontSize: 17, fontWeight: 500 }}>
-                      {company.name}
-                    </span>
-                    <span className="specimen-ticker">{company.ticker}</span>
+            {visibleContradictions.map(({ company, item }) => {
+              const isDiv = (item.signal_class ?? 'context') === 'divergence';
+              return (
+                <article
+                  key={item.id}
+                  className={`contradiction-card sev-${item.severity}`}
+                  onClick={() => onOpenDebate(company)}
+                >
+                  <div className="contradiction-top">
+                    <div className="matrix-comp">
+                      <span className="serif" style={{ fontSize: 17, fontWeight: 500 }}>
+                        {company.name}
+                      </span>
+                      <span className="specimen-ticker">{company.ticker}</span>
+                    </div>
+                    <div style={{ display: 'flex', gap: 6, alignItems: 'center', flexWrap: 'wrap' }}>
+                      <span className={`event-badge ${isDiv ? 'vermilion' : 'stone'}`}>
+                        {isDiv ? 'Divergence' : 'Context'}
+                      </span>
+                      <span className={`event-badge ${item.severity === 'high' ? 'vermilion' : 'ochre'}`}>
+                        {CODE_LABELS[item.code] || item.code}
+                      </span>
+                    </div>
                   </div>
-                  <span className={`event-badge ${item.severity === 'high' ? 'vermilion' : 'ochre'}`}>
-                    {CODE_LABELS[item.code] || item.code}
-                  </span>
-                </div>
-                <div className="contradiction-title">{item.title}</div>
-                <div className="contradiction-split">
-                  <div className="contradiction-col">
-                    <span className="contradiction-lbl">Surface / Narrative</span>
-                    <p>{item.claim_side}</p>
+                  <div className="contradiction-title">{item.title}</div>
+                  <div className="contradiction-split">
+                    <div className="contradiction-col">
+                      <span className="contradiction-lbl">Filing / Disclosure Baseline</span>
+                      <p>{item.claim_side}</p>
+                    </div>
+                    <div className="contradiction-col reality">
+                      <span className="contradiction-lbl">Cross-Checked Primary Record</span>
+                      <p>{item.reality_side}</p>
+                    </div>
                   </div>
-                  <div className="contradiction-col reality">
-                    <span className="contradiction-lbl">Primary Reality</span>
-                    <p>{item.reality_side}</p>
-                  </div>
-                </div>
-              </article>
-            ))}
+                </article>
+              );
+            })}
           </div>
         )}
       </section>

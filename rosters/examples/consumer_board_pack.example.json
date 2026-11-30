@@ -1,8 +1,57 @@
 {
   "slug": "consumer-board-pack",
-  "title": "Consumer & Apparel Turnaround — Sample Board Pack",
-  "subtitle": "5-Company Executive Benchmark Template · Primary-Source Org-Health Audit",
-  "client_label": "Example Template · Sample Pack",
+  "title": "Nike (NKE) & Consumer Apparel Peers — Management-Meeting Diligence Brief",
+  "subtitle": "Filing-Driven Leadership, Governance & Workforce Assessment · 5-Company Peer Benchmark",
+  "client_label": "Example Diligence Brief · Sample Template",
+  "target_ticker": "NKE",
+  "brief_agenda": {
+    "reviewer_status": "Review Draft — Prepared for Partner Sign-Off (James Farmer)",
+    "executive_verdict": "Nike is executing a high-velocity financial and leadership reset simultaneously: ~$1.3B in sequential 2026 Item 2.05 restructuring charges landed alongside a full finance-leadership changeover (CFO Aug 16; CAO Nov 9), 32.2% say-on-pay dissent, and a Compensation Committee resignation. Across the 5-company peer set, the diligence divide is stark: Nike and Starbucks are managing heavy restructuring with workforce contraction, while Lululemon is navigating severe C-suite churn (CEO, Brand, Supply Chain) with zero formal restructuring filings. Before committing to a search spec or deal model, partners should test execution bandwidth beneath the newly seated finance bench and verify whether cost cuts are eroding product/commercial retention.",
+    "material_findings": [
+      {
+        "title": "Sequential 2026 Cost Resets ($300M + ~$1.0B) Paired With Complete Finance Bench Turnover",
+        "evidence": "Nike filed two Item 2.05 plans in 8 months (Feb 27: $300M; Oct 1: ~$1.0B additional pre-tax charges), cut global headcount 6.2% (77,800 → 73,000), logged 817 CA/OR WARN workers, and transitioned both CFO (Matthew Friend stepped down Aug 16 with separation completed Sept 4; David Denton appointed) and Chief Accounting Officer (Johanna Nielsen resigned Aug 4; Dan McKenzie appointed Nov 9).",
+        "alternative_reading": "Both finance seats were filled on dated schedules without extended interim gaps, and insiders recorded $2.73M in net open-market purchases with $0 discretionary sales—consistent with a deliberate, board-backed turnaround rather than uncontrolled attrition."
+      },
+      {
+        "title": "Contested Pay Governance (32.2% Dissent) Followed Within 9 Weeks by Compensation Committee Exit",
+        "evidence": "Shareholders registered 32.2% say-on-pay dissent at the Sept 8, 2026 annual meeting (746:1 CEO-to-median pay ratio; 10-K DEI mentions dropped 5 → 1). On Nov 13, 2026, Director Mónica Gil resigned from both the Board and the Compensation Committee.",
+        "alternative_reading": "Single-director departures and elevated say-on-pay dissent are common during CEO transition years with sign-on equity packages; test whether FY2027 incentive design already resolves investor objections."
+      },
+      {
+        "title": "Peer-Set Split: Cost-Reset vs. Bench-Rebuild Mandates Across Consumer Apparel & Retail",
+        "evidence": "Starbucks recorded a 19.7% headcount drop, 2,589 WARN workers, and 30 open NLRB cases in a 30-case sample over a stable 12m C-suite. Lululemon logged zero Item 2.05 filings and flat headcount (39,000) but five 12m leadership exits (CEO, President Americas, Brand, Supply Chain). VF Corp moved its Chief People Officer (Brent Hyder) to Chief Commercial Officer in Jan 2026 with no disclosed CPO replacement.",
+        "alternative_reading": "Different fiscal calendars and business models (company-operated stores at Starbucks vs. wholesale/DTC apparel) explain part of the headcount variance; use peer comparisons to calibrate mandate type, not raw score."
+      }
+    ],
+    "management_questions": [
+      {
+        "topic": "Restructuring Realization Bridge",
+        "question": "Walk us through the bridge from the Feb ($300M) and Oct (~$1.0B) pre-tax charges to realized run-rate savings by function—with named executives, timing, and reinvestment offsets.",
+        "record_to_request": "Function-level restructuring realization tracker & multi-year savings bridge (charges incurred vs. net P&L savings)."
+      },
+      {
+        "topic": "Finance & Control Bandwidth",
+        "question": "With both the CFO (Aug 16) and Chief Accounting Officer (Nov 9) newly seated inside one quarter of a ~$1.0B restructuring, where are your close, forecasting, and control single points of failure?",
+        "record_to_request": "Finance VP+ org chart with tenure, open critical roles, and Q2/Q3 close-readiness sign-off."
+      },
+      {
+        "topic": "Executive Retention & Pay Reset",
+        "question": "After 32.2% say-on-pay dissent (Sept 8) and Mónica Gil's Nov 13 exit from the Compensation Committee, how are you retaining top product and commercial VPs through a multi-year cost reset?",
+        "record_to_request": "Compensation Committee shareholder-engagement summary, VP+ retention-grant coverage, and FY2027 bonus metrics."
+      },
+      {
+        "topic": "Beaverton Hub vs. Footprint Shift",
+        "question": "Alongside 817 CA/OR WARN notices and a 6.2% headcount decline, Oregon's share of Nike's certified H-1B primary worksites fell 20.0 pp (on smaller volume: 98 → 33). Which core capabilities are shifting outside HQ?",
+        "record_to_request": "Site-by-site headcount plan by function (Beaverton vs. regional hubs) and 12-month regretted attrition by level."
+      },
+      {
+        "topic": "Mandate Calibration vs. Peers",
+        "question": "Given Lululemon's C-suite rebuild (5 exits, 0 restructurings) and VF Corp's unannounced CPO backfill, where is Nike's SVP+ succession bench thinnest today if another top-two leader exits?",
+        "record_to_request": "Board succession-readiness map for top 15 operating roles (ready-now vs. external-hire dependency)."
+      }
+    ]
+  },
   "companies": [
     {
       "id": "nke",
