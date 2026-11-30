@@ -484,12 +484,18 @@ def persist_debates_safely(conn: sqlite3.Connection, resolved: dict[str, dict], 
     return expected_ids.issubset(resolved.keys())
 
 
-def run_debate_generation(batch_size: int = 5) -> None:
-    conn = sqlite3.connect(DB_PATH)
+def run_debate_generation(
+    batch_size: int = 5,
+    db_path: Path | None = None,
+    atlas_json_path: Path | None = None,
+) -> None:
+    target_db = db_path or DB_PATH
+    target_atlas = atlas_json_path or ATLAS_JSON_PATH
+    conn = sqlite3.connect(target_db)
     conn.row_factory = sqlite3.Row
     conn.executescript(SCHEMA_PATH.read_text(encoding="utf-8"))
 
-    atlas = json.loads(ATLAS_JSON_PATH.read_text(encoding="utf-8"))
+    atlas = json.loads(target_atlas.read_text(encoding="utf-8"))
     expected_ids = {c["id"] for c in atlas["companies"]}
     resolved: dict[str, dict] = {}
     missing: list[tuple[dict, str]] = []
@@ -539,4 +545,12 @@ def run_debate_generation(batch_size: int = 5) -> None:
 
 
 if __name__ == "__main__":
-    run_debate_generation()
+    import argparse
+    from roster_config import resolve_roster
+
+    p = argparse.ArgumentParser(description="Generate source-linked Bull vs. Bear debates.")
+    p.add_argument("--roster", default=None, help="Optional client roster JSON path")
+    p.add_argument("--batch-size", type=int, default=5)
+    args = p.parse_args()
+    ctx = resolve_roster(args.roster)
+    run_debate_generation(batch_size=args.batch_size, db_path=ctx.db_path, atlas_json_path=ctx.atlas_json_path)

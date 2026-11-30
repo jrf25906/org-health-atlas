@@ -260,6 +260,147 @@ export interface EditorialNote {
   updated_at: string;
 }
 
+export interface LeadershipPageExec {
+  name: string;
+  title: string;
+}
+
+export interface LeadershipPageTitleChange {
+  name: string;
+  prior_title: string;
+  latest_title: string;
+}
+
+export interface LeadershipPageSnapshot {
+  company_id: string;
+  snapshot_date: string;
+  source_url: string;
+  status: 'live' | 'js_rendered' | 'blocked_bot' | 'http_error';
+  http_status: number | null;
+  content_hash: string | null;
+  executive_count: number;
+  executives: LeadershipPageExec[];
+  added: LeadershipPageExec[];
+  removed: LeadershipPageExec[];
+  title_changed: LeadershipPageTitleChange[];
+  prior_snapshot_date: string | null;
+  snapshot_count: number;
+  baseline_locked: boolean;
+  fetched_at: string;
+}
+
+export interface DolStateShare {
+  state: string;
+  count: number;
+  share_pct: number;
+}
+
+export interface DolLcaMetrics {
+  company_id: string;
+  prior_quarter: string;
+  latest_quarter: string;
+  prior_source_url: string;
+  latest_source_url: string;
+  prior_date_range: string;
+  latest_date_range: string;
+  prior_certified_lcas: number;
+  latest_certified_lcas: number;
+  prior_worker_positions: number;
+  latest_worker_positions: number;
+  lca_delta_pct: number | null;
+  median_wage_prior_usd: number | null;
+  median_wage_latest_usd: number | null;
+  wage_delta_pct: number | null;
+  hq_state: string;
+  hq_share_prior_pct: number | null;
+  hq_share_latest_pct: number | null;
+  hq_share_shift_pp: number | null;
+  top_states_prior: DolStateShare[];
+  top_states_latest: DolStateShare[];
+  matched_entities: string[];
+  updated_at: string;
+}
+
+export interface WeeklyDispatch {
+  dispatch_date: string;
+  roster_slug: string;
+  input_hash: string;
+  headline: string;
+  subhead: string;
+  substack_markdown: string;
+  linkedin_text: string;
+  x_thread: string[];
+  sources: Array<{ label: string; url: string }>;
+  model_id: string;
+  generated_at: string;
+}
+
+export interface WeeklyDiff {
+  current_date: string;
+  prior_date: string | null;
+  is_baseline: boolean;
+  summary_line: string;
+  turbulence_movers: Array<{
+    company_id: string;
+    ticker: string;
+    name: string;
+    prior_score: number;
+    current_score: number;
+    delta: number;
+  }>;
+  new_verified_events: Array<{
+    company_id: string;
+    ticker: string;
+    name: string;
+    event_id: string;
+    occurred_at: string;
+    category: string;
+    title: string;
+    source_url: string;
+  }>;
+  new_contradictions: Array<{
+    company_id: string;
+    ticker: string;
+    name: string;
+    code: string;
+    title: string;
+    severity: string;
+  }>;
+  resolved_contradictions: Array<{
+    company_id: string;
+    ticker: string;
+    name: string;
+    code: string;
+    title: string;
+  }>;
+  leadership_page_changes: Array<{
+    company_id: string;
+    ticker: string;
+    name: string;
+    snapshot_date: string;
+    added: LeadershipPageExec[];
+    removed: LeadershipPageExec[];
+    title_changed: LeadershipPageTitleChange[];
+  }>;
+  dol_lca_updates: Array<{
+    company_id: string;
+    ticker: string;
+    name: string;
+    latest_quarter: string;
+    latest_certified_lcas: number;
+    lca_delta_pct: number | null;
+  }>;
+  alert_count: number;
+}
+
+export interface RosterMeta {
+  slug: string;
+  title: string;
+  subtitle: string;
+  client_label: string;
+  is_flagship: boolean;
+}
+
 export interface CompanyRecord {
   id: string;
   ticker: string;
@@ -278,6 +419,8 @@ export interface CompanyRecord {
   ats_pulse?: AtsPulse | null;
   proxy_governance?: ProxyGovernance | null;
   leadership_roster?: LeadershipRoster | null;
+  leadership_page_snapshot?: LeadershipPageSnapshot | null;
+  dol_lca?: DolLcaMetrics | null;
   form4_insider?: Form4Summary | null;
   nlrb_labor?: NlrbSummary | null;
   contradictions?: ContradictionItem[];
@@ -307,6 +450,7 @@ export interface SectorSummary {
 export interface AtlasBundle {
   generated_at: string;
   window_months: number;
+  roster?: RosterMeta;
   summary: {
     companies_tracked: number;
     sectors_seeded: number;
@@ -330,6 +474,10 @@ export interface AtlasBundle {
     high_say_on_pay_dissent?: number;
     leadership_rosters_tracked?: number;
     silent_exec_exits_detected?: number;
+    leadership_pages_live?: number;
+    leadership_page_changes?: number;
+    dol_lca_tracked?: number;
+    dol_lca_certified_latest?: number;
     form4_discretionary_sale_usd?: number;
     form4_10b5_1_filtered_usd?: number;
     nlrb_open_cases_sampled?: number;
@@ -340,6 +488,8 @@ export interface AtlasBundle {
     editorial_notes_saved?: number;
     taxonomy_counts?: Record<ExTaxonomy, number>;
   };
+  weekly_dispatch?: WeeklyDispatch | null;
+  weekly_diff?: WeeklyDiff | null;
   sectors: SectorSummary[];
   companies: CompanyRecord[];
 }

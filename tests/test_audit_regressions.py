@@ -42,6 +42,12 @@ from ingest_sec import (
     skeptic_classify_8k,
 )
 from ingest_warn import dedupe_raw_notices, match_company
+from export_board_dossier import render_board_dossier_html, safe_url
+from generate_dispatch import build_dispatch_packet, validate_dispatch_entry
+from ingest_dol_lca import annualize_wage, match_dol_employer
+from ingest_leadership_pages import diff_leadership_snapshots, extract_executives_from_html
+from roster_config import resolve_roster
+from run_weekly_refresh import compute_atlas_diff
 
 
 class ParserRegressionTests(unittest.TestCase):
@@ -669,6 +675,141 @@ class LiveAtlasSnapshotInvariants(unittest.TestCase):
                     self.assertNotIn("subject to earlier resignation", ex)
                     self.assertNotIn("termination of the waiting period", ex)
                     self.assertNotIn("departure of directors or certain officers", ex)
+
+    def test_stage3_roster_isolation_and_dossier_xss_safety(self) -> None:
+        # Path-traversal / reserved slugs MUST be rejected
+        with tempfile.TemporaryDirectory() as td:
+            bad_p = Path(td) / "bad.json"
+            bad_p.write_text(json.dumps({"slug": "../evil", "companies": [{"id": "nke", "ticker": "NKE", "name": "Nike", "sector": "S", "subsector": "Sub", "hq_location": "OR"}]}), encoding="utf-8")
+            with self.assertRaises(ValueError):
+                resolve_roster(bad_p)
+            flag_p = Path(td) / "flag.json"
+            flag_p.write_text(json.dumps({"slug": "flagship", "companies": [{"id": "nke", "ticker": "NKE", "name": "Nike", "sector": "S", "subsector": "Sub", "hq_location": "OR"}]}), encoding="utf-8")
+            with self.assertRaises(ValueError):
+                resolve_roster(flag_p)
+
+        # Sample client pack resolves to isolated non-flagship paths
+        ctx = resolve_roster(ROOT / "rosters" / "consumer_board_pack.json")
+        self.assertFalse(ctx.is_flagship)
+        self.assertEqual(ctx.slug, "consumer-board-pack")
+        self.assertEqual(len(ctx.companies), 5)
+        self.assertIn("data/rosters/consumer-board-pack", str(ctx.db_path))
+
+        # Board Dossier HTML escaping & URL sanitization
+        self.assertIsNone(safe_url("javascript:alert(1)"))
+        self.assertIsNone(safe_url("file:///etc/passwd"))
+        self.assertEqual(safe_url("https://sec.gov/test"), "https://sec.gov/test")
+        xss_atlas = {
+            "generated_at": "2026-11-30T00:00:00Z",
+            "window_months": 36,
+            "roster": {"title": "<script>alert(1)</script>", "subtitle": "Test", "client_label": "Private"},
+            "summary": {"companies_tracked": 1, "taxonomy_counts": {}},
+            "companies": [{
+                "id": "x", "ticker": "X", "name": "<img src=x onerror=alert(1)>", "sector": "Tech",
+                "subsector": "SW", "hq_location": "CA",
+                "metrics": {"turbulence_index": 50, "restructuring_36m": 0, "restructuring_12m": 0, "departures_12m": 0, "departures_36m": 0, "warn_workers_36m": 0},
+                "events": [{"skeptic_status": "verified_turbulence", "occurred_at": "2026-10-01", "title": "<b>Test</b>", "primary_source_url": "javascript:alert(2)"}],
+                "editorial_note": {"taxonomy": "Acute Strain", "conviction": "high", "headline": "<script>x</script>", "note_body": "Safe"},
+                "analyst_debate": {"suggested_taxonomy": "Acute Strain", "confidence": "high", "input_hash": "abc", "bull_thesis": "B", "bull_points": ["1"], "bear_thesis": "R", "bear_points": ["2"], "editor_verdict": "V", "key_watch_metric": "W"},
+                "contradictions": [],
+            }],
+        }
+        rendered = render_board_dossier_html(xss_atlas)
+        self.assertNotIn("<script>alert(1)</script>", rendered)
+        self.assertNotIn("<img src=x onerror=alert(1)>", rendered)
+        self.assertNotIn("javascript:alert(2)", rendered)
+        self.assertIn("&lt;script&gt;alert(1)&lt;/script&gt;", rendered)
+
+    def test_stage3_dol_lca_and_leadership_snapshot_diffs(self) -> None:
+        # DOL matching excludes staffing agencies and matches primary entities
+        allowed = {"amzn", "nke", "aapl"}
+        self.assertEqual(match_dol_employer("AMAZON.COM SERVICES LLC", allowed), "amzn")
+        self.assertEqual(match_dol_employer("NIKE, Inc.", allowed), "nke")
+        self.assertIsNone(match_dol_employer("AMAZON STAFFING CONSULTING LLC", allowed))
+        self.assertIsNone(match_dol_employer("APPLEBEE'S NEIGHBORHOOD GRILL", allowed))
+        # Wage annualization
+        self.assertEqual(annualize_wage("150000", "Year"), 150000.0)
+        self.assertEqual(annualize_wage("100", "Hour"), 208000.0)
+        self.assertEqual(annualize_wage("10000", "Month"), 120000.0)
+        self.assertIsNone(annualize_wage("5", "Hour"))  # below sanity bound
+
+        # /leadership HTML extractor & T0 -> T1 silent removal detection
+        sample_html = """
+        <html><body>
+          <nav><a href="/">About Us</a><a href="/careers">Careers</a></nav>
+          <section>
+            <h3>Jane Doe</h3><p>Chief Executive Officer</p>
+            <h3>John Smith</h3><p>Executive Vice President and Chief Financial Officer</p>
+            <h3>Maria Alvarez</h3><p>Chief People Officer</p>
+          </section>
+          <footer><p>Privacy Policy</p></footer>
+        </body></html>
+        """
+        t0 = extract_executives_from_html(sample_html)
+        self.assertEqual(len(t0), 3)
+        t1 = [
+            {"name": "Jane Doe", "title": "Chair and Chief Executive Officer"},
+            {"name": "Maria Alvarez", "title": "Chief People Officer"},
+            {"name": "Robert Chen", "title": "Chief Operating Officer"},
+        ]
+        added, removed, changed = diff_leadership_snapshots(t0, t1)
+        self.assertEqual([x["name"] for x in added], ["Robert Chen"])
+        self.assertEqual([x["name"] for x in removed], ["John Smith"])
+        self.assertEqual([x["name"] for x in changed], ["Jane Doe"])
+
+        # Weekly longitudinal diff engine
+        prev_snap = {"companies": [{"id": "nke", "ticker": "NKE", "name": "Nike", "metrics": {"turbulence_index": 70}, "events": [], "contradictions": []}]}
+        curr_snap = {
+            "companies": [{
+                "id": "nke", "ticker": "NKE", "name": "Nike",
+                "metrics": {"turbulence_index": 85},
+                "events": [{"id": "ev1", "skeptic_status": "verified_turbulence", "occurred_at": "2026-11-28", "signal_category": "restructuring_exit", "title": "New 2.05", "primary_source_url": "https://sec.gov/x"}],
+                "contradictions": [{"id": "c1", "code": "lca_hub_shift", "title": "DOL LCA Hub Shift", "severity": "high"}],
+                "leadership_page_snapshot": {"status": "live", "snapshot_date": "2026-11-30", "added": [], "removed": [{"name": "John Smith", "title": "CFO"}], "title_changed": []},
+            }]
+        }
+        diff = compute_atlas_diff(prev_snap, curr_snap, "2026-11-30", "2026-11-23")
+        self.assertFalse(diff["is_baseline"])
+        self.assertEqual(len(diff["turbulence_movers"]), 1)
+        self.assertEqual(diff["turbulence_movers"][0]["delta"], 15)
+        self.assertEqual(len(diff["new_verified_events"]), 1)
+        self.assertEqual(len(diff["new_contradictions"]), 1)
+        self.assertEqual(len(diff["leadership_page_changes"]), 1)
+
+    def test_stage3_live_dol_lca_leadership_and_dispatch_invariants(self) -> None:
+        # Live DOL LCA coverage & non-US HQ honesty
+        self.assertEqual(self.atlas["summary"]["dol_lca_tracked"], 25)
+        self.assertGreater(self.atlas["summary"]["dol_lca_certified_latest"], 9000)
+        self.assertIsNone(self.by_id["lulu"]["dol_lca"]["hq_share_latest_pct"])
+        self.assertEqual(self.by_id["nke"]["dol_lca"]["latest_certified_lcas"], 28)
+        self.assertIn("lca_hub_shift", {x["code"] for x in self.by_id["nke"]["contradictions"]})
+        self.assertNotIn("lca_hub_shift", {x["code"] for x in self.by_id["gap"]["contradictions"]})  # small-N guard (6 LCAs)
+
+        # Live /leadership snapshots
+        self.assertGreaterEqual(self.atlas["summary"]["leadership_pages_live"], 10)
+        self.assertEqual(self.by_id["aapl"]["leadership_page_snapshot"]["status"], "live")
+        self.assertGreaterEqual(self.by_id["aapl"]["leadership_page_snapshot"]["executive_count"], 10)
+
+        # Live Weekly Dispatch & validator enforcement
+        disp = self.atlas.get("weekly_dispatch")
+        self.assertIsNotNone(disp)
+        self.assertGreaterEqual(len(disp["x_thread"]), 4)
+        for post in disp["x_thread"]:
+            self.assertLessEqual(len(post), 280)
+        packet, ihash = build_dispatch_packet(self.atlas, "flagship")
+        self.assertEqual(disp["input_hash"], ihash)
+        validate_dispatch_entry(disp, packet, ihash)
+        # Validator MUST reject >280 char X post, fabricated numbers, and fake human editor claim when 0 notes saved
+        bad_thread = {**disp, "x_thread": ["x" * 285, *disp["x_thread"][1:]]}
+        with self.assertRaises(ValueError):
+            validate_dispatch_entry(bad_thread, packet, ihash)
+        bad_num = {**disp, "linkedin_text": disp["linkedin_text"] + " Company cut 987,654 roles."}
+        with self.assertRaises(ValueError):
+            validate_dispatch_entry(bad_num, packet, ihash)
+        if not packet["human_editor_notes"]:
+            bad_prov = {**disp, "linkedin_text": disp["linkedin_text"] + " My editor notes flag Nike."}
+            with self.assertRaises(ValueError):
+                validate_dispatch_entry(bad_prov, packet, ihash)
 
 
 if __name__ == "__main__":

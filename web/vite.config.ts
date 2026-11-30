@@ -234,6 +234,7 @@ function editorialNotesApiPlugin(): Plugin {
 }
 
 export default defineConfig({
+  base: './',
   plugins: [react(), editorialNotesApiPlugin()],
   server: {
     host: '127.0.0.1',

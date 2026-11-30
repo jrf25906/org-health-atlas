@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight, Printer } from 'lucide-react';
 import { AtlasBundle, CompanyRecord, EditorialNote, ExTaxonomy } from './types';
 import { Seismograph } from './components/Seismograph';
 import { DossierDrawer, LedgerTab } from './components/DossierDrawer';
@@ -7,9 +7,10 @@ import { SayVsDoMatrix } from './components/SayVsDoMatrix';
 import { HiringWeather } from './components/HiringWeather';
 import { GovernanceMoat } from './components/GovernanceMoat';
 import { BriefingView, effectiveTaxonomy, taxonomyTone } from './components/BriefingView';
+import { DispatchView } from './components/DispatchView';
 
 type SortKey = 'turbulence' | 'rhetoric' | 'restructurings' | 'recent' | 'name';
-type ViewMode = 'seismograph' | 'briefing' | 'say_vs_do' | 'governance' | 'weather';
+type ViewMode = 'seismograph' | 'briefing' | 'dispatch' | 'say_vs_do' | 'governance' | 'weather';
 
 function regimeTone(score: number): 'high' | 'active' | 'calm' {
   if (score >= 68) return 'high';
@@ -32,7 +33,7 @@ export const App: React.FC = () => {
   const [notesApiAvailable, setNotesApiAvailable] = useState<boolean>(false);
 
   useEffect(() => {
-    fetch('/data/atlas.json')
+    fetch('./data/atlas.json')
       .then((res) => {
         if (!res.ok) throw new Error(`Failed to load atlas snapshot (${res.status})`);
         return res.json();
@@ -158,15 +159,26 @@ export const App: React.FC = () => {
   };
 
   return (
-    <div className="atlas-shell">
+    <>
+    <div className="atlas-shell atlas-screen-only">
       {/* Broadsheet Masthead */}
       <header className="masthead">
         <div className="masthead-dateline">
-          <span>ORG-HEALTH ATLAS · VOL. I · PUBLIC REGULATORY FILINGS EDITION</span>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 14, flexWrap: 'wrap' }}>
+          <span>
+            ORG-HEALTH ATLAS · VOL. I · {(atlas.roster?.client_label ?? 'PUBLIC REGULATORY FILINGS EDITION').toUpperCase()}
+          </span>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
             <span>
               STATIC SNAPSHOT UPDATED {generatedLabel.toUpperCase()} · {atlas.window_months}-MONTH WINDOW
             </span>
+            <button
+              className="ticker-cta"
+              style={{ padding: '2px 8px', fontSize: 10, display: 'inline-flex', alignItems: 'center', gap: 4 }}
+              onClick={() => window.print()}
+            >
+              <Printer size={11} />
+              Print Board PDF
+            </button>
             <button
               className="ticker-cta"
               style={{ padding: '2px 8px', fontSize: 10 }}
@@ -314,6 +326,12 @@ export const App: React.FC = () => {
             {atlas.summary.contradictions_detected ? ` (${atlas.summary.contradictions_detected})` : ''}
           </button>
           <button
+            className={`pill ${viewMode === 'dispatch' ? 'active' : ''}`}
+            onClick={() => setViewMode('dispatch')}
+          >
+            Weekly Dispatch &amp; Clock
+          </button>
+          <button
             className={`pill ${viewMode === 'say_vs_do' ? 'active' : ''}`}
             onClick={() => setViewMode('say_vs_do')}
           >
@@ -406,6 +424,14 @@ export const App: React.FC = () => {
         <BriefingView
           companies={visibleCompanies}
           onOpenDebate={(comp) => openDossier(comp, 'debate')}
+        />
+      ) : viewMode === 'dispatch' ? (
+        <DispatchView
+          companies={visibleCompanies}
+          dispatch={atlas.weekly_dispatch}
+          weeklyDiff={atlas.weekly_diff}
+          onOpenDossier={(comp) => openDossier(comp, 'debate')}
+          onPrintBoardDossier={() => window.print()}
         />
       ) : viewMode === 'say_vs_do' ? (
         <SayVsDoMatrix
@@ -684,15 +710,22 @@ export const App: React.FC = () => {
                 date span.<br />
                 • <strong>Career APIs:</strong> {atlas.summary.ats_live_feeds ?? 0}/{atlas.summary.companies_tracked}{' '}
                 live open JSON APIs in this snapshot (up to 14 configured; untagged roles are labeled Untagged rather
-                than assumed on-site).
+                than assumed on-site).<br />
+                • <strong>DOL OFLC H-1B/LCA:</strong> Certified H-1B filings comparing FY2025 Q1 (Oct–Dec 2024) vs.
+                FY2026 Q1 (Oct–Dec 2025) across {atlas.summary.dol_lca_tracked ?? 0} companies (
+                {(atlas.summary.dol_lca_certified_latest ?? 0).toLocaleString('en-US')} latest certified LCAs; non-US
+                headquarters report HQ share as n/a).<br />
+                • <strong>Corporate /leadership Snapshots:</strong> Append-only weekly snapshots via polite standard
+                HTTP ({atlas.summary.leadership_pages_live ?? 0}/{atlas.summary.companies_tracked} live HTML rosters;
+                bot-gated and JS-only pages are labeled honestly without bypass).
               </p>
             </div>
             <div className="event-card">
               <h3 className="event-title">4. Cross-Signal Contradictions &amp; Bull vs. Bear Desk</h3>
               <p className="event-summary">
-                • <strong>Contradictions:</strong> 100% deterministic rules comparing all 8 verified layers (e.g.,
+                • <strong>Contradictions:</strong> 100% deterministic rules comparing all 10 verified layers (e.g.,
                 WARN Without 2.05: ≥1,000 WARN workers with zero Item 2.05 filings; Officer Form 4 Sales: ≥$5M
-                discretionary officer sales during active strain).<br />
+                discretionary officer sales during active strain; DOL LCA Hub Shift: ≥10 pp HQ-state share drop YoY).<br />
                 • <strong>Rival Analyst Debate:</strong> Permanently cached per company input-hash (
                 <span className="mono">data/cache_debates/</span>) and locked strictly to verified dossier facts (zero
                 Glassdoor/Blind/stock-price fabrication).<br />
@@ -716,5 +749,129 @@ export const App: React.FC = () => {
         />
       )}
     </div>
+
+    {/* Dedicated Print-Only Executive Board Dossier */}
+    <section className="print-board-dossier" aria-hidden="true">
+      <div className="print-cover">
+        <div className="print-masthead">
+          <div>
+            <div className="mono" style={{ fontSize: 9, letterSpacing: '0.1em' }}>
+              {(atlas.roster?.client_label ?? 'PUBLIC FLAGSHIP EDITION').toUpperCase()} · BOARD INTELLIGENCE DOSSIER
+            </div>
+            <h1 style={{ fontFamily: 'Georgia, serif', fontSize: 22, margin: '4px 0 2px 0' }}>
+              {atlas.roster?.title ?? 'The Org-Health Atlas'}
+            </h1>
+            <div style={{ fontSize: 11, color: '#555' }}>
+              {atlas.roster?.subtitle ?? 'Primary-Source Corporate Turbulence & Culture Intelligence'}
+            </div>
+          </div>
+          <div className="mono" style={{ textAlign: 'right', fontSize: 9.5 }}>
+            <div>Snapshot: {atlas.generated_at.slice(0, 10)}</div>
+            <div>Window: {atlas.window_months} Months</div>
+            <div>Companies: {visibleCompanies.length}</div>
+          </div>
+        </div>
+
+        <table className="print-table">
+          <thead>
+            <tr>
+              <th>Company</th>
+              <th>Sector</th>
+              <th style={{ textAlign: 'right' }}>Index</th>
+              <th>EX Classification</th>
+              <th style={{ textAlign: 'right' }}>2.05</th>
+              <th style={{ textAlign: 'right' }}>WARN</th>
+              <th style={{ textAlign: 'right' }}>HC YoY</th>
+              <th style={{ textAlign: 'right' }}>Flags</th>
+            </tr>
+          </thead>
+          <tbody>
+            {visibleCompanies.map((c) => {
+              const eff = effectiveTaxonomy(c);
+              const prefix = eff.source === 'editor' ? '★ Editor: ' : 'AI Draft: ';
+              return (
+                <tr key={c.id}>
+                  <td>
+                    <strong>{c.name}</strong> <span className="mono">({c.ticker})</span>
+                  </td>
+                  <td>{c.sector}</td>
+                  <td className="mono" style={{ textAlign: 'right', fontWeight: 700 }}>
+                    {c.metrics.turbulence_index}
+                  </td>
+                  <td>{eff.label ? `${prefix}${eff.label}` : '—'}</td>
+                  <td className="mono" style={{ textAlign: 'right' }}>
+                    {c.metrics.restructuring_36m}
+                  </td>
+                  <td className="mono" style={{ textAlign: 'right' }}>
+                    {(c.metrics.warn_workers_36m ?? 0).toLocaleString('en-US')}
+                  </td>
+                  <td className="mono" style={{ textAlign: 'right' }}>
+                    {c.human_capital_diff?.headcount_delta_pct !== null &&
+                    c.human_capital_diff?.headcount_delta_pct !== undefined
+                      ? `${c.human_capital_diff.headcount_delta_pct > 0 ? '+' : ''}${c.human_capital_diff.headcount_delta_pct.toFixed(1)}%`
+                      : '—'}
+                  </td>
+                  <td className="mono" style={{ textAlign: 'right' }}>
+                    {(c.contradictions ?? []).length}
+                  </td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+
+      {visibleCompanies.map((c) => {
+        const eff = effectiveTaxonomy(c);
+        return (
+          <article key={c.id} className="print-company-sheet">
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: 6 }}>
+              <h2 style={{ fontFamily: 'Georgia, serif', fontSize: 16, margin: 0 }}>
+                {c.name} ({c.ticker}) · {c.sector}
+              </h2>
+              <span className="mono" style={{ fontSize: 10 }}>
+                Turbulence {c.metrics.turbulence_index}/100 ·{' '}
+                {eff.label ? `${eff.source === 'editor' ? '★ Editor: ' : 'AI Draft: '}${eff.label}` : '—'}
+              </span>
+            </div>
+            {c.editorial_note && (c.editorial_note.headline || c.editorial_note.note_body) && (
+              <div className="print-box">
+                <div className="mono" style={{ fontSize: 8.5, fontWeight: 700 }}>
+                  ★ EXECUTIVE EDITOR NOTE ({c.editorial_note.conviction.toUpperCase()})
+                </div>
+                {c.editorial_note.headline && <div><strong>{c.editorial_note.headline}</strong></div>}
+                {c.editorial_note.note_body && <div>{c.editorial_note.note_body}</div>}
+              </div>
+            )}
+            {c.analyst_debate && (
+              <>
+                <div className="print-debate-cols">
+                  <div className="print-box">
+                    <div className="mono" style={{ fontSize: 8.5, fontWeight: 700 }}>BULL ANALYST</div>
+                    <p style={{ margin: '3px 0' }}><strong>{c.analyst_debate.bull_thesis}</strong></p>
+                    <ul style={{ margin: 0, paddingLeft: 14 }}>
+                      {c.analyst_debate.bull_points.map((pt, i) => <li key={i}>{pt}</li>)}
+                    </ul>
+                  </div>
+                  <div className="print-box">
+                    <div className="mono" style={{ fontSize: 8.5, fontWeight: 700 }}>BEAR ANALYST</div>
+                    <p style={{ margin: '3px 0' }}><strong>{c.analyst_debate.bear_thesis}</strong></p>
+                    <ul style={{ margin: 0, paddingLeft: 14 }}>
+                      {c.analyst_debate.bear_points.map((pt, i) => <li key={i}>{pt}</li>)}
+                    </ul>
+                  </div>
+                </div>
+                <div className="print-box">
+                  <div className="mono" style={{ fontSize: 8.5, fontWeight: 700 }}>CHIEF EX EDITOR SYNTHESIS</div>
+                  <p style={{ margin: '3px 0' }}>{c.analyst_debate.editor_verdict}</p>
+                  <div><strong>90-Day Watch Metric:</strong> {c.analyst_debate.key_watch_metric}</div>
+                </div>
+              </>
+            )}
+          </article>
+        );
+      })}
+    </section>
+    </>
   );
 };

@@ -1,0 +1,48 @@
+{
+  "slug": "consumer-board-pack",
+  "title": "Consumer & Apparel Turnaround — Executive Board Pack",
+  "subtitle": "5-Company Private CHRO & Board Benchmark · Primary-Source Org-Health Audit",
+  "client_label": "Private Advisory Edition · Confidential",
+  "companies": [
+    {
+      "id": "nke",
+      "ticker": "NKE",
+      "name": "Nike",
+      "sector": "Consumer & Apparel",
+      "subsector": "Athletic Footwear & Apparel",
+      "hq_location": "Beaverton, OR"
+    },
+    {
+      "id": "sbux",
+      "ticker": "SBUX",
+      "name": "Starbucks",
+      "sector": "Consumer & Apparel",
+      "subsector": "Global Retail & Hospitality",
+      "hq_location": "Seattle, WA"
+    },
+    {
+      "id": "lulu",
+      "ticker": "LULU",
+      "name": "Lululemon",
+      "sector": "Consumer & Apparel",
+      "subsector": "Athletic Apparel",
+      "hq_location": "Vancouver, BC"
+    },
+    {
+      "id": "uaa",
+      "ticker": "UAA",
+      "name": "Under Armour",
+      "sector": "Consumer & Apparel",
+      "subsector": "Athletic Footwear & Apparel",
+      "hq_location": "Baltimore, MD"
+    },
+    {
+      "id": "vfc",
+      "ticker": "VFC",
+      "name": "VF Corporation",
+      "sector": "Consumer & Apparel",
+      "subsector": "Outdoor & Apparel Portfolio",
+      "hq_location": "Denver, CO"
+    }
+  ]
+}

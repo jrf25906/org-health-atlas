@@ -1,0 +1,13 @@
+{
+  "current_date": "2026-11-30",
+  "prior_date": null,
+  "is_baseline": true,
+  "summary_line": "Baseline snapshot locked (2026-11-30). Next scheduled run will emit week-over-week deltas.",
+  "turbulence_movers": [],
+  "new_verified_events": [],
+  "new_contradictions": [],
+  "resolved_contradictions": [],
+  "leadership_page_changes": [],
+  "dol_lca_updates": [],
+  "alert_count": 0
+}

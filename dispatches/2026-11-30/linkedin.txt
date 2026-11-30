@@ -1,0 +1,19 @@
+This is the baseline week for The Org-Health Atlas: 25 companies, 323 verified primary-source signals and 39 detected contradictions, 20 of them rated high.
+
+The pattern is not collapse. Atlas AI Draft verdicts place 21 companies in Managed Transition and 4 in Acute Strain. The signal is in where the filings disagree.
+
+What the primary sources show:
+
+• Meta: 6,145 affected workers across 9 state WARN notice clusters (CA, WA) over 36 months, with zero 8-K Item 2.05 restructuring filings in the same window.
+• Adobe: 3 executive officers recorded $50.2M in non-10b5-1 Form 4 sales, and say-on-pay dissent reached 49.3%.
+• Nike: the 10-K DEI & Belonging mention rate fell 79% YoY, next to a 746:1 CEO-to-median pay ratio and 32.2% say-on-pay dissent.
+• Lucid: California's share of certified H-1B LCAs fell 24.8 pp to 65.2% (FY2025 Q1 to FY2026 Q1). Michigan now holds 17.4% and Arizona 15.9%.
+• Amazon went the other way: certified LCAs fell 33.2%, but Washington's share rose 10.1 pp to 48.4%.
+
+Taken together, talent is moving, and companies disclose it in different channels at different speeds. A board that reads only the 8-K stack would miss part of the workforce story.
+
+A note on provenance: no human editor overrides were saved this week. Every taxonomy label is an Atlas AI Draft.
+
+A question for People and EX leaders: when your H-1B worksite map moves away from HQ, who in your organization is responsible for telling the board?
+
+#PeopleAnalytics #CHRO #CorporateGovernance

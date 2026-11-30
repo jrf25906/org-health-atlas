@@ -2,16 +2,23 @@
 web/node_modules/
 web/dist/
 
-# Raw downloaded filing caches & local SQLite DB (rebuilt by pipeline/run_all.py)
+# Raw downloaded filing caches, local SQLite DBs & private client packs
 data/cache_8k/
 data/cache_8k_llm/
 data/cache_debates/
+data/cache_dispatches/
+data/cache_dol/
 data/cache_10k/
 data/cache_proxy/
 data/cache_form4/
 data/cache_nlrb/
 data/cache_warn/
+data/rosters/
+data/snapshots/atlas_*.json
 data/atlas.db
+exports/
+web/public/data/rosters/
+web/tsconfig.tsbuildinfo
 
 # Python & macOS
 __pycache__/

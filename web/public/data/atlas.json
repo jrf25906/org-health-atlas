@@ -1,6 +1,13 @@
 {
-  "generated_at": "2026-11-30T06:09:55.654824+00:00",
+  "generated_at": "2026-11-30T07:01:43.379328+00:00",
   "window_months": 36,
+  "roster": {
+    "slug": "flagship",
+    "title": "The Org-Health Atlas",
+    "subtitle": "The Corporate Turbulence Seismograph \u00b7 25 Bellwether Companies",
+    "client_label": "Public Flagship Edition",
+    "is_flagship": true
+  },
   "summary": {
     "companies_tracked": 25,
     "sectors_seeded": 3,
@@ -24,12 +31,16 @@
     "high_say_on_pay_dissent": 3,
     "leadership_rosters_tracked": 10,
     "silent_exec_exits_detected": 5,
+    "leadership_pages_live": 11,
+    "leadership_page_changes": 0,
+    "dol_lca_tracked": 25,
+    "dol_lca_certified_latest": 10048,
     "form4_discretionary_sale_usd": 143130858.72,
     "form4_10b5_1_filtered_usd": 1119522571.38,
     "nlrb_open_cases_sampled": 205,
     "nlrb_union_petitions_12m": 15,
-    "contradictions_detected": 36,
-    "high_contradictions_detected": 17,
+    "contradictions_detected": 39,
+    "high_contradictions_detected": 20,
     "debates_generated": 25,
     "editorial_notes_saved": 0,
     "taxonomy_counts": {
@@ -38,6 +49,80 @@
       "Acute Strain": 4,
       "Structural Rot": 0
     }
+  },
+  "weekly_dispatch": {
+    "dispatch_date": "2026-11-30",
+    "roster_slug": "flagship",
+    "input_hash": "d6deeaa469983b6a",
+    "headline": "Baseline Edition: Where the Filings Disagree, From WARN Rosters to the H-1B Map",
+    "subhead": "The first Atlas benchmark puts 25 companies on record. Restructuring shows up in some channels and not others, and H-1B work is moving away from headquarters.",
+    "substack_markdown": "## Executive Signal\n\nThis is the Atlas baseline edition. It locks 25 companies, 323 verified signals and 39 detected contradictions (20 rated high) on 2026-11-30 as the benchmark for every future week. The Atlas AI Draft taxonomy places 21 companies in Managed Transition and 4 in Acute Strain, with none in Healthy Reset or Structural Rot, so the picture is strain under management, not collapse. The sharpest signals appear where primary sources disagree: state WARN rosters without SEC restructuring filings, shrinking DEI disclosure next to heavy say-on-pay dissent, and H-1B worksites moving away from headquarters.\n\n*Provenance: this cycle has 0 saved human editor notes. Every taxonomy label and bull/bear verdict below is an Atlas AI Draft, not an editorial override. Because this is the baseline, it reports no week-over-week movers.*\n\n## Three Primary-Source Divergences Worth Watching\n\n### 1. Nike (Atlas Turbulence Index 85)\n\nNike's Form 10-K DEI & Belonging mention rate fell 79% year over year, from 5 mentions to 1 (4.2 to 0.9 per 1k words, FY2025 to FY2026). That retreat sits beside a 746:1 CEO-to-median pay ratio and 32.2% shareholder dissent on executive pay, recorded in Form 8-K Item 5.07 (2026-09-08). Nike's H-1B footprint is also moving away from Beaverton. Oregon's share of certified H-1B LCAs fell 29.2 pp to 57.1% in FY2026 Q1, on 28 certified LCAs (down 61.6%). Texas (14.3%) and Georgia (10.7%) are now the top non-HQ hubs.\n\n### 2. Adobe (Atlas Turbulence Index 52)\n\nThree executive officers recorded $50.2M in Form 4 sales outside 10b5-1 plans (50-filing cap since 2026-01-27). Sales under scheduled 10b5-1 plans totaled $0.0M. In the same period, shareholders recorded 49.3% say-on-pay dissent (Form 8-K Item 5.07, 2026-04-15) against a 217:1 CEO-to-median pay ratio. Adobe's 10-K DEI & Belonging mention rate fell 89% (15 mentions to 1; 15.4 to 1.6 per 1k words, FY2024 to FY2025). Discretionary sales do not show intent. They are still a governance question a compensation committee should be ready to answer.\n\n### 3. Meta Platforms (Atlas Turbulence Index 50)\n\nOfficial state WARN records log 6,145 affected workers across 9 notice clusters in CA and WA over the 36-month window, equal to 7.79% of 78,865 global staff. Meta recorded zero Form 8-K Item 2.05 restructuring filings in the same window. This is a gap between sources, not a finding of wrongdoing. Still, an investor reading only SEC filings would not see this workforce reduction.\n\n## The H-1B Hub-Shift Map (DOL OFLC FY2025 Q1 \u2192 FY2026 Q1)\n\nAtlas compares certified H-1B LCAs filed in FY2025 Q1 (Oct\u2013Dec 2024) with FY2026 Q1 (Oct\u2013Dec 2025). Across the roster, 10,048 LCAs were certified in the latest quarter. Two patterns appear. Several companies are spreading H-1B work beyond their HQ state, while a smaller group is pulling it back in.\n\n| Company | HQ state | Certified LCAs | Volume change | HQ-state share | Shift |\n|---|---|---|---|---|---|\n| Gap Inc. | CA | 28 \u2192 6 | -78.6% | 78.6% \u2192 33.3% | -45.3 pp |\n| Nike | OR | 73 \u2192 28 | -61.6% | 86.3% \u2192 57.1% | -29.2 pp |\n| Lucid Group | CA | 90 \u2192 69 | -23.3% | 90.0% \u2192 65.2% | -24.8 pp |\n| Walmart | AR | 861 \u2192 311 | -63.9% | 58.3% \u2192 38.9% | -19.4 pp |\n| Target | MN | 60 \u2192 30 | -50.0% | 75.0% \u2192 66.7% | -8.3 pp |\n| Uber Technologies | CA | 239 \u2192 118 | -50.6% | 59.8% \u2192 68.6% | +8.8 pp |\n| Amazon | WA | 5,036 \u2192 3,362 | -33.2% | 38.3% \u2192 48.4% | +10.1 pp |\n| Netflix | CA | 52 \u2192 65 | +25.0% | 76.9% \u2192 93.8% | +16.9 pp |\n\n**Spreading out.** Lucid is the clearest case. California's share fell 24.8 pp, and Michigan (17.4%) and Arizona (15.9%) now hold a meaningful share of its certified filings. Walmart's Arkansas share fell 19.4 pp on much lower volume. Gap's 45.3 pp swing is the largest on the roster, but it rests on only 6 certified LCAs, so treat it as directional.\n\n**Pulling in.** Amazon's volume fell 33.2%, yet Washington's share rose 10.1 pp to 48.4%. Netflix is the only company in this set with higher volume (+25.0%), and it pushed its California share to 93.8% at a median certified wage of $264,514. Uber halved its volume (-50.6%) while concentrating more work in California (+8.8 pp).\n\nFor People leaders, the question is not the volume. It is whether the company's stated hub strategy matches where these filings say the roles now sit.\n\n## Bull vs. Bear Desk Split\n\n### Lucid Group (Turbulence 86, Atlas AI Draft: Acute Strain)\n\n- **Bull:** The top seats are filled. Napoli became CEO effective June 1, 2026, De Bock was named CFO, 10-K headcount grew 32.4%, and pay governance drew little dissent.\n- **Bear:** Lucid filed two Item 2.05 restructuring plans in 12 months. The CEO, COO and CFO all left, and 711 workers were WARN-affected over 36 months.\n- **90-day watchpoint:** Any new Item 2.05 or Item 5.02 8-K through Feb 2027. After that, compare the FY2026 10-K headcount with FY2025's 9,000.\n\n### Starbucks (Turbulence 77, Atlas AI Draft: Acute Strain)\n\n- **Bull:** Leadership has held. There were no officer or board exits in 12 months, the COO role was reinstated, and the CFO role passed in an orderly way to Cathy Smith in 2025.\n- **Bear:** Three Item 2.05 plans, a 19.7% headcount drop, 30 open NLRB cases, 2,589 WARN-affected workers over 36 months and a 1,794:1 CEO-to-median pay ratio.\n- **90-day watchpoint:** In the next 10-Q, the remaining charges under the Sept 22, 2026 closure plan, plus any new WA WARN clusters.\n\nThe split is the point. At Lucid, the people at the top have changed and the restructuring is not finished. At Starbucks, the people at the top are stable and the frontline is not.\n\n## Primary Sources\n\n- [Lucid Group Form 8-K: senior finance leadership change](https://www.sec.gov/Archives/edgar/data/1811210/000162828026059385/lcid-20260824.htm)\n- [Nike Form 8-K: board and compensation committee change](https://www.sec.gov/Archives/edgar/data/320187/000032018726000211/nke-20261113.htm)\n- [Washington ESD WARN search (Starbucks filing)](https://fortress.wa.gov/esd/file/warn/Public/SearchWARN.aspx)\n- [Under Armour Form 8-K: restructuring filing](https://www.sec.gov/Archives/edgar/data/1336917/000133691726000059/ua-20260511.htm)\n- [Lululemon Form 8-K: brand and product leadership change](https://www.sec.gov/Archives/edgar/data/1397187/000139718726000131/lulu-20260930.htm)\n- [Ford Motor Co. Form 8-K: Vice Chair retirement](https://www.sec.gov/Archives/edgar/data/37996/000003799626000193/f-20261117.htm)\n- [Uber Technologies Form 8-K: corporate affairs leadership change](https://www.sec.gov/Archives/edgar/data/1543151/000154315126000039/uber-20261104.htm)\n- [VFC Form 8-K: CFO leadership change](https://www.sec.gov/Archives/edgar/data/103379/000010337926000113/vfc-20260729.htm)\n- [DOL OFLC FY2026 Q1 LCA Disclosure Data](https://www.dol.gov/sites/dolgov/files/ETA/oflc/pdfs/LCA_Disclosure_Data_FY2026_Q1.xlsx)\n- [DOL OFLC FY2025 Q1 LCA Disclosure Data](https://www.dol.gov/sites/dolgov/files/ETA/oflc/pdfs/LCA_Disclosure_Data_FY2025_Q1.xlsx)",
+    "linkedin_text": "This is the baseline week for The Org-Health Atlas: 25 companies, 323 verified primary-source signals and 39 detected contradictions, 20 of them rated high.\n\nThe pattern is not collapse. Atlas AI Draft verdicts place 21 companies in Managed Transition and 4 in Acute Strain. The signal is in where the filings disagree.\n\nWhat the primary sources show:\n\n\u2022 Meta: 6,145 affected workers across 9 state WARN notice clusters (CA, WA) over 36 months, with zero 8-K Item 2.05 restructuring filings in the same window.\n\u2022 Adobe: 3 executive officers recorded $50.2M in non-10b5-1 Form 4 sales, and say-on-pay dissent reached 49.3%.\n\u2022 Nike: the 10-K DEI & Belonging mention rate fell 79% YoY, next to a 746:1 CEO-to-median pay ratio and 32.2% say-on-pay dissent.\n\u2022 Lucid: California's share of certified H-1B LCAs fell 24.8 pp to 65.2% (FY2025 Q1 to FY2026 Q1). Michigan now holds 17.4% and Arizona 15.9%.\n\u2022 Amazon went the other way: certified LCAs fell 33.2%, but Washington's share rose 10.1 pp to 48.4%.\n\nTaken together, talent is moving, and companies disclose it in different channels at different speeds. A board that reads only the 8-K stack would miss part of the workforce story.\n\nA note on provenance: no human editor overrides were saved this week. Every taxonomy label is an Atlas AI Draft.\n\nA question for People and EX leaders: when your H-1B worksite map moves away from HQ, who in your organization is responsible for telling the board?\n\n#PeopleAnalytics #CHRO #CorporateGovernance",
+    "model_id": "claude-sonnet-dispatch_v1_grounded",
+    "generated_at": "2026-11-30T07:01:43.357740+00:00",
+    "x_thread": [
+      "1/6 Baseline edition of The Org-Health Atlas: 25 companies, 323 verified primary-source signals, 39 contradictions (20 high). Atlas AI Draft taxonomy: 21 Managed Transition, 4 Acute Strain, 0 Structural Rot.",
+      "2/6 Meta: 6,145 affected workers across 9 state WARN notice clusters (CA, WA) in 36 months, equal to 7.79% of 78,865 global staff. Zero 8-K Item 2.05 restructuring filings in the same window.",
+      "3/6 Adobe: 3 executive officers recorded $50.2M in non-10b5-1 Form 4 sales vs $0.0M in scheduled 10b5-1 sales. Say-on-pay dissent: 49.3%. 10-K DEI mention rate: down 89% (15 to 1 mentions).",
+      "4/6 Nike: 10-K DEI & Belonging mention rate down 79% YoY, next to a 746:1 CEO-to-median pay ratio and 32.2% say-on-pay dissent. Oregon's share of certified H-1B LCAs fell 29.2 pp to 57.1% (FY2025 Q1 to FY2026 Q1).",
+      "5/6 H-1B hub shifts, FY2025 Q1 to FY2026 Q1. Spreading out: Gap CA -45.3 pp, Lucid CA -24.8 pp, Walmart AR -19.4 pp. Pulling in: Netflix CA +16.9 pp, Amazon WA +10.1 pp, Uber CA +8.8 pp.",
+      "6/6 Watch through Feb 2027: any new Item 2.05 or 5.02 8-Ks at Lucid and Nike, and Starbucks' next 10-Q on remaining charges under its Sept 22, 2026 closure plan. Next run brings the first week-over-week deltas."
+    ],
+    "sources": [
+      {
+        "label": "LCID (2026-08-24): Senior Vice President of Finance and Accounting (Gagan Dhingra) \u2014 Lead",
+        "url": "https://www.sec.gov/Archives/edgar/data/1811210/000162828026059385/lcid-20260824.htm"
+      },
+      {
+        "label": "NKE (2026-11-13): Member of the Board of Directors and Compensation Committee (M\u00f3nica Gi",
+        "url": "https://www.sec.gov/Archives/edgar/data/320187/000032018726000211/nke-20261113.htm"
+      },
+      {
+        "label": "SBUX (2026-10-07): WA WARN Layoff Filing \u2014 51 Affected Workers",
+        "url": "https://fortress.wa.gov/esd/file/warn/Public/SearchWARN.aspx"
+      },
+      {
+        "label": "UAA (2026-05-11): Restructuring & Workforce Exit Filing ($255 million, $50 million)",
+        "url": "https://www.sec.gov/Archives/edgar/data/1336917/000133691726000059/ua-20260511.htm"
+      },
+      {
+        "label": "LULU (2026-09-30): Chief Brand and Product Activation Officer (Nikki Neuburger) \u2014 Leaders",
+        "url": "https://www.sec.gov/Archives/edgar/data/1397187/000139718726000131/lulu-20260930.htm"
+      },
+      {
+        "label": "F (2026-11-17): Vice Chair (John Lawler) \u2014 Retirement / Board Exit",
+        "url": "https://www.sec.gov/Archives/edgar/data/37996/000003799626000193/f-20261117.htm"
+      },
+      {
+        "label": "UBER (2026-11-04): President and Chief Corporate Affairs Officer (Jill Hazelbaker) \u2014 Lead",
+        "url": "https://www.sec.gov/Archives/edgar/data/1543151/000154315126000039/uber-20261104.htm"
+      },
+      {
+        "label": "VFC (2026-07-29): Executive Vice President and Chief Financial Officer (Paul Vogel) \u2014 Le",
+        "url": "https://www.sec.gov/Archives/edgar/data/103379/000010337926000113/vfc-20260729.htm"
+      },
+      {
+        "label": "DOL OFLC FY2026 Q1 LCA Disclosure Data",
+        "url": "https://www.dol.gov/sites/dolgov/files/ETA/oflc/pdfs/LCA_Disclosure_Data_FY2026_Q1.xlsx"
+      },
+      {
+        "label": "DOL OFLC FY2025 Q1 LCA Disclosure Data",
+        "url": "https://www.dol.gov/sites/dolgov/files/ETA/oflc/pdfs/LCA_Disclosure_Data_FY2025_Q1.xlsx"
+      }
+    ]
+  },
+  "weekly_diff": {
+    "current_date": "2026-11-30",
+    "prior_date": null,
+    "is_baseline": true,
+    "summary_line": "Baseline snapshot locked (2026-11-30). Next scheduled run will emit week-over-week deltas.",
+    "turbulence_movers": [],
+    "new_verified_events": [],
+    "new_contradictions": [],
+    "resolved_contradictions": [],
+    "leadership_page_changes": [],
+    "dol_lca_updates": [],
+    "alert_count": 0
   },
   "sectors": [
     {
@@ -1845,6 +1930,89 @@
         "updated_at": "2026-11-30T04:22:36.340136+00:00"
       },
       "leadership_roster": null,
+      "leadership_page_snapshot": {
+        "id": 24,
+        "company_id": "lcid",
+        "snapshot_date": "2026-11-30",
+        "source_url": "https://ir.lucidmotors.com/corporate-governance/management",
+        "status": "blocked_bot",
+        "http_status": 403,
+        "content_hash": null,
+        "executive_count": 0,
+        "prior_snapshot_date": null,
+        "fetched_at": "2026-11-30T06:57:28.183458+00:00",
+        "executives": [],
+        "added": [],
+        "removed": [],
+        "title_changed": [],
+        "snapshot_count": 1,
+        "baseline_locked": false
+      },
+      "dol_lca": {
+        "company_id": "lcid",
+        "prior_quarter": "FY2025 Q1",
+        "latest_quarter": "FY2026 Q1",
+        "prior_source_url": "https://www.dol.gov/sites/dolgov/files/ETA/oflc/pdfs/LCA_Disclosure_Data_FY2025_Q1.xlsx",
+        "latest_source_url": "https://www.dol.gov/sites/dolgov/files/ETA/oflc/pdfs/LCA_Disclosure_Data_FY2026_Q1.xlsx",
+        "prior_date_range": "2024-10-01..2024-12-31",
+        "latest_date_range": "2025-10-01..2025-12-31",
+        "prior_certified_lcas": 90,
+        "latest_certified_lcas": 69,
+        "prior_worker_positions": 90,
+        "latest_worker_positions": 69,
+        "lca_delta_pct": -23.3,
+        "median_wage_prior_usd": 166878,
+        "median_wage_latest_usd": 150654,
+        "wage_delta_pct": -9.7,
+        "hq_state": "CA",
+        "hq_share_prior_pct": 90.0,
+        "hq_share_latest_pct": 65.2,
+        "hq_share_shift_pp": -24.8,
+        "updated_at": "2026-11-30T06:57:28.074671+00:00",
+        "top_states_prior": [
+          {
+            "state": "CA",
+            "count": 81,
+            "share_pct": 90.0
+          },
+          {
+            "state": "AZ",
+            "count": 6,
+            "share_pct": 6.7
+          },
+          {
+            "state": "MI",
+            "count": 3,
+            "share_pct": 3.3
+          }
+        ],
+        "top_states_latest": [
+          {
+            "state": "CA",
+            "count": 45,
+            "share_pct": 65.2
+          },
+          {
+            "state": "MI",
+            "count": 12,
+            "share_pct": 17.4
+          },
+          {
+            "state": "AZ",
+            "count": 11,
+            "share_pct": 15.9
+          },
+          {
+            "state": "GA",
+            "count": 1,
+            "share_pct": 1.4
+          }
+        ],
+        "matched_entities": [
+          "Lucid Group USA, Inc.",
+          "Lucid USA, Inc."
+        ]
+      },
       "form4_insider": {
         "company_id": "lcid",
         "window_months": 12,
@@ -1930,27 +2098,48 @@
           }
         ]
       },
-      "contradictions": [],
+      "contradictions": [
+        {
+          "id": "lcid_lca_hub_shift",
+          "company_id": "lcid",
+          "code": "lca_hub_shift",
+          "title": "DOL LCA Hub Shift",
+          "severity": "high",
+          "claim_side": "Headquartered in Newark, CA, where 90.0% of certified H-1B LCAs were placed in FY2025 Q1 (90 filings).",
+          "reality_side": "CA worksite share fell 24.8 pp to 65.2% in FY2026 Q1 (69 certified LCAs, -23.3% YoY) (top non-HQ hubs: MI 17.4%, AZ 15.9%).",
+          "evidence": {
+            "prior_quarter": "FY2025 Q1",
+            "latest_quarter": "FY2026 Q1",
+            "prior_certified_lcas": 90,
+            "latest_certified_lcas": 69,
+            "lca_delta_pct": -23.3,
+            "hq_state": "CA",
+            "hq_share_prior_pct": 90.0,
+            "hq_share_latest_pct": 65.2,
+            "hq_share_shift_pp": -24.8
+          }
+        }
+      ],
       "analyst_debate": {
         "company_id": "lcid",
-        "input_hash": "1f54faa08f2935e9",
+        "input_hash": "7d950ffebfc84918",
         "suggested_taxonomy": "Acute Strain",
         "confidence": "high",
-        "bull_thesis": "Lucid is still building: headcount up 32.4% to 9,000, 518 open roles, a new CEO in place since June 1, 2026, and a completed CFO handoff.",
-        "bear_thesis": "Lucid shows acute strain: two Item 2.05 plans in 12 months (three in 36), 711 WARN-affected California workers, and CEO, COO and CFO turnover since Feb 2025.",
-        "editor_verdict": "Hiring and headcount growth are real, but two Item 2.05 plans four months apart, 711 WARN-affected workers and a CEO\u2013COO\u2013CFO rotation since Feb 2025 dominate the record. With a new CEO and CFO now seated, the next quarter tests whether the June 2026 plan holds without a further filing.",
-        "key_watch_metric": "Any new Item 2.05 8-K or California WARN cluster in the next 90 days, as Boussaid's senior-advisor term ends Dec 31, 2026.",
+        "bull_thesis": "Lucid has filled its top seats: Napoli became CEO effective June 1, 2026 and De Bock was named CFO. 10-K headcount grew 32.4% and pay governance drew little dissent.",
+        "bear_thesis": "Two Item 2.05 restructuring plans in 12 months, plus the exits of the CEO, COO, CFO and senior finance and product leaders, show a company restructuring under acute pressure.",
+        "editor_verdict": "The bear case wins. The top seats are now filled, with Napoli as CEO and De Bock as CFO. But two Item 2.05 plans within 12 months, an eliminated COO role and three finance or product leader exits since Nov 2025 show active strain, not a settled reset. Calm pay governance and an empty NLRB sample keep Lucid short of Structural Rot.",
+        "key_watch_metric": "Watch for any new Item 2.05 or Item 5.02 8-K through Feb 2027, and compare the FY2026 10-K headcount with FY2025's 9,000 when it is filed.",
         "model_id": "claude-sonnet-debate_v3_numeric_grounded",
-        "generated_at": "2026-11-30T06:09:16.398603+00:00",
+        "generated_at": "2026-11-30T06:58:52.967631+00:00",
         "bull_points": [
-          "Headcount grew 32.4% (6,800 to 9,000) across the FY2024\u2013FY2025 10-Ks, and the ATS shows 518 open roles.",
-          "CFO handoff is complete: De Bock was appointed incoming CFO July 1, 2026, and a Sept 4, 2026 agreement calls Boussaid the former CFO, now senior advisor through Dec 31, 2026.",
-          "Say-on-pay dissent was 2.1% (June 4, 2026 vote); the NLRB sample shows 0 open cases among 7 since Aug 9, 2022, with 0 ULP and 0 RC filings in 12 months."
+          "10-K headcount rose from 6,800 (FY2024) to 9,000 (FY2025), up 32.4%. ATS data shows 518 open roles, with 0% of 60 sampled roles flagged as AI.",
+          "The CEO gap from Rawlinson's Feb 21, 2025 resignation is closed: Napoli became CEO effective June 1, 2026. The Sept 4, 2026 Transition Agreement calls Boussaid the 'former CFO'.",
+          "Governance and labor signals are calm: 2.1% say-on-pay dissent (June 4, 2026) and a CEO pay ratio of 66. The NLRB sample has 0 open cases out of 7; separately, 0 ULP and 0 RC cases were filed in 12 months."
         ],
         "bear_points": [
-          "3 Item 2.05 restructuring 8-Ks in 36 months, 2 in the last 12: Feb 20, 2026 (operating-expense optimization) and June 22, 2026 (streamlining toward profitability).",
-          "711 WARN-affected workers across 3 California notice clusters in 36 months.",
-          "CEO Rawlinson resigned Feb 21, 2025; COO Winterhoff departed June 22, 2026 as the COO position was eliminated; SVP Finance Dhingra left effective Aug 14, 2026."
+          "Item 2.05 plans were filed Feb 20, 2026 and June 22, 2026: 2 in 12 months and 3 in 36, after May 2024's cut of about 400 employees (6%). WARN filings cover 711 affected CA workers in 3 clusters.",
+          "COO Winterhoff departed June 22, 2026, when the COO role was eliminated, three weeks after resuming it. SVP Finance Dhingra left Aug 14, 2026, and SVP Product Bach left Nov 5, 2025.",
+          "Certified LCAs fell 23.3% (90 to 69) and California's share dropped 24.8 pp to 65.2%. The 32.4% headcount gain compares the FY2024 and FY2025 10-Ks, not a count taken after the 2026 plans."
         ],
         "is_stale": false
       },
@@ -3465,6 +3654,111 @@
         "updated_at": "2026-11-30T04:22:36.658859+00:00"
       },
       "leadership_roster": null,
+      "leadership_page_snapshot": {
+        "id": 10,
+        "company_id": "nke",
+        "snapshot_date": "2026-11-30",
+        "source_url": "https://investors.nike.com/investors/corporate-governance/default.aspx",
+        "status": "live",
+        "http_status": 200,
+        "content_hash": "c7500f5581191269",
+        "executive_count": 4,
+        "prior_snapshot_date": null,
+        "fetched_at": "2026-11-30T06:57:28.183458+00:00",
+        "executives": [
+          {
+            "name": "Elliott Hill",
+            "title": "President & Chief Executive Officer, Director"
+          },
+          {
+            "name": "Mark Parker",
+            "title": "Executive Chairman of the Board"
+          },
+          {
+            "name": "Michelle Peluso",
+            "title": "Ms. Peluso is Chief Executive Officer of Revlon Group Holdings LLC (\"Revlon\"), a position she has held since 2024."
+          },
+          {
+            "name": "Philip Knight",
+            "title": "Chairman Emeritus"
+          }
+        ],
+        "added": [],
+        "removed": [],
+        "title_changed": [],
+        "snapshot_count": 1,
+        "baseline_locked": true
+      },
+      "dol_lca": {
+        "company_id": "nke",
+        "prior_quarter": "FY2025 Q1",
+        "latest_quarter": "FY2026 Q1",
+        "prior_source_url": "https://www.dol.gov/sites/dolgov/files/ETA/oflc/pdfs/LCA_Disclosure_Data_FY2025_Q1.xlsx",
+        "latest_source_url": "https://www.dol.gov/sites/dolgov/files/ETA/oflc/pdfs/LCA_Disclosure_Data_FY2026_Q1.xlsx",
+        "prior_date_range": "2024-10-01..2024-12-31",
+        "latest_date_range": "2025-10-01..2025-12-31",
+        "prior_certified_lcas": 73,
+        "latest_certified_lcas": 28,
+        "prior_worker_positions": 73,
+        "latest_worker_positions": 28,
+        "lca_delta_pct": -61.6,
+        "median_wage_prior_usd": 167092,
+        "median_wage_latest_usd": 166934,
+        "wage_delta_pct": -0.1,
+        "hq_state": "OR",
+        "hq_share_prior_pct": 86.3,
+        "hq_share_latest_pct": 57.1,
+        "hq_share_shift_pp": -29.2,
+        "updated_at": "2026-11-30T06:57:28.074671+00:00",
+        "top_states_prior": [
+          {
+            "state": "OR",
+            "count": 63,
+            "share_pct": 86.3
+          },
+          {
+            "state": "MA",
+            "count": 3,
+            "share_pct": 4.1
+          },
+          {
+            "state": "GA",
+            "count": 2,
+            "share_pct": 2.7
+          },
+          {
+            "state": "WA",
+            "count": 2,
+            "share_pct": 2.7
+          }
+        ],
+        "top_states_latest": [
+          {
+            "state": "OR",
+            "count": 16,
+            "share_pct": 57.1
+          },
+          {
+            "state": "TX",
+            "count": 4,
+            "share_pct": 14.3
+          },
+          {
+            "state": "GA",
+            "count": 3,
+            "share_pct": 10.7
+          },
+          {
+            "state": "MA",
+            "count": 3,
+            "share_pct": 10.7
+          }
+        ],
+        "matched_entities": [
+          "Converse Inc.",
+          "NIKE, Inc."
+        ]
+      },
       "form4_insider": {
         "company_id": "nke",
         "window_months": 12,
@@ -3543,6 +3837,26 @@
       },
       "contradictions": [
         {
+          "id": "nke_lca_hub_shift",
+          "company_id": "nke",
+          "code": "lca_hub_shift",
+          "title": "DOL LCA Hub Shift",
+          "severity": "high",
+          "claim_side": "Headquartered in Beaverton, OR, where 86.3% of certified H-1B LCAs were placed in FY2025 Q1 (73 filings).",
+          "reality_side": "OR worksite share fell 29.2 pp to 57.1% in FY2026 Q1 (28 certified LCAs, -61.6% YoY) (top non-HQ hubs: TX 14.3%, GA 10.7%).",
+          "evidence": {
+            "prior_quarter": "FY2025 Q1",
+            "latest_quarter": "FY2026 Q1",
+            "prior_certified_lcas": 73,
+            "latest_certified_lcas": 28,
+            "lca_delta_pct": -61.6,
+            "hq_state": "OR",
+            "hq_share_prior_pct": 86.3,
+            "hq_share_latest_pct": 57.1,
+            "hq_share_shift_pp": -29.2
+          }
+        },
+        {
           "id": "dfe37624785721f5",
           "company_id": "nke",
           "code": "rhetoric_retreat",
@@ -3579,24 +3893,24 @@
       ],
       "analyst_debate": {
         "company_id": "nke",
-        "input_hash": "af63b9913aa0d7ab",
+        "input_hash": "fdc9f30c0ffb3717",
         "suggested_taxonomy": "Acute Strain",
-        "confidence": "high",
-        "bull_thesis": "Nike's finance succession is orderly: Matthew Friend moved to an advisor role and David Denton took over as CFO, while insider buys exceeded planned sales.",
-        "bear_thesis": "A newly approved $1.0B restructuring, a 6.2% headcount decline, and 32.2% say-on-pay dissent show pressure from both workers and shareholders.",
-        "editor_verdict": "The executive handoffs are orderly, but they are not the main story. A new $1.0B program approved on Oct 1, 2026 follows a Feb 2026 plan, headcount is down 6.2%, and nearly a third of the say-on-pay vote dissented. Together these point to active strain. Board member M\u00f3nica Gil's Nov 19, 2026 resignation adds governance churn.",
-        "key_watch_metric": "Next 10-Q: charges recognized under the Oct 1, 2026 program, plus any new CA or OR WARN filings that name affected workers.",
+        "confidence": "medium",
+        "bull_thesis": "Nike is running a board-approved cost program and has refilled its finance seats: Denton as CFO from Aug 16, 2026 and McKenzie as CAO from Nov 9, 2026. Headcount fell a moderate 6.2%.",
+        "bear_thesis": "Three Item 2.05 programs in 36 months, five officer and board exits in 12, and 32.2% say-on-pay dissent against a 746 CEO pay ratio signal acute governance and workforce pressure.",
+        "editor_verdict": "The bear case wins. Finance succession was orderly. But two Item 2.05 programs within 12 months, the latest carrying about $1.0B in pre-tax charges, add up to acute strain. So do the CCO and CAO exits, a CFO role change, two board departures and a 32.2% say-on-pay rebuke. A 6.2% headcount decline and a thin NLRB sample keep Nike short of Structural Rot.",
+        "key_watch_metric": "Track new WARN filings and Item 5.02 8-Ks after the Oct 1, 2026 restructuring program (about $1.0B) through Feb 2027, especially any notices outside CA and OR.",
         "model_id": "claude-sonnet-debate_v3_numeric_grounded",
-        "generated_at": "2026-11-30T05:46:54.227339+00:00",
+        "generated_at": "2026-11-30T06:58:52.968725+00:00",
         "bull_points": [
-          "CFO change was a role transition: Friend became advisor to the CEO as Denton became CFO effective Aug 16, 2026.",
-          "Dan McKenzie was appointed Chief Accounting Officer effective Nov 9, 2026, after Johanna Nielsen's Sept 4, 2026 exit.",
-          "Form 4 buys of $2,734,112 exceed $2,117,996 in all-insider 10b5-1 sales (filing cap hit; coverage since 2026-01-05)."
+          "Finance leadership stayed in place: Friend moved from EVP & CFO to advisor to the CEO as Denton took the CFO role effective Aug 16, 2026. McKenzie became principal accounting officer on Nov 9, 2026.",
+          "10-K headcount fell 6.2% (77,800 to 73,000, FY2025 to FY2026). WARN filings cover 817 affected workers in 2 notice clusters across CA and OR in 36 months.",
+          "The NLRB sample has 2 open cases out of 5, going back to 2019; separately, 0 ULP and 0 RC cases were filed in 12 months. Form 4 insider buys total $2,734,112 since Jan 5, 2026."
         ],
         "bear_points": [
-          "Item 2.05: 2 in 12m. The Oct 1, 2026 program expects about $1.0B in charges, on top of about $0.3B of severance recognized in fiscal 2026.",
-          "Headcount fell from 77,800 to 73,000 (-6.2%); 817 WARN-affected workers across 2 clusters in CA and OR.",
-          "Say-on-pay dissent was 32.2% on 2026-09-08 against a 746:1 CEO pay ratio; DEI mentions fell from 4.23 to 0.89 per 1k words (1,181\u21921,125)."
+          "Item 2.05 filings keep coming: Dec 2023 (up to $2B in savings), Feb 27, 2026 ($300M) and Oct 1, 2026 (about $1.0B in pre-tax charges on top of about $0.3B in FY2026 severance). That is 2 in 12 months and 3 in 36.",
+          "Say-on-pay drew 32.2% dissent on Sept 8, 2026, with a CEO pay ratio of 746 on $48,695 median pay. Director M\u00f3nica Gil resigned from the Board and Compensation Committee effective Nov 19, 2026.",
+          "10-K DEI mentions fell from 5 to 1 (4.23 to 0.89 per 1k words, down 79%), while the section only shrank from 1,181 to 1,125 words. Certified LCAs fell 61.6% (73 to 28), and Oregon's share dropped 29.2 pp."
         ],
         "is_stale": false
       },
@@ -5383,6 +5697,68 @@
           }
         ]
       },
+      "leadership_page_snapshot": {
+        "id": 11,
+        "company_id": "sbux",
+        "snapshot_date": "2026-11-30",
+        "source_url": "https://about.starbucks.com/leadership/",
+        "status": "blocked_bot",
+        "http_status": 403,
+        "content_hash": null,
+        "executive_count": 0,
+        "prior_snapshot_date": null,
+        "fetched_at": "2026-11-30T06:57:28.183458+00:00",
+        "executives": [],
+        "added": [],
+        "removed": [],
+        "title_changed": [],
+        "snapshot_count": 1,
+        "baseline_locked": false
+      },
+      "dol_lca": {
+        "company_id": "sbux",
+        "prior_quarter": "FY2025 Q1",
+        "latest_quarter": "FY2026 Q1",
+        "prior_source_url": "https://www.dol.gov/sites/dolgov/files/ETA/oflc/pdfs/LCA_Disclosure_Data_FY2025_Q1.xlsx",
+        "latest_source_url": "https://www.dol.gov/sites/dolgov/files/ETA/oflc/pdfs/LCA_Disclosure_Data_FY2026_Q1.xlsx",
+        "prior_date_range": "2024-10-01..2024-12-31",
+        "latest_date_range": "2025-10-01..2025-12-31",
+        "prior_certified_lcas": 30,
+        "latest_certified_lcas": 18,
+        "prior_worker_positions": 30,
+        "latest_worker_positions": 18,
+        "lca_delta_pct": -40.0,
+        "median_wage_prior_usd": 166418,
+        "median_wage_latest_usd": 173464,
+        "wage_delta_pct": 4.2,
+        "hq_state": "WA",
+        "hq_share_prior_pct": 100.0,
+        "hq_share_latest_pct": 94.4,
+        "hq_share_shift_pp": -5.6,
+        "updated_at": "2026-11-30T06:57:28.074671+00:00",
+        "top_states_prior": [
+          {
+            "state": "WA",
+            "count": 30,
+            "share_pct": 100.0
+          }
+        ],
+        "top_states_latest": [
+          {
+            "state": "WA",
+            "count": 17,
+            "share_pct": 94.4
+          },
+          {
+            "state": "AZ",
+            "count": 1,
+            "share_pct": 5.6
+          }
+        ],
+        "matched_entities": [
+          "Starbucks Coffee Company"
+        ]
+      },
       "form4_insider": {
         "company_id": "sbux",
         "window_months": 12,
@@ -6978,6 +7354,49 @@
           }
         ]
       },
+      "leadership_page_snapshot": {
+        "id": 18,
+        "company_id": "uaa",
+        "snapshot_date": "2026-11-30",
+        "source_url": "https://about.underarmour.com/en/who-we-are/leadership.html",
+        "status": "http_error",
+        "http_status": 404,
+        "content_hash": null,
+        "executive_count": 0,
+        "prior_snapshot_date": null,
+        "fetched_at": "2026-11-30T06:57:28.183458+00:00",
+        "executives": [],
+        "added": [],
+        "removed": [],
+        "title_changed": [],
+        "snapshot_count": 1,
+        "baseline_locked": false
+      },
+      "dol_lca": {
+        "company_id": "uaa",
+        "prior_quarter": "FY2025 Q1",
+        "latest_quarter": "FY2026 Q1",
+        "prior_source_url": "https://www.dol.gov/sites/dolgov/files/ETA/oflc/pdfs/LCA_Disclosure_Data_FY2025_Q1.xlsx",
+        "latest_source_url": "https://www.dol.gov/sites/dolgov/files/ETA/oflc/pdfs/LCA_Disclosure_Data_FY2026_Q1.xlsx",
+        "prior_date_range": "2024-10-01..2024-12-31",
+        "latest_date_range": "2025-10-01..2025-12-31",
+        "prior_certified_lcas": 0,
+        "latest_certified_lcas": 0,
+        "prior_worker_positions": 0,
+        "latest_worker_positions": 0,
+        "lca_delta_pct": null,
+        "median_wage_prior_usd": null,
+        "median_wage_latest_usd": null,
+        "wage_delta_pct": null,
+        "hq_state": "MD",
+        "hq_share_prior_pct": null,
+        "hq_share_latest_pct": null,
+        "hq_share_shift_pp": null,
+        "updated_at": "2026-11-30T06:57:28.074671+00:00",
+        "top_states_prior": [],
+        "top_states_latest": [],
+        "matched_entities": []
+      },
       "form4_insider": {
         "company_id": "uaa",
         "window_months": 12,
@@ -8486,6 +8905,68 @@
         "updated_at": "2026-11-30T04:22:36.374000+00:00"
       },
       "leadership_roster": null,
+      "leadership_page_snapshot": {
+        "id": 12,
+        "company_id": "lulu",
+        "snapshot_date": "2026-11-30",
+        "source_url": "https://corporate.lululemon.com/about-us/leadership",
+        "status": "http_error",
+        "http_status": 404,
+        "content_hash": null,
+        "executive_count": 0,
+        "prior_snapshot_date": null,
+        "fetched_at": "2026-11-30T06:57:28.183458+00:00",
+        "executives": [],
+        "added": [],
+        "removed": [],
+        "title_changed": [],
+        "snapshot_count": 1,
+        "baseline_locked": false
+      },
+      "dol_lca": {
+        "company_id": "lulu",
+        "prior_quarter": "FY2025 Q1",
+        "latest_quarter": "FY2026 Q1",
+        "prior_source_url": "https://www.dol.gov/sites/dolgov/files/ETA/oflc/pdfs/LCA_Disclosure_Data_FY2025_Q1.xlsx",
+        "latest_source_url": "https://www.dol.gov/sites/dolgov/files/ETA/oflc/pdfs/LCA_Disclosure_Data_FY2026_Q1.xlsx",
+        "prior_date_range": "2024-10-01..2024-12-31",
+        "latest_date_range": "2025-10-01..2025-12-31",
+        "prior_certified_lcas": 14,
+        "latest_certified_lcas": 9,
+        "prior_worker_positions": 14,
+        "latest_worker_positions": 9,
+        "lca_delta_pct": -35.7,
+        "median_wage_prior_usd": 183192,
+        "median_wage_latest_usd": 200078,
+        "wage_delta_pct": 9.2,
+        "hq_state": "BC",
+        "hq_share_prior_pct": null,
+        "hq_share_latest_pct": null,
+        "hq_share_shift_pp": null,
+        "updated_at": "2026-11-30T06:57:28.074671+00:00",
+        "top_states_prior": [
+          {
+            "state": "WA",
+            "count": 13,
+            "share_pct": 92.9
+          },
+          {
+            "state": "TX",
+            "count": 1,
+            "share_pct": 7.1
+          }
+        ],
+        "top_states_latest": [
+          {
+            "state": "WA",
+            "count": 9,
+            "share_pct": 100.0
+          }
+        ],
+        "matched_entities": [
+          "lululemon usa inc."
+        ]
+      },
       "form4_insider": {
         "company_id": "lulu",
         "window_months": 12,
@@ -9890,6 +10371,94 @@
           }
         ]
       },
+      "leadership_page_snapshot": {
+        "id": 21,
+        "company_id": "f",
+        "snapshot_date": "2026-11-30",
+        "source_url": "https://corporate.ford.com/about/leadership.html",
+        "status": "js_rendered",
+        "http_status": 200,
+        "content_hash": null,
+        "executive_count": 0,
+        "prior_snapshot_date": null,
+        "fetched_at": "2026-11-30T06:57:28.183458+00:00",
+        "executives": [],
+        "added": [],
+        "removed": [],
+        "title_changed": [],
+        "snapshot_count": 1,
+        "baseline_locked": false
+      },
+      "dol_lca": {
+        "company_id": "f",
+        "prior_quarter": "FY2025 Q1",
+        "latest_quarter": "FY2026 Q1",
+        "prior_source_url": "https://www.dol.gov/sites/dolgov/files/ETA/oflc/pdfs/LCA_Disclosure_Data_FY2025_Q1.xlsx",
+        "latest_source_url": "https://www.dol.gov/sites/dolgov/files/ETA/oflc/pdfs/LCA_Disclosure_Data_FY2026_Q1.xlsx",
+        "prior_date_range": "2024-10-01..2024-12-31",
+        "latest_date_range": "2025-10-01..2025-12-31",
+        "prior_certified_lcas": 239,
+        "latest_certified_lcas": 155,
+        "prior_worker_positions": 239,
+        "latest_worker_positions": 155,
+        "lca_delta_pct": -35.1,
+        "median_wage_prior_usd": 131130,
+        "median_wage_latest_usd": 123078,
+        "wage_delta_pct": -6.1,
+        "hq_state": "MI",
+        "hq_share_prior_pct": 86.6,
+        "hq_share_latest_pct": 79.4,
+        "hq_share_shift_pp": -7.2,
+        "updated_at": "2026-11-30T06:57:28.074671+00:00",
+        "top_states_prior": [
+          {
+            "state": "MI",
+            "count": 207,
+            "share_pct": 86.6
+          },
+          {
+            "state": "CA",
+            "count": 16,
+            "share_pct": 6.7
+          },
+          {
+            "state": "TX",
+            "count": 3,
+            "share_pct": 1.3
+          },
+          {
+            "state": "GA",
+            "count": 2,
+            "share_pct": 0.8
+          }
+        ],
+        "top_states_latest": [
+          {
+            "state": "MI",
+            "count": 123,
+            "share_pct": 79.4
+          },
+          {
+            "state": "CA",
+            "count": 18,
+            "share_pct": 11.6
+          },
+          {
+            "state": "TX",
+            "count": 6,
+            "share_pct": 3.9
+          },
+          {
+            "state": "NJ",
+            "count": 2,
+            "share_pct": 1.3
+          }
+        ],
+        "matched_entities": [
+          "FORD MOTOR COMPANY",
+          "Ford Motor Credit Company LLC"
+        ]
+      },
       "form4_insider": {
         "company_id": "f",
         "window_months": 12,
@@ -11167,6 +11736,167 @@
         "updated_at": "2026-11-30T04:22:37.139195+00:00"
       },
       "leadership_roster": null,
+      "leadership_page_snapshot": {
+        "id": 25,
+        "company_id": "uber",
+        "snapshot_date": "2026-11-30",
+        "source_url": "https://www.uber.com/newsroom/leadership/",
+        "status": "live",
+        "http_status": 200,
+        "content_hash": "5bbc7812c818fcbb",
+        "executive_count": 18,
+        "prior_snapshot_date": null,
+        "fetched_at": "2026-11-30T06:57:28.183458+00:00",
+        "executives": [
+          {
+            "name": "Alexander Wynaendts",
+            "title": "Former CEO and Chairman, Aegon NV"
+          },
+          {
+            "name": "Andrew Macdonald",
+            "title": "President and Chief Operating Officer"
+          },
+          {
+            "name": "Balaji Krishnamurthy",
+            "title": "Chief Financial Officer"
+          },
+          {
+            "name": "Dara Khosrowshahi",
+            "title": "Chief Executive Officer"
+          },
+          {
+            "name": "Jill Hazelbaker",
+            "title": "President and Chief Corporate Affairs Officer"
+          },
+          {
+            "name": "John Thain",
+            "title": "Former Chairman and CEO, CIT Group"
+          },
+          {
+            "name": "Madhu Kannan",
+            "title": "Chief Business Officer"
+          },
+          {
+            "name": "Mandy Ginsberg",
+            "title": "Former CEO, Match Group"
+          },
+          {
+            "name": "Nikesh Arora",
+            "title": "Chairman and CEO, Palo Alto Networks"
+          },
+          {
+            "name": "Pradeep Parameswaran",
+            "title": "Head of Mobility"
+          },
+          {
+            "name": "Praveen Neppalli Naga",
+            "title": "Chief Technology Officer"
+          },
+          {
+            "name": "Revathi Advaithi",
+            "title": "CEO, Flex"
+          },
+          {
+            "name": "Robert Eckert",
+            "title": "Chairman Emeritus, Mattel"
+          },
+          {
+            "name": "Sachin Kansal",
+            "title": "Chief Product Officer"
+          },
+          {
+            "name": "Sarfraz Maredia",
+            "title": "Head of Autonomous Mobility & Delivery"
+          },
+          {
+            "name": "Tony West",
+            "title": "Senior Vice President, Chief Legal Officer, and Corporate Secretary"
+          },
+          {
+            "name": "Turqi Alnowaiser",
+            "title": "Deputy Governor and Head of the International Investments Division, Saudi Arabia Public Investment Fund"
+          },
+          {
+            "name": "Ursula Burns",
+            "title": "Former CEO and Chairman, VEON"
+          }
+        ],
+        "added": [],
+        "removed": [],
+        "title_changed": [],
+        "snapshot_count": 1,
+        "baseline_locked": true
+      },
+      "dol_lca": {
+        "company_id": "uber",
+        "prior_quarter": "FY2025 Q1",
+        "latest_quarter": "FY2026 Q1",
+        "prior_source_url": "https://www.dol.gov/sites/dolgov/files/ETA/oflc/pdfs/LCA_Disclosure_Data_FY2025_Q1.xlsx",
+        "latest_source_url": "https://www.dol.gov/sites/dolgov/files/ETA/oflc/pdfs/LCA_Disclosure_Data_FY2026_Q1.xlsx",
+        "prior_date_range": "2024-10-01..2024-12-31",
+        "latest_date_range": "2025-10-01..2025-12-31",
+        "prior_certified_lcas": 239,
+        "latest_certified_lcas": 118,
+        "prior_worker_positions": 239,
+        "latest_worker_positions": 118,
+        "lca_delta_pct": -50.6,
+        "median_wage_prior_usd": 199400,
+        "median_wage_latest_usd": 194600,
+        "wage_delta_pct": -2.4,
+        "hq_state": "CA",
+        "hq_share_prior_pct": 59.8,
+        "hq_share_latest_pct": 68.6,
+        "hq_share_shift_pp": 8.8,
+        "updated_at": "2026-11-30T06:57:28.074671+00:00",
+        "top_states_prior": [
+          {
+            "state": "CA",
+            "count": 143,
+            "share_pct": 59.8
+          },
+          {
+            "state": "WA",
+            "count": 44,
+            "share_pct": 18.4
+          },
+          {
+            "state": "NY",
+            "count": 35,
+            "share_pct": 14.6
+          },
+          {
+            "state": "TX",
+            "count": 10,
+            "share_pct": 4.2
+          }
+        ],
+        "top_states_latest": [
+          {
+            "state": "CA",
+            "count": 81,
+            "share_pct": 68.6
+          },
+          {
+            "state": "NY",
+            "count": 16,
+            "share_pct": 13.6
+          },
+          {
+            "state": "WA",
+            "count": 16,
+            "share_pct": 13.6
+          },
+          {
+            "state": "AR",
+            "count": 2,
+            "share_pct": 1.7
+          }
+        ],
+        "matched_entities": [
+          "Uber Freight US LLC",
+          "Uber Technologies, Inc."
+        ]
+      },
       "form4_insider": {
         "company_id": "uber",
         "window_months": 12,
@@ -12644,6 +13374,58 @@
         "updated_at": "2026-11-30T04:22:37.238596+00:00"
       },
       "leadership_roster": null,
+      "leadership_page_snapshot": {
+        "id": 19,
+        "company_id": "vfc",
+        "snapshot_date": "2026-11-30",
+        "source_url": "https://www.vfc.com/our-company/leadership",
+        "status": "js_rendered",
+        "http_status": 200,
+        "content_hash": null,
+        "executive_count": 0,
+        "prior_snapshot_date": null,
+        "fetched_at": "2026-11-30T06:57:28.183458+00:00",
+        "executives": [],
+        "added": [],
+        "removed": [],
+        "title_changed": [],
+        "snapshot_count": 1,
+        "baseline_locked": false
+      },
+      "dol_lca": {
+        "company_id": "vfc",
+        "prior_quarter": "FY2025 Q1",
+        "latest_quarter": "FY2026 Q1",
+        "prior_source_url": "https://www.dol.gov/sites/dolgov/files/ETA/oflc/pdfs/LCA_Disclosure_Data_FY2025_Q1.xlsx",
+        "latest_source_url": "https://www.dol.gov/sites/dolgov/files/ETA/oflc/pdfs/LCA_Disclosure_Data_FY2026_Q1.xlsx",
+        "prior_date_range": "2024-10-01..2024-12-31",
+        "latest_date_range": "2025-10-01..2025-12-31",
+        "prior_certified_lcas": 0,
+        "latest_certified_lcas": 9,
+        "prior_worker_positions": 0,
+        "latest_worker_positions": 9,
+        "lca_delta_pct": null,
+        "median_wage_prior_usd": null,
+        "median_wage_latest_usd": 160242,
+        "wage_delta_pct": null,
+        "hq_state": "CO",
+        "hq_share_prior_pct": null,
+        "hq_share_latest_pct": 0.0,
+        "hq_share_shift_pp": null,
+        "updated_at": "2026-11-30T06:57:28.074671+00:00",
+        "top_states_prior": [],
+        "top_states_latest": [
+          {
+            "state": "NC",
+            "count": 9,
+            "share_pct": 100.0
+          }
+        ],
+        "matched_entities": [
+          "VF Corporation",
+          "VF SERVICES, LLC"
+        ]
+      },
       "form4_insider": {
         "company_id": "vfc",
         "window_months": 12,
@@ -14055,6 +14837,174 @@
         "updated_at": "2026-11-30T04:22:35.999859+00:00"
       },
       "leadership_roster": null,
+      "leadership_page_snapshot": {
+        "id": 4,
+        "company_id": "aapl",
+        "snapshot_date": "2026-11-30",
+        "source_url": "https://www.apple.com/leadership/",
+        "status": "live",
+        "http_status": 200,
+        "content_hash": "c9e2c09bd6c3ce10",
+        "executive_count": 20,
+        "prior_snapshot_date": null,
+        "fetched_at": "2026-11-30T06:57:28.183458+00:00",
+        "executives": [
+          {
+            "name": "Alex Gorsky",
+            "title": "Former CEO and Executive Chairman Johnson & Johnson"
+          },
+          {
+            "name": "Andrea Jung",
+            "title": "President and CEO Grameen America"
+          },
+          {
+            "name": "Craig Federighi",
+            "title": "Senior Vice President Software Engineering"
+          },
+          {
+            "name": "Deirdre O\u2019Brien",
+            "title": "Senior Vice President Retail + People"
+          },
+          {
+            "name": "Eddy Cue",
+            "title": "Senior Vice President Services and Health"
+          },
+          {
+            "name": "Isabel Ge Mahe",
+            "title": "Vice President and Managing Director of Greater China"
+          },
+          {
+            "name": "Jennifer Newstead",
+            "title": "Senior Vice President General Counsel and Government Affairs"
+          },
+          {
+            "name": "John Ternus",
+            "title": "CEO"
+          },
+          {
+            "name": "Johny Srouji",
+            "title": "Chief Hardware Officer"
+          },
+          {
+            "name": "Kevan Parekh",
+            "title": "Chief Financial Officer"
+          },
+          {
+            "name": "Kristin Huguet Quayle",
+            "title": "Vice President Worldwide Communications"
+          },
+          {
+            "name": "Mike Fenger",
+            "title": "Vice President Worldwide Sales"
+          },
+          {
+            "name": "Molly Anderson",
+            "title": "Vice President Industrial Design"
+          },
+          {
+            "name": "Monica Lozano",
+            "title": "Former President and CEO College Futures Foundation"
+          },
+          {
+            "name": "Ron Sugar",
+            "title": "Former CEO and Chairman Northrop Grumman"
+          },
+          {
+            "name": "Sabih Khan",
+            "title": "Chief Operating Officer"
+          },
+          {
+            "name": "Steve Lemay",
+            "title": "Vice President Human Interface Design"
+          },
+          {
+            "name": "Sue Wagner",
+            "title": "Co-Founder BlackRock"
+          },
+          {
+            "name": "Tor Myhren",
+            "title": "Vice President Marketing Communications"
+          },
+          {
+            "name": "Wanda Austin",
+            "title": "Former President and CEO The Aerospace Corporation"
+          }
+        ],
+        "added": [],
+        "removed": [],
+        "title_changed": [],
+        "snapshot_count": 1,
+        "baseline_locked": true
+      },
+      "dol_lca": {
+        "company_id": "aapl",
+        "prior_quarter": "FY2025 Q1",
+        "latest_quarter": "FY2026 Q1",
+        "prior_source_url": "https://www.dol.gov/sites/dolgov/files/ETA/oflc/pdfs/LCA_Disclosure_Data_FY2025_Q1.xlsx",
+        "latest_source_url": "https://www.dol.gov/sites/dolgov/files/ETA/oflc/pdfs/LCA_Disclosure_Data_FY2026_Q1.xlsx",
+        "prior_date_range": "2024-10-01..2024-12-31",
+        "latest_date_range": "2025-10-01..2025-12-31",
+        "prior_certified_lcas": 1496,
+        "latest_certified_lcas": 1165,
+        "prior_worker_positions": 1496,
+        "latest_worker_positions": 1165,
+        "lca_delta_pct": -22.1,
+        "median_wage_prior_usd": 175900,
+        "median_wage_latest_usd": 183470,
+        "wage_delta_pct": 4.3,
+        "hq_state": "CA",
+        "hq_share_prior_pct": 76.7,
+        "hq_share_latest_pct": 78.8,
+        "hq_share_shift_pp": 2.1,
+        "updated_at": "2026-11-30T06:57:28.074671+00:00",
+        "top_states_prior": [
+          {
+            "state": "CA",
+            "count": 1148,
+            "share_pct": 76.7
+          },
+          {
+            "state": "TX",
+            "count": 235,
+            "share_pct": 15.7
+          },
+          {
+            "state": "WA",
+            "count": 82,
+            "share_pct": 5.5
+          },
+          {
+            "state": "NY",
+            "count": 17,
+            "share_pct": 1.1
+          }
+        ],
+        "top_states_latest": [
+          {
+            "state": "CA",
+            "count": 918,
+            "share_pct": 78.8
+          },
+          {
+            "state": "TX",
+            "count": 145,
+            "share_pct": 12.4
+          },
+          {
+            "state": "WA",
+            "count": 69,
+            "share_pct": 5.9
+          },
+          {
+            "state": "NY",
+            "count": 13,
+            "share_pct": 1.1
+          }
+        ],
+        "matched_entities": [
+          "Apple Inc."
+        ]
+      },
       "form4_insider": {
         "company_id": "aapl",
         "window_months": 12,
@@ -15533,6 +16483,118 @@
           }
         ]
       },
+      "leadership_page_snapshot": {
+        "id": 8,
+        "company_id": "adbe",
+        "snapshot_date": "2026-11-30",
+        "source_url": "https://www.adobe.com/about-adobe/leaders.html",
+        "status": "live",
+        "http_status": 200,
+        "content_hash": "a09f642a184005ee",
+        "executive_count": 6,
+        "prior_snapshot_date": null,
+        "fetched_at": "2026-11-30T06:57:28.183458+00:00",
+        "executives": [
+          {
+            "name": "Anil Chakravarthy",
+            "title": "President, Customer Experience Orchestration Business"
+          },
+          {
+            "name": "Gloria Chen",
+            "title": "Chief People Officer and Executive Vice President, Employee Experience"
+          },
+          {
+            "name": "Lara Balazs",
+            "title": "Chief Marketing Officer and Executive Vice President, Global Marketing"
+          },
+          {
+            "name": "Louise Pentland",
+            "title": "Chief Legal Officer and Executive Vice President, Legal and Government Relations"
+          },
+          {
+            "name": "Shantanu Narayen",
+            "title": "Chair and Chief Executive Officer"
+          },
+          {
+            "name": "Steve Day",
+            "title": "Interim Chief Financial Officer and Senior Vice President, Finance, Technology, Security and Operations"
+          }
+        ],
+        "added": [],
+        "removed": [],
+        "title_changed": [],
+        "snapshot_count": 1,
+        "baseline_locked": true
+      },
+      "dol_lca": {
+        "company_id": "adbe",
+        "prior_quarter": "FY2025 Q1",
+        "latest_quarter": "FY2026 Q1",
+        "prior_source_url": "https://www.dol.gov/sites/dolgov/files/ETA/oflc/pdfs/LCA_Disclosure_Data_FY2025_Q1.xlsx",
+        "latest_source_url": "https://www.dol.gov/sites/dolgov/files/ETA/oflc/pdfs/LCA_Disclosure_Data_FY2026_Q1.xlsx",
+        "prior_date_range": "2024-10-01..2024-12-31",
+        "latest_date_range": "2025-10-01..2025-12-31",
+        "prior_certified_lcas": 174,
+        "latest_certified_lcas": 127,
+        "prior_worker_positions": 174,
+        "latest_worker_positions": 127,
+        "lca_delta_pct": -27.0,
+        "median_wage_prior_usd": 200000,
+        "median_wage_latest_usd": 205000,
+        "wage_delta_pct": 2.5,
+        "hq_state": "CA",
+        "hq_share_prior_pct": 70.7,
+        "hq_share_latest_pct": 74.0,
+        "hq_share_shift_pp": 3.3,
+        "updated_at": "2026-11-30T06:57:28.074671+00:00",
+        "top_states_prior": [
+          {
+            "state": "CA",
+            "count": 123,
+            "share_pct": 70.7
+          },
+          {
+            "state": "TX",
+            "count": 14,
+            "share_pct": 8.0
+          },
+          {
+            "state": "WA",
+            "count": 9,
+            "share_pct": 5.2
+          },
+          {
+            "state": "NY",
+            "count": 9,
+            "share_pct": 5.2
+          }
+        ],
+        "top_states_latest": [
+          {
+            "state": "CA",
+            "count": 94,
+            "share_pct": 74.0
+          },
+          {
+            "state": "WA",
+            "count": 12,
+            "share_pct": 9.4
+          },
+          {
+            "state": "UT",
+            "count": 6,
+            "share_pct": 4.7
+          },
+          {
+            "state": "NY",
+            "count": 5,
+            "share_pct": 3.9
+          }
+        ],
+        "matched_entities": [
+          "Adobe Inc."
+        ]
+      },
       "form4_insider": {
         "company_id": "adbe",
         "window_months": 12,
@@ -16970,6 +18032,119 @@
         ],
         "added": [],
         "removed": []
+      },
+      "leadership_page_snapshot": {
+        "id": 6,
+        "company_id": "nvda",
+        "snapshot_date": "2026-11-30",
+        "source_url": "https://nvidianews.nvidia.com/bios",
+        "status": "live",
+        "http_status": 200,
+        "content_hash": "e124595176ac5f4a",
+        "executive_count": 6,
+        "prior_snapshot_date": null,
+        "fetched_at": "2026-11-30T06:57:28.183458+00:00",
+        "executives": [
+          {
+            "name": "Chris A. Malachowsky",
+            "title": "Founder and NVIDIA Fellow"
+          },
+          {
+            "name": "Colette Kress",
+            "title": "EVP, Chief Financial Officer"
+          },
+          {
+            "name": "Debora Shoquist",
+            "title": "EVP, Operations"
+          },
+          {
+            "name": "Jensen Huang",
+            "title": "Founder, President and CEO"
+          },
+          {
+            "name": "Nick Parker",
+            "title": "Chief Commercial Officer"
+          },
+          {
+            "name": "Tim Teter",
+            "title": "EVP, General Counsel and Secretary"
+          }
+        ],
+        "added": [],
+        "removed": [],
+        "title_changed": [],
+        "snapshot_count": 1,
+        "baseline_locked": true
+      },
+      "dol_lca": {
+        "company_id": "nvda",
+        "prior_quarter": "FY2025 Q1",
+        "latest_quarter": "FY2026 Q1",
+        "prior_source_url": "https://www.dol.gov/sites/dolgov/files/ETA/oflc/pdfs/LCA_Disclosure_Data_FY2025_Q1.xlsx",
+        "latest_source_url": "https://www.dol.gov/sites/dolgov/files/ETA/oflc/pdfs/LCA_Disclosure_Data_FY2026_Q1.xlsx",
+        "prior_date_range": "2024-10-01..2024-12-31",
+        "latest_date_range": "2025-10-01..2025-12-31",
+        "prior_certified_lcas": 371,
+        "latest_certified_lcas": 439,
+        "prior_worker_positions": 9702,
+        "latest_worker_positions": 2500,
+        "lca_delta_pct": 18.3,
+        "median_wage_prior_usd": 190228,
+        "median_wage_latest_usd": 196000,
+        "wage_delta_pct": 3.0,
+        "hq_state": "CA",
+        "hq_share_prior_pct": 68.7,
+        "hq_share_latest_pct": 75.4,
+        "hq_share_shift_pp": 6.7,
+        "updated_at": "2026-11-30T06:57:28.074671+00:00",
+        "top_states_prior": [
+          {
+            "state": "CA",
+            "count": 255,
+            "share_pct": 68.7
+          },
+          {
+            "state": "WA",
+            "count": 37,
+            "share_pct": 10.0
+          },
+          {
+            "state": "TX",
+            "count": 31,
+            "share_pct": 8.4
+          },
+          {
+            "state": "OR",
+            "count": 10,
+            "share_pct": 2.7
+          }
+        ],
+        "top_states_latest": [
+          {
+            "state": "CA",
+            "count": 331,
+            "share_pct": 75.4
+          },
+          {
+            "state": "TX",
+            "count": 36,
+            "share_pct": 8.2
+          },
+          {
+            "state": "WA",
+            "count": 27,
+            "share_pct": 6.2
+          },
+          {
+            "state": "NC",
+            "count": 11,
+            "share_pct": 2.5
+          }
+        ],
+        "matched_entities": [
+          "Mellanox Technologies, Inc.",
+          "NVIDIA Corporation"
+        ]
       },
       "form4_insider": {
         "company_id": "nvda",
@@ -18440,6 +19615,124 @@
         "updated_at": "2026-11-30T04:22:36.423477+00:00"
       },
       "leadership_roster": null,
+      "leadership_page_snapshot": {
+        "id": 2,
+        "company_id": "meta",
+        "snapshot_date": "2026-11-30",
+        "source_url": "https://investor.atmeta.com/leadership-and-governance/default.aspx",
+        "status": "live",
+        "http_status": 200,
+        "content_hash": "fff3f4cdd5b2eed0",
+        "executive_count": 7,
+        "prior_snapshot_date": null,
+        "fetched_at": "2026-11-30T06:57:28.183458+00:00",
+        "executives": [
+          {
+            "name": "Andrew Bosworth",
+            "title": "Chief Technology Officer"
+          },
+          {
+            "name": "C.J. Mahoney",
+            "title": "Chief Legal Officer"
+          },
+          {
+            "name": "Chris Cox",
+            "title": "Chief Product Officer"
+          },
+          {
+            "name": "Dina Powell McCormick",
+            "title": "President and Vice Chairman"
+          },
+          {
+            "name": "Javier Olivan",
+            "title": "Chief Operating Officer"
+          },
+          {
+            "name": "Mark Zuckerberg",
+            "title": "Founder, Chairman and Chief Executive Officer"
+          },
+          {
+            "name": "Susan Li",
+            "title": "Chief Financial Officer"
+          }
+        ],
+        "added": [],
+        "removed": [],
+        "title_changed": [],
+        "snapshot_count": 1,
+        "baseline_locked": true
+      },
+      "dol_lca": {
+        "company_id": "meta",
+        "prior_quarter": "FY2025 Q1",
+        "latest_quarter": "FY2026 Q1",
+        "prior_source_url": "https://www.dol.gov/sites/dolgov/files/ETA/oflc/pdfs/LCA_Disclosure_Data_FY2025_Q1.xlsx",
+        "latest_source_url": "https://www.dol.gov/sites/dolgov/files/ETA/oflc/pdfs/LCA_Disclosure_Data_FY2026_Q1.xlsx",
+        "prior_date_range": "2024-10-01..2024-12-31",
+        "latest_date_range": "2025-10-01..2025-12-31",
+        "prior_certified_lcas": 1621,
+        "latest_certified_lcas": 811,
+        "prior_worker_positions": 1981,
+        "latest_worker_positions": 1051,
+        "lca_delta_pct": -50.0,
+        "median_wage_prior_usd": 213291,
+        "median_wage_latest_usd": 222888,
+        "wage_delta_pct": 4.5,
+        "hq_state": "CA",
+        "hq_share_prior_pct": 61.5,
+        "hq_share_latest_pct": 64.4,
+        "hq_share_shift_pp": 2.9,
+        "updated_at": "2026-11-30T06:57:28.074671+00:00",
+        "top_states_prior": [
+          {
+            "state": "CA",
+            "count": 997,
+            "share_pct": 61.5
+          },
+          {
+            "state": "WA",
+            "count": 361,
+            "share_pct": 22.3
+          },
+          {
+            "state": "NY",
+            "count": 153,
+            "share_pct": 9.4
+          },
+          {
+            "state": "TX",
+            "count": 57,
+            "share_pct": 3.5
+          }
+        ],
+        "top_states_latest": [
+          {
+            "state": "CA",
+            "count": 522,
+            "share_pct": 64.4
+          },
+          {
+            "state": "WA",
+            "count": 152,
+            "share_pct": 18.7
+          },
+          {
+            "state": "NY",
+            "count": 73,
+            "share_pct": 9.0
+          },
+          {
+            "state": "TX",
+            "count": 46,
+            "share_pct": 5.7
+          }
+        ],
+        "matched_entities": [
+          "Meta Platforms, Inc",
+          "Meta Platforms, Inc.",
+          "WhatsApp"
+        ]
+      },
       "form4_insider": {
         "company_id": "meta",
         "window_months": 12,
@@ -19854,6 +21147,143 @@
         "updated_at": "2026-11-30T04:22:36.969506+00:00"
       },
       "leadership_roster": null,
+      "leadership_page_snapshot": {
+        "id": 13,
+        "company_id": "tgt",
+        "snapshot_date": "2026-11-30",
+        "source_url": "https://corporate.target.com/about/purpose-history/leadership",
+        "status": "live",
+        "http_status": 200,
+        "content_hash": "651a4651747a6e08",
+        "executive_count": 12,
+        "prior_snapshot_date": null,
+        "fetched_at": "2026-11-30T06:57:28.183458+00:00",
+        "executives": [
+          {
+            "name": "Adrienne Costanzo",
+            "title": "Executive Vice President and Chief Stores Officer"
+          },
+          {
+            "name": "Cara Sylvester",
+            "title": "Executive Vice President and Chief Merchandising Officer*"
+          },
+          {
+            "name": "Grant McGee",
+            "title": "Executive Vice President and Chief Legal and Compliance Officer*"
+          },
+          {
+            "name": "Jeff England",
+            "title": "Executive Vice President and Chief Supply Chain Officer"
+          },
+          {
+            "name": "Jim Lee",
+            "title": "Executive Vice President and Chief Financial Officer*"
+          },
+          {
+            "name": "Kiera Fernandez",
+            "title": "Executive Vice President, Chief Community and Stakeholder Engagement Officer, and Target Foundation President"
+          },
+          {
+            "name": "Lisa Roath",
+            "title": "Executive Vice President and Chief Operating Officer*"
+          },
+          {
+            "name": "Mark Weinstein",
+            "title": "Executive Vice President and Chief Marketing and Guest Experience Officer*"
+          },
+          {
+            "name": "Melissa Kremer",
+            "title": "Executive Vice President and Chief Human Resources Officer*"
+          },
+          {
+            "name": "Michael Fiddelke",
+            "title": "Chief Executive Officer*"
+          },
+          {
+            "name": "Prat Vemana",
+            "title": "Executive Vice President and Chief Information and Product Officer*"
+          },
+          {
+            "name": "Sarah Travis",
+            "title": "Executive Vice President and Chief Digital and Revenue Officer"
+          }
+        ],
+        "added": [],
+        "removed": [],
+        "title_changed": [],
+        "snapshot_count": 1,
+        "baseline_locked": true
+      },
+      "dol_lca": {
+        "company_id": "tgt",
+        "prior_quarter": "FY2025 Q1",
+        "latest_quarter": "FY2026 Q1",
+        "prior_source_url": "https://www.dol.gov/sites/dolgov/files/ETA/oflc/pdfs/LCA_Disclosure_Data_FY2025_Q1.xlsx",
+        "latest_source_url": "https://www.dol.gov/sites/dolgov/files/ETA/oflc/pdfs/LCA_Disclosure_Data_FY2026_Q1.xlsx",
+        "prior_date_range": "2024-10-01..2024-12-31",
+        "latest_date_range": "2025-10-01..2025-12-31",
+        "prior_certified_lcas": 60,
+        "latest_certified_lcas": 30,
+        "prior_worker_positions": 60,
+        "latest_worker_positions": 30,
+        "lca_delta_pct": -50.0,
+        "median_wage_prior_usd": 141898,
+        "median_wage_latest_usd": 135554,
+        "wage_delta_pct": -4.5,
+        "hq_state": "MN",
+        "hq_share_prior_pct": 75.0,
+        "hq_share_latest_pct": 66.7,
+        "hq_share_shift_pp": -8.3,
+        "updated_at": "2026-11-30T06:57:28.074671+00:00",
+        "top_states_prior": [
+          {
+            "state": "MN",
+            "count": 45,
+            "share_pct": 75.0
+          },
+          {
+            "state": "CA",
+            "count": 7,
+            "share_pct": 11.7
+          },
+          {
+            "state": "TX",
+            "count": 2,
+            "share_pct": 3.3
+          },
+          {
+            "state": "WA",
+            "count": 1,
+            "share_pct": 1.7
+          }
+        ],
+        "top_states_latest": [
+          {
+            "state": "MN",
+            "count": 20,
+            "share_pct": 66.7
+          },
+          {
+            "state": "CA",
+            "count": 5,
+            "share_pct": 16.7
+          },
+          {
+            "state": "GA",
+            "count": 2,
+            "share_pct": 6.7
+          },
+          {
+            "state": "NY",
+            "count": 1,
+            "share_pct": 3.3
+          }
+        ],
+        "matched_entities": [
+          "Shipt, Inc.",
+          "Target Enterprise, Inc."
+        ]
+      },
       "form4_insider": {
         "company_id": "tgt",
         "window_months": 12,
@@ -21307,6 +22737,95 @@
         "updated_at": "2026-11-30T04:22:36.241942+00:00"
       },
       "leadership_roster": null,
+      "leadership_page_snapshot": {
+        "id": 20,
+        "company_id": "gm",
+        "snapshot_date": "2026-11-30",
+        "source_url": "https://www.gm.com/company/leadership",
+        "status": "js_rendered",
+        "http_status": 200,
+        "content_hash": null,
+        "executive_count": 0,
+        "prior_snapshot_date": null,
+        "fetched_at": "2026-11-30T06:57:28.183458+00:00",
+        "executives": [],
+        "added": [],
+        "removed": [],
+        "title_changed": [],
+        "snapshot_count": 1,
+        "baseline_locked": false
+      },
+      "dol_lca": {
+        "company_id": "gm",
+        "prior_quarter": "FY2025 Q1",
+        "latest_quarter": "FY2026 Q1",
+        "prior_source_url": "https://www.dol.gov/sites/dolgov/files/ETA/oflc/pdfs/LCA_Disclosure_Data_FY2025_Q1.xlsx",
+        "latest_source_url": "https://www.dol.gov/sites/dolgov/files/ETA/oflc/pdfs/LCA_Disclosure_Data_FY2026_Q1.xlsx",
+        "prior_date_range": "2024-10-01..2024-12-31",
+        "latest_date_range": "2025-10-01..2025-12-31",
+        "prior_certified_lcas": 210,
+        "latest_certified_lcas": 148,
+        "prior_worker_positions": 210,
+        "latest_worker_positions": 148,
+        "lca_delta_pct": -29.5,
+        "median_wage_prior_usd": 133903,
+        "median_wage_latest_usd": 146799,
+        "wage_delta_pct": 9.6,
+        "hq_state": "MI",
+        "hq_share_prior_pct": 60.5,
+        "hq_share_latest_pct": 65.5,
+        "hq_share_shift_pp": 5.0,
+        "updated_at": "2026-11-30T06:57:28.074671+00:00",
+        "top_states_prior": [
+          {
+            "state": "MI",
+            "count": 127,
+            "share_pct": 60.5
+          },
+          {
+            "state": "CA",
+            "count": 51,
+            "share_pct": 24.3
+          },
+          {
+            "state": "TX",
+            "count": 21,
+            "share_pct": 10.0
+          },
+          {
+            "state": "GA",
+            "count": 3,
+            "share_pct": 1.4
+          }
+        ],
+        "top_states_latest": [
+          {
+            "state": "MI",
+            "count": 97,
+            "share_pct": 65.5
+          },
+          {
+            "state": "TX",
+            "count": 22,
+            "share_pct": 14.9
+          },
+          {
+            "state": "CA",
+            "count": 18,
+            "share_pct": 12.2
+          },
+          {
+            "state": "NC",
+            "count": 3,
+            "share_pct": 2.0
+          }
+        ],
+        "matched_entities": [
+          "Cruise LLC",
+          "General Motors",
+          "General Motors Financial Company, Inc."
+        ]
+      },
       "form4_insider": {
         "company_id": "gm",
         "window_months": 12,
@@ -22623,6 +24142,98 @@
         "updated_at": "2026-11-30T04:22:36.694539+00:00"
       },
       "leadership_roster": null,
+      "leadership_page_snapshot": {
+        "id": 23,
+        "company_id": "rivn",
+        "snapshot_date": "2026-11-30",
+        "source_url": "https://rivian.com/about",
+        "status": "js_rendered",
+        "http_status": 200,
+        "content_hash": null,
+        "executive_count": 0,
+        "prior_snapshot_date": null,
+        "fetched_at": "2026-11-30T06:57:28.183458+00:00",
+        "executives": [],
+        "added": [],
+        "removed": [],
+        "title_changed": [],
+        "snapshot_count": 1,
+        "baseline_locked": false
+      },
+      "dol_lca": {
+        "company_id": "rivn",
+        "prior_quarter": "FY2025 Q1",
+        "latest_quarter": "FY2026 Q1",
+        "prior_source_url": "https://www.dol.gov/sites/dolgov/files/ETA/oflc/pdfs/LCA_Disclosure_Data_FY2025_Q1.xlsx",
+        "latest_source_url": "https://www.dol.gov/sites/dolgov/files/ETA/oflc/pdfs/LCA_Disclosure_Data_FY2026_Q1.xlsx",
+        "prior_date_range": "2024-10-01..2024-12-31",
+        "latest_date_range": "2025-10-01..2025-12-31",
+        "prior_certified_lcas": 39,
+        "latest_certified_lcas": 49,
+        "prior_worker_positions": 39,
+        "latest_worker_positions": 49,
+        "lca_delta_pct": 25.6,
+        "median_wage_prior_usd": 170500,
+        "median_wage_latest_usd": 160000,
+        "wage_delta_pct": -6.2,
+        "hq_state": "CA",
+        "hq_share_prior_pct": 64.1,
+        "hq_share_latest_pct": 57.1,
+        "hq_share_shift_pp": -7.0,
+        "updated_at": "2026-11-30T06:57:28.074671+00:00",
+        "top_states_prior": [
+          {
+            "state": "CA",
+            "count": 25,
+            "share_pct": 64.1
+          },
+          {
+            "state": "IL",
+            "count": 9,
+            "share_pct": 23.1
+          },
+          {
+            "state": "MI",
+            "count": 2,
+            "share_pct": 5.1
+          },
+          {
+            "state": "KY",
+            "count": 2,
+            "share_pct": 5.1
+          }
+        ],
+        "top_states_latest": [
+          {
+            "state": "CA",
+            "count": 28,
+            "share_pct": 57.1
+          },
+          {
+            "state": "IL",
+            "count": 16,
+            "share_pct": 32.7
+          },
+          {
+            "state": "MI",
+            "count": 3,
+            "share_pct": 6.1
+          },
+          {
+            "state": "GA",
+            "count": 1,
+            "share_pct": 2.0
+          }
+        ],
+        "matched_entities": [
+          "RIVIAN AUTOMOTIVE, LLC",
+          "RIVIAN, LLC",
+          "Rivian Automotive LLC",
+          "Rivian Automotive, LLC",
+          "Rivian LLC",
+          "Rivian, LLC"
+        ]
+      },
       "form4_insider": {
         "company_id": "rivn",
         "window_months": 12,
@@ -23745,6 +25356,205 @@
         "updated_at": "2026-11-30T04:22:36.612384+00:00"
       },
       "leadership_roster": null,
+      "leadership_page_snapshot": {
+        "id": 9,
+        "company_id": "nflx",
+        "snapshot_date": "2026-11-30",
+        "source_url": "https://ir.netflix.net/governance/Leadership-and-directors/default.aspx",
+        "status": "live",
+        "http_status": 200,
+        "content_hash": "0d6fb9ce2aba069f",
+        "executive_count": 29,
+        "prior_snapshot_date": null,
+        "fetched_at": "2026-11-30T06:57:28.183458+00:00",
+        "executives": [
+          {
+            "name": "Alain Tascan",
+            "title": "PRESIDENT, GAMES"
+          },
+          {
+            "name": "Amy Reinhard",
+            "title": "President of Advertising"
+          },
+          {
+            "name": "Brandon Riegg",
+            "title": "Vice President, Nonfiction Series & Sports"
+          },
+          {
+            "name": "Dani Dudeck",
+            "title": "Chief Communications Officer"
+          },
+          {
+            "name": "David Hyman",
+            "title": "Chief Legal Officer"
+          },
+          {
+            "name": "Francisco Ramos",
+            "title": "Vice President, Latin American Content"
+          },
+          {
+            "name": "Gagan Hasteer",
+            "title": "Vice President, Infrastructure Engineering"
+          },
+          {
+            "name": "Greg Peters",
+            "title": "CO-CEO"
+          },
+          {
+            "name": "Jay Hoag",
+            "title": "Chairman of the Board and Chair of the Nominating & Governance Committee"
+          },
+          {
+            "name": "Jinny Howe",
+            "title": "Head of Scripted Series, US and Canada"
+          },
+          {
+            "name": "June Sauvaget",
+            "title": "Vice President, Marketing for Europe, the Middle East, Africa and Asia-Pacific"
+          },
+          {
+            "name": "Kate Norton",
+            "title": "Vice President, Business Finance & Strategy"
+          },
+          {
+            "name": "Larry Tanz",
+            "title": "VICE PRESIDENT, CONTENT FOR EUROPE, MIDDLE EAST AND AFRICA"
+          },
+          {
+            "name": "Lauren Smith",
+            "title": "Vice President, Content Programming Strategy and Operations and Global Licensing"
+          },
+          {
+            "name": "Magno Herran",
+            "title": "Vice President, Global Brand & Partnership Marketing"
+          },
+          {
+            "name": "Maria Ferreras",
+            "title": "Global Head of Partnerships"
+          },
+          {
+            "name": "Marian Lee",
+            "title": "CHIEF MARKETING OFFICER"
+          },
+          {
+            "name": "Mathias D\u00f6pfner",
+            "title": "Mathias D\u00f6pfner, born in 1963, is the Chairman, CEO and a 22% shareholder of Axel Springer SE in Berlin."
+          },
+          {
+            "name": "Minyoung Kim",
+            "title": "Vice President, CONTENT FOR ASIA (EX-INDIA)"
+          },
+          {
+            "name": "Monika Shergill",
+            "title": "Vice President, Content, Netflix India"
+          },
+          {
+            "name": "Natalie Gutteridge",
+            "title": "Vice President, Corporate Legal & Operations"
+          },
+          {
+            "name": "Pablo Perez De Rosso",
+            "title": "CHIEF FINANCIAL OFFICER, EMEA"
+          },
+          {
+            "name": "Peter Rice",
+            "title": "Chief Content Officer"
+          },
+          {
+            "name": "Sergio Ezama",
+            "title": "CHIEF TALENT OFFICER"
+          },
+          {
+            "name": "Spencer Neumann",
+            "title": "Chief Financial Officer"
+          },
+          {
+            "name": "Spencer Wang",
+            "title": "VICE PRESIDENT, FINANCE, INVESTOR RELATIONS AND CORPORATE DEVELOPMENT"
+          },
+          {
+            "name": "Ted Sarandos",
+            "title": "Co-CEO"
+          },
+          {
+            "name": "Valarie Toda",
+            "title": "Vice President, Talent"
+          },
+          {
+            "name": "Wade Davis",
+            "title": "Vice President, Inclusion Strategy"
+          }
+        ],
+        "added": [],
+        "removed": [],
+        "title_changed": [],
+        "snapshot_count": 1,
+        "baseline_locked": true
+      },
+      "dol_lca": {
+        "company_id": "nflx",
+        "prior_quarter": "FY2025 Q1",
+        "latest_quarter": "FY2026 Q1",
+        "prior_source_url": "https://www.dol.gov/sites/dolgov/files/ETA/oflc/pdfs/LCA_Disclosure_Data_FY2025_Q1.xlsx",
+        "latest_source_url": "https://www.dol.gov/sites/dolgov/files/ETA/oflc/pdfs/LCA_Disclosure_Data_FY2026_Q1.xlsx",
+        "prior_date_range": "2024-10-01..2024-12-31",
+        "latest_date_range": "2025-10-01..2025-12-31",
+        "prior_certified_lcas": 52,
+        "latest_certified_lcas": 65,
+        "prior_worker_positions": 52,
+        "latest_worker_positions": 65,
+        "lca_delta_pct": 25.0,
+        "median_wage_prior_usd": 226158,
+        "median_wage_latest_usd": 264514,
+        "wage_delta_pct": 17.0,
+        "hq_state": "CA",
+        "hq_share_prior_pct": 76.9,
+        "hq_share_latest_pct": 93.8,
+        "hq_share_shift_pp": 16.9,
+        "updated_at": "2026-11-30T06:57:28.074671+00:00",
+        "top_states_prior": [
+          {
+            "state": "CA",
+            "count": 40,
+            "share_pct": 76.9
+          },
+          {
+            "state": "WA",
+            "count": 7,
+            "share_pct": 13.5
+          },
+          {
+            "state": "TX",
+            "count": 3,
+            "share_pct": 5.8
+          },
+          {
+            "state": "NJ",
+            "count": 1,
+            "share_pct": 1.9
+          }
+        ],
+        "top_states_latest": [
+          {
+            "state": "CA",
+            "count": 61,
+            "share_pct": 93.8
+          },
+          {
+            "state": "WA",
+            "count": 3,
+            "share_pct": 4.6
+          },
+          {
+            "state": "CO",
+            "count": 1,
+            "share_pct": 1.5
+          }
+        ],
+        "matched_entities": [
+          "Netflix, Inc."
+        ]
+      },
       "form4_insider": {
         "company_id": "nflx",
         "window_months": 12,
@@ -25388,6 +27198,163 @@
             "title": "Executive Vice President, Office of Strategy and Transformation",
             "also_in_8k": false
           }
+        ]
+      },
+      "leadership_page_snapshot": {
+        "id": 3,
+        "company_id": "msft",
+        "snapshot_date": "2026-11-30",
+        "source_url": "https://news.microsoft.com/leadership/",
+        "status": "live",
+        "http_status": 200,
+        "content_hash": "017a21c6410918b5",
+        "executive_count": 16,
+        "prior_snapshot_date": null,
+        "fetched_at": "2026-11-30T06:57:28.183458+00:00",
+        "executives": [
+          {
+            "name": "Amy Coleman",
+            "title": "Executive Vice President and Chief People Officer"
+          },
+          {
+            "name": "Amy Hood",
+            "title": "Executive Vice President and Chief Financial Officer"
+          },
+          {
+            "name": "Brad Smith",
+            "title": "Vice Chair and President"
+          },
+          {
+            "name": "Carmine Di Sibio",
+            "title": "Former Global Chairman and CEO of EY"
+          },
+          {
+            "name": "Catherine MacGregor",
+            "title": "Group Chief Executive Officer and Director, Engie S.A."
+          },
+          {
+            "name": "Charles W. Scharf",
+            "title": "Chairman and Chief Executive Officer, Wells Fargo & Company"
+          },
+          {
+            "name": "Emma Walmsley",
+            "title": "Former Chief Executive Officer and Director, GSK plc"
+          },
+          {
+            "name": "Hugh Johnston",
+            "title": "Senior Executive Vice President and Chief Financial Officer, The Walt Disney Company"
+          },
+          {
+            "name": "John David Rainey",
+            "title": "Executive Vice President and Chief Financial Officer, Walmart, Inc."
+          },
+          {
+            "name": "John W. Stanton",
+            "title": "Founder and Chairman, Trilogy Partnerships"
+          },
+          {
+            "name": "Judson Althoff",
+            "title": "CEO, Microsoft Commercial Business"
+          },
+          {
+            "name": "Mark Mason",
+            "title": "Executive Vice Chair and Senior Executive Advisor to the Chair and CEO, Citi"
+          },
+          {
+            "name": "Penny Pritzker",
+            "title": "Founder and Chairman, PSP Partners, LLC"
+          },
+          {
+            "name": "Satya Nadella",
+            "title": "Chairman and Chief Executive Officer"
+          },
+          {
+            "name": "Takeshi Numoto",
+            "title": "Executive Vice President and Chief Marketing Officer"
+          },
+          {
+            "name": "Teri List",
+            "title": "Former Executive Vice President and Chief Financial Officer, The Gap, Inc."
+          }
+        ],
+        "added": [],
+        "removed": [],
+        "title_changed": [],
+        "snapshot_count": 1,
+        "baseline_locked": true
+      },
+      "dol_lca": {
+        "company_id": "msft",
+        "prior_quarter": "FY2025 Q1",
+        "latest_quarter": "FY2026 Q1",
+        "prior_source_url": "https://www.dol.gov/sites/dolgov/files/ETA/oflc/pdfs/LCA_Disclosure_Data_FY2025_Q1.xlsx",
+        "latest_source_url": "https://www.dol.gov/sites/dolgov/files/ETA/oflc/pdfs/LCA_Disclosure_Data_FY2026_Q1.xlsx",
+        "prior_date_range": "2024-10-01..2024-12-31",
+        "latest_date_range": "2025-10-01..2025-12-31",
+        "prior_certified_lcas": 2844,
+        "latest_certified_lcas": 1628,
+        "prior_worker_positions": 9520,
+        "latest_worker_positions": 4868,
+        "lca_delta_pct": -42.8,
+        "median_wage_prior_usd": 168800,
+        "median_wage_latest_usd": 180710,
+        "wage_delta_pct": 7.1,
+        "hq_state": "WA",
+        "hq_share_prior_pct": 53.0,
+        "hq_share_latest_pct": 57.4,
+        "hq_share_shift_pp": 4.4,
+        "updated_at": "2026-11-30T06:57:28.074671+00:00",
+        "top_states_prior": [
+          {
+            "state": "WA",
+            "count": 1508,
+            "share_pct": 53.0
+          },
+          {
+            "state": "CA",
+            "count": 534,
+            "share_pct": 18.8
+          },
+          {
+            "state": "TX",
+            "count": 254,
+            "share_pct": 8.9
+          },
+          {
+            "state": "GA",
+            "count": 160,
+            "share_pct": 5.6
+          }
+        ],
+        "top_states_latest": [
+          {
+            "state": "WA",
+            "count": 934,
+            "share_pct": 57.4
+          },
+          {
+            "state": "CA",
+            "count": 405,
+            "share_pct": 24.9
+          },
+          {
+            "state": "TX",
+            "count": 70,
+            "share_pct": 4.3
+          },
+          {
+            "state": "NY",
+            "count": 60,
+            "share_pct": 3.7
+          }
+        ],
+        "matched_entities": [
+          "ACTIVISION BLIZZARD MEDIA, LLC",
+          "BLIZZARD ENTERTAINMENT, INC.",
+          "GitHub, Inc.",
+          "LINKEDIN CORPORATION",
+          "LinkedIn Corporation",
+          "Microsoft Corporation"
         ]
       },
       "form4_insider": {
@@ -27137,6 +29104,178 @@
           }
         ]
       },
+      "leadership_page_snapshot": {
+        "id": 7,
+        "company_id": "crm",
+        "snapshot_date": "2026-11-30",
+        "source_url": "https://www.salesforce.com/company/leadership/",
+        "status": "live",
+        "http_status": 200,
+        "content_hash": "e6411d688c978b50",
+        "executive_count": 21,
+        "prior_snapshot_date": null,
+        "fetched_at": "2026-11-30T06:57:28.183458+00:00",
+        "executives": [
+          {
+            "name": "Alexa Vignone",
+            "title": "President & Chief Revenue Officer"
+          },
+          {
+            "name": "Arnold Donald",
+            "title": "Lead Independent Director, Former President & CEO"
+          },
+          {
+            "name": "Craig Conway",
+            "title": "Former President & CEO"
+          },
+          {
+            "name": "Erin Oles",
+            "title": "President & Chief Marketing Officer"
+          },
+          {
+            "name": "Joe Inzerillo",
+            "title": "President, Enterprise and AI Technology"
+          },
+          {
+            "name": "John V. Roos",
+            "title": "Former U.S. Ambassador to Japan; Co-Founder, Geodesic Capital"
+          },
+          {
+            "name": "Kendall Collins",
+            "title": "CEO of Government Cloud"
+          },
+          {
+            "name": "Laura Alber",
+            "title": "President & CEO"
+          },
+          {
+            "name": "Marc Benioff",
+            "title": "Chair, CEO & Co-Founder"
+          },
+          {
+            "name": "Mason Morfit",
+            "title": "CEO & Chief Investment Officer"
+          },
+          {
+            "name": "Maynard Webb",
+            "title": "Founder"
+          },
+          {
+            "name": "Miguel Milano",
+            "title": "President & Chief Operating Officer"
+          },
+          {
+            "name": "Nathalie Scardino",
+            "title": "Chief People Officer"
+          },
+          {
+            "name": "Neelie Kroes",
+            "title": "Former Vice President"
+          },
+          {
+            "name": "Oscar Munoz",
+            "title": "Former Executive Chair & CEO"
+          },
+          {
+            "name": "Parker Harris",
+            "title": "Co-Founder, Advisor to the CEO"
+          },
+          {
+            "name": "Patrick Stokes",
+            "title": "President, Applications and Marketing"
+          },
+          {
+            "name": "Robin Washington",
+            "title": "President & Chief Operating and Financial Officer"
+          },
+          {
+            "name": "Rohan Kumar",
+            "title": "President & Chief Platform and Engineering Officer"
+          },
+          {
+            "name": "Sabastian Niles",
+            "title": "President & Chief Legal Officer"
+          },
+          {
+            "name": "Sachin Mehra",
+            "title": "Financial Expert CFO"
+          }
+        ],
+        "added": [],
+        "removed": [],
+        "title_changed": [],
+        "snapshot_count": 1,
+        "baseline_locked": true
+      },
+      "dol_lca": {
+        "company_id": "crm",
+        "prior_quarter": "FY2025 Q1",
+        "latest_quarter": "FY2026 Q1",
+        "prior_source_url": "https://www.dol.gov/sites/dolgov/files/ETA/oflc/pdfs/LCA_Disclosure_Data_FY2025_Q1.xlsx",
+        "latest_source_url": "https://www.dol.gov/sites/dolgov/files/ETA/oflc/pdfs/LCA_Disclosure_Data_FY2026_Q1.xlsx",
+        "prior_date_range": "2024-10-01..2024-12-31",
+        "latest_date_range": "2025-10-01..2025-12-31",
+        "prior_certified_lcas": 391,
+        "latest_certified_lcas": 320,
+        "prior_worker_positions": 391,
+        "latest_worker_positions": 1023,
+        "lca_delta_pct": -18.2,
+        "median_wage_prior_usd": 203490,
+        "median_wage_latest_usd": 211026,
+        "wage_delta_pct": 3.7,
+        "hq_state": "CA",
+        "hq_share_prior_pct": 39.1,
+        "hq_share_latest_pct": 45.9,
+        "hq_share_shift_pp": 6.8,
+        "updated_at": "2026-11-30T06:57:28.074671+00:00",
+        "top_states_prior": [
+          {
+            "state": "CA",
+            "count": 153,
+            "share_pct": 39.1
+          },
+          {
+            "state": "WA",
+            "count": 56,
+            "share_pct": 14.3
+          },
+          {
+            "state": "TX",
+            "count": 49,
+            "share_pct": 12.5
+          },
+          {
+            "state": "GA",
+            "count": 21,
+            "share_pct": 5.4
+          }
+        ],
+        "top_states_latest": [
+          {
+            "state": "CA",
+            "count": 147,
+            "share_pct": 45.9
+          },
+          {
+            "state": "WA",
+            "count": 56,
+            "share_pct": 17.5
+          },
+          {
+            "state": "TX",
+            "count": 41,
+            "share_pct": 12.8
+          },
+          {
+            "state": "NJ",
+            "count": 10,
+            "share_pct": 3.1
+          }
+        ],
+        "matched_entities": [
+          "Salesforce, Inc."
+        ]
+      },
       "form4_insider": {
         "company_id": "crm",
         "window_months": 12,
@@ -28283,6 +30422,78 @@
         ],
         "added": [],
         "removed": []
+      },
+      "leadership_page_snapshot": {
+        "id": 15,
+        "company_id": "cost",
+        "snapshot_date": "2026-11-30",
+        "source_url": "https://investor.costco.com/governance/executive-officers/default.aspx",
+        "status": "js_rendered",
+        "http_status": 200,
+        "content_hash": null,
+        "executive_count": 0,
+        "prior_snapshot_date": null,
+        "fetched_at": "2026-11-30T06:57:28.183458+00:00",
+        "executives": [],
+        "added": [],
+        "removed": [],
+        "title_changed": [],
+        "snapshot_count": 1,
+        "baseline_locked": false
+      },
+      "dol_lca": {
+        "company_id": "cost",
+        "prior_quarter": "FY2025 Q1",
+        "latest_quarter": "FY2026 Q1",
+        "prior_source_url": "https://www.dol.gov/sites/dolgov/files/ETA/oflc/pdfs/LCA_Disclosure_Data_FY2025_Q1.xlsx",
+        "latest_source_url": "https://www.dol.gov/sites/dolgov/files/ETA/oflc/pdfs/LCA_Disclosure_Data_FY2026_Q1.xlsx",
+        "prior_date_range": "2024-10-01..2024-12-31",
+        "latest_date_range": "2025-10-01..2025-12-31",
+        "prior_certified_lcas": 36,
+        "latest_certified_lcas": 27,
+        "prior_worker_positions": 36,
+        "latest_worker_positions": 27,
+        "lca_delta_pct": -25.0,
+        "median_wage_prior_usd": 164050,
+        "median_wage_latest_usd": 150000,
+        "wage_delta_pct": -8.6,
+        "hq_state": "WA",
+        "hq_share_prior_pct": 94.4,
+        "hq_share_latest_pct": 92.6,
+        "hq_share_shift_pp": -1.8,
+        "updated_at": "2026-11-30T06:57:28.074671+00:00",
+        "top_states_prior": [
+          {
+            "state": "WA",
+            "count": 34,
+            "share_pct": 94.4
+          },
+          {
+            "state": "TX",
+            "count": 2,
+            "share_pct": 5.6
+          }
+        ],
+        "top_states_latest": [
+          {
+            "state": "WA",
+            "count": 25,
+            "share_pct": 92.6
+          },
+          {
+            "state": "IL",
+            "count": 1,
+            "share_pct": 3.7
+          },
+          {
+            "state": "TX",
+            "count": 1,
+            "share_pct": 3.7
+          }
+        ],
+        "matched_entities": [
+          "Costco Wholesale Corporation"
+        ]
       },
       "form4_insider": {
         "company_id": "cost",
@@ -29482,6 +31693,96 @@
         "updated_at": "2026-11-30T04:22:36.296064+00:00"
       },
       "leadership_roster": null,
+      "leadership_page_snapshot": {
+        "id": 16,
+        "company_id": "hd",
+        "snapshot_date": "2026-11-30",
+        "source_url": "https://corporate.homedepot.com/page/leadership",
+        "status": "http_error",
+        "http_status": 404,
+        "content_hash": null,
+        "executive_count": 0,
+        "prior_snapshot_date": null,
+        "fetched_at": "2026-11-30T06:57:28.183458+00:00",
+        "executives": [],
+        "added": [],
+        "removed": [],
+        "title_changed": [],
+        "snapshot_count": 1,
+        "baseline_locked": false
+      },
+      "dol_lca": {
+        "company_id": "hd",
+        "prior_quarter": "FY2025 Q1",
+        "latest_quarter": "FY2026 Q1",
+        "prior_source_url": "https://www.dol.gov/sites/dolgov/files/ETA/oflc/pdfs/LCA_Disclosure_Data_FY2025_Q1.xlsx",
+        "latest_source_url": "https://www.dol.gov/sites/dolgov/files/ETA/oflc/pdfs/LCA_Disclosure_Data_FY2026_Q1.xlsx",
+        "prior_date_range": "2024-10-01..2024-12-31",
+        "latest_date_range": "2025-10-01..2025-12-31",
+        "prior_certified_lcas": 80,
+        "latest_certified_lcas": 62,
+        "prior_worker_positions": 80,
+        "latest_worker_positions": 62,
+        "lca_delta_pct": -22.5,
+        "median_wage_prior_usd": 143917,
+        "median_wage_latest_usd": 159135,
+        "wage_delta_pct": 10.6,
+        "hq_state": "GA",
+        "hq_share_prior_pct": 53.8,
+        "hq_share_latest_pct": 58.1,
+        "hq_share_shift_pp": 4.3,
+        "updated_at": "2026-11-30T06:57:28.074671+00:00",
+        "top_states_prior": [
+          {
+            "state": "GA",
+            "count": 43,
+            "share_pct": 53.8
+          },
+          {
+            "state": "TX",
+            "count": 14,
+            "share_pct": 17.5
+          },
+          {
+            "state": "NJ",
+            "count": 4,
+            "share_pct": 5.0
+          },
+          {
+            "state": "NC",
+            "count": 3,
+            "share_pct": 3.8
+          }
+        ],
+        "top_states_latest": [
+          {
+            "state": "GA",
+            "count": 36,
+            "share_pct": 58.1
+          },
+          {
+            "state": "TX",
+            "count": 18,
+            "share_pct": 29.0
+          },
+          {
+            "state": "CA",
+            "count": 2,
+            "share_pct": 3.2
+          },
+          {
+            "state": "MI",
+            "count": 1,
+            "share_pct": 1.6
+          }
+        ],
+        "matched_entities": [
+          "HD Supply, Inc.",
+          "HOME DEPOT USA, INC.",
+          "Home Depot Management Company LLC",
+          "Home Depot USA, Inc."
+        ]
+      },
       "form4_insider": {
         "company_id": "hd",
         "window_months": 12,
@@ -31179,6 +33480,93 @@
         ],
         "removed": []
       },
+      "leadership_page_snapshot": {
+        "id": 14,
+        "company_id": "wmt",
+        "snapshot_date": "2026-11-30",
+        "source_url": "https://corporate.walmart.com/about/leadership",
+        "status": "blocked_bot",
+        "http_status": 200,
+        "content_hash": null,
+        "executive_count": 0,
+        "prior_snapshot_date": null,
+        "fetched_at": "2026-11-30T06:57:28.183458+00:00",
+        "executives": [],
+        "added": [],
+        "removed": [],
+        "title_changed": [],
+        "snapshot_count": 1,
+        "baseline_locked": false
+      },
+      "dol_lca": {
+        "company_id": "wmt",
+        "prior_quarter": "FY2025 Q1",
+        "latest_quarter": "FY2026 Q1",
+        "prior_source_url": "https://www.dol.gov/sites/dolgov/files/ETA/oflc/pdfs/LCA_Disclosure_Data_FY2025_Q1.xlsx",
+        "latest_source_url": "https://www.dol.gov/sites/dolgov/files/ETA/oflc/pdfs/LCA_Disclosure_Data_FY2026_Q1.xlsx",
+        "prior_date_range": "2024-10-01..2024-12-31",
+        "latest_date_range": "2025-10-01..2025-12-31",
+        "prior_certified_lcas": 861,
+        "latest_certified_lcas": 311,
+        "prior_worker_positions": 861,
+        "latest_worker_positions": 311,
+        "lca_delta_pct": -63.9,
+        "median_wage_prior_usd": 143982,
+        "median_wage_latest_usd": 150080,
+        "wage_delta_pct": 4.2,
+        "hq_state": "AR",
+        "hq_share_prior_pct": 58.3,
+        "hq_share_latest_pct": 38.9,
+        "hq_share_shift_pp": -19.4,
+        "updated_at": "2026-11-30T06:57:28.074671+00:00",
+        "top_states_prior": [
+          {
+            "state": "AR",
+            "count": 502,
+            "share_pct": 58.3
+          },
+          {
+            "state": "CA",
+            "count": 228,
+            "share_pct": 26.5
+          },
+          {
+            "state": "TX",
+            "count": 35,
+            "share_pct": 4.1
+          },
+          {
+            "state": "NJ",
+            "count": 34,
+            "share_pct": 3.9
+          }
+        ],
+        "top_states_latest": [
+          {
+            "state": "CA",
+            "count": 146,
+            "share_pct": 46.9
+          },
+          {
+            "state": "AR",
+            "count": 121,
+            "share_pct": 38.9
+          },
+          {
+            "state": "WA",
+            "count": 17,
+            "share_pct": 5.5
+          },
+          {
+            "state": "NJ",
+            "count": 14,
+            "share_pct": 4.5
+          }
+        ],
+        "matched_entities": [
+          "WAL-MART ASSOCIATES, INC."
+        ]
+      },
       "form4_insider": {
         "company_id": "wmt",
         "window_months": 12,
@@ -31326,6 +33714,26 @@
           }
         },
         {
+          "id": "wmt_lca_hub_shift",
+          "company_id": "wmt",
+          "code": "lca_hub_shift",
+          "title": "DOL LCA Hub Shift",
+          "severity": "high",
+          "claim_side": "Headquartered in Bentonville, AR, where 58.3% of certified H-1B LCAs were placed in FY2025 Q1 (861 filings).",
+          "reality_side": "AR worksite share fell 19.4 pp to 38.9% in FY2026 Q1 (311 certified LCAs, -63.9% YoY) (top non-HQ hubs: CA 46.9%, WA 5.5%).",
+          "evidence": {
+            "prior_quarter": "FY2025 Q1",
+            "latest_quarter": "FY2026 Q1",
+            "prior_certified_lcas": 861,
+            "latest_certified_lcas": 311,
+            "lca_delta_pct": -63.9,
+            "hq_state": "AR",
+            "hq_share_prior_pct": 58.3,
+            "hq_share_latest_pct": 38.9,
+            "hq_share_shift_pp": -19.4
+          }
+        },
+        {
           "id": "52f5ade51b849b37",
           "company_id": "wmt",
           "code": "rhetoric_retreat",
@@ -31368,24 +33776,24 @@
       ],
       "analyst_debate": {
         "company_id": "wmt",
-        "input_hash": "9d8b5e8a7eed09c1",
+        "input_hash": "375ee156642356f4",
         "suggested_taxonomy": "Managed Transition",
         "confidence": "high",
-        "bull_thesis": "Walmart's 2025\u201326 leadership reset ran on pre-announced, dated timelines, with zero Item 2.05 restructurings in 36 months and headcount flat at 2.1M.",
-        "bear_thesis": "Frontline and disclosure signals don't match the orderly C-suite story: 22 of 30 sampled NLRB cases are open, the DEI mention rate fell 68%, and the CEO pay ratio is 958:1.",
-        "editor_verdict": "Bull wins on governance mechanics. The CEO handoff and three segment-CEO appointments were dated in advance and took effect Feb 1, 2026, with no Item 2.05 filings and flat headcount. Bear's case sits below the C-suite: 22 of 30 sampled NLRB cases are open and DEI language retreated sharply. Those are watch items, not evidence of acute strain, and 3.9% say-on-pay dissent shows little shareholder pushback.",
-        "key_watch_metric": "Through Feb 2027: any new Item 5.02 or 2.05 8-K, and new WARN clusters in CA, MD, TX or WA against the 36-month baseline of 13 clusters and 4,339 workers.",
+        "bull_thesis": "Walmart carried out a pre-announced CEO succession, with Furner effective Feb 1, 2026 and three segment CEOs named on Jan 16, 2026. Headcount held flat at 2.1M, with no Item 2.05 filings in 36 months.",
+        "bear_thesis": "Behind a calm SEC profile sit 4,339 WARN-affected workers in 13 clusters, 27 ULP filings in 12 months, a 958 CEO pay ratio and a sharp retreat in 10-K people language.",
+        "editor_verdict": "Managed Transition. The bull case wins on stability: the CEO and segment-leader succession was announced in advance, took effect Feb 1, 2026, and came with no Item 2.05 filings and flat headcount. But 27 ULP filings in 12 months, 4,339 WARN-affected workers and a 68% drop in the DEI mention rate make frontline relations, not the C-suite, the live risk.",
+        "key_watch_metric": "Track outcomes for the 22 open cases in the 30-case NLRB sample, and any new WARN clusters outside CA, MD, TX and WA, through Feb 2027.",
         "model_id": "claude-sonnet-debate_v3_numeric_grounded",
-        "generated_at": "2026-11-30T05:53:55.208989+00:00",
+        "generated_at": "2026-11-30T06:58:52.969241+00:00",
         "bull_points": [
-          "CEO succession was announced in advance: McMillon gave retirement notice Nov 11, 2025 (8-K filed Nov 14), and on Nov 13 the Board appointed Furner CEO effective Feb 1, 2026.",
-          "One 8-K (filed Jan 16, 2026) set the segment slate: Guggina (Walmart U.S.), Nicholas (International, after McLay's announced departure) and Watkins (Sam's Club U.S.), all effective Feb 1, 2026.",
-          "No Item 2.05 filings in 36 months. WARN notices cover 4,339 affected workers in 13 clusters across CA, MD, TX and WA, about 0.21% of a 2.1M headcount that held flat from FY2025 to FY2026."
+          "McMillon's Nov 11, 2025 retirement notice came with Furner's appointment as CEO effective Feb 1, 2026. Segment CEOs Guggina, Nicholas and Watkins all took effect on the same date.",
+          "There were no Item 2.05 restructuring 8-Ks in 12 or 36 months, and only 2 officer or board exits in 36 months. Headcount held at 2,100,000 across the FY2025 and FY2026 10-Ks.",
+          "Shareholders backed pay with 3.9% say-on-pay dissent on June 4, 2026. 10-K labor/safety mentions rose from 4 to 7 even as the section shrank from 1,137 to 1,010 words."
         ],
         "bear_points": [
-          "The NLRB sample (30 cases since Sep 29, 2025) shows 22 open, with 27 ULP charges and 0 RC petitions in 12 months. It is a capped sample, not a trend, but it shows unresolved frontline friction.",
-          "10-K DEI/belonging mentions fell 7\u21922 (6.16\u21921.98 per 1k words, \u221268%) as the section shrank from 1,137 to 1,010 words. Pay/wellbeing mentions fell 14\u21927 while AI/automation rose 0\u21923.",
-          "The CEO pay ratio is 958:1 against $30,520 median worker pay. Form 4s since Jul 2, 2026 (filing cap hit) show $3.4M officer discretionary sales, $34.4M all-insider 10b5-1 sales and $0 buys."
+          "The NLRB sample has 22 open cases out of 30, going back to Sept 29, 2025. Separately, 27 ULP and 0 RC cases were filed in the last 12 months, with no Item 2.05 8-K in that period.",
+          "WARN filings cover 4,339 affected workers in 13 notice clusters across CA, MD, TX and WA in 36 months, or 0.21% of headcount. No Item 2.05 filing appears in the tracked SEC data.",
+          "10-K DEI mentions fell from 7 to 2 (6.16 to 1.98 per 1k words, down 68%) and pay/wellbeing from 14 to 7, against a CEO pay ratio of 958 on $30,520 median pay. Certified LCAs fell 63.9% (861 to 311)."
         ],
         "is_stale": false
       },
@@ -32894,6 +35302,104 @@
         "added": [],
         "removed": []
       },
+      "leadership_page_snapshot": {
+        "id": 1,
+        "company_id": "amzn",
+        "snapshot_date": "2026-11-30",
+        "source_url": "https://ir.aboutamazon.com/officers-and-directors/default.aspx",
+        "status": "js_rendered",
+        "http_status": 200,
+        "content_hash": null,
+        "executive_count": 0,
+        "prior_snapshot_date": null,
+        "fetched_at": "2026-11-30T06:57:28.183458+00:00",
+        "executives": [],
+        "added": [],
+        "removed": [],
+        "title_changed": [],
+        "snapshot_count": 1,
+        "baseline_locked": false
+      },
+      "dol_lca": {
+        "company_id": "amzn",
+        "prior_quarter": "FY2025 Q1",
+        "latest_quarter": "FY2026 Q1",
+        "prior_source_url": "https://www.dol.gov/sites/dolgov/files/ETA/oflc/pdfs/LCA_Disclosure_Data_FY2025_Q1.xlsx",
+        "latest_source_url": "https://www.dol.gov/sites/dolgov/files/ETA/oflc/pdfs/LCA_Disclosure_Data_FY2026_Q1.xlsx",
+        "prior_date_range": "2024-10-01..2024-12-31",
+        "latest_date_range": "2025-10-01..2025-12-31",
+        "prior_certified_lcas": 5036,
+        "latest_certified_lcas": 3362,
+        "prior_worker_positions": 25040,
+        "latest_worker_positions": 15708,
+        "lca_delta_pct": -33.2,
+        "median_wage_prior_usd": 154400,
+        "median_wage_latest_usd": 158200,
+        "wage_delta_pct": 2.5,
+        "hq_state": "WA",
+        "hq_share_prior_pct": 38.3,
+        "hq_share_latest_pct": 48.4,
+        "hq_share_shift_pp": 10.1,
+        "updated_at": "2026-11-30T06:57:28.074671+00:00",
+        "top_states_prior": [
+          {
+            "state": "WA",
+            "count": 1930,
+            "share_pct": 38.3
+          },
+          {
+            "state": "CA",
+            "count": 1125,
+            "share_pct": 22.3
+          },
+          {
+            "state": "TX",
+            "count": 622,
+            "share_pct": 12.4
+          },
+          {
+            "state": "NY",
+            "count": 354,
+            "share_pct": 7.0
+          }
+        ],
+        "top_states_latest": [
+          {
+            "state": "WA",
+            "count": 1626,
+            "share_pct": 48.4
+          },
+          {
+            "state": "CA",
+            "count": 627,
+            "share_pct": 18.6
+          },
+          {
+            "state": "TX",
+            "count": 358,
+            "share_pct": 10.6
+          },
+          {
+            "state": "NY",
+            "count": 186,
+            "share_pct": 5.5
+          }
+        ],
+        "matched_entities": [
+          "AMAZON ADVERTISING LLC",
+          "AMAZON DATA SERVICES, INC.",
+          "AMAZON DEVELOPMENT CENTER U.S., INC.",
+          "AMAZON PAYMENTS, INC.",
+          "AMAZON RETAIL LLC",
+          "AMAZON WEB SERVICES, INC.",
+          "AMAZON.COM SERVICES LLC",
+          "AUDIBLE, INC.",
+          "Amazon Advertising LLC",
+          "Amazon Data Services, Inc",
+          "Amazon Data Services, Inc.",
+          "Amazon Development Center U.S., Inc."
+        ]
+      },
       "form4_insider": {
         "company_id": "amzn",
         "window_months": 12,
@@ -34004,6 +36510,93 @@
         "updated_at": "2026-11-30T04:22:37.085500+00:00"
       },
       "leadership_roster": null,
+      "leadership_page_snapshot": {
+        "id": 22,
+        "company_id": "tsla",
+        "snapshot_date": "2026-11-30",
+        "source_url": "https://ir.tesla.com/corporate",
+        "status": "blocked_bot",
+        "http_status": 403,
+        "content_hash": null,
+        "executive_count": 0,
+        "prior_snapshot_date": null,
+        "fetched_at": "2026-11-30T06:57:28.183458+00:00",
+        "executives": [],
+        "added": [],
+        "removed": [],
+        "title_changed": [],
+        "snapshot_count": 1,
+        "baseline_locked": false
+      },
+      "dol_lca": {
+        "company_id": "tsla",
+        "prior_quarter": "FY2025 Q1",
+        "latest_quarter": "FY2026 Q1",
+        "prior_source_url": "https://www.dol.gov/sites/dolgov/files/ETA/oflc/pdfs/LCA_Disclosure_Data_FY2025_Q1.xlsx",
+        "latest_source_url": "https://www.dol.gov/sites/dolgov/files/ETA/oflc/pdfs/LCA_Disclosure_Data_FY2026_Q1.xlsx",
+        "prior_date_range": "2024-10-01..2024-12-31",
+        "latest_date_range": "2025-10-01..2025-12-31",
+        "prior_certified_lcas": 406,
+        "latest_certified_lcas": 283,
+        "prior_worker_positions": 406,
+        "latest_worker_positions": 283,
+        "lca_delta_pct": -30.3,
+        "median_wage_prior_usd": 164247,
+        "median_wage_latest_usd": 155000,
+        "wage_delta_pct": -5.6,
+        "hq_state": "TX",
+        "hq_share_prior_pct": 24.6,
+        "hq_share_latest_pct": 21.6,
+        "hq_share_shift_pp": -3.0,
+        "updated_at": "2026-11-30T06:57:28.074671+00:00",
+        "top_states_prior": [
+          {
+            "state": "CA",
+            "count": 256,
+            "share_pct": 63.1
+          },
+          {
+            "state": "TX",
+            "count": 100,
+            "share_pct": 24.6
+          },
+          {
+            "state": "NV",
+            "count": 20,
+            "share_pct": 4.9
+          },
+          {
+            "state": "NY",
+            "count": 13,
+            "share_pct": 3.2
+          }
+        ],
+        "top_states_latest": [
+          {
+            "state": "CA",
+            "count": 177,
+            "share_pct": 62.5
+          },
+          {
+            "state": "TX",
+            "count": 61,
+            "share_pct": 21.6
+          },
+          {
+            "state": "NV",
+            "count": 38,
+            "share_pct": 13.4
+          },
+          {
+            "state": "NY",
+            "count": 4,
+            "share_pct": 1.4
+          }
+        ],
+        "matched_entities": [
+          "Tesla, Inc."
+        ]
+      },
       "form4_insider": {
         "company_id": "tsla",
         "window_months": 12,
@@ -35390,6 +37983,96 @@
         "updated_at": "2026-11-30T04:22:35.895527+00:00"
       },
       "leadership_roster": null,
+      "leadership_page_snapshot": {
+        "id": 5,
+        "company_id": "googl",
+        "snapshot_date": "2026-11-30",
+        "source_url": "https://abc.xyz/investor/",
+        "status": "blocked_bot",
+        "http_status": 200,
+        "content_hash": null,
+        "executive_count": 0,
+        "prior_snapshot_date": null,
+        "fetched_at": "2026-11-30T06:57:28.183458+00:00",
+        "executives": [],
+        "added": [],
+        "removed": [],
+        "title_changed": [],
+        "snapshot_count": 1,
+        "baseline_locked": false
+      },
+      "dol_lca": {
+        "company_id": "googl",
+        "prior_quarter": "FY2025 Q1",
+        "latest_quarter": "FY2026 Q1",
+        "prior_source_url": "https://www.dol.gov/sites/dolgov/files/ETA/oflc/pdfs/LCA_Disclosure_Data_FY2025_Q1.xlsx",
+        "latest_source_url": "https://www.dol.gov/sites/dolgov/files/ETA/oflc/pdfs/LCA_Disclosure_Data_FY2026_Q1.xlsx",
+        "prior_date_range": "2024-10-01..2024-12-31",
+        "latest_date_range": "2025-10-01..2025-12-31",
+        "prior_certified_lcas": 1468,
+        "latest_certified_lcas": 809,
+        "prior_worker_positions": 1468,
+        "latest_worker_positions": 809,
+        "lca_delta_pct": -44.9,
+        "median_wage_prior_usd": 186000,
+        "median_wage_latest_usd": 196000,
+        "wage_delta_pct": 5.4,
+        "hq_state": "CA",
+        "hq_share_prior_pct": 64.0,
+        "hq_share_latest_pct": 68.6,
+        "hq_share_shift_pp": 4.6,
+        "updated_at": "2026-11-30T06:57:28.074671+00:00",
+        "top_states_prior": [
+          {
+            "state": "CA",
+            "count": 939,
+            "share_pct": 64.0
+          },
+          {
+            "state": "WA",
+            "count": 219,
+            "share_pct": 14.9
+          },
+          {
+            "state": "NY",
+            "count": 124,
+            "share_pct": 8.4
+          },
+          {
+            "state": "TX",
+            "count": 71,
+            "share_pct": 4.8
+          }
+        ],
+        "top_states_latest": [
+          {
+            "state": "CA",
+            "count": 555,
+            "share_pct": 68.6
+          },
+          {
+            "state": "WA",
+            "count": 88,
+            "share_pct": 10.9
+          },
+          {
+            "state": "NY",
+            "count": 70,
+            "share_pct": 8.7
+          },
+          {
+            "state": "TX",
+            "count": 24,
+            "share_pct": 3.0
+          }
+        ],
+        "matched_entities": [
+          "Google LLC",
+          "Verily Life Sciences LLC",
+          "Waymo LLC",
+          "Wing Aviation LLC"
+        ]
+      },
       "form4_insider": {
         "company_id": "googl",
         "window_months": 12,
@@ -36453,6 +39136,144 @@
         "updated_at": "2026-11-30T04:22:36.148233+00:00"
       },
       "leadership_roster": null,
+      "leadership_page_snapshot": {
+        "id": 17,
+        "company_id": "gap",
+        "snapshot_date": "2026-11-30",
+        "source_url": "https://www.gapinc.com/en-us/about/leadership/executive-leadership-team",
+        "status": "live",
+        "http_status": 200,
+        "content_hash": "d09e8d4bc7b3f9b4",
+        "executive_count": 12,
+        "prior_snapshot_date": null,
+        "fetched_at": "2026-11-30T06:57:28.183458+00:00",
+        "executives": [
+          {
+            "name": "Amy Thompson",
+            "title": "Chief People Officer"
+          },
+          {
+            "name": "Donald Kohler",
+            "title": "President and CEO, Banana Republic"
+          },
+          {
+            "name": "Julie Gruber",
+            "title": "Chief Legal and Compliance Officer and Corporate Secretary"
+          },
+          {
+            "name": "Katrina O\u2019Connell",
+            "title": "Chief Financial Officer"
+          },
+          {
+            "name": "LinkedIn Profile",
+            "title": "Katrina O\u2019Connell is the Chief Financial Officer, leading Gap Inc.\u2019s global finance function."
+          },
+          {
+            "name": "Mame Annan-Brown",
+            "title": "Chief Communications Officer"
+          },
+          {
+            "name": "Mark Breitbard",
+            "title": "President and CEO, Gap Brand"
+          },
+          {
+            "name": "Michael Francis",
+            "title": "President and CEO, Old Navy"
+          },
+          {
+            "name": "Pam Kaufman",
+            "title": "Chief Entertainment Officer"
+          },
+          {
+            "name": "Richard Dickson",
+            "title": "President and CEO, Gap Inc."
+          },
+          {
+            "name": "Sven Gerjets",
+            "title": "Chief Technology Officer"
+          },
+          {
+            "name": "Zac Posen",
+            "title": "Creative Director, Gap Inc. and Chief Creative Officer, Old Navy"
+          }
+        ],
+        "added": [],
+        "removed": [],
+        "title_changed": [],
+        "snapshot_count": 1,
+        "baseline_locked": true
+      },
+      "dol_lca": {
+        "company_id": "gap",
+        "prior_quarter": "FY2025 Q1",
+        "latest_quarter": "FY2026 Q1",
+        "prior_source_url": "https://www.dol.gov/sites/dolgov/files/ETA/oflc/pdfs/LCA_Disclosure_Data_FY2025_Q1.xlsx",
+        "latest_source_url": "https://www.dol.gov/sites/dolgov/files/ETA/oflc/pdfs/LCA_Disclosure_Data_FY2026_Q1.xlsx",
+        "prior_date_range": "2024-10-01..2024-12-31",
+        "latest_date_range": "2025-10-01..2025-12-31",
+        "prior_certified_lcas": 28,
+        "latest_certified_lcas": 6,
+        "prior_worker_positions": 28,
+        "latest_worker_positions": 6,
+        "lca_delta_pct": -78.6,
+        "median_wage_prior_usd": 183150,
+        "median_wage_latest_usd": 171496,
+        "wage_delta_pct": -6.4,
+        "hq_state": "CA",
+        "hq_share_prior_pct": 78.6,
+        "hq_share_latest_pct": 33.3,
+        "hq_share_shift_pp": -45.3,
+        "updated_at": "2026-11-30T06:57:28.074671+00:00",
+        "top_states_prior": [
+          {
+            "state": "CA",
+            "count": 22,
+            "share_pct": 78.6
+          },
+          {
+            "state": "TX",
+            "count": 3,
+            "share_pct": 10.7
+          },
+          {
+            "state": "GA",
+            "count": 1,
+            "share_pct": 3.6
+          },
+          {
+            "state": "IL",
+            "count": 1,
+            "share_pct": 3.6
+          }
+        ],
+        "top_states_latest": [
+          {
+            "state": "CA",
+            "count": 2,
+            "share_pct": 33.3
+          },
+          {
+            "state": "TX",
+            "count": 2,
+            "share_pct": 33.3
+          },
+          {
+            "state": "NC",
+            "count": 1,
+            "share_pct": 16.7
+          },
+          {
+            "state": "OH",
+            "count": 1,
+            "share_pct": 16.7
+          }
+        ],
+        "matched_entities": [
+          "Gap Inc.",
+          "Gap, Inc.",
+          "The Gap, Inc."
+        ]
+      },
       "form4_insider": {
         "company_id": "gap",
         "window_months": 12,

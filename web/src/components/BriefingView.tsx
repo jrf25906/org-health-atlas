@@ -51,6 +51,7 @@ const CODE_LABELS: Record<string, string> = {
   quiet_bench_drain: 'Roster Change (No 5.02)',
   shareholder_pay_revolt: 'Say-on-Pay Dissent',
   ai_pivot_vs_headcount: 'AI Rise + Contraction',
+  lca_hub_shift: 'DOL LCA Hub Shift',
 };
 
 export const BriefingView: React.FC<BriefingViewProps> = ({ companies, onOpenDebate }) => {

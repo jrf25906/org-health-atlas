@@ -877,8 +877,17 @@ def run_warn_ingestion() -> None:
     print(f"\n✓ Stored {len(events)} aggregated WARN SignalEvents covering {total_workers:,} workers across CA/WA/TX/NY/MD/OR.")
 
 
-def rebuild_atlas_json(conn: sqlite3.Connection) -> None:
-    """Rebuild web/public/data/atlas.json cleanly from SQLite (combining SEC + 10-K Diffs + WARN + ATS)."""
+def rebuild_atlas_json(
+    conn: sqlite3.Connection,
+    out_path: Path | None = None,
+    notes_path: Path | None = None,
+    roster_meta: dict | None = None,
+    snapshots_dir: Path | None = None,
+) -> dict:
+    """Rebuild atlas.json cleanly from SQLite (combining all primary-source layers + Stage 2/3 intelligence)."""
+    target_export = out_path or EXPORT_PATH
+    target_notes = notes_path or (ROOT / "data" / "editorial_notes.json")
+    target_snapshots = snapshots_dir or (ROOT / "data" / "snapshots")
     comp_rows = [dict(r) for r in conn.execute("SELECT * FROM companies ORDER BY sector, name").fetchall()]
     all_events = [dict(r) for r in conn.execute("SELECT * FROM signal_events ORDER BY occurred_at DESC, severity DESC").fetchall()]
     hc_rows = {r["company_id"]: dict(r) for r in conn.execute("SELECT * FROM human_capital_diffs").fetchall()}
@@ -942,16 +951,73 @@ def rebuild_atlas_json(conn: sqlite3.Connection) -> None:
             d["bear_points"] = json.loads(d.pop("bear_points_json") or "[]")
             debate_rows[d["company_id"]] = d
 
-    # Stage 2: James's EX Taxonomy & Executive Notes (sync data/editorial_notes.json -> SQLite)
+    # Stage 2: James's EX Taxonomy & Executive Notes (sync target notes_path -> SQLite)
     notes_rows: dict[str, dict] = {}
     if "editorial_notes" in tables:
-        notes_file = ROOT / "data" / "editorial_notes.json"
-        if notes_file.exists():
+        if target_notes.exists():
             from sync_editorial_notes import sync_editorial_notes
-            sync_editorial_notes(conn)
+            sync_editorial_notes(conn, notes_path=target_notes)
             conn.commit()
         for r in conn.execute("SELECT * FROM editorial_notes").fetchall():
             notes_rows[r["company_id"]] = dict(r)
+
+    # Stage 3A: Weekly corporate /leadership page snapshots (latest per company + total snapshot count)
+    lead_page_rows: dict[str, dict] = {}
+    if "leadership_page_snapshots" in tables:
+        snap_counts = {
+            r["company_id"]: int(r["cnt"])
+            for r in conn.execute(
+                "SELECT company_id, COUNT(*) AS cnt FROM leadership_page_snapshots GROUP BY company_id"
+            ).fetchall()
+        }
+        for r in conn.execute(
+            """
+            SELECT lp.* FROM leadership_page_snapshots lp
+            INNER JOIN (
+                SELECT company_id, MAX(snapshot_date) AS max_d FROM leadership_page_snapshots GROUP BY company_id
+            ) latest ON lp.company_id = latest.company_id AND lp.snapshot_date = latest.max_d
+            """
+        ).fetchall():
+            d = dict(r)
+            d["executives"] = json.loads(d.pop("executives_json") or "[]")
+            d["added"] = json.loads(d.pop("added_json") or "[]")
+            d["removed"] = json.loads(d.pop("removed_json") or "[]")
+            d["title_changed"] = json.loads(d.pop("title_changed_json") or "[]")
+            d["snapshot_count"] = snap_counts.get(d["company_id"], 1)
+            d["baseline_locked"] = d["prior_snapshot_date"] is None and d["status"] == "live"
+            lead_page_rows[d["company_id"]] = d
+
+    # Stage 3B: Quarterly DOL OFLC H-1B/LCA wage & hub-shift metrics
+    dol_lca_rows: dict[str, dict] = {}
+    if "dol_lca_metrics" in tables:
+        for r in conn.execute("SELECT * FROM dol_lca_metrics").fetchall():
+            d = dict(r)
+            d["top_states_prior"] = json.loads(d.pop("top_states_prior_json") or "[]")
+            d["top_states_latest"] = json.loads(d.pop("top_states_latest_json") or "[]")
+            d["matched_entities"] = json.loads(d.pop("matched_entities_json") or "[]")
+            dol_lca_rows[d["company_id"]] = d
+
+    # Stage 3C: Latest Weekly Editorial Dispatch (if generated)
+    latest_dispatch: dict | None = None
+    if "editorial_dispatches" in tables:
+        row_d = conn.execute(
+            "SELECT * FROM editorial_dispatches ORDER BY dispatch_date DESC, generated_at DESC LIMIT 1"
+        ).fetchone()
+        if row_d:
+            dd = dict(row_d)
+            dd["x_thread"] = json.loads(dd.pop("x_thread_json") or "[]")
+            dd["sources"] = json.loads(dd.pop("sources_json") or "[]")
+            latest_dispatch = dd
+
+    # Stage 3D: Latest Weekly Snapshot Diff Alert (if snapshots_dir contains diff_*.json)
+    latest_diff: dict | None = None
+    if target_snapshots.exists():
+        diff_files = sorted(target_snapshots.glob("diff_*.json"))
+        if diff_files:
+            try:
+                latest_diff = json.loads(diff_files[-1].read_text(encoding="utf-8"))
+            except json.JSONDecodeError:
+                latest_diff = None
 
     events_by_comp: dict[str, list[dict]] = defaultdict(list)
     for ev in all_events:
@@ -1051,6 +1117,8 @@ def rebuild_atlas_json(conn: sqlite3.Connection) -> None:
             "ats_pulse": ats_rows.get(comp["id"]),
             "proxy_governance": proxy_rows.get(comp["id"]),
             "leadership_roster": lead_obj,
+            "leadership_page_snapshot": lead_page_rows.get(comp["id"]),
+            "dol_lca": dol_lca_rows.get(comp["id"]),
             "form4_insider": form4_rows.get(comp["id"]),
             "nlrb_labor": nlrb_rows.get(comp["id"]),
         }
@@ -1206,9 +1274,30 @@ def rebuild_atlas_json(conn: sqlite3.Connection) -> None:
         if eff_tax in taxonomy_counts:
             taxonomy_counts[eff_tax] += 1
 
+    leadership_pages_live = sum(
+        1 for c in enriched_companies if (c.get("leadership_page_snapshot") or {}).get("status") == "live"
+    )
+    leadership_page_changes = sum(
+        len((c.get("leadership_page_snapshot") or {}).get("added") or [])
+        + len((c.get("leadership_page_snapshot") or {}).get("removed") or [])
+        for c in enriched_companies
+    )
+    dol_lca_tracked = sum(1 for c in enriched_companies if c.get("dol_lca"))
+    dol_lca_certified_latest = sum(
+        int((c.get("dol_lca") or {}).get("latest_certified_lcas") or 0) for c in enriched_companies
+    )
+
     payload = {
         "generated_at": datetime.now(timezone.utc).isoformat(),
         "window_months": LOOKBACK_MONTHS,
+        "roster": roster_meta
+        or {
+            "slug": "flagship",
+            "title": "The Org-Health Atlas",
+            "subtitle": "The Corporate Turbulence Seismograph · 25 Bellwether Companies",
+            "client_label": "Public Flagship Edition",
+            "is_flagship": True,
+        },
         "summary": {
             "companies_tracked": len(enriched_companies),
             "sectors_seeded": len(sectors),
@@ -1232,6 +1321,10 @@ def rebuild_atlas_json(conn: sqlite3.Connection) -> None:
             "high_say_on_pay_dissent": high_dissent_count,
             "leadership_rosters_tracked": leadership_rosters_tracked,
             "silent_exec_exits_detected": silent_exits_detected,
+            "leadership_pages_live": leadership_pages_live,
+            "leadership_page_changes": leadership_page_changes,
+            "dol_lca_tracked": dol_lca_tracked,
+            "dol_lca_certified_latest": dol_lca_certified_latest,
             "form4_discretionary_sale_usd": form4_disc_usd_total,
             "form4_10b5_1_filtered_usd": form4_sched_usd_total,
             "nlrb_open_cases_sampled": nlrb_open_total,
@@ -1242,14 +1335,26 @@ def rebuild_atlas_json(conn: sqlite3.Connection) -> None:
             "editorial_notes_saved": editorial_notes_total,
             "taxonomy_counts": taxonomy_counts,
         },
+        "weekly_dispatch": latest_dispatch,
+        "weekly_diff": latest_diff,
         "sectors": sectors,
         "companies": enriched_companies,
     }
     # Atomic PID-scoped write + os.replace so concurrent exporters never collide or expose partial JSON
-    tmp_path = EXPORT_PATH.parent / f".atlas.{os.getpid()}.json.tmp"
+    target_export.parent.mkdir(parents=True, exist_ok=True)
+    tmp_path = target_export.parent / f".atlas.{os.getpid()}.json.tmp"
     tmp_path.write_text(json.dumps(payload, indent=2), encoding="utf-8")
-    os.replace(tmp_path, EXPORT_PATH)
+    os.replace(tmp_path, target_export)
+    return payload
 
 
 if __name__ == "__main__":
-    run_warn_ingestion()
+    if "--export-only" in sys.argv:
+        conn = sqlite3.connect(DB_PATH)
+        conn.row_factory = sqlite3.Row
+        conn.executescript((ROOT / "pipeline" / "schema.sql").read_text(encoding="utf-8"))
+        rebuild_atlas_json(conn)
+        conn.close()
+        print(f"✓ Exported {EXPORT_PATH} cleanly from SQLite.")
+    else:
+        run_warn_ingestion()

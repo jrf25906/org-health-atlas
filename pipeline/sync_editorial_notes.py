@@ -135,14 +135,34 @@ def sync_editorial_notes(conn: sqlite3.Connection, notes_path: Path = NOTES_PATH
 
 
 def main() -> None:
-    conn = sqlite3.connect(DB_PATH)
+    import argparse
+    from roster_config import resolve_roster
+
+    p = argparse.ArgumentParser(description="Sync editorial_notes.json into SQLite & atlas.json.")
+    p.add_argument("--roster", default=None, help="Optional client roster JSON path")
+    args = p.parse_args()
+    ctx = resolve_roster(args.roster)
+
+    conn = sqlite3.connect(ctx.db_path)
     conn.row_factory = sqlite3.Row
     conn.executescript(SCHEMA_PATH.read_text(encoding="utf-8"))
-    cnt = sync_editorial_notes(conn)
+    cnt = sync_editorial_notes(conn, notes_path=ctx.notes_path)
     conn.commit()
-    rebuild_atlas_json(conn)
+    rebuild_atlas_json(
+        conn,
+        out_path=ctx.atlas_json_path,
+        notes_path=ctx.notes_path,
+        roster_meta={
+            "slug": ctx.slug,
+            "title": ctx.title,
+            "subtitle": ctx.subtitle,
+            "client_label": ctx.client_label,
+            "is_flagship": ctx.is_flagship,
+        },
+        snapshots_dir=ctx.snapshots_dir,
+    )
     conn.close()
-    print(f"✓ Synced {cnt} editorial EX notes into SQLite & atlas.json.")
+    print(f"✓ Synced {cnt} editorial EX notes for '{ctx.slug}' into SQLite & {ctx.atlas_json_path}.")
 
 
 if __name__ == "__main__":

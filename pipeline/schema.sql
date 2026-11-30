@@ -238,6 +238,68 @@ CREATE TABLE IF NOT EXISTS editorial_notes (
     updated_at TEXT NOT NULL DEFAULT (datetime('now'))
 );
 
+-- Stage 3: Time-Locked Longitudinal Clock & Weekly Editorial Dispatches
+CREATE TABLE IF NOT EXISTS leadership_page_snapshots (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    company_id TEXT NOT NULL REFERENCES companies(id),
+    snapshot_date TEXT NOT NULL,        -- YYYY-MM-DD (UTC date)
+    source_url TEXT NOT NULL,
+    status TEXT NOT NULL,               -- live | blocked_bot | js_rendered | http_error
+    http_status INTEGER,
+    content_hash TEXT,
+    executive_count INTEGER NOT NULL DEFAULT 0,
+    executives_json TEXT NOT NULL DEFAULT '[]',
+    added_json TEXT NOT NULL DEFAULT '[]',
+    removed_json TEXT NOT NULL DEFAULT '[]',
+    title_changed_json TEXT NOT NULL DEFAULT '[]',
+    prior_snapshot_date TEXT,
+    fetched_at TEXT NOT NULL DEFAULT (datetime('now')),
+    UNIQUE(company_id, snapshot_date)
+);
+
+CREATE INDEX IF NOT EXISTS idx_leadership_page_company_date
+    ON leadership_page_snapshots(company_id, snapshot_date DESC);
+
+CREATE TABLE IF NOT EXISTS dol_lca_metrics (
+    company_id TEXT PRIMARY KEY REFERENCES companies(id),
+    prior_quarter TEXT NOT NULL,        -- e.g. FY2025 Q1
+    latest_quarter TEXT NOT NULL,       -- e.g. FY2026 Q1
+    prior_source_url TEXT NOT NULL,
+    latest_source_url TEXT NOT NULL,
+    prior_date_range TEXT NOT NULL,
+    latest_date_range TEXT NOT NULL,
+    prior_certified_lcas INTEGER NOT NULL DEFAULT 0,
+    latest_certified_lcas INTEGER NOT NULL DEFAULT 0,
+    prior_worker_positions INTEGER NOT NULL DEFAULT 0,
+    latest_worker_positions INTEGER NOT NULL DEFAULT 0,
+    lca_delta_pct REAL,
+    median_wage_prior_usd INTEGER,
+    median_wage_latest_usd INTEGER,
+    wage_delta_pct REAL,
+    hq_state TEXT NOT NULL,
+    hq_share_prior_pct REAL,
+    hq_share_latest_pct REAL,
+    hq_share_shift_pp REAL,
+    top_states_prior_json TEXT NOT NULL DEFAULT '[]',
+    top_states_latest_json TEXT NOT NULL DEFAULT '[]',
+    matched_entities_json TEXT NOT NULL DEFAULT '[]',
+    updated_at TEXT NOT NULL DEFAULT (datetime('now'))
+);
+
+CREATE TABLE IF NOT EXISTS editorial_dispatches (
+    dispatch_date TEXT PRIMARY KEY,     -- YYYY-MM-DD
+    roster_slug TEXT NOT NULL DEFAULT 'flagship',
+    input_hash TEXT NOT NULL,
+    headline TEXT NOT NULL,
+    subhead TEXT NOT NULL,
+    substack_markdown TEXT NOT NULL,
+    linkedin_text TEXT NOT NULL,
+    x_thread_json TEXT NOT NULL DEFAULT '[]',
+    sources_json TEXT NOT NULL DEFAULT '[]',
+    model_id TEXT NOT NULL,
+    generated_at TEXT NOT NULL
+);
+
 
 
 

@@ -326,6 +326,57 @@ def detect_company_contradictions(comp: dict) -> list[dict]:
             }
         )
 
+    # Rule 9: DOL H-1B/LCA Hub Shift (HQ-state share dropped >= 10 pp YoY with sufficient volume)
+    lca = comp.get("dol_lca") or {}
+    prior_lcas = int(lca.get("prior_certified_lcas") or 0)
+    latest_lcas = int(lca.get("latest_certified_lcas") or 0)
+    hq_shift = lca.get("hq_share_shift_pp")
+    if (
+        prior_lcas >= 25
+        and latest_lcas >= 20
+        and hq_shift is not None
+        and float(hq_shift) <= -10.0
+        and lca.get("hq_share_prior_pct") is not None
+        and lca.get("hq_share_latest_pct") is not None
+    ):
+        top_non_hq = [
+            f"{s['state']} {s['share_pct']:.1f}%"
+            for s in (lca.get("top_states_latest") or [])
+            if s.get("state") != lca.get("hq_state")
+        ][:2]
+        non_hq_txt = f" (top non-HQ hubs: {', '.join(top_non_hq)})" if top_non_hq else ""
+        delta_txt = f"{lca['lca_delta_pct']:+.1f}% YoY" if lca.get("lca_delta_pct") is not None else "YoY"
+        found.append(
+            {
+                "id": f"{cid}_lca_hub_shift",
+                "company_id": cid,
+                "code": "lca_hub_shift",
+                "title": "DOL LCA Hub Shift",
+                "severity": "high" if float(hq_shift) <= -18.0 else "medium",
+                "claim_side": (
+                    f"Headquartered in {comp.get('hq_location', lca.get('hq_state'))}, where "
+                    f"{lca['hq_share_prior_pct']:.1f}% of certified H-1B LCAs were placed in {lca.get('prior_quarter')} "
+                    f"({prior_lcas:,} filings)."
+                ),
+                "reality_side": (
+                    f"{lca.get('hq_state')} worksite share fell {abs(float(hq_shift)):.1f} pp to "
+                    f"{lca['hq_share_latest_pct']:.1f}% in {lca.get('latest_quarter')} "
+                    f"({latest_lcas:,} certified LCAs, {delta_txt}){non_hq_txt}."
+                ),
+                "evidence": {
+                    "prior_quarter": lca.get("prior_quarter"),
+                    "latest_quarter": lca.get("latest_quarter"),
+                    "prior_certified_lcas": prior_lcas,
+                    "latest_certified_lcas": latest_lcas,
+                    "lca_delta_pct": lca.get("lca_delta_pct"),
+                    "hq_state": lca.get("hq_state"),
+                    "hq_share_prior_pct": lca.get("hq_share_prior_pct"),
+                    "hq_share_latest_pct": lca.get("hq_share_latest_pct"),
+                    "hq_share_shift_pp": hq_shift,
+                },
+            }
+        )
+
     found.sort(key=lambda x: (0 if x["severity"] == "high" else 1, x["code"]))
     return found
 
