@@ -257,7 +257,12 @@ def lock_snapshot_and_diff(
     diff_json_path.write_text(json.dumps(diff, indent=2), encoding="utf-8")
     diff_md_path.write_text(render_diff_markdown(diff, ctx.title), encoding="utf-8")
 
-    # Re-export atlas.json so `weekly_diff` is embedded cleanly
+    # Run deterministic 90/180-day calibration cycle (grade open watches + lock new watches) before exporting
+    from grade_calibration import run_calibration_cycle
+
+    run_calibration_cycle(ctx=ctx, as_of_date=today, export=False)
+
+    # Re-export atlas.json so `weekly_diff` and `calibration_ledger` are embedded cleanly
     conn = sqlite3.connect(ctx.db_path)
     conn.row_factory = sqlite3.Row
     conn.executescript(SCHEMA_PATH.read_text(encoding="utf-8"))

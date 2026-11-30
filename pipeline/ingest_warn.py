@@ -1288,6 +1288,16 @@ def rebuild_atlas_json(
         int((c.get("dol_lca") or {}).get("latest_certified_lcas") or 0) for c in enriched_companies
     )
 
+    # Embed 90/180-Day Prediction & Retro-Calibration Ledger (forward-locked + strictly separated historical replay)
+    calibration_ledger = None
+    try:
+        from grade_calibration import build_calibration_bundle
+
+        _cal_slug = (roster_meta or {}).get("slug") or "flagship"
+        calibration_ledger = build_calibration_bundle(conn, roster_slug=_cal_slug)
+    except Exception:
+        calibration_ledger = None
+
     payload = {
         "generated_at": datetime.now(timezone.utc).isoformat(),
         "window_months": LOOKBACK_MONTHS,
@@ -1338,6 +1348,7 @@ def rebuild_atlas_json(
         },
         "weekly_dispatch": latest_dispatch,
         "weekly_diff": latest_diff,
+        "calibration_ledger": calibration_ledger,
         "sectors": sectors,
         "companies": enriched_companies,
     }

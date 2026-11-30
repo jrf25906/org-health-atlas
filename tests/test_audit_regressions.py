@@ -928,6 +928,100 @@ class LiveAtlasSnapshotInvariants(unittest.TestCase):
         for forbidden in ("AI Draft", "access_denied", "HASH ", "Chief EX Editor"):
             self.assertNotIn(forbidden, flagship_html)
 
+    def test_stage4_calibration_ledger_determinism_grading_and_replay(self) -> None:
+        import tempfile
+        from grade_calibration import (
+            compute_watch_hash,
+            grade_open_watches,
+            lock_forward_watches,
+        )
+
+        # 1. Live snapshot forward ledger & strictly separated historical replay invariants
+        cal = self.atlas.get("calibration_ledger")
+        self.assertIsNotNone(cal)
+        fs = cal["forward_summary"]
+        self.assertEqual(fs["mode"], "forward_locked_live")
+        self.assertEqual(fs["t0_locked_at"], "2026-11-30")
+        self.assertGreaterEqual(fs["open_count"], 25)
+        self.assertEqual(fs["open_count"], len(cal["open_watches"]))
+        for w in cal["open_watches"]:
+            self.assertEqual(len(w["record_hash"]), 24)
+            self.assertEqual(w["status"], "open")
+        replay = cal["historical_replay"]
+        self.assertEqual(replay["mode"], "historical_replay_backtest")
+        self.assertEqual(len(replay["cutoffs"]), 4)
+        self.assertEqual(len(replay["rules"]), 2)
+        r1 = replay["rules"][0]
+        self.assertGreater(r1["flagged_hit_rate_pct"], r1["unflagged_base_rate_pct"])
+
+        # 2. Isolated deterministic grading: zero pre-lock leakage + exact 3-state transitions + idempotency
+        with tempfile.TemporaryDirectory() as td:
+            db = Path(td) / "cal_test.db"
+            jsonl = Path(td) / "ledger.jsonl"
+            conn = sqlite3.connect(db)
+            conn.row_factory = sqlite3.Row
+            conn.executescript((ROOT / "pipeline" / "schema.sql").read_text(encoding="utf-8"))
+            conn.execute(
+                "INSERT INTO companies (id, ticker, name, cik, sector, subsector, hq_location) VALUES (?,?,?,?,?,?,?)",
+                ("acme", "ACME", "Acme Corp", "0000000001", "Tech", "SW", "Denver, CO"),
+            )
+            # Pre-lock and same-day events MUST NEVER confirm a watch locked at 2026-01-01
+            for eid, dt in [("pre1", "2025-12-31"), ("same1", "2026-01-01")]:
+                conn.execute(
+                    """INSERT INTO signal_events (id, company_id, source_type, signal_category, occurred_at, filed_at,
+                       external_id, title, summary, primary_source_url, severity, confidence, skeptic_status, skeptic_note)
+                       VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",
+                    (eid, "acme", "sec_8k", "restructuring_exit", dt, dt, eid, "Old 2.05", "Old", "https://sec.gov/old", 70, "high", "verified_turbulence", "ok"),
+                )
+            # Manually lock 3 watches at 2026-01-01 (due 2026-04-01)
+            for trig, base in [
+                ("item_205_restructuring", {"restructuring_12m": 1}),
+                ("item_502_exec_exit", {"departures_12m": 3}),
+                ("state_warn_cluster", {"hq_state": "CO", "has_6state_warn_history": False}),
+            ]:
+                wid = f"acme:{trig}:2026-01-01:90d"
+                bjson = json.dumps(base, sort_keys=True)
+                wrow = {
+                    "watch_id": wid, "roster_slug": "test", "company_id": "acme", "ticker": "ACME",
+                    "company_name": "Acme Corp", "locked_at": "2026-01-01", "horizon_days": 90,
+                    "due_at": "2026-04-01", "trigger_type": trig, "watch_text": f"Watch {trig}", "baseline_json": bjson,
+                }
+                h = compute_watch_hash(wrow)
+                conn.execute(
+                    """INSERT INTO calibration_watches (watch_id, roster_slug, company_id, ticker, company_name,
+                       locked_at, horizon_days, due_at, trigger_type, watch_text, baseline_json, record_hash, status)
+                       VALUES (?,?,?,?,?,?,?,?,?,?,?,?,'open')""",
+                    (wid, "test", "acme", "ACME", "Acme Corp", "2026-01-01", 90, "2026-04-01", trig, f"Watch {trig}", bjson, h),
+                )
+            conn.commit()
+
+            # Grade mid-window before any post-lock filing -> 0 graded (zero pre-lock / same-day leak!)
+            self.assertEqual(len(grade_open_watches(conn, "test", jsonl, as_of_date="2026-01-15")), 0)
+
+            # Idempotency: locking again while 3 watches are open (max_per_company=2) MUST lock 0 new watches
+            self.assertEqual(len(lock_forward_watches(conn, "test", jsonl, as_of_date="2026-01-15", max_per_company=2)), 0)
+
+            # Insert genuine post-lock 2.05 on 2026-02-15 -> confirms ONLY item_205_restructuring
+            conn.execute(
+                """INSERT INTO signal_events (id, company_id, source_type, signal_category, occurred_at, filed_at,
+                   external_id, title, summary, primary_source_url, severity, confidence, skeptic_status, skeptic_note)
+                   VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",
+                ("post1", "acme", "sec_8k", "restructuring_exit", "2026-02-15", "2026-02-15", "post1", "New Q1 Restructuring", "New", "https://sec.gov/new205", 75, "high", "verified_turbulence", "ok"),
+            )
+            conn.commit()
+            g1 = grade_open_watches(conn, "test", jsonl, as_of_date="2026-02-20")
+            self.assertEqual(len(g1), 1)
+            self.assertEqual(g1[0]["status"], "confirmed")
+            self.assertEqual(g1[0]["evidence_url"], "https://sec.gov/new205")
+
+            # Advance past due_at (2026-04-05) -> 5.02 resolves calm, CO WARN grades inconclusive_coverage
+            g2 = grade_open_watches(conn, "test", jsonl, as_of_date="2026-04-05")
+            self.assertEqual(len(g2), 2)
+            by_wid = {x["watch_id"]: x["status"] for x in g2}
+            self.assertEqual(by_wid["acme:item_502_exec_exit:2026-01-01:90d"], "resolved_calm")
+            self.assertEqual(by_wid["acme:state_warn_cluster:2026-01-01:90d"], "inconclusive_coverage")
+            conn.close()
+
 
 if __name__ == "__main__":
     unittest.main()

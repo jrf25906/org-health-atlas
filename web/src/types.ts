@@ -394,6 +394,60 @@ export interface WeeklyDiff {
   alert_count: number;
 }
 
+export interface CalibrationWatch {
+  watch_id: string;
+  company_id: string;
+  ticker: string;
+  company_name: string;
+  locked_at: string;
+  horizon_days: number;
+  due_at: string;
+  trigger_type: string;
+  trigger_label: string;
+  watch_text: string;
+  record_hash: string;
+  status: 'open' | 'confirmed' | 'resolved_calm' | 'inconclusive_coverage';
+  graded_at: string | null;
+  evidence_date: string | null;
+  evidence_url: string | null;
+  evidence_summary: string | null;
+}
+
+export interface CalibrationReplayRule {
+  id: string;
+  label: string;
+  flagged_hits: number;
+  flagged_total: number;
+  flagged_hit_rate_pct: number | null;
+  unflagged_hits: number;
+  unflagged_total: number;
+  unflagged_base_rate_pct: number | null;
+}
+
+export interface CalibrationLedger {
+  forward_summary: {
+    mode: 'forward_locked_live';
+    t0_locked_at: string | null;
+    next_due_at: string | null;
+    total_locked: number;
+    open_count: number;
+    graded_count: number;
+    confirmed_count: number;
+    resolved_calm_count: number;
+    inconclusive_count: number;
+    confirmed_rate_pct: number | null;
+  };
+  open_watches: CalibrationWatch[];
+  graded_watches: CalibrationWatch[];
+  historical_replay: {
+    mode: 'historical_replay_backtest';
+    disclaimer: string;
+    cutoffs: string[];
+    horizon_days: number;
+    rules: CalibrationReplayRule[];
+  };
+}
+
 export interface RosterMeta {
   slug: string;
   title: string;
@@ -491,6 +545,7 @@ export interface AtlasBundle {
   };
   weekly_dispatch?: WeeklyDispatch | null;
   weekly_diff?: WeeklyDiff | null;
+  calibration_ledger?: CalibrationLedger | null;
   sectors: SectorSummary[];
   companies: CompanyRecord[];
 }

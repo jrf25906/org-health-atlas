@@ -300,6 +300,31 @@ CREATE TABLE IF NOT EXISTS editorial_dispatches (
     generated_at TEXT NOT NULL
 );
 
+-- Stage 4: 90/180-Day Prediction & Retro-Calibration Ledger (Append-Only, Tamper-Evident)
+CREATE TABLE IF NOT EXISTS calibration_watches (
+    watch_id TEXT PRIMARY KEY,
+    roster_slug TEXT NOT NULL DEFAULT 'flagship',
+    company_id TEXT NOT NULL REFERENCES companies(id),
+    ticker TEXT NOT NULL,
+    company_name TEXT NOT NULL,
+    locked_at TEXT NOT NULL,            -- YYYY-MM-DD (UTC)
+    horizon_days INTEGER NOT NULL,      -- 90 | 180
+    due_at TEXT NOT NULL,               -- YYYY-MM-DD (UTC)
+    trigger_type TEXT NOT NULL,         -- item_205_restructuring | item_502_exec_exit | item_502_succession_fill | state_warn_cluster | headcount_or_lca_drop
+    watch_text TEXT NOT NULL,
+    baseline_json TEXT NOT NULL DEFAULT '{}',
+    record_hash TEXT NOT NULL,          -- SHA-256 of immutable locked claim fields
+    status TEXT NOT NULL DEFAULT 'open',-- open | confirmed | resolved_calm | inconclusive_coverage
+    graded_at TEXT,
+    evidence_date TEXT,
+    evidence_url TEXT,
+    evidence_summary TEXT
+);
+
+CREATE INDEX IF NOT EXISTS idx_calibration_roster_status
+    ON calibration_watches(roster_slug, status, due_at);
+
+
 
 
 

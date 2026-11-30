@@ -1,11 +1,12 @@
 import React, { useMemo, useState } from 'react';
 import { ArrowUpRight, Check, Copy, Download, FileText, Printer } from 'lucide-react';
-import { CompanyRecord, WeeklyDiff, WeeklyDispatch } from '../types';
+import { CalibrationLedger, CompanyRecord, WeeklyDiff, WeeklyDispatch } from '../types';
 
 interface DispatchViewProps {
   companies: CompanyRecord[];
   dispatch: WeeklyDispatch | null | undefined;
   weeklyDiff: WeeklyDiff | null | undefined;
+  calibration?: CalibrationLedger | null;
   isLocalDev: boolean;
   onOpenDossier: (company: CompanyRecord) => void;
   onPrintBoardDossier: () => void;
@@ -34,6 +35,7 @@ export const DispatchView: React.FC<DispatchViewProps> = ({
   companies,
   dispatch,
   weeklyDiff,
+  calibration,
   isLocalDev,
   onOpenDossier,
   onPrintBoardDossier,
@@ -42,6 +44,13 @@ export const DispatchView: React.FC<DispatchViewProps> = ({
   const [channel, setChannel] = useState<ChannelTab>('substack');
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
   const [expandedCompanyId, setExpandedCompanyId] = useState<string | null>(null);
+  const [showAllWatches, setShowAllWatches] = useState<boolean>(false);
+
+  const companyById = useMemo(() => {
+    const map: Record<string, CompanyRecord> = {};
+    for (const c of companies) map[c.id] = c;
+    return map;
+  }, [companies]);
 
   const lcaSorted = useMemo(() => {
     return [...companies]
@@ -345,6 +354,243 @@ export const DispatchView: React.FC<DispatchViewProps> = ({
           </div>
         )}
       </section>
+
+      {/* 90/180-Day Prediction & Retro-Calibration Ledger */}
+      {calibration && (
+        <section>
+          <div className="section-kicker">
+            <span className="kicker-title">
+              90/180-Day Forward Watch &amp; Retro-Calibration Ledger
+            </span>
+            <span className="kicker-sub">
+              Tamper-evident SHA-256 locked filing hypotheses graded strictly against future SEC 8-K, WARN, 10-K &amp; DOL records
+            </span>
+          </div>
+
+          <div className="event-card" style={{ padding: '16px 20px', marginBottom: 14 }}>
+            <div
+              style={{
+                display: 'flex',
+                justifyContent: 'space-between',
+                alignItems: 'center',
+                flexWrap: 'wrap',
+                gap: 12,
+                marginBottom: 12,
+                paddingBottom: 10,
+                borderBottom: '1px solid var(--rule-light)',
+              }}
+            >
+              <div>
+                <div className="mono" style={{ fontSize: 10, letterSpacing: '0.1em', color: 'var(--teal)', fontWeight: 700 }}>
+                  LIVE FORWARD-LOCKED LEDGER · T0 = {calibration.forward_summary.t0_locked_at ?? 'PENDING'}
+                </div>
+                <div style={{ fontSize: 13, color: 'var(--ink)', marginTop: 4 }}>
+                  <strong>{calibration.forward_summary.open_count}</strong> open forward watches locked ·{' '}
+                  <strong>{calibration.forward_summary.graded_count}</strong> graded to date ·{' '}
+                  first horizon closes{' '}
+                  <span className="mono" style={{ fontWeight: 700 }}>
+                    {calibration.forward_summary.next_due_at ?? '—'}
+                  </span>
+                </div>
+              </div>
+              <div style={{ display: 'flex', gap: 14, flexWrap: 'wrap' }}>
+                <div style={{ textAlign: 'right' }}>
+                  <div className="mono" style={{ fontSize: 18, fontWeight: 700, color: 'var(--ink)' }}>
+                    {calibration.forward_summary.open_count}
+                  </div>
+                  <div className="mono" style={{ fontSize: 9.5, color: 'var(--ink-muted)' }}>OPEN WATCHES</div>
+                </div>
+                <div style={{ textAlign: 'right' }}>
+                  <div className="mono" style={{ fontSize: 18, fontWeight: 700, color: 'var(--teal)' }}>
+                    {calibration.forward_summary.confirmed_count}
+                  </div>
+                  <div className="mono" style={{ fontSize: 9.5, color: 'var(--ink-muted)' }}>CONFIRMED</div>
+                </div>
+                <div style={{ textAlign: 'right' }}>
+                  <div className="mono" style={{ fontSize: 18, fontWeight: 700, color: 'var(--ink-muted)' }}>
+                    {calibration.forward_summary.resolved_calm_count}
+                  </div>
+                  <div className="mono" style={{ fontSize: 9.5, color: 'var(--ink-muted)' }}>RESOLVED CALM</div>
+                </div>
+              </div>
+            </div>
+
+            {calibration.graded_watches.length > 0 && (
+              <div style={{ marginBottom: 14 }}>
+                <div className="mono" style={{ fontSize: 10, letterSpacing: '0.08em', color: 'var(--ink-muted)', marginBottom: 6 }}>
+                  GRADED OUTCOMES ({calibration.graded_watches.length})
+                </div>
+                <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
+                  {calibration.graded_watches.map((w) => (
+                    <div
+                      key={w.watch_id}
+                      style={{
+                        display: 'flex',
+                        justifyContent: 'space-between',
+                        gap: 10,
+                        padding: '8px 10px',
+                        background: '#fbf9f5',
+                        border: '1px solid var(--rule-light)',
+                        fontSize: 12,
+                      }}
+                    >
+                      <div>
+                        <strong>{w.company_name}</strong>{' '}
+                        <span className="mono" style={{ color: 'var(--ink-muted)' }}>{w.ticker}</span> · {w.watch_text}
+                        {w.evidence_summary && (
+                          <div style={{ fontSize: 11.5, color: 'var(--ink-muted)', marginTop: 2 }}>
+                            Outcome ({w.evidence_date}): {w.evidence_summary}
+                          </div>
+                        )}
+                      </div>
+                      <span
+                        className="mono"
+                        style={{
+                          fontSize: 10,
+                          fontWeight: 700,
+                          textTransform: 'uppercase',
+                          whiteSpace: 'nowrap',
+                          color: w.status === 'confirmed' ? 'var(--vermilion)' : 'var(--teal)',
+                        }}
+                      >
+                        {w.status.replace('_', ' ')}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            <div style={{ overflowX: 'auto' }}>
+              <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 12 }}>
+                <thead>
+                  <tr style={{ borderBottom: '1.5px solid var(--ink)', background: '#f7f4ee' }}>
+                    <th style={{ textAlign: 'left', padding: '7px 10px' }}>Company</th>
+                    <th style={{ textAlign: 'left', padding: '7px 10px' }}>Trigger Class</th>
+                    <th style={{ textAlign: 'left', padding: '7px 10px' }}>Locked Watch Hypothesis</th>
+                    <th style={{ textAlign: 'left', padding: '7px 10px', whiteSpace: 'nowrap' }}>Horizon / Due</th>
+                    <th style={{ textAlign: 'left', padding: '7px 10px' }}>Lock Seal</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {(showAllWatches ? calibration.open_watches : calibration.open_watches.slice(0, 8)).map((w) => {
+                    const comp = companyById[w.company_id];
+                    return (
+                      <tr
+                        key={w.watch_id}
+                        style={{ borderBottom: '1px solid var(--rule-light)', cursor: comp ? 'pointer' : 'default' }}
+                        onClick={() => comp && onOpenDossier(comp)}
+                      >
+                        <td style={{ padding: '7px 10px', whiteSpace: 'nowrap' }}>
+                          <strong>{w.company_name}</strong>{' '}
+                          <span className="mono" style={{ fontSize: 10.5, color: 'var(--ink-muted)' }}>{w.ticker}</span>
+                        </td>
+                        <td className="mono" style={{ padding: '7px 10px', fontSize: 10.5, whiteSpace: 'nowrap' }}>
+                          {w.trigger_label}
+                        </td>
+                        <td style={{ padding: '7px 10px', color: 'var(--ink-secondary)' }}>{w.watch_text}</td>
+                        <td className="mono" style={{ padding: '7px 10px', fontSize: 10.5, whiteSpace: 'nowrap' }}>
+                          {w.horizon_days}d · {w.due_at}
+                        </td>
+                        <td className="mono" style={{ padding: '7px 10px', fontSize: 10, color: 'var(--ink-muted)', whiteSpace: 'nowrap' }}>
+                          sha256:{w.record_hash.slice(0, 8)}
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
+
+            {calibration.open_watches.length > 8 && (
+              <div style={{ marginTop: 10 }}>
+                <button
+                  className="ticker-cta"
+                  style={{ fontSize: 10.5, padding: '3px 9px' }}
+                  onClick={() => setShowAllWatches((prev) => !prev)}
+                >
+                  {showAllWatches
+                    ? 'Show top 8 locked watches'
+                    : `Show all ${calibration.open_watches.length} locked forward watches`}
+                </button>
+              </div>
+            )}
+          </div>
+
+          {/* Strictly Separated Out-of-Sample Historical Filing Replay (Back-Test) */}
+          <div className="event-card" style={{ padding: '14px 18px', background: '#fbf9f5', borderLeft: '3px solid var(--cobalt)' }}>
+            <div className="mono" style={{ fontSize: 10, letterSpacing: '0.1em', color: 'var(--cobalt)', fontWeight: 700 }}>
+              HISTORICAL FILING REPLAY (BACK-TEST: 2024–2026) · STRICTLY SEPARATED FROM FORWARD WATCHES
+            </div>
+            <p style={{ margin: '5px 0 10px 0', fontSize: 12, color: 'var(--ink-muted)' }}>
+              {calibration.historical_replay.disclaimer}
+            </p>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: 10 }}>
+              {calibration.historical_replay.rules.map((rule) => {
+                const lift =
+                  rule.flagged_hit_rate_pct !== null &&
+                  rule.unflagged_base_rate_pct !== null &&
+                  rule.unflagged_base_rate_pct > 0
+                    ? rule.flagged_hit_rate_pct / rule.unflagged_base_rate_pct
+                    : null;
+                return (
+                  <div
+                    key={rule.id}
+                    style={{
+                      background: '#ffffff',
+                      border: '1px solid var(--rule-light)',
+                      padding: '10px 12px',
+                    }}
+                  >
+                    <div style={{ fontWeight: 700, fontSize: 12, marginBottom: 6 }}>{rule.label}</div>
+                    <div style={{ display: 'flex', gap: 14, flexWrap: 'wrap', alignItems: 'baseline' }}>
+                      <span className="mono" style={{ fontSize: 12 }}>
+                        Flagged:{' '}
+                        <strong style={{ color: lift && lift >= 1.5 ? 'var(--vermilion)' : 'var(--ink)' }}>
+                          {rule.flagged_hit_rate_pct !== null ? `${rule.flagged_hit_rate_pct.toFixed(1)}%` : '—'}
+                        </strong>{' '}
+                        <span style={{ color: 'var(--ink-muted)' }}>
+                          ({rule.flagged_hits}/{rule.flagged_total})
+                        </span>
+                      </span>
+                      <span className="mono" style={{ fontSize: 12 }}>
+                        Unflagged Base Rate:{' '}
+                        <strong>
+                          {rule.unflagged_base_rate_pct !== null ? `${rule.unflagged_base_rate_pct.toFixed(1)}%` : '—'}
+                        </strong>{' '}
+                        <span style={{ color: 'var(--ink-muted)' }}>
+                          ({rule.unflagged_hits}/{rule.unflagged_total})
+                        </span>
+                      </span>
+                      {lift !== null && (
+                        <span
+                          className="mono"
+                          style={{
+                            fontSize: 10.5,
+                            fontWeight: 700,
+                            padding: '1px 6px',
+                            background: lift >= 1.5 ? '#fdf0ec' : '#f3f0ea',
+                            color: lift >= 1.5 ? 'var(--vermilion)' : 'var(--ink-muted)',
+                            border: '1px solid var(--rule-light)',
+                          }}
+                        >
+                          {lift >= 1.5 ? `${lift.toFixed(1)}× signal lift` : `${lift.toFixed(2)}× (no standalone lift)`}
+                        </span>
+                      )}
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+            <p style={{ margin: '8px 0 0 0', fontSize: 11.5, color: 'var(--ink-muted)' }}>
+              <strong>Calibration Takeaway:</strong> Historical restructuring &amp; WARN strain shows strong 180-day
+              persistence (~3.3× base rate), whereas raw 12-month executive exit counts show no standalone predictive
+              lift — which is why live watches pair exit context with named permanent succession fills rather than raw
+              exit counts alone.
+            </p>
+          </div>
+        </section>
+      )}
 
       {/* Quarterly DOL OFLC H-1B/LCA Wage & Hub-Shift Table */}
       <section>

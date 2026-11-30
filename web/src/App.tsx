@@ -482,6 +482,7 @@ Requested Tier: [Founding Partner Pilot ($2,500) | Standard 72-Hour Sprint ($5,0
           companies={visibleCompanies}
           dispatch={atlas.weekly_dispatch}
           weeklyDiff={atlas.weekly_diff}
+          calibration={atlas.calibration_ledger}
           isLocalDev={isLocalDev}
           onOpenDossier={(comp) => openDossier(comp, 'debate')}
           onPrintBoardDossier={() => window.print()}
