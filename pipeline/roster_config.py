@@ -136,8 +136,10 @@ def resolve_roster(roster_arg: str | Path | None = None) -> RosterContext:
 
     base_dir = (ROOT / "data" / "rosters" / slug).resolve()
     rosters_root = (ROOT / "data" / "rosters").resolve()
-    if rosters_root not in base_dir.parents:
-        raise ValueError(f"Unsafe roster directory path: {base_dir}")
+    exports_dir = (ROOT / "exports" / slug).resolve()
+    exports_root = (ROOT / "exports").resolve()
+    if rosters_root not in base_dir.parents or exports_root not in exports_dir.parents:
+        raise ValueError(f"Unsafe roster directory path: {base_dir} / {exports_dir}")
 
     return RosterContext(
         slug=slug,
@@ -152,7 +154,7 @@ def resolve_roster(roster_arg: str | Path | None = None) -> RosterContext:
         atlas_json_path=base_dir / "atlas.json",
         snapshots_dir=base_dir / "snapshots",
         dispatches_dir=base_dir / "dispatches",
-        exports_dir=ROOT / "exports" / slug,
+        exports_dir=exports_dir,
     )
 
 
@@ -192,6 +194,18 @@ def slice_roster_from_flagship(
             f"Companies {missing} are not in flagship DB ({flagship_db}). "
             f"Run full ingestion with --roster {ctx.roster_file} instead of --from-flagship."
         )
+
+    # Preserve any existing client-owned tables (editorial_notes, editorial_dispatches, leadership_page_snapshots)
+    # so re-slicing flagship updates NEVER discards client history!
+    preserved_client_rows: dict[str, list[dict]] = {}
+    if ctx.db_path.exists():
+        old_conn = sqlite3.connect(ctx.db_path)
+        old_conn.row_factory = sqlite3.Row
+        old_tables = {r[0] for r in old_conn.execute("SELECT name FROM sqlite_master WHERE type='table'").fetchall()}
+        for tbl in ("editorial_notes", "editorial_dispatches", "leadership_page_snapshots"):
+            if tbl in old_tables:
+                preserved_client_rows[tbl] = [dict(r) for r in old_conn.execute(f"SELECT * FROM {tbl}").fetchall()]
+        old_conn.close()
 
     # Rebuild isolated client DB cleanly via temp file + atomic rename
     tmp_db = ctx.db_path.with_name(f".{ctx.db_path.name}.{os.getpid()}.tmp")
@@ -238,12 +252,28 @@ def slice_roster_from_flagship(
         )
         copied_counts[table] = len(rows)
 
+    # Restore client-owned history on top of flagship seed (strictly scoped to target_ids where applicable)
+    target_set = set(target_ids)
+    for tbl, rows in preserved_client_rows.items():
+        if not rows:
+            continue
+        for row_dict in rows:
+            if "company_id" in row_dict and row_dict["company_id"] not in target_set:
+                continue
+            cols = [c for c in row_dict.keys() if not (tbl == "leadership_page_snapshots" and c == "id")]
+            col_list = ", ".join(cols)
+            q_marks = ", ".join("?" for _ in cols)
+            dst.execute(
+                f"INSERT OR REPLACE INTO {tbl} ({col_list}) VALUES ({q_marks})",
+                tuple(row_dict[c] for c in cols),
+            )
+
     dst.commit()
     src.close()
     dst.close()
     tmp_db.replace(ctx.db_path)
 
-    # Export isolated atlas.json strictly into ctx.atlas_json_path
+    # Export isolated atlas.json strictly into ctx.atlas_json_path with isolated snapshots_dir!
     from ingest_warn import rebuild_atlas_json
 
     conn = sqlite3.connect(ctx.db_path)
@@ -259,6 +289,7 @@ def slice_roster_from_flagship(
             "client_label": ctx.client_label,
             "is_flagship": ctx.is_flagship,
         },
+        snapshots_dir=ctx.snapshots_dir,
     )
     conn.close()
     return {

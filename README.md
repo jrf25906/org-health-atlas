@@ -24,12 +24,29 @@ All eight live primary data layers write into one SQLite schema (`pipeline/schem
    - Parses raw Form 4 XML filings, strictly filtering to `isOfficer=1`, separating non-officer director sales and Rule `10b5-1` scheduled plans, and excluding corporate/foreign issuers and mandatory RSU sell-to-cover tax withholdings.
 8. **Layer 2D — Federal NLRB Frontline Labor & Union Activity (`pipeline/ingest_nlrb.py`)**
    - Paginates up to 3 pages/company from official NLRB case records to track Unfair Labor Practice (`CA`) charges and Union Representation (`RC`) petitions with exact sample counts (`n`) and date spans.
+9. **Layer 2E — Time-Locked Corporate `/leadership` Page Snapshots (`pipeline/ingest_leadership_pages.py`)**
+   - Captures append-only weekly snapshots via polite standard HTTP (excluding outside board directors, bios, and nav links; honest status reporting with zero bot bypass) to catch silent executive departures before any 8-K or 10-K.
+10. **Layer 2F — Quarterly DOL OFLC H-1B/LCA Wage & Hub-Shift Tracker (`pipeline/ingest_dol_lca.py`)**
+    - Streams official DOL OFLC LCA Disclosure workbooks (`FY2025 Q1` vs. `FY2026 Q1` decision dates) to track certified H-1B volume, annualized median wages, and primary-worksite HQ-state concentration shifts.
 
-## Running the Pipeline, Tests & App
+## Stage 2 & Stage 3 Consultancy Engine
+
+- **Cross-Signal Contradictions (`pipeline/detect_contradictions.py`)**: 9 deterministic rules comparing all 10 primary-source layers.
+- **Rival Bull vs. Bear Analyst Desk & EX Notes (`pipeline/generate_debates.py`, `pipeline/sync_editorial_notes.py`)**: Cached source-linked debates + James's 4-tier EX Taxonomy overrides (`Healthy Reset` · `Managed Transition` · `Acute Strain` · `Structural Rot`).
+- **Multi-Roster Client Packs & Board PDF Export (`pipeline/roster_config.py`, `pipeline/export_board_dossier.py`)**: Spin up isolated private 5–10 company packs under `data/rosters/<slug>/` (gitignored) and render client-ready HTML + headless Chrome PDF Board Dossiers (`exports/<slug>/board_dossier.pdf`).
+- **Weekly Editorial Dispatch & Longitudinal Diffs (`pipeline/generate_dispatch.py`, `pipeline/run_weekly_refresh.py`)**: Auto-drafts grounded Substack, LinkedIn, and X thread editions plus week-over-week longitudinal diff alerts.
+
+## Running the Pipeline, Client Packs, Tests & App
 
 ```bash
-# Refresh all live data layers across all 25 companies (cached incremental runs)
+# Refresh all 10 live data layers across all 25 flagship companies
 python3 pipeline/run_all.py
+
+# Slice an isolated 5-company client board pack and export a print-ready PDF
+python3 pipeline/export_board_dossier.py --roster rosters/examples/consumer_board_pack.example.json --from-flagship
+
+# Run weekly longitudinal refresh, archival diff, and editorial dispatch
+python3 pipeline/run_weekly_refresh.py
 
 # Run audit regression test suite
 python3 -m unittest discover -s tests -v
@@ -38,4 +55,4 @@ python3 -m unittest discover -s tests -v
 cd web && npm install && npm run dev
 ```
 
-Every signal in the UI links directly to its primary `sec.gov`, state labor agency, federal NLRB, or official company career-board source.
+Every signal in the UI links directly to its primary `sec.gov`, state labor agency, federal NLRB, DOL OFLC, or official company career-board source. Public flagship static build deploys via GitHub Pages (`.github/workflows/deploy-pages.yml`).

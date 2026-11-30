@@ -2,6 +2,10 @@
 web/node_modules/
 web/dist/
 
+# Private client rosters (only tracked templates live under rosters/examples/)
+rosters/*.json
+!rosters/examples/
+
 # Raw downloaded filing caches, local SQLite DBs & private client packs
 data/cache_8k/
 data/cache_8k_llm/

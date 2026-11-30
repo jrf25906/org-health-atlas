@@ -259,7 +259,7 @@ def render_board_dossier_html(atlas: dict) -> str:
                 <div class="kpi"><div class="kpi-l">6-State WARN (36m)</div><div class="kpi-v mono">{fmt_int(m.get('warn_workers_36m',0))} workers</div></div>
                 <div class="kpi"><div class="kpi-l">10-K Headcount YoY</div><div class="kpi-v mono">{fmt_int(hc.get('latest_headcount'))} ({fmt_pct(hc.get('headcount_delta_pct'), signed=True)})</div></div>
                 <div class="kpi"><div class="kpi-l">CEO Pay / Dissent</div><div class="kpi-v mono">{f"{int(pg['ceo_pay_ratio_latest']):,}:1" if pg.get('ceo_pay_ratio_latest') else '—'} · {fmt_pct(pg.get('say_on_pay_dissent_pct'))}</div></div>
-                <div class="kpi"><div class="kpi-l">Officer Form 4 / NLRB</div><div class="kpi-v mono">{fmt_usd(f4.get('discretionary_sale_usd'))} · {nlrb.get('open_cases_count', 0) if nlrb else 0} open</div></div>
+                <div class="kpi"><div class="kpi-l">Officer Form 4 / NLRB</div><div class="kpi-v mono">{fmt_usd(f4.get('discretionary_sale_usd'))} · {esc(fmt_int(nlrb.get('open_cases_count', 0) if nlrb else 0))} open</div></div>
               </div>
 
               <div class="meta-strip">
@@ -549,8 +549,8 @@ def render_board_dossier_html(atlas: dict) -> str:
       <div class="stat-card">
         <div class="stat-label">EX Taxonomy Split</div>
         <div class="stat-val" style="font-size:12px;line-height:1.45;">
-          Rot {tax_counts.get('Structural Rot',0)} · Strain {tax_counts.get('Acute Strain',0)}<br/>
-          Trans {tax_counts.get('Managed Transition',0)} · Healthy {tax_counts.get('Healthy Reset',0)}
+          Rot {esc(fmt_int(tax_counts.get('Structural Rot',0)))} · Strain {esc(fmt_int(tax_counts.get('Acute Strain',0)))}<br/>
+          Trans {esc(fmt_int(tax_counts.get('Managed Transition',0)))} · Healthy {esc(fmt_int(tax_counts.get('Healthy Reset',0)))}
         </div>
       </div>
     </div>
@@ -607,39 +607,48 @@ def export_board_dossier(
     out_dir.mkdir(parents=True, exist_ok=True)
     html_text = render_board_dossier_html(atlas)
     html_path = out_dir / "board_dossier.html"
-    tmp_html = out_dir / f".board_dossier.{os.getpid()}.html.tmp"
+    # Keep .html suffix on temp file so headless Chrome renders text/html (not text/plain!)
+    tmp_html = out_dir / f".board_dossier.{os.getpid()}.tmp.html"
     tmp_html.write_text(html_text, encoding="utf-8")
-    os.replace(tmp_html, html_path)
 
     pdf_path: Path | None = None
     pdf_bytes = 0
-    if render_pdf:
-        chrome = find_chrome_binary()
-        if chrome is None:
-            raise RuntimeError("Headless Chrome/Chromium binary not found for PDF rendering")
-        target_pdf = out_dir / "board_dossier.pdf"
-        tmp_pdf = out_dir / f".board_dossier.{os.getpid()}.pdf.tmp"
-        if tmp_pdf.exists():
-            tmp_pdf.unlink()
-        cmd = [
-            str(chrome),
-            "--headless=new",
-            "--disable-gpu",
-            "--no-sandbox",
-            "--no-pdf-header-footer",
-            f"--print-to-pdf={tmp_pdf}",
-            html_path.resolve().as_uri(),
-        ]
-        res = subprocess.run(cmd, capture_output=True, text=True, timeout=90)
-        if res.returncode != 0 or not tmp_pdf.exists():
-            raise RuntimeError(f"Chrome PDF export failed (code {res.returncode}): {res.stderr[:250]}")
-        head = tmp_pdf.read_bytes()[:5]
-        if head != b"%PDF-":
+    tmp_pdf: Path | None = None
+    try:
+        if render_pdf:
+            chrome = find_chrome_binary()
+            if chrome is None:
+                raise RuntimeError("Headless Chrome/Chromium binary not found for PDF rendering")
+            target_pdf = out_dir / "board_dossier.pdf"
+            tmp_pdf = out_dir / f".board_dossier.{os.getpid()}.pdf.tmp"
+            if tmp_pdf.exists():
+                tmp_pdf.unlink()
+            # Render Chrome PDF from the PID-scoped temp HTML BEFORE publishing final HTML + PDF together!
+            cmd = [
+                str(chrome),
+                "--headless=new",
+                "--disable-gpu",
+                "--no-sandbox",
+                "--no-pdf-header-footer",
+                f"--print-to-pdf={tmp_pdf}",
+                tmp_html.resolve().as_uri(),
+            ]
+            res = subprocess.run(cmd, capture_output=True, text=True, timeout=90)
+            if res.returncode != 0 or not tmp_pdf.exists():
+                raise RuntimeError(f"Chrome PDF export failed (code {res.returncode}): {res.stderr[:250]}")
+            pdf_raw = tmp_pdf.read_bytes()
+            if not pdf_raw.startswith(b"%PDF-") or b"%%EOF" not in pdf_raw[-1024:] or len(pdf_raw) < 2000:
+                raise RuntimeError("Generated PDF failed structural header/EOF/size verification")
+            os.replace(tmp_html, html_path)
+            os.replace(tmp_pdf, target_pdf)
+            pdf_path = target_pdf
+            pdf_bytes = target_pdf.stat().st_size
+        else:
+            os.replace(tmp_html, html_path)
+    finally:
+        tmp_html.unlink(missing_ok=True)
+        if tmp_pdf is not None:
             tmp_pdf.unlink(missing_ok=True)
-            raise RuntimeError("Generated PDF failed %PDF- magic header verification")
-        os.replace(tmp_pdf, target_pdf)
-        pdf_path = target_pdf
-        pdf_bytes = target_pdf.stat().st_size
 
     return {
         "html_path": str(html_path),

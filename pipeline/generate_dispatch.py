@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """
-Org-Health Atlas — Stage 3 Weekly Editorial Dispatch Engine
+Org-Health Atlas — Stage 3 Weekly Editorial Dispatch Engine (v2 Pooled-Truth Hardened)
 
 Synthesizes 3 publication-ready, strictly primary-source-grounded editorial formats from
-the Atlas dataset, cross-signal contradictions, Bull vs. Bear verdicts, DOL H-1B/LCA shifts,
-and James's ★ Editor EX Notes:
+the Atlas dataset, cross-signal contradictions, Bull vs. Bear verdicts, pooled & company-level
+DOL OFLC H-1B/LCA metrics, and James's ★ Editor EX Notes:
   1. Substack Long-Form Issue (`substack.md`)
   2. LinkedIn Executive Post (`linkedin.txt`)
-  3. X / Twitter Thread (`x_thread.txt`, strictly <= 280 chars per post)
+  3. X / Twitter Thread (`x_thread.txt`, numbered 1/N..N/N, strictly <= 280 chars per post)
 
 Permanently cached per (roster_slug, input_hash) in `data/cache_dispatches/`.
 """
@@ -34,49 +34,63 @@ ROOT = Path(__file__).resolve().parent.parent
 SCHEMA_PATH = ROOT / "pipeline" / "schema.sql"
 CACHE_DISPATCHES = ROOT / "data" / "cache_dispatches"
 
-DISPATCH_PROMPT_VERSION = "dispatch_v1_grounded"
+DISPATCH_PROMPT_VERSION = "dispatch_v2_pooled_truth"
 MODEL_ALIAS = "sonnet"
 
 FORBIDDEN_DISPATCH_RE = re.compile(
     r"\b(?:glassdoor|blind\s+app|levels\.fyi|p/e\s+ratio|stock\s+price|market\s+cap|share\s+price|eps|ebitda|"
     r"below\s+sec\s+materiality|unannounced\s+warn|quiet\s+shrink|cut[- ]and[- ]reload|"
-    r"only\s+primary[- ]source\s+trace|unexplained|rising\s+labor\s+friction)\b",
+    r"only\s+primary[- ]source\s+trace|unexplained|rising\s+labor\s+friction|"
+    r"reading\s+only\s+sec\s+filings\s+would\s+not\s+see|"
+    r"filed\s+in\s+fy202[56])\b",
     flags=re.I,
 )
 
 FAKE_EDITOR_CLAIM_RE = re.compile(
-    r"\b(?:my\s+editor\s+notes?|editor\s+overrides?\s+(?:flag|call|classify|show)|james'?s\s+notes?)\b",
+    r"\b(?:my\s+editor\s+notes?|editor\s+overrides?\s+(?:flag|call|classify|show|confirm)|"
+    r"editor[- ](?:approved|verified|locked)|james'?s\s+(?:notes?|overrides?))\b",
     flags=re.I,
 )
 
-DISPATCH_SYSTEM_PROMPT = """You are the Chief Editorial Director of *The Org-Health Atlas* (Gallup / McKinsey / Financial Times executive-briefing caliber), writing for CHROs, Chief People Officers, institutional investors, and corporate boards.
+BASELINE_MOVER_CLAIM_RE = re.compile(
+    r"\b(?:this\s+week'?s\s+biggest\s+movers?|jumped\s+\d+\s+points\s+this\s+week|"
+    r"week[- ]over[- ]week\s+(?:surge|jump|spike|movers?\s+show))\b",
+    flags=re.I,
+)
+
+DISPATCH_SYSTEM_PROMPT = """You are the Chief Editorial Director of *The Org-Health Atlas* (Financial Times / McKinsey Partner executive-briefing caliber), writing for CHROs, Chief People Officers, institutional investors, and corporate boards.
 
 Generate ONE weekly multi-channel editorial dispatch strictly from the verified primary-source facts inside the input JSON packet.
 
-NON-NEGOTIABLE GROUNDING & EDITORIAL RULES:
-1. ZERO FABRICATION: Cite ONLY numbers, company names, dates, percentages, dollar figures, and filing types present in the input packet. NEVER cite Glassdoor, Blind, stock prices, revenue, or unstated causes.
-2. HONEST PROVENANCE:
-   - Distinguish `human_editor_notes` (human EX overrides) from `ai_draft_verdicts` (cached AI synthesis).
-   - If `human_editor_notes` is empty, NEVER claim "my editor notes" or "editor overrides" exist; attribute taxonomy tags accurately as "Atlas AI Draft" or "Atlas signals".
-   - If `weekly_diff.is_baseline` is true, describe this edition as the baseline longitudinal benchmark (do NOT invent week-over-week movers that do not exist!).
-3. EXACT UNITS & DATES:
-   - WARN numbers are AFFECTED WORKERS across NOTICE CLUSTERS (never call workers "WARN notices").
-   - DOL OFLC H-1B/LCA figures compare `FY2025 Q1` (Oct–Dec 2024) vs `FY2026 Q1` (Oct–Dec 2025) certified H-1B filings and worksite HQ-state share shifts (percentage points, `pp`).
-   - Respect scheduled/pending future effective dates (e.g., Adobe's Dec 1, 2026 CEO handover is scheduled/pending, NOT completed).
-   - Never claim an absence globally ("only primary-source trace", "unexplained").
-4. SHARP EXECUTIVE VOICE (zero hype, zero filler, zero sycophancy):
-   - `substack_markdown`: Clean Markdown issue (750–1,100 words) with:
-     * `## Executive Signal` (3-sentence synthesis)
-     * `## Three Primary-Source Divergences Worth Watching` (3 specific companies with exact SEC/WARN/DOL figures)
-     * `## The H-1B Hub-Shift Map (DOL OFLC FY2025 Q1 → FY2026 Q1)` (real volume & HQ-share movements)
-     * `## Bull vs. Bear Desk Split` (2 sharp contrasts with concrete 90-day watchpoints)
-     * `## Primary Sources` (bulleted markdown links using exact URLs from `verified_sources`)
-   - `linkedin_text`: Crisp executive LinkedIn post (1,050–1,650 chars), scannable short paragraphs, 4–5 concrete data bullets, grounded discussion question for People/EX leaders at the end. No hashtag spam (max 3 clean tags).
-   - `x_thread`: JSON array of 5 to 7 numbered posts (`"1/6 ..."`, `"2/6 ..."`), EVERY SINGLE POST strictly `<= 270` characters so it fits X's 280-char limit with margin!
+NON-NEGOTIABLE GROUNDING & ACCURACY RULES (AUDITED LINE-BY-LINE):
+1. ZERO FABRICATION & EXACT BINDING: Cite ONLY numbers, company names, dates, percentages, dollar figures, and watchpoints present in the input packet. Keep every company's exact watchpoint faithful to `key_watch_metric` (never invent extra filing types for a company's watchpoint!).
+2. ROSTER-WIDE H-1B TRUTH (`dol_lca_roster_summary`):
+   - Check `dol_lca_roster_summary` BEFORE framing the H-1B section!
+   - Across the full roster, pooled primary-worksite HQ share ROSE (`pooled_hq_share_prior_pct` -> `pooled_hq_share_latest_pct`), and MORE companies concentrated toward HQ (`hq_share_up_count`) than moved away (`hq_share_down_count`), led by Big Tech filers!
+   - NEVER claim globally that "H-1B work is moving away from headquarters"! Frame it accurately: **"Mixed, net toward HQ: overall certified H-1B volume fell and pooled HQ share rose, while a smaller set of Consumer/EV names (Nike, Lucid, Walmart) diversified away from HQ."**
+   - Always describe DOL OFLC datasets accurately: **"certified H-1B LCAs with decision dates in FY2025 Q1 (Oct–Dec 2024) vs. FY2026 Q1 (Oct–Dec 2025)"** (NEVER say "filed in FY2025 Q1"!) and **"primary listed worksite"** (multi-worksite applications cannot prove employee relocation).
+   - If two non-HQ states are tied in `top_non_hq_states` (e.g., equal `share_pct`), cite BOTH tied states!
+   - NEVER lead with tiny-N companies (< 20 certified LCAs).
+3. HONEST PROVENANCE & SCOPE:
+   - If `human_editor_notes` is empty, state clearly that 0 human editor notes are saved and every taxonomy/verdict is an **Atlas AI Draft** (never claim "editor-approved" or "my editor notes").
+   - If `weekly_diff.is_baseline` is true, state this is the **T0 baseline edition** (no week-over-week movers yet).
+   - For Meta's WARN vs. Item 2.05 gap, scope strictly to **"Item 2.05 8-Ks"** (NEVER claim "an investor reading only SEC filings would not see this").
+   - For NLRB counts (e.g., Starbucks `30 open`), always preserve the capped-sample caveat (`30 open in a 30-case sample`).
+4. RELEVANT CITATIONS ONLY:
+   - In `## Primary Sources`, cite ONLY exact URLs from `verified_sources` that directly support the companies and datasets discussed in this issue (zero unrelated URLs!).
+5. SHARP EXECUTIVE FORMATS:
+   - `substack_markdown`: Clean Markdown (700–1,050 words) with:
+     * `## Executive Signal`
+     * `## Three Primary-Source Divergences Worth Watching`
+     * `## The H-1B Worksite Map (DOL OFLC Decision Dates: FY2025 Q1 → FY2026 Q1)` (lead with the pooled roster-wide trend + clean Markdown table!)
+     * `## Bull vs. Bear Desk Split`
+     * `## Primary Sources` (markdown links strictly from `verified_sources`)
+   - `linkedin_text`: Crisp executive LinkedIn post (1,050–1,600 chars), scannable bullets, grounded CHRO/Board question, max 3 clean hashtags.
+   - `x_thread`: JSON array of 5 to 6 numbered posts (`"1/6 ..."`, `"2/6 ..."` ... `"6/6 ..."`), EVERY post strictly `<= 270` characters!
 
 Return ONLY a valid JSON object (no markdown fences, no commentary):
 {
-  "headline": "Sharp FT-style issue headline (<= 110 chars)",
+  "headline": "Sharp FT-style issue headline matching the real roster-wide data (<= 110 chars)",
   "subhead": "One crisp explanatory deck line (<= 180 chars)",
   "substack_markdown": "Full Markdown issue body",
   "linkedin_text": "Plain text LinkedIn post",
@@ -87,6 +101,7 @@ Return ONLY a valid JSON object (no markdown fences, no commentary):
 def build_dispatch_packet(atlas: dict, roster_slug: str) -> tuple[dict, str]:
     summary = atlas.get("summary") or {}
     companies: list[dict] = atlas.get("companies") or []
+    by_ticker = {c["ticker"]: c for c in companies}
     gen_date = str(atlas.get("generated_at") or "")[:10]
 
     # Human ★ Editor notes
@@ -105,7 +120,7 @@ def build_dispatch_packet(atlas: dict, roster_slug: str) -> tuple[dict, str]:
                 }
             )
 
-    # Top high-severity contradictions (prioritize diversity across codes)
+    # Top high-severity contradictions
     all_contras = []
     for c in companies:
         for ct in c.get("contradictions") or []:
@@ -121,13 +136,14 @@ def build_dispatch_packet(atlas: dict, roster_slug: str) -> tuple[dict, str]:
                     "reality_side": ct["reality_side"],
                 }
             )
-    all_contras.sort(key=lambda x: (0 if x["severity"] == "high" else 1, -(x["turbulence_index"] or 0)))
+    all_contras.sort(key=lambda x: (0 if x["severity"] == "high" else 1, -(x["turbulence_index"] or 0), x["ticker"], x["code"]))
 
-    # Top 6 companies by Turbulence Index with Bull/Bear & watchpoints
+    # Top 5 companies by Turbulence Index with exact Bull/Bear & watchpoints
     top_debates = []
-    for c in companies[:6]:
+    for c in companies[:5]:
         deb = c.get("analyst_debate") or {}
         m = c.get("metrics") or {}
+        nlrb = c.get("nlrb_labor") or {}
         top_debates.append(
             {
                 "ticker": c["ticker"],
@@ -136,6 +152,11 @@ def build_dispatch_packet(atlas: dict, roster_slug: str) -> tuple[dict, str]:
                 "warn_workers_36m": m.get("warn_workers_36m"),
                 "restructuring_12m": m.get("restructuring_12m"),
                 "departures_12m": m.get("departures_12m"),
+                "nlrb_open_and_sample": (
+                    f"{nlrb.get('open_cases_count')} open in {nlrb.get('matched_cases_sampled')}-case sample"
+                    if nlrb and nlrb.get("matched_cases_sampled")
+                    else None
+                ),
                 "ai_draft_taxonomy": deb.get("suggested_taxonomy"),
                 "bull_thesis": deb.get("bull_thesis"),
                 "bear_thesis": deb.get("bear_thesis"),
@@ -143,11 +164,51 @@ def build_dispatch_packet(atlas: dict, roster_slug: str) -> tuple[dict, str]:
             }
         )
 
-    # DOL H-1B/LCA highlights (strictly grounded from atlas)
+    # Pooled roster-wide DOL H-1B/LCA summary (eliminates selection-bias reversal!)
+    comp_us_hq = 0
+    hq_up = 0
+    hq_down = 0
+    hq_flat = 0
+    pooled_prior_lcas = 0
+    pooled_latest_lcas = 0
+    pooled_hq_prior_num = 0.0
+    pooled_hq_prior_den = 0
+    pooled_hq_latest_num = 0.0
+    pooled_hq_latest_den = 0
+
     lca_entries = []
     for c in companies:
         lca = c.get("dol_lca")
-        if lca and ((lca.get("prior_certified_lcas") or 0) >= 25 or (lca.get("latest_certified_lcas") or 0) >= 25):
+        if not lca:
+            continue
+        p_cnt = int(lca.get("prior_certified_lcas") or 0)
+        l_cnt = int(lca.get("latest_certified_lcas") or 0)
+        pooled_prior_lcas += p_cnt
+        pooled_latest_lcas += l_cnt
+
+        hp = lca.get("hq_share_prior_pct")
+        hl = lca.get("hq_share_latest_pct")
+        hs = lca.get("hq_share_shift_pp")
+        if hp is not None and hl is not None and hs is not None and p_cnt > 0 and l_cnt > 0:
+            comp_us_hq += 1
+            if float(hs) > 0:
+                hq_up += 1
+            elif float(hs) < 0:
+                hq_down += 1
+            else:
+                hq_flat += 1
+            pooled_hq_prior_num += (float(hp) / 100.0) * p_cnt
+            pooled_hq_prior_den += p_cnt
+            pooled_hq_latest_num += (float(hl) / 100.0) * l_cnt
+            pooled_hq_latest_den += l_cnt
+
+        # Only include volume-qualified (>= 20 latest certified LCAs) rows in dispatch highlights
+        if p_cnt >= 25 and l_cnt >= 20 and hs is not None:
+            non_hq = [
+                {"state": s["state"], "share_pct": s["share_pct"]}
+                for s in (lca.get("top_states_latest") or [])
+                if s.get("state") != lca.get("hq_state")
+            ][:3]
             lca_entries.append(
                 {
                     "ticker": c["ticker"],
@@ -156,43 +217,104 @@ def build_dispatch_packet(atlas: dict, roster_slug: str) -> tuple[dict, str]:
                     "latest_quarter": lca.get("latest_quarter"),
                     "prior_date_range": lca.get("prior_date_range"),
                     "latest_date_range": lca.get("latest_date_range"),
-                    "prior_certified_lcas": lca.get("prior_certified_lcas"),
-                    "latest_certified_lcas": lca.get("latest_certified_lcas"),
+                    "prior_certified_lcas": p_cnt,
+                    "latest_certified_lcas": l_cnt,
                     "lca_delta_pct": lca.get("lca_delta_pct"),
                     "median_wage_latest_usd": lca.get("median_wage_latest_usd"),
                     "hq_state": lca.get("hq_state"),
-                    "hq_share_prior_pct": lca.get("hq_share_prior_pct"),
-                    "hq_share_latest_pct": lca.get("hq_share_latest_pct"),
-                    "hq_share_shift_pp": lca.get("hq_share_shift_pp"),
+                    "hq_share_prior_pct": hp,
+                    "hq_share_latest_pct": hl,
+                    "hq_share_shift_pp": hs,
+                    "top_non_hq_states": non_hq,
                 }
             )
-    lca_highlights = sorted(
-        lca_entries,
-        key=lambda x: -abs(float(x.get("hq_share_shift_pp") or 0.0)),
-    )[:8]
 
-    # Verified primary source URLs (SEC + DOL)
+    pooled_hp_pct = round((pooled_hq_prior_num / pooled_hq_prior_den) * 100.0, 1) if pooled_hq_prior_den else None
+    pooled_hl_pct = round((pooled_hq_latest_num / pooled_hq_latest_den) * 100.0, 1) if pooled_hq_latest_den else None
+    pooled_shift_pp = (
+        round(((pooled_hq_latest_num / pooled_hq_latest_den) - (pooled_hq_prior_num / pooled_hq_prior_den)) * 100.0, 1)
+        if (pooled_hq_prior_den and pooled_hq_latest_den)
+        else None
+    )
+    pooled_vol_delta = (
+        round(((pooled_latest_lcas - pooled_prior_lcas) / pooled_prior_lcas) * 100.0, 1)
+        if pooled_prior_lcas
+        else None
+    )
+
+    comparable_vol_delta = (
+        round(((pooled_hq_latest_den - pooled_hq_prior_den) / pooled_hq_prior_den) * 100.0, 1)
+        if pooled_hq_prior_den
+        else None
+    )
+
+    # Balanced highlights: top 4 HQ concentrators + top 4 HQ diversifiers (all >= 20 latest LCAs)
+    concentrators = sorted([x for x in lca_entries if float(x["hq_share_shift_pp"]) > 0], key=lambda x: -float(x["hq_share_shift_pp"]))[:4]
+    diversifiers = sorted([x for x in lca_entries if float(x["hq_share_shift_pp"]) < 0], key=lambda x: float(x["hq_share_shift_pp"]))[:4]
+    lca_highlights = concentrators + diversifiers
+
+    dol_roster_summary = {
+        "prior_quarter": "FY2025 Q1 (decision dates 2024-10-01..2024-12-31)",
+        "latest_quarter": "FY2026 Q1 (decision dates 2025-10-01..2025-12-31)",
+        "basis": "Certified H-1B LCAs by DOL decision date and primary listed worksite state",
+        "all_25_certified_prior": pooled_prior_lcas,
+        "all_25_certified_latest": pooled_latest_lcas,
+        "all_25_volume_delta_pct": pooled_vol_delta,
+        "comparable_us_hq_companies": comp_us_hq,
+        "comparable_us_hq_certified_prior": pooled_hq_prior_den,
+        "comparable_us_hq_certified_latest": pooled_hq_latest_den,
+        "comparable_us_hq_volume_delta_pct": comparable_vol_delta,
+        "hq_share_up_count": hq_up,
+        "hq_share_down_count": hq_down,
+        "hq_share_flat_count": hq_flat,
+        "pooled_hq_share_prior_pct": pooled_hp_pct,
+        "pooled_hq_share_latest_pct": pooled_hl_pct,
+        "pooled_hq_share_shift_pp": pooled_shift_pp,
+    }
+
+    # Relevant primary-source URLs ONLY for companies featured in contradictions/debates/LCA + DOL workbooks
+    featured_tickers: list[str] = []
+    for item in [*all_contras[:8], *top_debates[:4]]:
+        if item["ticker"] not in featured_tickers:
+            featured_tickers.append(item["ticker"])
+
     verified_sources: list[dict[str, str]] = []
     seen_urls: set[str] = set()
-    for c in companies[:8]:
-        for ev in (c.get("events") or []):
-            if ev.get("skeptic_status") in ("verified_turbulence", "verified_transition") and ev.get("primary_source_url"):
-                u = ev["primary_source_url"]
-                if u not in seen_urls and u.startswith("https://"):
-                    seen_urls.add(u)
-                    verified_sources.append({"label": f"{c['ticker']} ({ev['occurred_at']}): {ev['title'][:70]}", "url": u})
+
+    def _add_src(label: str, url: str | None) -> None:
+        if url and url.startswith("https://") and url not in seen_urls:
+            seen_urls.add(url)
+            verified_sources.append({"label": label, "url": url})
+
+    for tkr in featured_tickers[:6]:
+        c = by_ticker.get(tkr)
+        if not c:
+            continue
+        pg = c.get("proxy_governance") or {}
+        hc = c.get("human_capital_diff") or {}
+        # Prefer say-on-pay vote URL when dissent >= 15%
+        if pg.get("say_on_pay_dissent_pct") and float(pg["say_on_pay_dissent_pct"]) >= 15.0 and pg.get("say_on_pay_url"):
+            _add_src(f"{tkr} Form 8-K Item 5.07 ({pg.get('say_on_pay_date', '')}): Say-on-Pay Vote", pg["say_on_pay_url"])
+        # Latest 10-K URL when DEI decline contradiction exists
+        if any(x["code"] == "rhetoric_retreat" for x in (c.get("contradictions") or [])) and hc.get("latest_url"):
+            _add_src(f"{tkr} {hc.get('latest_fy', 'Latest')} Form 10-K Human Capital", hc["latest_url"])
+        # Top verified SEC 8-K (Item 2.05 or 5.02)
+        for ev in c.get("events") or []:
+            if ev.get("source_type") == "sec_8k" and ev.get("skeptic_status") in ("verified_turbulence", "verified_transition"):
+                _add_src(f"{tkr} ({ev['occurred_at']}): {ev['title'][:68]}", ev.get("primary_source_url"))
+                break
+        # Specific CA EDD WARN PDF/XLSX URL if WARN contradiction exists (skip generic WA search URL)
+        if any(x["code"] == "silent_shrink" for x in (c.get("contradictions") or [])):
+            for ev in c.get("events") or []:
+                if ev.get("signal_category") == "layoff_warn" and "edd.ca.gov" in str(ev.get("primary_source_url") or ""):
+                    _add_src(f"{tkr} California EDD WARN Filing ({ev['occurred_at']})", ev.get("primary_source_url"))
                     break
+
     for c in companies:
         lca = c.get("dol_lca") or {}
-        if lca.get("latest_source_url") and lca["latest_source_url"] not in seen_urls:
-            seen_urls.add(lca["latest_source_url"])
-            verified_sources.append(
-                {"label": f"DOL OFLC {lca.get('latest_quarter')} LCA Disclosure Data", "url": lca["latest_source_url"]}
-            )
-            if lca.get("prior_source_url"):
-                verified_sources.append(
-                    {"label": f"DOL OFLC {lca.get('prior_quarter')} LCA Disclosure Data", "url": lca["prior_source_url"]}
-                )
+        if lca.get("latest_source_url"):
+            _add_src(f"DOL OFLC {lca.get('latest_quarter')} LCA Disclosure Data (.xlsx)", lca["latest_source_url"])
+            _add_src(f"DOL OFLC {lca.get('prior_quarter')} LCA Disclosure Data (.xlsx)", lca.get("prior_source_url"))
             break
 
     packet = {
@@ -214,10 +336,11 @@ def build_dispatch_packet(atlas: dict, roster_slug: str) -> tuple[dict, str]:
         },
         "weekly_diff": atlas.get("weekly_diff") or {"is_baseline": True, "summary_line": "Initial baseline snapshot locked."},
         "human_editor_notes": editor_notes,
-        "top_contradictions": all_contras[:10],
+        "top_contradictions": all_contras[:8],
         "top_ai_draft_debates": top_debates,
+        "dol_lca_roster_summary": dol_roster_summary,
         "dol_lca_highlights": lca_highlights,
-        "verified_sources": verified_sources[:10],
+        "verified_sources": verified_sources[:12],
     }
     canonical = json.dumps(packet, sort_keys=True, ensure_ascii=False)
     ihash = hashlib.sha256(canonical.encode("utf-8")).hexdigest()[:16]
@@ -261,36 +384,66 @@ def validate_dispatch_entry(raw: dict, packet: dict, input_hash: str) -> dict:
         raise ValueError("Dispatch output missing required editorial sections")
     if not (4 <= len(x_thread) <= 8):
         raise ValueError(f"Expected 4-8 X thread posts, got {len(x_thread)}")
+    n_posts = len(x_thread)
     for idx, post in enumerate(x_thread, start=1):
         if len(post) > 280:
             raise ValueError(f"X thread post #{idx} exceeds 280 chars ({len(post)} chars)")
+        if not re.match(rf"^{idx}/{n_posts}\b", post):
+            raise ValueError(f"X thread post #{idx} must start with '{idx}/{n_posts}'")
 
     combined = "\n".join([headline, subhead, substack, linkedin, *x_thread])
     m_forb = FORBIDDEN_DISPATCH_RE.search(combined)
     if m_forb:
         raise ValueError(f"Forbidden ungrounded claim '{m_forb.group(0)}' in dispatch")
 
+    # Enforce directional truth on roster-wide DOL H-1B headline/subhead
+    lca_sum = packet.get("dol_lca_roster_summary") or {}
+    if (lca_sum.get("pooled_hq_share_shift_pp") or 0) > 0:
+        if re.search(r"\bh-1b\s+work\s+is\s+moving\s+away\s+from\s+headquarters\b", f"{headline}\n{subhead}\n{substack}", flags=re.I):
+            raise ValueError("Dispatch falsely claims H-1B work is moving away from HQ globally when pooled HQ share rose")
+
     if not packet.get("human_editor_notes"):
         m_fake = FAKE_EDITOR_CLAIM_RE.search(combined)
         if m_fake:
-            raise ValueError(f"Dispatch claimed human editor notes when 0 are saved: '{m_fake.group(0)}'")
+            raise ValueError(f"Dispatch claimed human editor notes/approval when 0 are saved: '{m_fake.group(0)}'")
 
-    # Strip markdown URLs & standard SEC/form tokens before numeric grounding check
+    if (packet.get("weekly_diff") or {}).get("is_baseline"):
+        m_base = BASELINE_MOVER_CLAIM_RE.search(combined)
+        if m_base:
+            raise ValueError(f"Baseline dispatch falsely claimed week-over-week movers: '{m_base.group(0)}'")
+
+    # Verify every external URL cited in substack_markdown belongs to packet["verified_sources"]
+    allowed_urls = {s["url"] for s in (packet.get("verified_sources") or []) if s.get("url")}
+    for found_url in re.findall(r"https?://[^\s)\]>\"']+", combined):
+        cleaned_u = found_url.rstrip(".,;:")
+        if cleaned_u not in allowed_urls:
+            raise ValueError(f"Unverified or out-of-packet URL cited in dispatch: {cleaned_u}")
+
+    # Verify ISO dates cited in prose are valid calendar dates (reject impossible dates like 2026-02-31)
+    for iso_d in re.findall(r"\b(20\d{2}-\d{2}-\d{2})\b", combined):
+        try:
+            datetime.strptime(iso_d, "%Y-%m-%d")
+        except ValueError as exc:
+            raise ValueError(f"Impossible calendar date '{iso_d}' in dispatch") from exc
+
+    # Strip verified URLs & standard form tokens before tight numeric grounding check
     cleaned = re.sub(r"https?://\S+", " ", combined)
     cleaned = re.sub(
-        r"\b(?:10b5-1|5\.02|2\.05|2\.06|5\.07|8-K|10-K|10-Q|14A|H-1B|Form\s+4|FY\d{2,4}|Q[1-4]|20\d{2}-\d{2}-\d{2}|per\s+1,000\s+words)\b",
+        r"\b(?:10b5-1|5\.02|2\.05|2\.06|5\.07|8-K|10-K|10-Q|14A|H-1B|Form\s+4|FY\d{2,4}|Q[1-4]|20\d{2}-\d{2}-\d{2}|per\s+1,000\s+words|\d+/\d+)\b",
         " ",
         cleaned,
         flags=re.I,
     )
     allowed = _extract_packet_numbers(packet)
-    for m in re.finditer(r"(\d[\d,]*(?:\.\d+)?)\s*(billion|million|thousand|B|M|K)?\b", cleaned):
+    for m in re.finditer(r"(\d[\d,]*(?:\.\d+)?)\s*(billion|million|thousand|B|M|K|%|pp)?\b", cleaned):
         raw_num, unit = m.group(1), (m.group(2) or "").lower()
         try:
             val = float(raw_num.replace(",", ""))
         except ValueError:
             continue
-        if not unit and (val <= 31 or 1990 <= val <= 2035):
+        # Only skip small un-unit'd integers <= 31 (e.g. day of month or list numbers) and years;
+        # ALWAYS check percentages, pp shifts, decimals, and numbers > 31!
+        if not unit and "." not in raw_num and (val <= 31 or 1990 <= val <= 2035):
             continue
         candidates = [val]
         if unit in ("m", "million"):
@@ -299,7 +452,7 @@ def validate_dispatch_entry(raw: dict, packet: dict, input_hash: str) -> dict:
             candidates.append(val * 1e9)
         elif unit in ("k", "thousand"):
             candidates.append(val * 1e3)
-        if not any(any(abs(c - a) <= max(1.0, abs(a) * 0.03) for a in allowed) for c in candidates):
+        if not any(any(abs(c - a) <= max(0.15, abs(a) * 0.012) for a in allowed) for c in candidates):
             raise ValueError(f"Ungrounded number '{m.group(0).strip()}' in weekly dispatch")
 
     return {
@@ -338,7 +491,7 @@ def generate_dispatch_from_packet(packet: dict, input_hash: str) -> dict:
         f"{json.dumps(packet, ensure_ascii=False)}"
     )
     last_err: Exception | None = None
-    for attempt in range(2):
+    for _attempt in range(3):
         res = subprocess.run(
             ["claude", "-p", "--model", MODEL_ALIAS, "--tools", ""],
             input=prompt + (f"\n\nPrevious attempt failed validation: {last_err}. Fix strictly and return valid JSON." if last_err else ""),
@@ -370,7 +523,6 @@ def run_dispatch_generation(roster_arg: str | None = None) -> dict:
     packet, ihash = build_dispatch_packet(atlas, ctx.slug)
     dispatch = generate_dispatch_from_packet(packet, ihash)
 
-    # Persist to SQLite editorial_dispatches
     conn = sqlite3.connect(ctx.db_path)
     conn.row_factory = sqlite3.Row
     conn.executescript(SCHEMA_PATH.read_text(encoding="utf-8"))
@@ -408,7 +560,6 @@ def run_dispatch_generation(roster_arg: str | None = None) -> dict:
     )
     conn.commit()
 
-    # Write ready-to-paste editorial files under dispatches/<YYYY-MM-DD>/
     out_dir = ctx.dispatches_dir / dispatch["dispatch_date"]
     out_dir.mkdir(parents=True, exist_ok=True)
     substack_full = f"# {dispatch['headline']}\n\n*{dispatch['subhead']}*\n\n{dispatch['substack_markdown']}\n"

@@ -35,10 +35,11 @@ export const DispatchView: React.FC<DispatchViewProps> = ({
   }, [companies]);
 
   const lpStats = useMemo(() => {
-    const counts = { live: 0, js_rendered: 0, blocked_bot: 0, http_error: 0 };
+    const counts = { live: 0, unparsed_or_js: 0, partial_parse: 0, blocked_bot: 0, http_error: 0 };
     for (const c of companies) {
       const st = c.leadership_page_snapshot?.status;
-      if (st && st in counts) counts[st] += 1;
+      if (st === 'js_rendered') counts.unparsed_or_js += 1;
+      else if (st && st in counts) counts[st as keyof typeof counts] += 1;
     }
     return counts;
   }, [companies]);
@@ -118,7 +119,7 @@ export const DispatchView: React.FC<DispatchViewProps> = ({
           <span className="kicker-title">Weekly Editorial Dispatch Engine</span>
           <span className="kicker-sub">
             {dispatch
-              ? `Edition ${dispatch.dispatch_date} · Grounded hash ${dispatch.input_hash} · 100% primary-source verified`
+              ? `Edition ${dispatch.dispatch_date} · Grounded hash ${dispatch.input_hash} · Source-linked AI Draft (review before publishing)`
               : 'No dispatch generated yet'}
           </span>
         </div>
@@ -319,7 +320,7 @@ export const DispatchView: React.FC<DispatchViewProps> = ({
             DOL OFLC H-1B / LCA Wage &amp; Hub-Shift Tracker ({lcaSorted.length} Matched Companies)
           </span>
           <span className="kicker-sub">
-            Same-quarter YoY certified H-1B LCAs: FY2025 Q1 (Oct–Dec 2024) vs. FY2026 Q1 (Oct–Dec 2025)
+            Same-quarter YoY certified H-1B LCAs by DOL decision date &amp; primary worksite: FY2025 Q1 (Oct–Dec 2024) vs. FY2026 Q1 (Oct–Dec 2025)
           </span>
         </div>
 
@@ -392,8 +393,12 @@ export const DispatchView: React.FC<DispatchViewProps> = ({
                           {shift > 0 ? '+' : ''}
                           {shift.toFixed(1)} pp)
                         </span>
+                      ) : lca.hq_share_latest_pct !== null ? (
+                        <span style={{ color: 'var(--ink-muted)' }}>
+                          {lca.hq_state}: 0 prior → {lca.hq_share_latest_pct.toFixed(1)}% (no prior baseline)
+                        </span>
                       ) : (
-                        <span style={{ color: 'var(--ink-muted)' }}>{lca.hq_state} (non-US / n/a)</span>
+                        <span style={{ color: 'var(--ink-muted)' }}>{lca.hq_state} (non-US HQ / n/a)</span>
                       )}
                     </td>
                     <td className="mono" style={{ padding: '8px 12px', fontSize: 11, color: 'var(--ink-muted)' }}>
@@ -412,8 +417,8 @@ export const DispatchView: React.FC<DispatchViewProps> = ({
         <div className="section-kicker">
           <span className="kicker-title">Weekly Corporate `/leadership` Page Snapshots</span>
           <span className="kicker-sub">
-            {lpStats.live} Live HTML · {lpStats.js_rendered} JS-Rendered · {lpStats.blocked_bot} Bot-Gated ·{' '}
-            {lpStats.http_error} Unavailable (polite HTTP only; zero bot bypass)
+            {lpStats.live} Live HTML · {lpStats.unparsed_or_js} Unparsed/JS · {lpStats.blocked_bot} Bot-Gated ·{' '}
+            {lpStats.http_error} HTTP Error (polite HTTP only; outside directors &amp; bios excluded)
           </span>
         </div>
 

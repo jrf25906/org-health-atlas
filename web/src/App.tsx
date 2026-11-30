@@ -39,25 +39,30 @@ export const App: React.FC = () => {
         return res.json();
       })
       .then(async (data: AtlasBundle) => {
-        // In local dev, treat live /api/editorial-notes as authoritative (so cleared overrides stay cleared)
-        try {
-          const notesRes = await fetch('/api/editorial-notes');
-          const ct = (notesRes.headers.get('content-type') || '').toLowerCase();
-          if (notesRes.ok && ct.includes('application/json')) {
-            const notesMap = (await notesRes.json()) as Record<string, EditorialNote>;
-            setNotesApiAvailable(true);
-            data = {
-              ...data,
-              companies: data.companies.map((c) => ({
-                ...c,
-                editorial_note: notesMap[c.id] ?? null,
-              })),
-            };
-          } else {
+        // Only probe local dev editorial-notes API on loopback dev server (zero 404s on static public hosting)
+        const isLocalDev =
+          window.location.hostname === '127.0.0.1' || window.location.hostname === 'localhost';
+        if (isLocalDev) {
+          try {
+            const notesRes = await fetch('/api/editorial-notes');
+            const ct = (notesRes.headers.get('content-type') || '').toLowerCase();
+            if (notesRes.ok && ct.includes('application/json')) {
+              const notesMap = (await notesRes.json()) as Record<string, EditorialNote>;
+              setNotesApiAvailable(true);
+              data = {
+                ...data,
+                companies: data.companies.map((c) => ({
+                  ...c,
+                  editorial_note: notesMap[c.id] ?? null,
+                })),
+              };
+            } else {
+              setNotesApiAvailable(false);
+            }
+          } catch {
             setNotesApiAvailable(false);
           }
-        } catch {
-          // Static production mode — use published notes inside atlas.json read-only
+        } else {
           setNotesApiAvailable(false);
         }
         setAtlas(data);

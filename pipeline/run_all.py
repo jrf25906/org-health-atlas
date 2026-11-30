@@ -49,7 +49,12 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Run the Org-Health Atlas compounding pipeline.")
     parser.add_argument("--roster", default=None, help="Optional isolated client roster JSON path")
     parser.add_argument("--from-flagship", action="store_true", help="Slice client roster from verified flagship SQLite DB")
-    parser.add_argument("--skip-dispatch", action="store_true", help="Skip Weekly Editorial Dispatch generation")
+    parser.add_argument("--skip-dispatch", action="store_true", help="Skip Weekly Editorial Dispatch generation (flagship)")
+    parser.add_argument(
+        "--allow-external-dispatch",
+        action="store_true",
+        help="Explicit opt-in required to send private client roster data/notes to external LLM dispatch generator",
+    )
     args = parser.parse_args()
 
     t0 = time.time()
@@ -61,8 +66,10 @@ def main() -> None:
         info = slice_roster_from_flagship(ctx)
         print(f"✓ Sliced isolated client pack '{ctx.slug}' ({info['companies']} companies) -> {info['atlas_json_path']}")
         lock_snapshot_and_diff(ctx)
-        if not args.skip_dispatch:
+        if args.allow_external_dispatch and not args.skip_dispatch:
             run_dispatch_generation(roster_arg=args.roster)
+        else:
+            print("  (Skipped external LLM dispatch for private client pack; pass --allow-external-dispatch to opt in.)")
         print(f"\n✓ Client roster pipeline complete in {time.time() - t0:.1f}s")
         return
 

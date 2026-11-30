@@ -3,13 +3,16 @@
 Org-Health Atlas — Stage 3 Layer 2F: Quarterly DOL OFLC H-1B/LCA Wage & Hub-Shift Tracker
 
 Streams official U.S. Department of Labor OFLC LCA Disclosure Excel files (FY2025 Q1 vs FY2026 Q1,
-apples-to-apples same-quarter YoY to remove Q2/Q3 lottery seasonality) using Python stdlib only
-(zipfile + xml.etree.ElementTree.iterparse).
+same-quarter YoY by DOL decision date) using Python stdlib only (zipfile + ElementTree.iterparse).
 
-Strictly filters:
+Strictly enforces:
+  - Hard-fail schema check if any required DOL column header is missing
   - CASE_STATUS == 'Certified' (excludes 'Certified - Withdrawn', 'Withdrawn', 'Denied')
   - VISA_CLASS == 'H-1B'
-  - Exact normalized employer-entity allowlist per company (excludes third-party staffing/consulting firms)
+  - Exact normalized corporate-entity allowlist (captures real subsidiaries like NIKE USA / NIKE Retail
+    Services / NIKE IHM / Apple Payments Services / Netflix Global while excluding lookalikes like
+    Audible Magic Corporation and third-party staffing/consulting firms)
+  - Exact unrounded HQ-state share shift (primary listed worksite; non-US HQ cleanly null)
 """
 
 from __future__ import annotations
@@ -23,7 +26,7 @@ import sys
 import urllib.request
 import xml.etree.ElementTree as ET
 import zipfile
-from collections import Counter, defaultdict
+from collections import Counter
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
@@ -44,43 +47,54 @@ LATEST_URL = "https://www.dol.gov/sites/dolgov/files/ETA/oflc/pdfs/LCA_Disclosur
 
 EXCEL_EPOCH = date(1899, 12, 30)
 
-# Exact normalized employer-name matching rules per company (uppercase, punctuation stripped).
-# Designed to capture primary U.S. corporate & major operating subsidiaries while rejecting
-# unrelated lookalikes (e.g., Applebee's, Apple Bank, Target Logistics, Gap Solutions, Ford Clinic).
+# Exact normalized corporate-entity patterns (applied AFTER normalize_employer_name strips punctuation).
+# Every pattern targets confirmed primary corporate & operating subsidiaries and rejects lookalikes.
 DOL_EMPLOYER_PATTERNS: dict[str, list[re.Pattern[str]]] = {
     "amzn": [
-        re.compile(r"^AMAZON(?:\.COM)?\b"),
-        re.compile(r"^AMAZON WEB SERVICES\b"),
-        re.compile(r"^AMAZON DATA SERVICES\b"),
-        re.compile(r"^AMAZON DEVELOPMENT CENTER\b"),
-        re.compile(r"^AMAZON CORPORATE\b"),
-        re.compile(r"^AMAZON RETAIL\b"),
-        re.compile(r"^AMAZON STUDIO"),
-        re.compile(r"^ZOOX\b"),
-        re.compile(r"^AUDIBLE\b"),
-        re.compile(r"^TWITCH INTERACTIVE\b"),
-        re.compile(r"^WHOLE FOODS MARKET\b"),
-        re.compile(r"^A9\.COM\b"),
+        re.compile(r"^AMAZON COM(?:\s+SERVICES|\s+INC|\s+DEDC|\s+KYDC|\s+NVDC|\s+IND|\s+AZDC|\s+SALES)?(?:\s+(?:LLC|INC|CORP))?$"),
+        re.compile(r"^AMAZON WEB SERVICES(?:\s+(?:INC|LLC))?$"),
+        re.compile(r"^AMAZON DATA SERVICES(?:\s+(?:INC|LLC))?$"),
+        re.compile(r"^AMAZON DEVELOPMENT CENTER(?:\s+U\s+S)?(?:\s+(?:INC|LLC))?$"),
+        re.compile(r"^AMAZON CORPORATE\s+(?:LLC|INC)$"),
+        re.compile(r"^AMAZON RETAIL\s+(?:LLC|INC)$"),
+        re.compile(r"^AMAZON ADVERTISING\s+(?:LLC|INC)$"),
+        re.compile(r"^AMAZON PAYMENTS\s+(?:INC|LLC)$"),
+        re.compile(r"^AMAZON STUDIOS\s+(?:LLC|INC)$"),
+        re.compile(r"^AMAZON PHARMACY\s+(?:INC|LLC)$"),
+        re.compile(r"^AMAZON DIGITAL SERVICES\s+(?:LLC|INC)$"),
+        re.compile(r"^AMAZON MEDIA GROUP\s+(?:LLC|INC)$"),
+        re.compile(r"^AMAZON FULFILLMENT SERVICES\s+(?:INC|LLC)$"),
+        re.compile(r"^AMAZON ROBOTICS\s+(?:LLC|INC)$"),
+        re.compile(r"^AMAZON FRESH\s+(?:LLC|INC)$"),
+        re.compile(r"^AMAZON LOGISTICS\s+(?:INC|LLC)$"),
+        re.compile(r"^ZOOX\s+(?:INC|LLC)$"),
+        re.compile(r"^AUDIBLE\s+(?:INC|LLC)$"),
+        re.compile(r"^TWITCH INTERACTIVE\s+(?:INC|LLC)$"),
+        re.compile(r"^WHOLE FOODS MARKET(?:\s+SERVICES|\s+GROUP)?(?:\s+(?:INC|LLC))?$"),
+        re.compile(r"^A9 COM\s+(?:INC|LLC)$"),
+        re.compile(r"^RING\s+LLC$"),
+        re.compile(r"^ONE MEDICAL\b"),
     ],
     "meta": [
-        re.compile(r"^META PLATFORMS\b"),
-        re.compile(r"^FACEBOOK\b"),
-        re.compile(r"^INSTAGRAM\b"),
-        re.compile(r"^WHATSAPP\b"),
+        re.compile(r"^META PLATFORMS(?:\s+TECHNOLOGIES)?(?:\s+(?:INC|LLC))?$"),
+        re.compile(r"^FACEBOOK\s+(?:INC|LLC)$"),
+        re.compile(r"^INSTAGRAM\s+(?:LLC|INC)$"),
+        re.compile(r"^WHATSAPP(?:\s+(?:INC|LLC))?$"),
     ],
     "msft": [
         re.compile(r"^MICROSOFT CORPORATION$"),
-        re.compile(r"^MICROSOFT\s+(?:INC|CORP|LLC)\b"),
+        re.compile(r"^MICROSOFT\s+(?:INC|CORP|LLC)$"),
         re.compile(r"^LINKEDIN CORPORATION$"),
-        re.compile(r"^GITHUB\b"),
-        re.compile(r"^NUANCE COMMUNICATIONS\b"),
-        re.compile(r"^ACTIVISION BLIZZARD\b"),
-        re.compile(r"^BLIZZARD ENTERTAINMENT\b"),
+        re.compile(r"^GITHUB\s+(?:INC|LLC)$"),
+        re.compile(r"^NUANCE COMMUNICATIONS\s+(?:INC|LLC)$"),
+        re.compile(r"^ACTIVISION BLIZZARD(?:\s+MEDIA)?\s+(?:INC|LLC)$"),
+        re.compile(r"^BLIZZARD ENTERTAINMENT\s+(?:INC|LLC)$"),
     ],
     "aapl": [
         re.compile(r"^APPLE INC$"),
-        re.compile(r"^APPLE COMPUTER\b"),
-        re.compile(r"^BEATS ELECTRONICS\b"),
+        re.compile(r"^APPLE COMPUTER\s+(?:INC|LLC)$"),
+        re.compile(r"^APPLE PAYMENTS SERVICES\s+(?:LLC|INC)$"),
+        re.compile(r"^BEATS ELECTRONICS\s+(?:LLC|INC)$"),
     ],
     "googl": [
         re.compile(r"^GOOGLE LLC$"),
@@ -88,32 +102,36 @@ DOL_EMPLOYER_PATTERNS: dict[str, list[re.Pattern[str]]] = {
         re.compile(r"^ALPHABET INC$"),
         re.compile(r"^WAYMO LLC$"),
         re.compile(r"^YOUTUBE LLC$"),
-        re.compile(r"^VERILY LIFE SCIENCES\b"),
-        re.compile(r"^WING AVIATION\b"),
-        re.compile(r"^FITBIT\b"),
+        re.compile(r"^VERILY LIFE SCIENCES\s+(?:LLC|INC)$"),
+        re.compile(r"^WING AVIATION\s+(?:LLC|INC)$"),
+        re.compile(r"^FITBIT\s+(?:LLC|INC)$"),
     ],
     "nvda": [
         re.compile(r"^NVIDIA CORPORATION$"),
-        re.compile(r"^NVIDIA\s+(?:INC|CORP|LLC)\b"),
-        re.compile(r"^MELLANOX TECHNOLOGIES\b"),
+        re.compile(r"^NVIDIA\s+(?:INC|CORP|LLC)$"),
+        re.compile(r"^MELLANOX TECHNOLOGIES\s+(?:INC|LLC)$"),
     ],
     "crm": [
-        re.compile(r"^SALESFORCE(?:\.COM)?\s+(?:INC|LLC|CORP)?$"),
-        re.compile(r"^TABLEAU SOFTWARE\b"),
-        re.compile(r"^MULESOFT\b"),
-        re.compile(r"^SLACK TECHNOLOGIES\b"),
+        re.compile(r"^SALESFORCE(?:\s+COM)?\s+(?:INC|LLC|CORP)$"),
+        re.compile(r"^TABLEAU SOFTWARE\s+(?:LLC|INC)$"),
+        re.compile(r"^MULESOFT\s+(?:LLC|INC)$"),
+        re.compile(r"^SLACK TECHNOLOGIES\s+(?:LLC|INC)$"),
     ],
     "adbe": [
         re.compile(r"^ADOBE INC$"),
-        re.compile(r"^ADOBE SYSTEMS\b"),
+        re.compile(r"^ADOBE SYSTEMS\s+(?:INC|INCORPORATED)$"),
     ],
     "nflx": [
         re.compile(r"^NETFLIX INC$"),
-        re.compile(r"^NETFLIX STUDIOS\b"),
-        re.compile(r"^NETFLIX SERVICES\b"),
+        re.compile(r"^NETFLIX STUDIOS\s+(?:LLC|INC)$"),
+        re.compile(r"^NETFLIX SERVICES\s+(?:INC|LLC)$"),
+        re.compile(r"^NETFLIX GLOBAL\s+(?:LLC|INC)$"),
     ],
     "nke": [
         re.compile(r"^NIKE INC$"),
+        re.compile(r"^NIKE USA\s+(?:INC|LLC)$"),
+        re.compile(r"^NIKE RETAIL SERVICES\s+(?:INC|LLC)$"),
+        re.compile(r"^NIKE IHM\s+(?:INC|LLC)$"),
         re.compile(r"^CONVERSE INC$"),
     ],
     "sbux": [
@@ -121,82 +139,79 @@ DOL_EMPLOYER_PATTERNS: dict[str, list[re.Pattern[str]]] = {
         re.compile(r"^STARBUCKS COFFEE COMPANY$"),
     ],
     "lulu": [
-        re.compile(r"^LULULEMON USA\b"),
-        re.compile(r"^LULULEMON ATHLETICA\b"),
+        re.compile(r"^LULULEMON USA\s+(?:INC|LLC)$"),
+        re.compile(r"^LULULEMON ATHLETICA(?:\s+USA)?(?:\s+(?:INC|LLC))?$"),
     ],
     "tgt": [
         re.compile(r"^TARGET CORPORATION$"),
-        re.compile(r"^TARGET ENTERPRISE\b"),
+        re.compile(r"^TARGET ENTERPRISE\s+(?:INC|LLC)$"),
         re.compile(r"^SHIPT INC$"),
     ],
     "wmt": [
-        re.compile(r"^WAL[- ]?MART ASSOCIATES\b"),
+        re.compile(r"^WAL[\s-]?MART ASSOCIATES\s+(?:INC|LLC)$"),
         re.compile(r"^WALMART INC$"),
-        re.compile(r"^WAL[- ]?MART STORES\b"),
-        re.compile(r"^WALMART APOLLO\b"),
-        re.compile(r"^SAM'?S WEST\b"),
+        re.compile(r"^WAL[\s-]?MART STORES(?:\s+EAST|\s+TEXAS)?\s+(?:INC|LP|LLC)$"),
+        re.compile(r"^WALMART APOLLO\s+(?:LLC|INC)$"),
+        re.compile(r"^SAM S WEST\s+(?:INC|LLC)$"),
     ],
     "cost": [
-        re.compile(r"^COSTCO WHOLESALE\b"),
+        re.compile(r"^COSTCO WHOLESALE\s+(?:CORPORATION|CORP|INC)$"),
     ],
     "hd": [
-        re.compile(r"^HOME DEPOT\b"),
-        re.compile(r"^THE HOME DEPOT\b"),
-        re.compile(r"^HD SUPPLY\b"),
+        re.compile(r"^(?:THE\s+)?HOME DEPOT(?:\s+USA|\s+MANAGEMENT COMPANY|\s+PRODUCT AUTHORITY)?\s+(?:INC|LLC|CORP)$"),
+        re.compile(r"^HD SUPPLY\s+(?:INC|LLC|FACILITIES MAINTENANCE LTD)$"),
     ],
     "gap": [
-        re.compile(r"^THE GAP INC$"),
-        re.compile(r"^GAP INC$"),
-        re.compile(r"^OLD NAVY LLC$"),
-        re.compile(r"^BANANA REPUBLIC LLC$"),
-        re.compile(r"^ATHLETA\b"),
+        re.compile(r"^(?:THE\s+)?GAP INC$"),
+        re.compile(r"^OLD NAVY\s+(?:LLC|INC)$"),
+        re.compile(r"^BANANA REPUBLIC\s+(?:LLC|INC)$"),
+        re.compile(r"^ATHLETA\s+(?:INC|LLC)$"),
     ],
     "uaa": [
-        re.compile(r"^UNDER ARMOUR\b"),
+        re.compile(r"^UNDER ARMOUR\s+(?:INC|RETAIL\s+LLC)$"),
     ],
     "vfc": [
         re.compile(r"^VF CORPORATION$"),
-        re.compile(r"^VF OUTDOOR\b"),
-        re.compile(r"^VF SERVICES\b"),
-        re.compile(r"^THE NORTH FACE\b"),
+        re.compile(r"^VF OUTDOOR\s+(?:LLC|INC)$"),
+        re.compile(r"^VF SERVICES\s+(?:LLC|INC)$"),
+        re.compile(r"^THE NORTH FACE\s+(?:APPAREL CORP|INC|LLC)$"),
         re.compile(r"^VANS INC$"),
-        re.compile(r"^TIMBERLAND\b"),
+        re.compile(r"^TIMBERLAND\s+(?:LLC|INC)$"),
     ],
     "gm": [
-        re.compile(r"^GENERAL MOTORS\b"),
-        re.compile(r"^GM FINANCIAL\b"),
+        re.compile(r"^GENERAL MOTORS(?:\s+LLC|\s+COMPANY|\s+HOLDINGS\s+LLC|\s+FINANCIAL\s+COMPANY\s+INC)?$"),
+        re.compile(r"^GM FINANCIAL\s+(?:INC|LLC)$"),
         re.compile(r"^CRUISE LLC$"),
     ],
     "f": [
         re.compile(r"^FORD MOTOR COMPANY$"),
-        re.compile(r"^FORD MOTOR CREDIT\b"),
-        re.compile(r"^FORD SMART MOBILITY\b"),
-        re.compile(r"^FORD NEXT\b"),
+        re.compile(r"^FORD MOTOR CREDIT\s+(?:COMPANY\s+LLC|LLC|INC)$"),
+        re.compile(r"^FORD SMART MOBILITY\s+(?:LLC|INC)$"),
+        re.compile(r"^FORD NEXT\s+(?:LLC|INC)$"),
     ],
     "tsla": [
         re.compile(r"^TESLA INC$"),
-        re.compile(r"^TESLA MOTORS\b"),
-        re.compile(r"^TESLA ENERGY\b"),
+        re.compile(r"^TESLA MOTORS\s+(?:INC|LLC)$"),
+        re.compile(r"^TESLA ENERGY\s+(?:OPERATIONS\s+INC|LLC|INC)$"),
     ],
     "rivn": [
-        re.compile(r"^RIVIAN AUTOMOTIVE\b"),
+        re.compile(r"^RIVIAN AUTOMOTIVE\s+(?:LLC|INC)$"),
         re.compile(r"^RIVIAN LLC$"),
     ],
     "lcid": [
-        re.compile(r"^LUCID USA\b"),
-        re.compile(r"^LUCID GROUP\b"),
-        re.compile(r"^ATIEVA\b"),
+        re.compile(r"^LUCID USA\s+(?:INC|LLC)$"),
+        re.compile(r"^LUCID GROUP(?:\s+USA)?\s+(?:INC|LLC)$"),
+        re.compile(r"^ATIEVA\s+(?:INC|USA\s+INC)$"),
     ],
     "uber": [
-        re.compile(r"^UBER TECHNOLOGIES\b"),
-        re.compile(r"^UBER FREIGHT\b"),
-        re.compile(r"^POSTMATES\b"),
+        re.compile(r"^UBER TECHNOLOGIES\s+(?:INC|LLC)$"),
+        re.compile(r"^UBER FREIGHT(?:\s+US)?\s+(?:LLC|INC)$"),
+        re.compile(r"^POSTMATES\s+(?:LLC|INC)$"),
     ],
 }
 
-# Explicit exclude guard against staffing agencies / unrelated names containing substrings
 STAFFING_EXCLUDE_RE = re.compile(
-    r"\b(?:STAFFING|RECRUITING|CONSULTING|OUTSOURCING|SOLUTIONS\s+LLC|TEMP\s+SERVICES)\b",
+    r"\b(?:STAFFING|RECRUITING|CONSULTING|OUTSOURCING|SOLUTIONS\s+LLC|TEMP\s+SERVICES|MAGIC)\b",
     flags=re.I,
 )
 
@@ -216,9 +231,21 @@ US_STATES = {
 }
 US_STATE_RE = re.compile(r"^[A-Z]{2}$")
 
+REQUIRED_DOL_COLUMNS = {
+    "CASE_STATUS",
+    "DECISION_DATE",
+    "VISA_CLASS",
+    "FULL_TIME_POSITION",
+    "TOTAL_WORKER_POSITIONS",
+    "EMPLOYER_NAME",
+    "WORKSITE_STATE",
+    "WAGE_RATE_OF_PAY_FROM",
+    "WAGE_UNIT_OF_PAY",
+}
+
 
 def normalize_employer_name(name: str) -> str:
-    cleaned = re.sub(r"[,.;:'\"()]+", " ", (name or "").upper())
+    cleaned = re.sub(r"[,.;:'\"()\-]+", " ", (name or "").upper())
     return re.sub(r"\s+", " ", cleaned).strip()
 
 
@@ -247,7 +274,6 @@ def annualize_wage(raw_from: str, raw_unit: str) -> float | None:
     if mult is None:
         return None
     annual = val * mult
-    # Sanity bounds for certified full-time H-1B wages ($30k – $2M)
     if 30_000 <= annual <= 2_000_000:
         return annual
     return None
@@ -292,10 +318,9 @@ def download_dol_file(url: str, dest: Path) -> Path:
 def parse_dol_xlsx(xlsx_path: Path, allowed_ids: set[str]) -> tuple[dict[str, dict], str]:
     """
     Stream-parse an official DOL OFLC LCA .xlsx file with zero third-party deps.
-    Returns (per_company_stats, 'YYYY-MM-DD..YYYY-MM-DD' decision date range).
+    Raises ValueError if any required DOL column header is missing.
     """
     with zipfile.ZipFile(xlsx_path) as zf:
-        # 1. Load shared strings table
         shared_strings: list[str] = []
         if "xl/sharedStrings.xml" in zf.namelist():
             with zf.open("xl/sharedStrings.xml") as ss_fp:
@@ -306,22 +331,15 @@ def parse_dol_xlsx(xlsx_path: Path, allowed_ids: set[str]) -> tuple[dict[str, di
 
         ns_v = "{http://schemas.openxmlformats.org/spreadsheetml/2006/main}v"
         ns_is = "{http://schemas.openxmlformats.org/spreadsheetml/2006/main}is"
-        wanted_cols = {
-            "CASE_STATUS",
-            "DECISION_DATE",
-            "VISA_CLASS",
-            "FULL_TIME_POSITION",
-            "TOTAL_WORKER_POSITIONS",
-            "EMPLOYER_NAME",
-            "WORKSITE_STATE",
-            "WAGE_RATE_OF_PAY_FROM",
-            "WAGE_UNIT_OF_PAY",
-        }
+        optional_cols = {"TOTAL_WORKSITE_LOCATIONS"}
+        wanted_cols = REQUIRED_DOL_COLUMNS | optional_cols
+
         col_to_name: dict[str, str] = {}
         stats: dict[str, dict] = {
             cid: {
                 "certified_lcas": 0,
                 "worker_positions": 0,
+                "multi_worksite_lcas": 0,
                 "wages": [],
                 "states": Counter(),
                 "entities": Counter(),
@@ -359,6 +377,11 @@ def parse_dol_xlsx(xlsx_path: Path, allowed_ids: set[str]) -> tuple[dict[str, di
                             if h_clean in wanted_cols:
                                 col_to_name[col_letter] = h_clean
                                 wanted_letters.add(col_letter)
+                        missing_cols = REQUIRED_DOL_COLUMNS - set(col_to_name.values())
+                        if missing_cols:
+                            raise ValueError(
+                                f"DOL workbook {xlsx_path.name} missing required column(s): {sorted(missing_cols)}"
+                            )
                     else:
                         rec = {col_to_name[k]: v for k, v in cur_row.items() if k in col_to_name}
                         dec_iso = excel_serial_to_iso(rec.get("DECISION_DATE", ""))
@@ -382,6 +405,11 @@ def parse_dol_xlsx(xlsx_path: Path, allowed_ids: set[str]) -> tuple[dict[str, di
                                 except ValueError:
                                     w_pos = 1
                                 st["worker_positions"] += w_pos
+                                try:
+                                    if int(float(rec.get("TOTAL_WORKSITE_LOCATIONS") or 1)) > 1:
+                                        st["multi_worksite_lcas"] += 1
+                                except ValueError:
+                                    pass
                                 st["entities"][emp_raw] += 1
                                 ws = rec.get("WORKSITE_STATE", "").strip().upper()
                                 if US_STATE_RE.match(ws):
@@ -401,12 +429,14 @@ def parse_dol_xlsx(xlsx_path: Path, allowed_ids: set[str]) -> tuple[dict[str, di
     return stats, date_range
 
 
-def _top_states(counter: Counter, total: int, limit: int = 4) -> list[dict]:
+def _top_states(counter: Counter, total: int, limit: int = 5) -> list[dict]:
     if total <= 0:
         return []
+    # Sort deterministically by (-count, state) so tied hubs stay stable
+    ordered = sorted(counter.items(), key=lambda kv: (-kv[1], kv[0]))[:limit]
     return [
         {"state": st, "count": cnt, "share_pct": round((cnt / total) * 100.0, 1)}
-        for st, cnt in counter.most_common(limit)
+        for st, cnt in ordered
     ]
 
 
@@ -451,10 +481,14 @@ def run_dol_lca_ingestion(roster_arg: str | None = None, export: bool = True) ->
         p_st_tot = sum(p["states"].values())
         l_st_tot = sum(l["states"].values())
         is_us_hq = hq_st in US_STATES
-        hq_p = round((p["states"].get(hq_st, 0) / p_st_tot) * 100.0, 1) if (is_us_hq and p_st_tot > 0) else None
-        hq_l = round((l["states"].get(hq_st, 0) / l_st_tot) * 100.0, 1) if (is_us_hq and l_st_tot > 0) else None
-        hq_shift = round(hq_l - hq_p, 1) if (hq_p is not None and hq_l is not None) else None
+        raw_hq_p = (p["states"].get(hq_st, 0) / p_st_tot) * 100.0 if (is_us_hq and p_st_tot > 0) else None
+        raw_hq_l = (l["states"].get(hq_st, 0) / l_st_tot) * 100.0 if (is_us_hq and l_st_tot > 0) else None
+        hq_p = round(raw_hq_p, 1) if raw_hq_p is not None else None
+        hq_l = round(raw_hq_l, 1) if raw_hq_l is not None else None
+        # Compute shift from unrounded underlying shares to prevent 0.1 pp rounding drift
+        hq_shift = round(raw_hq_l - raw_hq_p, 1) if (raw_hq_p is not None and raw_hq_l is not None) else None
 
+        # Keep ALL matched legal entities (never truncate so every entity is auditable)
         entities = sorted(set(p["entities"].keys()) | set(l["entities"].keys()))
 
         conn.execute(
@@ -513,7 +547,7 @@ def run_dol_lca_ingestion(roster_arg: str | None = None, export: bool = True) ->
                 hq_shift,
                 json.dumps(_top_states(p["states"], p_st_tot)),
                 json.dumps(_top_states(l["states"], l_st_tot)),
-                json.dumps(entities[:12]),
+                json.dumps(entities),
                 now_iso,
             ),
         )

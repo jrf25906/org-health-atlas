@@ -78,10 +78,14 @@ def compute_atlas_diff(prev_atlas: dict | None, curr_atlas: dict, current_date: 
                 }
             )
 
-        # 2. Newly discovered verified SEC 8-K or WARN events
-        prev_ev_ids = {e["id"] for e in (prev.get("events") or [])}
+        # 2. Newly discovered OR newly promoted verified SEC 8-K / WARN events
+        prev_verified_ids = {
+            e["id"]
+            for e in (prev.get("events") or [])
+            if e.get("skeptic_status") in ("verified_turbulence", "verified_transition")
+        }
         for ev in curr.get("events") or []:
-            if ev["id"] not in prev_ev_ids and ev.get("skeptic_status") in ("verified_turbulence", "verified_transition"):
+            if ev["id"] not in prev_verified_ids and ev.get("skeptic_status") in ("verified_turbulence", "verified_transition"):
                 new_events.append(
                     {
                         "company_id": cid,
@@ -122,9 +126,14 @@ def compute_atlas_diff(prev_atlas: dict | None, curr_atlas: dict, current_date: 
                 }
             )
 
-        # 4. /leadership page executive additions/removals/title shifts
+        # 4. /leadership page executive additions/removals/title shifts (ONLY when snapshot_date advanced!)
+        prev_lp = prev.get("leadership_page_snapshot") or {}
         lp = curr.get("leadership_page_snapshot") or {}
-        if lp.get("status") == "live" and (lp.get("added") or lp.get("removed") or lp.get("title_changed")):
+        if (
+            lp.get("status") == "live"
+            and lp.get("snapshot_date") != prev_lp.get("snapshot_date")
+            and (lp.get("added") or lp.get("removed") or lp.get("title_changed"))
+        ):
             lp_changes.append(
                 {
                     "company_id": cid,
@@ -152,13 +161,21 @@ def compute_atlas_diff(prev_atlas: dict | None, curr_atlas: dict, current_date: 
                 }
             )
 
-    movers.sort(key=lambda x: -abs(x["delta"]))
-    alert_count = len(movers) + len(new_events) + len(new_contras) + len(lp_changes) + len(lca_updates)
+    movers.sort(key=lambda x: (-abs(x["delta"]), x["ticker"]))
+    alert_count = (
+        len(movers)
+        + len(new_events)
+        + len(new_contras)
+        + len(resolved_contras)
+        + len(lp_changes)
+        + len(lca_updates)
+    )
     summary_line = (
         f"Diff vs {prior_date}: {len(movers)} turbulence mover(s), {len(new_events)} new verified filing(s), "
-        f"{len(new_contras)} new contradiction(s), {len(lp_changes)} leadership-page change(s)."
+        f"{len(new_contras)} new / {len(resolved_contras)} resolved contradiction(s), "
+        f"{len(lp_changes)} leadership-page change(s), {len(lca_updates)} DOL LCA quarter update(s)."
         if alert_count > 0
-        else f"Diff vs {prior_date}: No material index, filing, contradiction, or leadership-page changes."
+        else f"Diff vs {prior_date}: No material index, filing, contradiction, DOL LCA, or leadership-page changes."
     )
     return {
         "current_date": current_date,
@@ -208,7 +225,11 @@ def render_diff_markdown(diff: dict, roster_title: str) -> str:
     return "\n".join(lines).strip() + "\n"
 
 
-def lock_snapshot_and_diff(ctx: RosterContext, snapshot_date: str | None = None) -> dict:
+def lock_snapshot_and_diff(
+    ctx: RosterContext,
+    snapshot_date: str | None = None,
+    force_overwrite_today: bool = False,
+) -> dict:
     today = snapshot_date or datetime.now(timezone.utc).strftime("%Y-%m-%d")
     ctx.snapshots_dir.mkdir(parents=True, exist_ok=True)
     curr_atlas = json.loads(ctx.atlas_json_path.read_text(encoding="utf-8"))
@@ -223,11 +244,12 @@ def lock_snapshot_and_diff(ctx: RosterContext, snapshot_date: str | None = None)
         prior_date = prior_path.stem.replace("atlas_", "")
         prev_atlas = json.loads(prior_path.read_text(encoding="utf-8"))
 
-    # Atomic archival write of today's snapshot
+    # Append-only archival write: preserve existing locked snapshot for today unless explicitly forced
     snap_path = ctx.snapshots_dir / f"atlas_{today}.json"
-    tmp_snap = ctx.snapshots_dir / f".atlas_{today}.{os.getpid()}.tmp"
-    tmp_snap.write_text(json.dumps(curr_atlas, indent=2), encoding="utf-8")
-    os.replace(tmp_snap, snap_path)
+    if force_overwrite_today or not snap_path.exists():
+        tmp_snap = ctx.snapshots_dir / f".atlas_{today}.{os.getpid()}.tmp"
+        tmp_snap.write_text(json.dumps(curr_atlas, indent=2), encoding="utf-8")
+        os.replace(tmp_snap, snap_path)
 
     diff = compute_atlas_diff(prev_atlas, curr_atlas, today, prior_date)
     diff_json_path = ctx.snapshots_dir / f"diff_{today}.json"
@@ -262,7 +284,8 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Run weekly longitudinal refresh, snapshot archival, and diff alerts.")
     parser.add_argument("--roster", default=None, help="Optional client roster JSON path")
     parser.add_argument("--snapshot-only", action="store_true", help="Archive current atlas.json & emit diff without re-running scrapers")
-    parser.add_argument("--include-dispatch", action="store_true", help="Also regenerate Weekly Editorial Dispatch after refresh")
+    parser.add_argument("--skip-dispatch", action="store_true", help="Skip Weekly Editorial Dispatch generation")
+    parser.add_argument("--force-overwrite-today", action="store_true", help="Overwrite today's locked archival snapshot")
     args = parser.parse_args()
 
     ctx = resolve_roster(args.roster)
@@ -293,9 +316,9 @@ def main() -> None:
         run_dol_lca_ingestion(roster_arg=args.roster, export=True)
         run_debate_generation(db_path=ctx.db_path, atlas_json_path=ctx.atlas_json_path)
 
-    lock_snapshot_and_diff(ctx)
+    lock_snapshot_and_diff(ctx, force_overwrite_today=args.force_overwrite_today)
 
-    if args.include_dispatch:
+    if not args.snapshot_only and not args.skip_dispatch and ctx.is_flagship:
         from generate_dispatch import run_dispatch_generation
         run_dispatch_generation(roster_arg=args.roster)
 
