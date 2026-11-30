@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 import sqlite3
 import time
 import urllib.request
@@ -93,9 +94,8 @@ def parse_form4_xml(raw_xml: str, doc_url: str, filing_date: str, accession: str
     if not officer_title and is_director:
         officer_title = "Board Director"
 
-    # Map footnote IDs -> text so each transaction is checked against its OWN footnote
+    # Map footnote IDs -> text so each transaction is checked ONLY against its own attached footnotes
     fn_map = {fn.attrib.get("id", ""): (fn.text or "").lower() for fn in root.findall(".//footnotes/footnote")}
-    all_footnotes_text = " ".join(fn_map.values())
 
     # Official SEC 2023+ Rule 10b5-1 checkbox (<aff10b5One>)
     aff_flag = xml_text(root, ".//aff10b5One").lower()
@@ -105,26 +105,39 @@ def parse_form4_xml(raw_xml: str, doc_url: str, filing_date: str, accession: str
         code = xml_text(tx, ".//transactionCoding/transactionCode").upper()
         if code not in ("S", "P"):
             continue
-        # Gather footnotes specifically attached to this transaction (falling back to filing-level notes)
+        # Strictly scope footnotes to those attached directly to THIS transaction (never inherit unrelated code-F notes)
         tx_fn_ids = [el.attrib.get("id", "") for el in tx.findall(".//footnoteId")]
-        tx_fn_text = " ".join(fn_map.get(fid, "") for fid in tx_fn_ids if fid in fn_map) or all_footnotes_text
+        tx_fn_text = " ".join(fn_map.get(fid, "") for fid in tx_fn_ids if fid in fn_map)
 
-        # Filter involuntary RSU sell-to-cover tax withholding sales so they are NEVER mislabeled discretionary
-        if code == "S" and any(
-            k in tx_fn_text
-            for k in [
-                "tax withholding",
-                "satisfy tax",
-                "withhold",
-                "sell-to-cover",
-                "sell to cover",
-                "automatically sold",
-                "mandatory sale",
-                "tax obligation",
-            ]
-        ):
+        is_10b5_1 = bool(
+            aff_flag in ("1", "true")
+            or ("10b5-1" in tx_fn_text and "not intended to satisfy" not in tx_fn_text)
+        )
+        is_pure_tax_withholding = bool(
+            code == "S"
+            and tx_fn_text
+            and any(
+                k in tx_fn_text
+                for k in [
+                    "tax withholding",
+                    "satisfy tax",
+                    "withhold",
+                    "sell-to-cover",
+                    "sell to cover",
+                    "automatically sold",
+                    "mandatory sale",
+                    "tax obligation",
+                ]
+            )
+            and not re.search(r"\b(?:portion|approximately|part\s+of\s+the\s+proceeds|exercise\s+price)\b", tx_fn_text)
+        )
+
+        # Preserve 10b5-1 mixed-purpose sales as rule_10b5_1; tag pure RSU sell-to-cover sales as tax_withholding
+        if is_10b5_1 and not is_pure_tax_withholding:
+            plan_status = "rule_10b5_1"
+        elif is_pure_tax_withholding:
             plan_status = "tax_withholding"
-        elif aff_flag in ("1", "true") or ("10b5-1" in tx_fn_text and "not intended to satisfy" not in tx_fn_text):
+        elif is_10b5_1:
             plan_status = "rule_10b5_1"
         elif aff_flag in ("0", "false"):
             plan_status = "discretionary"
@@ -229,7 +242,11 @@ def run_form4_ingestion() -> None:
             except Exception:
                 continue
             total_inspected += 1
-            for tx in parse_form4_xml(raw_xml, url, fdate, acc, comp["name"]):
+            parsed_txs = parse_form4_xml(raw_xml, url, fdate, acc, comp["name"])
+            # Purge stale rows for this re-parsed accession if entity/classification rules now exclude them
+            if not parsed_txs:
+                conn.execute("DELETE FROM form4_transactions WHERE company_id = ? AND accession = ?", (cid, acc))
+            for tx in parsed_txs:
                 # Append-only ledger with plan_status refresh when classification rules improve
                 conn.execute(
                     """

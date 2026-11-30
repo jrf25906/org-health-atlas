@@ -18,6 +18,7 @@ from __future__ import annotations
 import json
 import re
 import subprocess
+import unicodedata
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -82,35 +83,44 @@ def load_cached_classification(accession: str) -> dict | None:
     return None
 
 
+def normalize_for_grounding(s: str) -> str:
+    """Normalize curly apostrophes, quotes, and Unicode accents so O’Neill / Nuñez match cleanly."""
+    s = s.replace("\u2019", "'").replace("\u2018", "'").replace("\u02bc", "'").replace("`", "'")
+    s = unicodedata.normalize("NFKD", s)
+    return "".join(ch for ch in s if not unicodedata.combining(ch))
+
+
 def ground_person_in_text(person: str, text: str) -> bool:
     """Deterministic anti-hallucination check: person's surname must literally appear in the 8-K text."""
-    parts = [re.sub(r"[^a-zA-Z\-']", "", w) for w in person.split()]
+    norm_person = normalize_for_grounding(person)
+    norm_text = normalize_for_grounding(text)
+    parts = [re.sub(r"[^a-zA-Z\-']", "", w) for w in norm_person.split()]
     parts = [w for w in parts if len(w) >= 2 and w.lower() not in ("jr", "sr", "ii", "iii", "dr", "mr", "ms")]
     if not parts:
         return False
     surname = parts[-1]
-    return bool(re.search(rf"\b{re.escape(surname)}\b", text, flags=re.I))
+    return bool(re.search(rf"\b{re.escape(surname)}\b", norm_text, flags=re.I))
 
 
 def pick_grounded_sentence(person: str, llm_quote: str, text: str) -> str:
     """Ensure the displayed quote is clean, concise, and grounded in the primary filing."""
+    norm_text_low = normalize_for_grounding(text).lower()
     if llm_quote and len(llm_quote.strip()) >= 35:
         q = re.sub(r"\s+", " ", llm_quote).strip()
         # Verify at least 60% of content words appear in the actual filing text
-        words = [w.lower() for w in re.findall(r"[a-zA-Z]{4,}", q)]
+        words = [w.lower() for w in re.findall(r"[a-zA-Z]{4,}", normalize_for_grounding(q))]
         if words:
-            low_text = text.lower()
-            overlap = sum(1 for w in words if w in low_text) / len(words)
+            overlap = sum(1 for w in words if w in norm_text_low) / len(words)
             if overlap >= 0.6:
                 return q[:419].rsplit(" ", 1)[0] + "…" if len(q) > 420 else q
 
     # Fallback: extract actual sentence mentioning person's surname from filing
-    parts = [re.sub(r"[^a-zA-Z\-']", "", w) for w in person.split() if len(w) >= 3]
+    parts = [re.sub(r"[^a-zA-Z\-']", "", w) for w in normalize_for_grounding(person).split() if len(w) >= 3]
     surname = parts[-1] if parts else ""
     if surname:
         for sent in re.split(r"(?<=[.!?])\s+|\n+", text):
             s = re.sub(r"\s+", " ", sent).strip()
-            if 40 <= len(s) <= 440 and re.search(rf"\b{re.escape(surname)}\b", s, flags=re.I):
+            if 40 <= len(s) <= 440 and re.search(rf"\b{re.escape(surname)}\b", normalize_for_grounding(s), flags=re.I):
                 return s
     return re.sub(r"\s+", " ", text[:320]).strip()
 

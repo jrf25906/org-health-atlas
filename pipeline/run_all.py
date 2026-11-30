@@ -7,7 +7,7 @@ Runs all 8 verified primary-source data layers in sequence and rebuilds `web/pub
   2. Layer 1B: 10-K Human Capital "Say vs. Do" Rhetoric & Headcount Diffs (25/25)
   3. Layer 1C: Proxy "Skin in the Game" Audit (DEF 14A Pay Ratio, Bonus Modifiers & 8-K 5.07 Say-on-Pay)
   4. Layer 1D: Executive Officer Roster Snapshotter (Silent EVP/SVP/CPO Exits below 8-K threshold)
-  5. Layer 2A: Official State WARN Act Layoffs (CA EDD, TX TWC, OR HECC)
+  5. Layer 2A: Official State WARN Act Layoffs (6 States: CA, WA, TX, NY to Mar 2025, MD, OR)
   6. Layer 2B: Live Open-ATS Hiring Velocity & Workplace Mode Mix (14 live public APIs)
   7. Layer 2C: SEC Form 4 Discretionary C-Suite Selling vs. Scheduled 10b5-1 Filter
   8. Layer 2D: Federal NLRB Frontline Labor Activity (ULP charges & Union Election Petitions)
@@ -50,7 +50,7 @@ def main() -> None:
     print("\n[4/8] Layer 1D · Executive Officer Roster Snapshotter (Silent Exits)")
     run_leadership_snapshot()
 
-    print("\n[5/8] Layer 2A · Official State WARN Act Layoffs (CA · TX · OR)")
+    print("\n[5/8] Layer 2A · Official 6-State WARN Act Layoffs (CA · WA · TX · NY · MD · OR)")
     run_warn_ingestion()
 
     print("\n[6/8] Layer 2B · Live ATS Hiring Velocity & RTO Snapshots (14 Feeds)")

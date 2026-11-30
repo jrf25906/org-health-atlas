@@ -17,7 +17,7 @@ All eight live primary data layers write into one SQLite schema (`pipeline/schem
 4. **Layer 1D — Executive Officer Roster Diff (`pipeline/ingest_leadership.py`)**
    - Diffs Form 10-K Executive Officer rosters year-over-year and cross-checks removed officers against verified 8-K departure disclosures to distinguish formally disclosed exits from roster-only transitions.
 5. **Layer 2A — 6-State Official WARN Act Layoff Network (`pipeline/ingest_warn.py`)**
-   - Ingests live government WARN datasets across **California EDD** (full 36m: 2023–26 annual PDFs via native PDFKit + live XLSX), **Washington ESD**, **Texas TWC** (2024–26), **New York DOL** (2023–current + matched notice PDFs), **Maryland DOL** (2023–26), and **Oregon HECC** through strict corporate entity allowlists and contractor exclusions.
+   - Ingests live government WARN datasets across **California EDD** (full 36m: 2023–26 annual PDFs via native PDFKit + live XLSX), **Washington ESD**, **Texas TWC** (2024–26), **New York DOL** (2023–Mar 2025 archive + matched notice PDFs; post-Apr 2025 is Tableau-only), **Maryland DOL** (2023–26), and **Oregon HECC** (full 36m paginated) through strict corporate entity allowlists and contractor exclusions.
 6. **Layer 2B — Live ATS Hiring Velocity & RTO Mix (`pipeline/ingest_ats.py`)**
    - Captures versioned snapshots directly from up to **14 configured public company career JSON APIs** (Workday CXS, Eightfold PCSX, Amazon Jobs, Oracle Recruiting Cloud, Greenhouse, Jibe; typically 13–14 live depending on vendor rate-limiting) measuring total open roles, explicit On-Site/Hybrid/Remote vs. Untagged share, and AI/ML role concentration.
 7. **Layer 2C — SEC Form 4 Discretionary Officer Selling vs. 10b5-1 (`pipeline/ingest_form4.py`)**

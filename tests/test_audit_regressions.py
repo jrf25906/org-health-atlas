@@ -15,13 +15,20 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "pipeline"))
 
+from classify_8k_llm import ground_person_in_text
 from ingest_ats import classify_mode
 from ingest_form4 import is_issuer_or_entity_owner, parse_form4_xml
 from ingest_human_capital import build_rhetoric_headline, count_themes
 from ingest_nlrb import parse_nlrb_cases
 from ingest_proxy import audit_bonus_modifiers, extract_pay_ratio_section
-from ingest_sec import compute_company_metrics, extract_role_hints, normalize_person_key, skeptic_classify_8k
-from ingest_warn import match_company
+from ingest_sec import (
+    compute_company_metrics,
+    events_from_llm_502,
+    extract_role_hints,
+    normalize_person_key,
+    skeptic_classify_8k,
+)
+from ingest_warn import dedupe_raw_notices, match_company
 
 
 class ParserRegressionTests(unittest.TestCase):
@@ -197,11 +204,67 @@ class ParserRegressionTests(unittest.TestCase):
 
     def test_warn_entity_matching_and_contractor_exclusion(self) -> None:
         self.assertIsNone(match_company("ABM General Services, Inc. at FAT 1 Amazon"))
+        self.assertIsNone(match_company("Command Security Service LP at Google/Bayview"))
         self.assertIsNone(match_company("TRIGO (Tesla)"))
         self.assertIsNone(match_company("Accelore Group-Amazon Logistics"))
+        self.assertEqual(match_company("Amazon LAX22"), "amzn")
+        self.assertEqual(match_company("Amazon - MAF1 facility"), "amzn")
+        self.assertEqual(match_company("Cruise, LLC - 333"), "gm")
+        self.assertEqual(match_company("Converse, Inc."), "nke")
         self.assertEqual(match_company("Ford Design Studio"), "f")
         self.assertEqual(match_company("Apple, Inc. - Cupertino"), "aapl")
-        self.assertEqual(match_company("Cruise LLC - Headquarters"), "gm")
+
+        # Distinct site addresses sharing company, county, date, and count must NOT be collapsed
+        distinct_sites = [
+            {"company_id": "tsla", "state": "CA", "notice_date": "2024-04-15", "employer": "Tesla, Inc.", "employees": 5, "location": "Alameda County, CA", "address": "45500 Fremont Blvd"},
+            {"company_id": "tsla", "state": "CA", "notice_date": "2024-04-15", "employer": "Tesla, Inc.", "employees": 5, "location": "Alameda County, CA", "address": "901 Page Ave"},
+        ]
+        self.assertEqual(len(dedupe_raw_notices(distinct_sites)), 2)
+
+    def test_grounding_handles_curly_apostrophes_and_accents(self) -> None:
+        self.assertTrue(ground_person_in_text("Heidi O'Neill", "NIKE announced Heidi O\u2019Neill will step down."))
+        self.assertTrue(ground_person_in_text("Maria Nunez", "The Board appointed Maria Nu\u00f1ez as SVP."))
+
+    def test_events_from_llm_502_guards(self) -> None:
+        # Non-routine filing with empty extraction must be flagged needs_review, never downgraded to comp_governance
+        empty_non_routine = {"departures": [], "appointments": [], "is_routine_comp_only": False, "rationale": "Executive separation"}
+        evs = events_from_llm_502("Nike", ["5.02"], empty_non_routine)
+        self.assertEqual(evs[0]["skeptic_status"], "needs_review")
+
+        # Interim handoff must be excluded
+        interim = {
+            "departures": [{"person": "Gagan Dhingra", "role": "Interim Chief Financial Officer", "is_company_ceo": False, "is_c_suite": True, "is_board_only": False, "is_involuntary": False, "is_retirement_only": False, "verbatim_quote": "Gagan Dhingra will cease serving as Interim Chief Financial Officer and will be promoted to SVP."}],
+            "appointments": [{"person": "Taoufiq Boussaid", "role": "Chief Financial Officer", "is_c_suite": True, "verbatim_quote": "Taoufiq Boussaid appointed CFO."}],
+            "is_routine_comp_only": False,
+        }
+        evs2 = events_from_llm_502("Lucid Group", ["5.02"], interim)
+        self.assertEqual([e["signal_category"] for e in evs2], ["exec_appointment"])
+
+    def test_form4_footnotes_scoped_per_transaction(self) -> None:
+        xml = """<ownershipDocument>
+          <aff10b5One>0</aff10b5One>
+          <reportingOwner>
+            <reportingOwnerId><rptOwnerName>SARANDOS THEODORE</rptOwnerName></reportingOwnerId>
+            <reportingOwnerRelationship><isOfficer>1</isOfficer><officerTitle>Co-CEO</officerTitle></reportingOwnerRelationship>
+          </reportingOwner>
+          <nonDerivativeTable>
+            <nonDerivativeTransaction>
+              <transactionDate><value>2026-11-04</value></transactionDate>
+              <transactionCoding><transactionCode>F</transactionCode></transactionCoding>
+              <transactionAmounts><transactionShares><value>100</value></transactionShares><transactionPricePerShare><value>700</value></transactionPricePerShare></transactionAmounts>
+              <footnoteId id="F1"/>
+            </nonDerivativeTransaction>
+            <nonDerivativeTransaction>
+              <transactionDate><value>2026-11-04</value></transactionDate>
+              <transactionCoding><transactionCode>S</transactionCode></transactionCoding>
+              <transactionAmounts><transactionShares><value>1000</value></transactionShares><transactionPricePerShare><value>700</value></transactionPricePerShare></transactionAmounts>
+            </nonDerivativeTransaction>
+          </nonDerivativeTable>
+          <footnotes><footnote id="F1">Shares withheld to satisfy tax withholding obligations.</footnote></footnotes>
+        </ownershipDocument>"""
+        txs = parse_form4_xml(xml, "https://sec.gov/nflx.xml", "2026-11-05", "0001-26-000099", "Netflix")
+        self.assertEqual(len(txs), 1)
+        self.assertEqual(txs[0]["plan_status"], "discretionary")
 
     def test_person_key_normalization_for_dedupe(self) -> None:
         self.assertEqual(normalize_person_key("Brian C. Cornell"), ("b", "cornell"))
@@ -236,27 +299,29 @@ class LiveAtlasSnapshotInvariants(unittest.TestCase):
                 self.assertGreaterEqual(ev["occurred_at"], win_start)
 
     def test_six_state_warn_coverage_and_contractor_exclusion(self) -> None:
-        self.assertGreaterEqual(self.atlas["summary"]["warn_workers_affected"], 35000)
+        self.assertGreaterEqual(self.atlas["summary"]["warn_workers_affected"], 49000)
         states_seen = {
             ev["metadata"].get("state")
             for c in self.atlas["companies"]
             for ev in c["events"]
             if ev["signal_category"] == "layoff_warn"
         }
-        for st in ("CA", "WA", "TX", "NY", "MD"):
+        for st in ("CA", "WA", "TX", "NY", "MD", "OR"):
             self.assertIn(st, states_seen, f"Expected live WARN coverage for {st}")
         self.assertGreaterEqual(self.by_id["aapl"]["metrics"]["warn_workers_36m"], 900)
         self.assertGreater(self.by_id["aapl"]["metrics"]["turbulence_index"], 0)
         self.assertGreaterEqual(self.by_id["msft"]["metrics"]["warn_workers_36m"], 6000)
         self.assertGreaterEqual(self.by_id["sbux"]["metrics"]["warn_workers_36m"], 2500)
-        self.assertGreaterEqual(self.by_id["amzn"]["metrics"]["warn_workers_36m"], 7000)
-        self.assertGreaterEqual(self.by_id["gm"]["metrics"]["warn_workers_36m"], 1000)
-        # Ensure zero ABM / TRIGO / Accelore contractors slipped into WARN excerpts
+        self.assertGreaterEqual(self.by_id["amzn"]["metrics"]["warn_workers_36m"], 14000)
+        self.assertGreaterEqual(self.by_id["gm"]["metrics"]["warn_workers_36m"], 1400)
+        self.assertGreaterEqual(self.by_id["nke"]["metrics"]["warn_workers_36m"], 740)
+        # Ensure zero ABM / TRIGO / Accelore / Command Security contractors slipped into WARN excerpts
         for c in self.atlas["companies"]:
             for ev in c["events"]:
                 if ev["signal_category"] == "layoff_warn":
                     blob = f"{ev.get('raw_excerpt', '')} {ev.get('summary', '')}".lower()
                     self.assertNotIn("abm general services", blob)
+                    self.assertNotIn("command security", blob)
                     self.assertNotIn("trigo", blob)
                     self.assertNotIn("accelore", blob)
 
@@ -287,6 +352,7 @@ class LiveAtlasSnapshotInvariants(unittest.TestCase):
             ("tsla", "2024-04-14", "baglino"),
             ("amzn", "2024-05-14", "selipsky"),
             ("lulu", "2024-05-15", "choe"),
+            ("nke", "2025-05-02", "neill"),
             ("msft", "2025-01-22", "young"),
             ("f", "2026-11-17", "lawler"),
             ("f", "2026-04-15", "field"),
@@ -302,6 +368,10 @@ class LiveAtlasSnapshotInvariants(unittest.TestCase):
                     any(surname in f"{e['title']} {e['raw_excerpt']}".lower() for e in matches),
                     f"Expected surname '{surname}' in {cid} {dt} departure",
                 )
+
+        # Lululemon 2026-04-21 Heidi O'Neill CEO appointment captured (apostrophe grounding check)
+        lulu_apps = active_events("lulu", "2026-04-21", "exec_appointment")
+        self.assertTrue(any("neill" in f"{e['title']} {e['raw_excerpt']}".lower() for e in lulu_apps), "Missed Heidi O'Neill appointment on LULU 2026-04-21")
 
         # Apple Maestri & Williams executive transitions captured
         aapl_dep_text = " ".join(
@@ -332,8 +402,37 @@ class LiveAtlasSnapshotInvariants(unittest.TestCase):
         cnt = conn.execute(
             "SELECT COUNT(*) FROM form4_transactions WHERE company_id='tsla' AND is_officer=1 AND tx_code='S' AND plan_status='discretionary'"
         ).fetchone()[0]
+        vw_cnt = conn.execute(
+            "SELECT COUNT(*) FROM form4_transactions WHERE LOWER(owner_name) LIKE '%volkswagen%'"
+        ).fetchone()[0]
         conn.close()
         self.assertEqual(cnt, 0, "Expected 0 stale discretionary Tesla officer sales in atlas.db")
+        self.assertEqual(vw_cnt, 0, "Expected 0 obsolete Volkswagen AG rows in form4_transactions")
+        # Netflix Nov 4, 2026 discretionary officer sales ($981K) must NOT be suppressed by unrelated code-F footnotes
+        self.assertGreater(self.by_id["nflx"]["form4_insider"]["discretionary_sale_usd"], 900_000)
+
+    def test_export_replay_scores_and_clean_roster_titles(self) -> None:
+        for c in self.atlas["companies"]:
+            hc = c.get("human_capital_diff") or {}
+            recomputed = compute_company_metrics(
+                c["events"],
+                c["monthly_waveform"],
+                headcount_delta_pct=hc.get("headcount_delta_pct"),
+                latest_headcount=hc.get("latest_headcount"),
+            )
+            self.assertEqual(
+                c["metrics"]["turbulence_index"],
+                recomputed["turbulence_index"],
+                f"Stale exported turbulence_index for {c['ticker']}: exported={c['metrics']['turbulence_index']} vs recomputed={recomputed['turbulence_index']}",
+            )
+            self.assertEqual(c["metrics"]["regime"], recomputed["regime"], f"Stale exported regime for {c['ticker']}")
+            lr = c.get("leadership_roster")
+            if lr:
+                for entry in (lr.get("roster") or []) + (lr.get("removed") or []) + (lr.get("added") or []):
+                    title = entry.get("title") or ""
+                    self.assertFalse(title[:2].isdigit(), f"Stray age prefix in roster title for {c['ticker']}: {title}")
+                    if c["id"] == "amzn":
+                        self.assertNotIn("ironnet", title.lower(), "Outside director leaked into Amazon executive roster")
 
     def test_form4_tax_sales_and_director_split(self) -> None:
         self.assertEqual(self.by_id["nvda"]["form4_insider"]["discretionary_sale_usd"], 0)

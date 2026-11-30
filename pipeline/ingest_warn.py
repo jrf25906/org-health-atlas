@@ -2,10 +2,13 @@
 """
 Org-Health Atlas — Phase B (Layer 2): Live State WARN Act Layoff Collector
 
-Ingests official primary government WARN Act layoff filings from:
-  - California EDD (warn_report1.xlsx, Detailed WARN Report)
+Ingests official primary government WARN Act layoff filings from 6 major states:
+  - California EDD (2023–26 annual PDFs via native PDFKit + live warn_report1.xlsx)
+  - Washington ESD (SearchWARN.aspx)
   - Texas TWC (warn-act-listings-2024/2025/2026-twc.xlsx)
-  - Oregon HECC (ccwd.hecc.oregon.gov/Layoff/WARN)
+  - New York DOL (2023–Mar 2025 HTML archive + matched notice PDFs; post-Apr 2025 is Tableau-only)
+  - Maryland DOL (2023–26 HTML tables)
+  - Oregon HECC (paginated ccwd.hecc.oregon.gov/Layoff/WARN)
 
 Applies a strict Entity-Matching Skeptic Guard to eliminate false-positive employer
 matches, writes verified `layoff_warn` events straight into the universal `signal_events`
@@ -48,7 +51,7 @@ USER_AGENT = "OrgHealthAtlas/0.1 (research@orghealthatlas.local)"
 # Strict corporate entity matchers (include regex, exclude regex) to prevent false positives
 ENTITY_RULES: dict[str, tuple[str, str]] = {
     "amzn": (
-        r"\bamazon(?:\.com|\s+web\s+services|\s+logistics|\s+fresh|\s+retail|\s+pharmacy|\s+fulfillment|\s+studios|\s+kuiper|\s+inc|\s+services|,|\s*$)|\bwhole\s+foods\s+market\b|\bzappos\b|\bzoox\b|\btwitch\s+interactive\b",
+        r"^amazon(?:\b|\.)|\bamazon(?:\.com|\s+web\s+services|\s+logistics|\s+fresh|\s+retail|\s+pharmacy|\s+fulfillment|\s+studios|\s+kuiper|\s+inc|\s+services|\s*[-–]|,|\s*$)|\bwhole\s+foods\s+market\b|\bzappos\b|\bzoox\b|\btwitch\s+interactive\b",
         r"amazonia|amazonas|accelore|delivery\s+service\s+partner|\bdsp\b|contractor|staffing",
     ),
     "meta": (
@@ -64,7 +67,7 @@ ENTITY_RULES: dict[str, tuple[str, str]] = {
         r"applebee|applegate|appleton|pineapple|snapple|applewood|red\s+apple|big\s+apple|green\s+apple",
     ),
     "nke": (
-        r"\bnike\b|\bconverse\s+inc\b",
+        r"\bnike\b|\bconverse,?\s+inc\b",
         r"nikkei|turnpike",
     ),
     "sbux": (
@@ -80,7 +83,7 @@ ENTITY_RULES: dict[str, tuple[str, str]] = {
         r"targeted|target\s+hospitality|target\s+logistics|target\s+CW|target\s+specialty|target\s+media|target\s+market",
     ),
     "gm": (
-        r"\bgeneral\s+motors\b|\bgm\s+financial\b|\bgm\s+llc\b|\bcruise\s+llc\b|\bgm\s+cruise\b",
+        r"\bgeneral\s+motors\b|\bgm\s+financial\b|\bgm\s+llc\b|\bcruise,?\s+llc\b|\bgm\s+cruise\b",
         r"general\s+mills|general\s+medical",
     ),
     "f": (
@@ -128,7 +131,7 @@ ENTITY_RULES: dict[str, tuple[str, str]] = {
         r"$^",
     ),
     "gap": (
-        r"\bgap\s+inc\b|\bthe\s+gap\b|\bold\s+navy\b|\bbanana\s+republic\b|\bathleta\b",
+        r"\bgap,?\s+inc\b|\bthe\s+gap\b|\bold\s+navy\b|\bbanana\s+republic\b|\bathleta\b",
         r"digital\s+gap|bridge\s+the\s+gap",
     ),
     "uaa": (
@@ -136,7 +139,7 @@ ENTITY_RULES: dict[str, tuple[str, str]] = {
         r"$^",
     ),
     "vfc": (
-        r"\bvf\s+corp(?:oration)?\b|\bvf\s+outdoor\b|\bthe\s+north\s+face\b|\bvans\s+inc\b|\btimberland\b|\bdickies\b",
+        r"\bvf\s+corp(?:oration)?\b|\bvf\s+outdoor\b|\bthe\s+north\s+face\b|\bvans,?\s+(?:inc|hq)\b|\btimberland\b|\bdickies\b",
         r"$^",
     ),
     "lcid": (
@@ -229,9 +232,9 @@ def read_xlsx_sheet(path: Path, sheet_xml: str) -> list[list[str]]:
 
 GLOBAL_CONTRACTOR_EXCLUDE = re.compile(
     r"\b(?:abm\s+general\s+services|abm\s+industry|sodexo|aramark|compass\s+group|bon\s+appetit|"
-    r"guckenheimer|securitas|allied\s+universal|iss\s+facility|cbre|jones\s+lang|cushman\s*&\s*wakefield|"
+    r"guckenheimer|securitas|allied\s+universal|command\s+security|iss\s+facility|cbre|jones\s+lang|cushman\s*&\s*wakefield|"
     r"trigo|accelore|randstad|adecco|manpower|kelly\s+services|delivery\s+service\s+partner|staffing)\b"
-    r"|\b(?:inc\.?|llc|corp\.?|services)\s+at\s+",
+    r"|\b(?:inc\.?|llc|corp\.?|services?|lp|llp)\s+at\s+",
     flags=re.I,
 )
 
@@ -446,44 +449,53 @@ def parse_tx_warn() -> list[dict]:
 
 
 def parse_or_warn() -> list[dict]:
-    url = "https://ccwd.hecc.oregon.gov/Layoff/WARN"
-    try:
-        path = download_warn(url, "or_warn.html")
-        raw = path.read_text(encoding="utf-8", errors="ignore")
-    except Exception as exc:
-        print(f"[WARN] OR WARN fetch failed: {exc}")
-        return []
-    notices = []
-    for tr in re.findall(r"<tr[^>]*>(.*?)</tr>", raw, flags=re.I | re.S):
-        cells = [
-            html.unescape(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", c))).strip()
-            for c in re.findall(r"<td[^>]*>(.*?)</td>", tr, flags=re.I | re.S)
-        ]
-        if len(cells) < 6:
-            continue
-        track_no, notice_raw, ltype, count_raw, employer, city = cells[:6]
-        cid = match_company(employer)
-        if not cid:
-            continue
-        notice_dt = excel_date_to_iso(notice_raw.split(" ")[0])
-        if not notice_dt:
-            continue
-        emp_num = int(count_raw.replace(",", "")) if count_raw.replace(",", "").isdigit() else 0
-        notices.append(
-            {
-                "company_id": cid,
-                "state": "OR",
-                "agency": "Oregon HECC",
-                "employer": employer,
-                "notice_date": notice_dt,
-                "effective_date": notice_dt,
-                "employees": emp_num,
-                "layoff_type": ltype or "WARN Layoff",
-                "location": f"{city}, OR" if city else "Oregon",
-                "address": f"Track #{track_no}",
-                "source_url": url,
-            }
-        )
+    """Paginate Oregon HECC WARN listings across all pages covering the 36-month window."""
+    base_url = "https://ccwd.hecc.oregon.gov/Layoff/WARN"
+    cutoff_iso = (date.today() - timedelta(days=365 * 3 + 45)).isoformat()
+    notices: list[dict] = []
+    for pg in range(1, 11):
+        url = base_url if pg == 1 else f"{base_url}?page={pg}"
+        try:
+            path = download_warn(url, f"or_warn_p{pg}.html", ttl_sec=86400 if pg <= 2 else 86400 * 7)
+            raw = path.read_text(encoding="utf-8", errors="ignore")
+        except Exception as exc:
+            print(f"[WARN] OR WARN page {pg} fetch failed: {exc}")
+            break
+        page_dates: list[str] = []
+        for tr in re.findall(r"<tr[^>]*>(.*?)</tr>", raw, flags=re.I | re.S):
+            cells = [
+                html.unescape(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", c))).strip()
+                for c in re.findall(r"<td[^>]*>(.*?)</td>", tr, flags=re.I | re.S)
+            ]
+            if len(cells) < 6:
+                continue
+            track_no, notice_raw, ltype, count_raw, employer, city = cells[:6]
+            notice_dt = excel_date_to_iso(notice_raw.split(" ")[0])
+            if not notice_dt:
+                continue
+            page_dates.append(notice_dt)
+            cid = match_company(employer)
+            if not cid:
+                continue
+            emp_num = int(count_raw.replace(",", "")) if count_raw.replace(",", "").isdigit() else 0
+            loc_str = city if (city and re.search(r",\s*[A-Z]{2}$", city)) else (f"{city}, OR" if city else "Oregon")
+            notices.append(
+                {
+                    "company_id": cid,
+                    "state": "OR",
+                    "agency": "Oregon HECC",
+                    "employer": employer,
+                    "notice_date": notice_dt,
+                    "effective_date": notice_dt,
+                    "employees": emp_num,
+                    "layoff_type": ltype or "WARN Layoff",
+                    "location": loc_str,
+                    "address": f"Track #{track_no}",
+                    "source_url": url,
+                }
+            )
+        if not page_dates or max(page_dates) < cutoff_iso:
+            break
     return notices
 
 
@@ -677,6 +689,19 @@ def parse_ny_warn() -> list[dict]:
                     m_reason = re.search(r"Reason\s+For\s+Layoff\s*:\s*([^\n]+)", pdf_txt, flags=re.I)
                     if m_reason:
                         ltype = f"WARN ({m_reason.group(1).strip()[:40]})"
+                    m_start = re.search(r"Layoff\s+Start\s+Date\s*:\s*([A-Za-z]+\s+\d{1,2},?\s+\d{4}|\d{1,2}/\d{1,2}/\d{2,4})", pdf_txt, flags=re.I)
+                    if m_start:
+                        raw_eff = m_start.group(1).strip()
+                        parsed_eff = excel_date_to_iso(raw_eff)
+                        if not parsed_eff:
+                            for fmt in ("%B %d, %Y", "%B %d %Y", "%b %d, %Y"):
+                                try:
+                                    parsed_eff = datetime.strptime(raw_eff, fmt).date().isoformat()
+                                    break
+                                except ValueError:
+                                    pass
+                        if parsed_eff:
+                            eff_dt = parsed_eff
                 except Exception as exc:
                     print(f"[WARN] NY detail PDF fetch failed for {employer}: {exc}")
 
@@ -699,7 +724,7 @@ def parse_ny_warn() -> list[dict]:
 
 
 def dedupe_raw_notices(raw_notices: list[dict]) -> list[dict]:
-    """Deduplicate identical notices across overlapping annual PDFs / XLSX files or subsidiary queries."""
+    """Deduplicate identical notices across overlapping annual PDFs/XLSX or subsidiary queries while preserving distinct site addresses."""
     seen: set[tuple] = set()
     clean: list[dict] = []
     for n in raw_notices:
@@ -707,9 +732,10 @@ def dedupe_raw_notices(raw_notices: list[dict]) -> list[dict]:
             n["company_id"],
             n["state"],
             n["notice_date"],
-            re.sub(r"[^a-z0-9]", "", n["employer"].lower())[:24],
+            re.sub(r"[^a-z0-9]", "", n["employer"].lower())[:28],
             n["employees"],
             re.sub(r"[^a-z0-9]", "", n["location"].lower())[:20],
+            re.sub(r"[^a-z0-9]", "", (n.get("address") or "").lower())[:36],
         )
         if key in seen:
             continue

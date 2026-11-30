@@ -51,12 +51,13 @@ export const HiringWeather: React.FC<HiringWeatherProps> = ({ companies, onOpenD
         <div className="weather-head">
           <div>
             <div className="kicker-title">
-              Official State WARN Act Layoff Notices (CA 2023–26 · WA · TX 2024–26 · NY 2023–26 · MD 2023–26 · OR)
+              Official State WARN Act Layoff Notices (CA 2023–26 · WA · TX 2024–26 · NY 2023–Mar 2025 · MD 2023–26 · OR 2023–26)
             </div>
             <p className="matrix-sub">
               Tracks mass layoffs filed across six major state labor agencies inside the active 36-month window—including
               layoffs that fell below SEC Form 8-K Item 2.05 materiality thresholds (California EDD full 36m PDF+XLSX,
-              Washington ESD, Texas TWC, New York DOL, Maryland DOL, and Oregon HECC).
+              Washington ESD, Texas TWC 2024–26, New York DOL archive through Mar 2025 before Tableau migration, Maryland
+              DOL 2023–26, and paginated Oregon HECC).
             </p>
           </div>
           <div className="weather-stat-box">

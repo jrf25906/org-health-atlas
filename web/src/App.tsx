@@ -11,8 +11,8 @@ type SortKey = 'turbulence' | 'rhetoric' | 'restructurings' | 'recent' | 'name';
 type ViewMode = 'seismograph' | 'say_vs_do' | 'governance' | 'weather';
 
 function regimeTone(score: number): 'high' | 'active' | 'calm' {
-  if (score >= 62) return 'high';
-  if (score >= 35) return 'active';
+  if (score >= 68) return 'high';
+  if (score >= 40) return 'active';
   return 'calm';
 }
 
@@ -156,7 +156,7 @@ export const App: React.FC = () => {
             </div>
             <div className="stat-cell">
               <span className="stat-value">{atlas.summary.exec_departures}</span>
-              <span className="stat-label">Verified Exec Exits</span>
+              <span className="stat-label">Officer &amp; Board Exits</span>
             </div>
             <div className="stat-cell">
               <span className="stat-value teal">{atlas.summary.noise_filtered_by_skeptic}</span>
@@ -510,8 +510,8 @@ export const App: React.FC = () => {
             <span className="spine-dot live" /> State WARN · NLRB · Officer Form 4
           </div>
           <p className="spine-desc">
-            6-state WARN network (CA 2023–26 · WA · TX 2024–26 · NY 2023–26 · MD 2023–26 · OR). Officer Form 4 tracks
-            up to 50 recent filings/co. strictly for <span className="mono">isOfficer=1</span>.
+            6-state WARN network (CA 2023–26 · WA · TX 2024–26 · NY 2023–Mar 2025 · MD 2023–26 · OR 2023–26). Officer
+            Form 4 tracks up to 50 recent filings/co. strictly for <span className="mono">isOfficer=1</span>.
           </p>
         </div>
         <div>
@@ -562,12 +562,13 @@ export const App: React.FC = () => {
             <div className="event-card">
               <h3 className="event-title">1. Turbulence Index (0–100)</h3>
               <p className="event-summary">
-                Computed strictly inside the active 36-month chart window using a smooth diminishing-returns curve:{' '}
-                <span className="mono">100 × (1 − exp(−weighted / 340))</span>. Recent 12-month verified events are
-                weighted 1.0×; 13–36m events 0.45×. Combines SEC 8-K Item 2.05/2.06 restructurings, verified executive
-                departures (excluding appointments, interim handoffs, and compensation boilerplate), headcount-normalized
-                6-state WARN layoffs (capped at 140 weighted pts so mega-employers do not saturate on regional closures),
-                and YoY 10-K headcount contractions ≥ 4%.
+                Computed strictly inside the active 36-month window (bounded to today) using a smooth
+                diminishing-returns curve: <span className="mono">100 × (1 − exp(−weighted / 340))</span>. Recent
+                12-month verified events are weighted 1.0×; 13–36m events 0.45×. Combines SEC 8-K Item 2.05/2.06
+                restructurings, verified officer &amp; board departures (excluding appointments, interim handoffs, and
+                compensation boilerplate), scale-adjusted 6-state WARN layoffs (
+                <span className="mono">min(140, warn% × 22 + √workers × 0.65)</span>), and YoY 10-K headcount
+                contractions ≥ 4% (capped at 75 weighted pts).
               </p>
             </div>
 
@@ -587,8 +588,8 @@ export const App: React.FC = () => {
                 • <strong>SEC 8-K Item 5.02:</strong> Parsed via a permanently cached, verbatim-grounded structured
                 extractor (preserving dual-event departure+appointment filings) with 210-day same-person deduplication.<br />
                 • <strong>State WARN (6 States):</strong> California EDD (full 36m: 2023–26 PDFs + current XLSX),
-                Washington ESD, Texas TWC (2024–26), New York DOL (2023–current + matched notice PDFs), Maryland DOL
-                (2023–26), and Oregon HECC.<br />
+                Washington ESD (live search), Texas TWC (2024–26), New York DOL (legacy archive 2023–Mar 2025 + matched
+                PDFs; Apr 2025+ migrated to Tableau), Maryland DOL (2023–26), and Oregon HECC (full 36m paginated).<br />
                 • <strong>Form 4 Trading:</strong> Strictly filters to <span className="mono">isOfficer=1</span>,
                 excludes corporate/foreign issuers and mandatory RSU sell-to-cover tax withholdings, scans up to 50
                 recent filings/company, and displays exact start date when capped.<br />

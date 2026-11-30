@@ -98,7 +98,10 @@ def extract_officers_from_10k(lines: list[str]) -> list[dict]:
     seen_keys: set[str] = set()
 
     for idx, ln in enumerate(block):
-        if idx > 8 and re.match(r"(?i)^item\s+(?:1a|1b|2|5)\b|^part\s+ii\b|^risk\s+factors\b", ln):
+        if idx > 8 and re.match(
+            r"(?i)^item\s+(?:1a|1b|2|5)\b|^part\s+ii\b|^risk\s+factors\b|^board\s+of\s+directors\b|^directors\s*$",
+            ln,
+        ):
             break
 
         # Pattern 1: Single line "Name [Age] Title" e.g. "Elliott Hill 62 President and Chief Executive Officer"
@@ -249,6 +252,11 @@ def run_leadership_snapshot() -> None:
         )
 
     conn.commit()
+    try:
+        from ingest_warn import rebuild_atlas_json
+        rebuild_atlas_json(conn)
+    except Exception:
+        pass
     conn.close()
     print(f"\n✓ Captured {total_rosters} executive officer rosters ({total_removed} YoY departures, {total_added} additions detected).")
 

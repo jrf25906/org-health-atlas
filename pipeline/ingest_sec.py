@@ -286,10 +286,16 @@ def events_from_llm_502(company_name: str, items: list[str], llm_obj: dict) -> l
         is_involuntary = bool(d.get("is_involuntary"))
         is_retirement_only = bool(d.get("is_retirement_only")) and not is_involuntary
         is_disagreement = bool(d.get("is_disagreement"))
+        is_orderly_exec_chair = bool(
+            is_ceo
+            and not is_involuntary
+            and re.search(r"\b(?:executive\s+chair|chair\s+of\s+the\s+board)\b", quote_low)
+            and re.search(r"\b(?:transition|continue\s+to\s+serve|will\s+become)\b", quote_low)
+        )
 
         if is_board_only:
             severity = 26 if is_retirement_only else 34
-        elif is_ceo and not is_retirement_only:
+        elif is_ceo and not is_retirement_only and not is_orderly_exec_chair:
             severity = 86
         elif is_ceo:
             severity = 70
@@ -376,23 +382,42 @@ def events_from_llm_502(company_name: str, items: list[str], llm_obj: dict) -> l
         )
 
     if not out:
-        out.append(
-            {
-                "signal_category": "comp_governance",
-                "event_key_suffix": "comp",
-                "title": "Executive Compensation / Governance Update",
-                "summary": f"{company_name} filed Item 5.02 for compensation or equity-plan governance—filtered out of turbulence spikes.",
-                "raw_excerpt": rationale,
-                "severity": 6,
-                "confidence": "high",
-                "skeptic_status": "downgraded_routine",
-                "skeptic_note": f"Downgraded from turbulence: {rationale}",
-                "metadata": {
-                    "items": items,
-                    "classifier": llm_obj.get("classifier", "llm_sonnet_grounded_v1"),
-                },
-            }
-        )
+        if llm_obj.get("is_routine_comp_only") is False and not llm_obj.get("departures") and not llm_obj.get("appointments"):
+            out.append(
+                {
+                    "signal_category": "comp_governance",
+                    "event_key_suffix": "review",
+                    "title": "Item 5.02 Filing — Flagged for Review",
+                    "summary": f"{company_name} filed Item 5.02 marked non-routine with zero grounded events extracted—flagged for manual verification.",
+                    "raw_excerpt": rationale,
+                    "severity": 15,
+                    "confidence": "low",
+                    "skeptic_status": "needs_review",
+                    "skeptic_note": f"Non-routine Item 5.02 produced empty grounded extraction ({rationale}); flagged instead of silently downgrading.",
+                    "metadata": {
+                        "items": items,
+                        "classifier": llm_obj.get("classifier", "llm_sonnet_grounded_v1"),
+                    },
+                }
+            )
+        else:
+            out.append(
+                {
+                    "signal_category": "comp_governance",
+                    "event_key_suffix": "comp",
+                    "title": "Executive Compensation / Governance Update",
+                    "summary": f"{company_name} filed Item 5.02 for compensation or equity-plan governance—filtered out of turbulence spikes.",
+                    "raw_excerpt": rationale,
+                    "severity": 6,
+                    "confidence": "high",
+                    "skeptic_status": "downgraded_routine",
+                    "skeptic_note": f"Downgraded from turbulence: {rationale}",
+                    "metadata": {
+                        "items": items,
+                        "classifier": llm_obj.get("classifier", "llm_sonnet_grounded_v1"),
+                    },
+                }
+            )
 
     return out
 
@@ -789,10 +814,11 @@ def compute_company_metrics(
     retailers closing regional sites do not saturate above companies in formal restructuring.
     """
     today = date.today()
+    today_iso = today.isoformat()
     d_12m = (today - timedelta(days=365)).isoformat()
     window_start = f"{monthly[0]['month']}-01" if monthly else (today - timedelta(days=365 * 3)).isoformat()
 
-    in_window = [e for e in events if e["occurred_at"] >= window_start]
+    in_window = [e for e in events if window_start <= e["occurred_at"] <= today_iso]
     verified = [e for e in in_window if e["skeptic_status"] in ("verified_turbulence", "verified_transition")]
     downgraded = [e for e in in_window if e["skeptic_status"] == "downgraded_routine"]
     recent_12m = [e for e in verified if e["occurred_at"] >= d_12m]
