@@ -63,7 +63,7 @@ function editorialNotesApiPlugin(): Plugin {
           return;
         }
 
-        // Strict loopback host + same-origin + JSON content-type enforcement
+        // Strict loopback host + exact same-origin + exact application/json enforcement
         const host = String(req.headers.host || '').toLowerCase();
         if (!ALLOWED_HOSTS.has(host)) {
           res.statusCode = 403;
@@ -71,13 +71,13 @@ function editorialNotesApiPlugin(): Plugin {
           return;
         }
         const origin = req.headers.origin ? String(req.headers.origin).toLowerCase() : '';
-        if (!origin || !ALLOWED_ORIGINS.has(origin)) {
+        if (!origin || origin !== `http://${host}` || !ALLOWED_ORIGINS.has(origin)) {
           res.statusCode = 403;
-          res.end(JSON.stringify({ error: 'Forbidden origin (must match local Atlas UI)' }));
+          res.end(JSON.stringify({ error: 'Forbidden origin (must exactly match local Atlas host)' }));
           return;
         }
-        const contentType = String(req.headers['content-type'] || '').toLowerCase();
-        if (!contentType.includes('application/json')) {
+        const mediaType = String(req.headers['content-type'] || '').split(';')[0].trim().toLowerCase();
+        if (mediaType !== 'application/json') {
           res.statusCode = 415;
           res.end(JSON.stringify({ error: 'Content-Type must be application/json' }));
           return;
@@ -143,8 +143,18 @@ function editorialNotesApiPlugin(): Plugin {
           writeChain = writeChain
             .catch(() => {})
             .then(async () => {
-              const rawExisting = fs.existsSync(notesPath) ? fs.readFileSync(notesPath, 'utf-8') : '{}';
-              const current: Record<string, unknown> = rawExisting.trim() ? JSON.parse(rawExisting) : {};
+              let current: Record<string, unknown> = {};
+              if (fs.existsSync(notesPath)) {
+                const rawExisting = fs.readFileSync(notesPath, 'utf-8');
+                if (!rawExisting.trim()) {
+                  throw new Error('Refusing to overwrite empty editorial_notes.json (restore or initialize with {})');
+                }
+                const parsed = JSON.parse(rawExisting);
+                if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+                  throw new Error('Refusing to overwrite malformed editorial_notes.json');
+                }
+                current = parsed as Record<string, unknown>;
+              }
 
               if (!taxonomyRaw && !headline && !noteBody) {
                 delete current[companyId];

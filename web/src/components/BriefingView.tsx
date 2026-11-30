@@ -43,14 +43,14 @@ export function taxonomyTone(tax: ExTaxonomy | null): string {
 }
 
 const CODE_LABELS: Record<string, string> = {
-  silent_shrink: 'Silent Shrink',
-  cut_and_reload: 'Cut & Reload',
-  insider_divergence: 'Insider Selling',
-  rhetoric_retreat: 'Rhetoric Retreat',
-  frontline_below_sec: 'Frontline NLRB',
-  quiet_bench_drain: 'Quiet Bench Exit',
-  shareholder_pay_revolt: 'Pay Revolt',
-  ai_pivot_vs_headcount: 'AI vs. Headcount',
+  silent_shrink: 'WARN Without 2.05',
+  cut_and_reload: 'Hiring + Layoffs',
+  insider_divergence: 'Officer Form 4 Sales',
+  rhetoric_retreat: 'DEI Rate Decline',
+  frontline_below_sec: 'Active NLRB Docket',
+  quiet_bench_drain: 'Roster Change (No 5.02)',
+  shareholder_pay_revolt: 'Say-on-Pay Dissent',
+  ai_pivot_vs_headcount: 'AI Rise + Contraction',
 };
 
 export const BriefingView: React.FC<BriefingViewProps> = ({ companies, onOpenDebate }) => {
@@ -159,7 +159,7 @@ export const BriefingView: React.FC<BriefingViewProps> = ({ companies, onOpenDeb
                 <div className="taxonomy-card-desc">
                   {tax === 'Structural Rot' && 'Compounding multi-layer breakdown across leadership, layoffs & friction'}
                   {tax === 'Acute Strain' && 'Active high-severity restructuring, C-suite upheaval, or sharp contraction'}
-                  {tax === 'Managed Transition' && 'Orderly succession, skill-swap hiring, or scale-contained adjustments'}
+                  {tax === 'Managed Transition' && 'Orderly succession, workforce reshaping, or scale-contained adjustments'}
                   {tax === 'Healthy Reset' && 'Disciplined modernization or structurally calm primary-source profile'}
                 </div>
               </button>

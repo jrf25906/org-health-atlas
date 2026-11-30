@@ -1270,7 +1270,9 @@ def export_bundle(conn: sqlite3.Connection, generated_at: str, filings_inspected
         "sectors": sectors,
         "companies": enriched_companies,
     }
-    EXPORT_PATH.write_text(json.dumps(payload, indent=2), encoding="utf-8")
+    tmp_path = EXPORT_PATH.with_suffix(".json.tmp")
+    tmp_path.write_text(json.dumps(payload, indent=2), encoding="utf-8")
+    os.replace(tmp_path, EXPORT_PATH)
 
 
 if __name__ == "__main__":

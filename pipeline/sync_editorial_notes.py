@@ -44,8 +44,10 @@ def sync_editorial_notes(conn: sqlite3.Connection, notes_path: Path = NOTES_PATH
     now_iso = datetime.now(timezone.utc).isoformat()
 
     for cid, note in raw.items():
-        if cid not in valid_cids or not isinstance(note, dict):
-            continue
+        if cid not in valid_cids:
+            raise ValueError(f"Unknown company_id '{cid}' in {notes_path}")
+        if not isinstance(note, dict):
+            raise ValueError(f"Malformed note entry for '{cid}' in {notes_path} (expected JSON object)")
         tax = note.get("taxonomy")
         if tax is not None and tax not in ALLOWED_TAXONOMIES:
             raise ValueError(f"Invalid taxonomy '{tax}' for {cid}")

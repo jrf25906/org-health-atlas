@@ -24,6 +24,7 @@ from generate_debates import (
     FORBIDDEN_UNGROUNDED_RE,
     WARN_UNIT_CONFUSION_RE,
     build_fact_dossier,
+    check_numeric_grounding,
     persist_debates_safely,
     validate_debate_entry,
 )
@@ -328,6 +329,10 @@ class ParserRegressionTests(unittest.TestCase):
             validate_debate_entry({**base_ok, "editor_verdict": "Nearly 15,000 WARN notices logged."}, "x", "abc")
         with self.assertRaises(ValueError):
             validate_debate_entry({**base_ok, "bear_thesis": "Labor friction is rising rapidly."}, "x", "abc")
+        # Numeric grounding validator MUST reject invented counts like 999 restructurings
+        mini_dossier = {"restructuring_8k_205_36m": 3, "warn_workers_36m": 711, "headcount_latest": 9000}
+        with self.assertRaises(ValueError):
+            validate_debate_entry({**base_ok, "bear_thesis": "Company filed 999 restructurings this year."}, "x", "abc", dossier=mini_dossier)
 
         # Rule 8 MUST NOT fire on growing/flat headcount or tiny (<30) ATS samples
         growing_ai = {
@@ -384,6 +389,10 @@ class ParserRegressionTests(unittest.TestCase):
             p.write_text(json.dumps({"a": {"taxonomy": "Acute Strain", "conviction": "high", "headline": "Test", "note_body": "Body"}}), encoding="utf-8")
             self.assertEqual(sync_editorial_notes(conn, notes_path=p), 1)
             p.write_text("", encoding="utf-8")
+            with self.assertRaises(ValueError):
+                sync_editorial_notes(conn, notes_path=p)
+            # Malformed company entry inside valid JSON must ALSO raise ValueError instead of deleting note
+            p.write_text(json.dumps({"a": "not-an-object"}), encoding="utf-8")
             with self.assertRaises(ValueError):
                 sync_editorial_notes(conn, notes_path=p)
             self.assertEqual(conn.execute("SELECT COUNT(*) FROM editorial_notes").fetchone()[0], 1)
@@ -596,13 +605,14 @@ class LiveAtlasSnapshotInvariants(unittest.TestCase):
                 self.assertNotIn("dropped -", x["claim_side"].lower())
                 self.assertNotIn("fyfy", x["claim_side"].lower())
                 self.assertNotIn("simultaneously", x["reality_side"].lower())
+                self.assertNotIn("open cases, including", x["reality_side"].lower())
 
-            # Every company must have a fresh, valid, grounded v2 Bull vs. Bear debate matching SQLite
+            # Every company must have a fresh, valid, grounded v3 Bull vs. Bear debate matching SQLite
             d = c.get("analyst_debate")
             self.assertIsNotNone(d, f"Missing analyst_debate for {c['ticker']}")
             self.assertFalse(d.get("is_stale"), f"Stale analyst_debate hash for {c['ticker']}")
             self.assertEqual(db_debates[c["id"]]["input_hash"], d["input_hash"])
-            _, expected_hash = build_fact_dossier(c, replayed)
+            dossier, expected_hash = build_fact_dossier(c, replayed)
             self.assertEqual(d["input_hash"], expected_hash, f"Debate input_hash drift on {c['ticker']}")
             self.assertIn(d["suggested_taxonomy"], ALLOWED_TAXONOMIES)
             self.assertGreaterEqual(len(d["bull_points"]), 2)
@@ -611,6 +621,7 @@ class LiveAtlasSnapshotInvariants(unittest.TestCase):
             blob = " ".join([d["bull_thesis"], d["bear_thesis"], d["editor_verdict"], d["key_watch_metric"], *d["bull_points"], *d["bear_points"]])
             self.assertIsNone(FORBIDDEN_UNGROUNDED_RE.search(blob), f"Ungrounded mention in {c['ticker']} debate")
             self.assertIsNone(WARN_UNIT_CONFUSION_RE.search(blob), f"WARN unit confusion in {c['ticker']} debate")
+            check_numeric_grounding(blob, dossier, c["id"])
 
     def test_form4_tax_sales_and_director_split(self) -> None:
         self.assertEqual(self.by_id["nvda"]["form4_insider"]["discretionary_sale_usd"], 0)

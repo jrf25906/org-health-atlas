@@ -229,8 +229,8 @@ def detect_company_contradictions(comp: dict) -> list[dict]:
                 "severity": "high" if (nlrb_open >= 20 or nlrb_rc >= 3) else "medium",
                 "claim_side": f"Zero Form 8-K Item 2.05 restructuring filings recorded over 36 months (Atlas Index {turb}/100).",
                 "reality_side": (
-                    f"Federal NLRB sample ({nlrb_sampled} cases {sample_span}) shows {nlrb_open}{cap_plus} open cases, "
-                    f"including {nlrb_ulp} ULP (CA) charges and {nlrb_rc} union representation (RC) petitions."
+                    f"Federal NLRB sample ({nlrb_sampled} cases {sample_span}) shows {nlrb_open}{cap_plus} open cases; "
+                    f"separately, {nlrb_ulp} ULP (CA) charges and {nlrb_rc} union representation (RC) petitions were filed in the last 12m."
                 ),
                 "evidence": {
                     "nlrb_open_cases": nlrb_open,
@@ -255,7 +255,7 @@ def detect_company_contradictions(comp: dict) -> list[dict]:
                 "severity": "medium",
                 "claim_side": (
                     f"No matching Form 8-K Item 5.02 departure filing on record for {', '.join(names)} "
-                    f"(Item 5.02 covers Principal/Named Executive Officers only)."
+                    f"(Item 5.02 covers Principal/Named Executive Officers and Directors)."
                 ),
                 "reality_side": (
                     f"Removed from the {lr.get('prior_fy')} → {lr.get('latest_fy')} Form 10-K Executive Officer table "
@@ -299,7 +299,7 @@ def detect_company_contradictions(comp: dict) -> list[dict]:
     ai_prior = int(ai_t.get("prior") or 0)
     ai_latest = int(ai_t.get("latest") or 0)
     has_ai_surge = (ai_latest > ai_prior and ai_latest >= 2) or (sampled_roles >= 30 and ai_role_pct >= 12.0)
-    if has_ai_surge and hc_delta is not None and hc_delta <= -1.0:
+    if has_ai_surge and hc_delta is not None and hc_delta < -1.0:
         ai_signal = (
             f"10-K AI & Automation mentions increased {ai_prior} → {ai_latest} ({hc.get('prior_fy')} to {hc.get('latest_fy')})"
             if ai_latest > ai_prior and ai_latest >= 2

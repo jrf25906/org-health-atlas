@@ -33,7 +33,7 @@ SCHEMA_PATH = ROOT / "pipeline" / "schema.sql"
 ATLAS_JSON_PATH = ROOT / "web" / "public" / "data" / "atlas.json"
 CACHE_DEBATES = ROOT / "data" / "cache_debates"
 
-PROMPT_VERSION = "debate_v2_source_linked"
+PROMPT_VERSION = "debate_v3_numeric_grounded"
 MODEL_ALIAS = "sonnet"
 
 ALLOWED_TAXONOMIES = (
@@ -45,8 +45,9 @@ ALLOWED_TAXONOMIES = (
 
 FORBIDDEN_UNGROUNDED_RE = re.compile(
     r"\b(?:glassdoor|blind\s+app|levels\.fyi|p/e\s+ratio|stock\s+price|market\s+cap|share\s+price|eps|ebitda|"
-    r"below\s+sec\s+materiality|unannounced\s+warn|internal\s+successor|backfilled\s+from\s+inside|"
-    r"labor\s+friction\s+is\s+rising|rising\s+labor\s+friction|attrition\s+or\s+hiring\s+freezes)\b",
+    r"below\s+sec\s+materiality|below\s+the\s+formal[- ]disclosure\s+line|unannounced\s+warn|internal\s+successor|"
+    r"backfilled\s+from\s+inside|labor\s+friction\s+is\s+rising|rising\s+labor\s+friction|"
+    r"attrition\s+or\s+hiring\s+freezes|reads\s+as\s+a\s+skill\s+shift|quiet\s+shrink|cut[- ]and[- ]reload)\b",
     flags=re.I,
 )
 
@@ -58,14 +59,16 @@ For EACH company in the input JSON array, produce a rival Bull vs. Bear debate p
 
 NON-NEGOTIABLE FACTUAL PRECISION RULES (AUDITED AGAINST RAW SEC & LABOR FILINGS):
 1. ZERO FABRICATION OR EXTERNAL CLAIMS: Cite ONLY numbers, dates, executive names, WARN worker counts, 10-K headcount/theme figures, Form 4 dollar totals, NLRB counts, and ATS metrics present in the input dossier. NEVER mention Glassdoor, Blind, stock prices, P/E, revenue, or unstated causes (no "attrition or hiring freezes", no "below SEC materiality", no "unannounced WARN").
-2. DISTINGUISH ANNOUNCEMENT vs EFFECTIVE DATES: Always check each 8-K's `excerpt` before stating when an executive left or started. If an 8-K announces a future transition/effective date (e.g., announced March 9, effective December 1), say "announced transition" — NEVER say they already departed on the announcement date!
-3. DISTINGUISH UNITS EXACTLY:
+2. DISTINGUISH ANNOUNCEMENT, FILING, AND EFFECTIVE DATES: Check each 8-K's `report_date`, `filed_at`, and `excerpt` carefully. NEVER call `report_date` the "filing date" if `filed_at` is different! If an 8-K announces a future effective date (e.g., Dec 1, 2026 after the Nov 2026 snapshot), describe it as a "pending/scheduled transition", NEVER as completed turnover! If a later 8-K reinstates a CEO, do NOT treat the temporary interim CEO as still unresolved!
+3. DISTINGUISH UNITS & SCOPES EXACTLY:
    - `warn_workers_36m` is AFFECTED WORKERS; `warn_clusters_36m` is NOTICE CLUSTERS. NEVER call affected workers "WARN notices"!
-   - `restructuring_8k_205_12m` is the 12-month count; `restructuring_8k_205_36m` is the 36-month count. NEVER conflate 36m and 12m counts!
-   - `form4_10b5_1_usd` covers ALL insiders' 10b5-1 sales (officers + directors), NOT officers alone. When `form4_hit_filing_cap` is true, state the `form4_coverage_since` window instead of calling $0 "zero all year".
-   - `nlrb_open_cases` is from a capped recent sample (`nlrb_sampled_cases` since `nlrb_oldest_date`), NOT a multi-year trend. NEVER say "labor friction is rising" unless comparative trend data exists in the dossier.
-   - `roster_removed_no_502` means no longer listed on the 10-K officer roster without a matching Item 5.02 filing—NEVER assert they definitively exited the company (could be a role reclassification or non-5.02 officer).
-4. NO INVENTED INTERNAL/EXTERNAL OR SAME-DAY CLAIMS: NEVER say "internal successor" or "backfilled from inside" unless the excerpt explicitly says so. NEVER say "same-day handoff" unless the departure and appointment dates literally match. NEVER assert a CEO pay ratio "caused" Say-on-Pay dissent.
+   - `restructuring_8k_205_12m` is the 12-month count; `restructuring_8k_205_36m` is the 36-month count. NEVER conflate them!
+   - Check EVERY officer departure in `source_linked_8ks` before calling a period "board-only exits" (if an EVP/officer departed in 2025, do not call 2025–26 "board-only"!).
+   - When citing 10-K theme counts, check `ten_k_prior_word_count` vs `ten_k_latest_word_count` so a shorter section isn't misrepresented as a culture collapse.
+   - `form4_all_insiders_10b5_1_usd` covers ALL insiders (officers + directors), NOT officers alone. When `form4_hit_filing_cap` is true, cite `form4_coverage_since`.
+   - `nlrb_open_cases` is from a capped sample (`nlrb_sampled_cases` since `nlrb_oldest_date`), NOT a trend. NEVER say "rising labor friction".
+   - `roster_removed_no_502` means no longer listed on the 10-K officer roster without a matching Item 5.02 filing—NEVER assert confirmed departure from the employer.
+4. NO INVENTED CLAIMS OR MATERIALITY INFERENCES: NEVER infer "below SEC materiality" or "below the formal-disclosure line" from 0 Item 2.05 filings. NEVER say "internal successor", "from inside", "same-day handoff" (unless dates match), "skill shift", "quiet shrink", or "cut-and-reload". NEVER invent numbers not in the dossier!
 5. INTERNAL TRANSFERS: If an 8-K excerpt says an executive transitioned to another role at the same company (e.g., Chief Technologist, Executive Chair), describe it accurately as a role transition, NOT an exit from the company.
 6. CHIEF EX EDITOR TAXONOMY (choose ONE exact enum value):
    - "Healthy Reset": Disciplined modernization or structurally calm primary-source profile with low/contained churn.
@@ -121,12 +124,15 @@ def build_fact_dossier(comp: dict, contradictions: list[dict]) -> tuple[dict, st
 
     top_8ks = [
         {
+            "event_id": e["id"],
+            "accession": e.get("external_id"),
+            "source_url": e.get("primary_source_url"),
             "report_date": e["occurred_at"],
             "filed_at": e.get("filed_at"),
             "cat": e["signal_category"],
             "sev": e["severity"],
             "title": e["title"],
-            "excerpt": (e.get("raw_excerpt") or "")[:240],
+            "excerpt": (e.get("raw_excerpt") or "")[:260],
         }
         for e in selected_8ks
     ]
@@ -168,6 +174,8 @@ def build_fact_dossier(comp: dict, contradictions: list[dict]) -> tuple[dict, st
         "rhetoric_shift_score": hc.get("rhetoric_shift_score"),
         "ten_k_prior_fy": hc.get("prior_fy"),
         "ten_k_latest_fy": hc.get("latest_fy"),
+        "ten_k_prior_word_count": hc.get("prior_word_count"),
+        "ten_k_latest_word_count": hc.get("latest_word_count"),
         "ten_k_themes_yoy": themes_compact,
         "ceo_pay_ratio": pg.get("ceo_pay_ratio_latest"),
         "median_worker_pay": pg.get("median_worker_pay_latest"),
@@ -216,8 +224,83 @@ def load_cached_debate(company_id: str, input_hash: str) -> dict | None:
     return None
 
 
-def validate_debate_entry(raw: dict, company_id: str, input_hash: str) -> dict:
-    """Strictly validate enum constraints, required fields, and banned ungrounded/unit-confused claims."""
+def _extract_dossier_numbers(dossier: dict) -> set[float]:
+    """Collect all legitimate primary & derived numbers from the company dossier for grounding checks."""
+    nums: set[float] = {10.0, 12.0, 36.0, 50.0, 90.0, 100.0}
+    raw_str = json.dumps(dossier, ensure_ascii=False)
+    for tok in re.findall(r"(?<![A-Za-z0-9/])\d[\d,]*(?:\.\d+)?", raw_str):
+        try:
+            v = abs(float(tok.replace(",", "")))
+        except ValueError:
+            continue
+        nums.add(v)
+        if v >= 1_000_000:
+            nums.add(round(v / 1e6, 2))
+            nums.add(round(v / 1e6, 1))
+            nums.add(round(v / 1e6))
+            nums.add(round(v / 1e9, 2))
+            nums.add(round(v / 1e9, 1))
+        elif v >= 1_000:
+            nums.add(round(v / 1e3, 1))
+            nums.add(round(v / 1e3))
+    # Derived legitimate ratios (WARN % of headcount, headcount diff, Say-on-Pay approval %)
+    hc_latest = dossier.get("headcount_latest") or 0
+    hc_prior = dossier.get("headcount_prior") or 0
+    warn_w = dossier.get("warn_workers_36m") or 0
+    if hc_latest > 0 and warn_w > 0:
+        nums.add(round((warn_w / hc_latest) * 100.0, 2))
+        nums.add(round((warn_w / hc_latest) * 100.0, 1))
+    if hc_latest > 0 and hc_prior > 0:
+        nums.add(abs(hc_latest - hc_prior))
+    dissent = dossier.get("say_on_pay_dissent_pct")
+    if dissent is not None:
+        nums.add(round(100.0 - float(dissent), 1))
+    # Total insider sales sums (officer + director + 10b5-1)
+    for combo in (
+        (dossier.get("form4_officer_disc_usd") or 0) + (dossier.get("form4_all_insiders_10b5_1_usd") or 0),
+        (dossier.get("form4_director_disc_usd") or 0) + (dossier.get("form4_all_insiders_10b5_1_usd") or 0),
+        (dossier.get("form4_officer_disc_usd") or 0) + (dossier.get("form4_director_disc_usd") or 0),
+    ):
+        if combo > 0:
+            nums.add(float(combo))
+            nums.add(round(combo / 1e6, 1))
+            nums.add(round(combo / 1e6))
+            nums.add(round(combo / 1e9, 2))
+    return nums
+
+
+def check_numeric_grounding(text: str, dossier: dict, company_id: str) -> None:
+    """Reject large invented numbers (>= 32, excluding years/SEC form codes) absent from the dossier."""
+    allowed = _extract_dossier_numbers(dossier)
+    # Strip SEC form / rule / date patterns before scanning standalone quantities
+    cleaned = re.sub(r"\b(?:10b5-1|5\.02|2\.05|2\.06|5\.07|8-K|10-K|14A|Form\s+4|FY\d{2,4}|20\d{2}-\d{2}-\d{2})\b", " ", text, flags=re.I)
+    for m in re.finditer(r"(\d[\d,]*(?:\.\d+)?)\s*(billion|million|thousand|B|M|K)?\b", cleaned):
+        raw_num, unit = m.group(1), (m.group(2) or "").lower()
+        try:
+            val = float(raw_num.replace(",", ""))
+        except ValueError:
+            continue
+        # Skip small counts/dates (<= 31) and calendar years (1990..2035)
+        if not unit and (val <= 31 or 1990 <= val <= 2035):
+            continue
+        # Compare both raw magnitude and scaled magnitude (for $50M -> 50 or 50,000,000)
+        candidates = [val]
+        if unit in ("m", "million"):
+            candidates.append(val * 1e6)
+        elif unit in ("b", "billion"):
+            candidates.append(val * 1e9)
+        elif unit in ("k", "thousand"):
+            candidates.append(val * 1e3)
+        matched = any(
+            any(abs(c - a) <= max(1.0, abs(a) * 0.025) for a in allowed)
+            for c in candidates
+        )
+        if not matched:
+            raise ValueError(f"Ungrounded number '{m.group(0).strip()}' in debate for {company_id}")
+
+
+def validate_debate_entry(raw: dict, company_id: str, input_hash: str, dossier: dict | None = None) -> dict:
+    """Strictly validate enum constraints, required fields, banned phrases, and numeric grounding."""
     taxonomy = str(raw.get("suggested_taxonomy", "")).strip()
     if taxonomy not in ALLOWED_TAXONOMIES:
         raise ValueError(f"Invalid suggested_taxonomy '{taxonomy}' for {company_id}")
@@ -250,6 +333,8 @@ def validate_debate_entry(raw: dict, company_id: str, input_hash: str) -> dict:
     m_unit = WARN_UNIT_CONFUSION_RE.search(combined)
     if m_unit:
         raise ValueError(f"WARN unit confusion '{m_unit.group(0)}' (workers called notices) for {company_id}")
+    if dossier is not None:
+        check_numeric_grounding(combined, dossier, company_id)
 
     return {
         "company_id": company_id,
@@ -270,6 +355,7 @@ def validate_debate_entry(raw: dict, company_id: str, input_hash: str) -> dict:
 def generate_batch_debates(batch: list[tuple[dict, str]]) -> dict[str, dict]:
     dossiers = [d for d, _ in batch]
     hash_by_cid = {d["company_id"]: h for d, h in batch}
+    dossier_by_cid = {d["company_id"]: d for d, _ in batch}
 
     prompt = (
         f"{DEBATE_SYSTEM_PROMPT}\n\n"
@@ -297,7 +383,7 @@ def generate_batch_debates(batch: list[tuple[dict, str]]) -> dict[str, dict]:
         cid = str(entry.get("company_id", "")).strip()
         if cid not in hash_by_cid:
             continue
-        clean = validate_debate_entry(entry, cid, hash_by_cid[cid])
+        clean = validate_debate_entry(entry, cid, hash_by_cid[cid], dossier=dossier_by_cid[cid])
         cache_path(cid, hash_by_cid[cid]).write_text(json.dumps(clean, indent=2), encoding="utf-8")
         results[cid] = clean
     return results
