@@ -19,6 +19,8 @@ import html
 import json
 import re
 import sqlite3
+import statistics
+import time
 import urllib.request
 import xml.etree.ElementTree as ET
 import zipfile
@@ -146,10 +148,10 @@ ENTITY_RULES: dict[str, tuple[str, str]] = {
 }
 
 
-def download_warn(url: str, filename: str, force: bool = False) -> Path:
+def download_warn(url: str, filename: str, force: bool = False, ttl_sec: int = 86400) -> Path:
     CACHE_DIR.mkdir(parents=True, exist_ok=True)
     path = CACHE_DIR / filename
-    if not force and path.exists() and path.stat().st_size > 200:
+    if not force and path.exists() and path.stat().st_size > 200 and (time.time() - path.stat().st_mtime) < ttl_sec:
         return path
     req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
     with urllib.request.urlopen(req, timeout=25) as resp:
@@ -551,20 +553,27 @@ def rebuild_atlas_json(conn: sqlite3.Connection) -> None:
     sector_buckets: dict[str, list[dict]] = defaultdict(list)
 
     for comp in comp_rows:
-        evs = events_by_comp[comp["id"]]
-        monthly = build_monthly_series(evs, LOOKBACK_MONTHS)
-        # Ensure layoff_warn events also increment restructuring spike channel on the seismograph
+        evs_raw = events_by_comp[comp["id"]]
+        monthly = build_monthly_series(evs_raw, LOOKBACK_MONTHS)
+        window_start = f"{monthly[0]['month']}-01" if monthly else "2023-12-01"
+
+        # Enforce ONE strict 36-month window across charts, WARN totals, and Turbulence scoring
+        # (Keep baseline 10-K/Proxy anchors regardless of report date)
+        evs = [
+            e
+            for e in evs_raw
+            if e["skeptic_status"] == "baseline_filing" or e["occurred_at"] >= window_start
+        ]
+
         for pt in monthly:
             warn_in_mo = [
                 e for e in evs if e["occurred_at"][:7] == pt["month"] and e["signal_category"] == "layoff_warn"
             ]
-            if warn_in_mo:
-                pt["warn_notices"] = len(warn_in_mo)
-                pt["restructuring"] += len(warn_in_mo)
-            else:
-                pt["warn_notices"] = 0
+            pt["warn_notices"] = len(warn_in_mo)
 
-        metrics = compute_company_metrics(evs, monthly)
+        hc_row = hc_rows.get(comp["id"])
+        hc_delta = hc_row["headcount_delta_pct"] if hc_row else None
+        metrics = compute_company_metrics(evs, monthly, headcount_delta_pct=hc_delta)
         warn_evs = [e for e in evs if e["signal_category"] == "layoff_warn"]
         metrics["warn_events_36m"] = len(warn_evs)
         metrics["warn_workers_36m"] = sum(int(e["metadata"].get("workers", 0)) for e in warn_evs)
@@ -572,9 +581,23 @@ def rebuild_atlas_json(conn: sqlite3.Connection) -> None:
         exec_read = generate_executive_read(comp, metrics, evs)
         if metrics["warn_workers_36m"] > 0:
             exec_read += (
-                f" Official state WARN filings also record {metrics['warn_workers_36m']:,} affected workers "
-                f"across {metrics['warn_events_36m']} notice cluster{'s' if metrics['warn_events_36m'] != 1 else ''} (CA/TX/OR)."
+                f" Official state WARN filings in this 36m window record {metrics['warn_workers_36m']:,} affected workers "
+                f"across {metrics['warn_events_36m']} notice cluster{'s' if metrics['warn_events_36m'] != 1 else ''} (TX 2024–26 · CA Jul 2026+ · OR)."
             )
+
+        # Cross-check removed officers against verified 8-K departure excerpts so we NEVER mislabel
+        # an 8-K departure (e.g. Amy Weaver) as a "silent exit that never triggered an 8-K".
+        lead_obj = lead_rows.get(comp["id"])
+        if lead_obj and lead_obj.get("removed"):
+            dep_blob = " ".join(
+                f"{e.get('title', '')} {e.get('raw_excerpt') or ''}"
+                for e in evs
+                if e["signal_category"] == "exec_departure"
+            ).lower()
+            for officer in lead_obj["removed"]:
+                parts = [p.strip(".,").lower() for p in officer["name"].split() if len(p.strip(".,")) >= 3]
+                last_name = parts[-1] if parts else ""
+                officer["also_in_8k"] = bool(last_name and re.search(rf"\b{re.escape(last_name)}\b", dep_blob))
 
         hc_diff = None
         if comp["id"] in hc_rows:
@@ -610,7 +633,7 @@ def rebuild_atlas_json(conn: sqlite3.Connection) -> None:
             "human_capital_diff": hc_diff,
             "ats_pulse": ats_rows.get(comp["id"]),
             "proxy_governance": proxy_rows.get(comp["id"]),
-            "leadership_roster": lead_rows.get(comp["id"]),
+            "leadership_roster": lead_obj,
             "form4_insider": form4_rows.get(comp["id"]),
             "nlrb_labor": nlrb_rows.get(comp["id"]),
         }
@@ -651,17 +674,19 @@ def rebuild_atlas_json(conn: sqlite3.Connection) -> None:
         )
     sectors.sort(key=lambda s: -s["avg_turbulence"])
 
-    sec_8k_count = sum(1 for e in all_events if e["source_type"] == "sec_8k")
-    verified_total = sum(1 for e in all_events if e["skeptic_status"] in ("verified_turbulence", "verified_transition"))
+    # Compute strict in-window totals so summary numbers always match the exported company cards
+    in_win_events = [e for c in enriched_companies for e in c["events"]]
+    sec_8k_count = sum(1 for e in in_win_events if e["source_type"] == "sec_8k")
+    verified_total = sum(1 for e in in_win_events if e["skeptic_status"] in ("verified_turbulence", "verified_transition"))
     restructuring_total = sum(
-        1 for e in all_events if e["signal_category"] == "restructuring_exit" and e["skeptic_status"] == "verified_turbulence"
+        1 for e in in_win_events if e["signal_category"] == "restructuring_exit" and e["skeptic_status"] == "verified_turbulence"
     )
     departure_total = sum(
-        1 for e in all_events if e["signal_category"] == "exec_departure" and e["skeptic_status"] in ("verified_turbulence", "verified_transition")
+        1 for e in in_win_events if e["signal_category"] == "exec_departure" and e["skeptic_status"] in ("verified_turbulence", "verified_transition")
     )
-    noise_total = sum(1 for e in all_events if e["skeptic_status"] == "downgraded_routine")
-    warn_events_total = sum(1 for e in all_events if e["signal_category"] == "layoff_warn")
-    warn_workers_total = sum(int(e["metadata"].get("workers", 0)) for e in all_events if e["signal_category"] == "layoff_warn")
+    noise_total = sum(1 for e in in_win_events if e["skeptic_status"] == "downgraded_routine")
+    warn_events_total = sum(1 for e in in_win_events if e["signal_category"] == "layoff_warn")
+    warn_workers_total = sum(int(e["metadata"].get("workers", 0)) for e in in_win_events if e["signal_category"] == "layoff_warn")
 
     valid_diffs = [c["human_capital_diff"] for c in enriched_companies if c.get("human_capital_diff")]
     total_dei_prior = sum(next(t["prior"] for t in d["themes"] if t["key"] == "dei_belonging") for d in valid_diffs)
@@ -678,7 +703,7 @@ def rebuild_atlas_json(conn: sqlite3.Connection) -> None:
         for c in enriched_companies
         if c.get("proxy_governance") and c["proxy_governance"].get("ceo_pay_ratio_latest")
     ]
-    median_pay_ratio = sorted(proxy_ratios)[len(proxy_ratios) // 2] if proxy_ratios else None
+    median_pay_ratio = round(statistics.median(proxy_ratios), 1) if proxy_ratios else None
     bonus_mods_removed = sum(
         1
         for c in enriched_companies
@@ -693,7 +718,9 @@ def rebuild_atlas_json(conn: sqlite3.Connection) -> None:
     )
     leadership_rosters_tracked = sum(1 for c in enriched_companies if c.get("leadership_roster"))
     silent_exits_detected = sum(
-        len(c["leadership_roster"]["removed"]) for c in enriched_companies if c.get("leadership_roster")
+        sum(1 for o in c["leadership_roster"]["removed"] if not o.get("also_in_8k"))
+        for c in enriched_companies
+        if c.get("leadership_roster")
     )
     form4_disc_usd_total = round(
         sum(c["form4_insider"]["discretionary_sale_usd"] for c in enriched_companies if c.get("form4_insider")),

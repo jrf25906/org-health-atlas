@@ -26,6 +26,7 @@ export const App: React.FC = () => {
   const [showNoise, setShowNoise] = useState<boolean>(true);
   const [activeCompany, setActiveCompany] = useState<CompanyRecord | null>(null);
   const [drawerInitialTab, setDrawerInitialTab] = useState<LedgerTab>('verified');
+  const [showMethodology, setShowMethodology] = useState<boolean>(false);
 
   useEffect(() => {
     fetch('/data/atlas.json')
@@ -119,10 +120,19 @@ export const App: React.FC = () => {
       {/* Broadsheet Masthead */}
       <header className="masthead">
         <div className="masthead-dateline">
-          <span>ORG-HEALTH ATLAS · VOL. I · PRIMARY SEC EDGAR SPINE</span>
-          <span>
-            LIVE SNAPSHOT: {generatedLabel.toUpperCase()} · {atlas.window_months}-MONTH ROLLING WINDOW
-          </span>
+          <span>ORG-HEALTH ATLAS · VOL. I · PUBLIC REGULATORY FILINGS EDITION</span>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 14, flexWrap: 'wrap' }}>
+            <span>
+              STATIC SNAPSHOT UPDATED {generatedLabel.toUpperCase()} · {atlas.window_months}-MONTH WINDOW
+            </span>
+            <button
+              className="ticker-cta"
+              style={{ padding: '2px 8px', fontSize: 10 }}
+              onClick={() => setShowMethodology(true)}
+            >
+              Methodology &amp; Coverage
+            </button>
+          </div>
         </div>
 
         <div className="masthead-main">
@@ -195,16 +205,16 @@ export const App: React.FC = () => {
               className="ticker-cta"
               onClick={() => setViewMode(viewMode === 'governance' ? 'seismograph' : 'governance')}
             >
-              {viewMode === 'governance' ? 'Back to Seismograph Wall' : 'Proxy & Leadership Moat →'}
+              {viewMode === 'governance' ? 'Back to Seismograph Wall' : 'Executive Pay & Governance →'}
             </button>
           </div>
         ) : null}
       </header>
 
-      {/* Sector Pulse Strip (Layer 3 Preview) */}
-      <section aria-label="Sector Pulse">
+      {/* Sector Pulse Strip */}
+      <section aria-label="Sector Benchmarks">
         <div className="section-kicker">
-          <span className="kicker-title">Sector Pulse · Layer 3 Peer Rollup (Seeded)</span>
+          <span className="kicker-title">Sector Benchmarks ({atlas.summary.companies_tracked} Companies)</span>
           <span className="kicker-sub">Click a sector to filter below</span>
         </div>
 
@@ -483,37 +493,109 @@ export const App: React.FC = () => {
         </>
       )}
 
-      {/* Compounding Architecture Footer */}
+      {/* Coverage & Methodology Footer */}
       <footer className="spine-banner">
         <div>
           <div className="spine-col-head">
-            <span className="spine-dot live" /> v1 · SEC 8-K + 10-K Say vs. Do (Active)
+            <span className="spine-dot live" /> SEC Filings Coverage (8-K · 10-K · DEF 14A)
           </div>
           <p className="spine-desc">
-            Automated ingestion of Item 2.05/2.06/5.02 8-Ks plus YoY Item 1 Human Capital 10-K diffs in a
-            canonical SQLite <span className="mono">SignalEvent</span> store.
+            {atlas.summary.ten_k_diffs_analyzed ?? 25}/25 YoY 10-K Human Capital diffs ·{' '}
+            {atlas.summary.proxy_ratios_tracked ?? 0}/25 DEF 14A pay ratios ·{' '}
+            {atlas.summary.leadership_rosters_tracked ?? 0}/25 10-K officer rosters.
           </p>
         </div>
         <div>
           <div className="spine-col-head">
-            <span className="spine-dot live" /> v2 · WARN &amp; ATS Hiring/RTO Stream (Active)
+            <span className="spine-dot live" /> State WARN · NLRB · Officer Form 4
           </div>
           <p className="spine-desc">
-            Live CA/TX/OR State WARN layoff filings + {atlas.summary.ats_live_feeds ?? 8} open company ATS
-            feeds writing directly into the canonical <span className="mono">SignalEvent</span> &amp;{' '}
-            <span className="mono">ats_snapshots</span> spine.
+            TX WARN covers 2024–2026; CA EDD covers Jul 2026–present. Officer Form 4 tracks up to 50 recent
+            filings/co. strictly for <span className="mono">isOfficer=1</span>.
           </p>
         </div>
         <div>
           <div className="spine-col-head">
-            <span className="spine-dot live" /> v3 · 25-Company Sector Peer Benchmarks (Active)
+            <span className="spine-dot live" /> Open Career APIs ({atlas.summary.ats_live_feeds ?? 0}/25)
           </div>
           <p className="spine-desc">
-            Full peer cohorts across Big Tech &amp; AI, Consumer &amp; Apparel, and Auto &amp; Mobility via one
-            idempotent <span className="mono">pipeline/run_all.py</span> orchestrator ready for nightly runs.
+            Public JSON feeds only; 11 gated portals are marked unestimated.{' '}
+            <button
+              className="sec-link"
+              style={{ background: 'none', border: 'none', padding: 0 }}
+              onClick={() => setShowMethodology(true)}
+            >
+              Read full methodology →
+            </button>
           </p>
         </div>
       </footer>
+
+      {showMethodology && (
+        <div
+          className="drawer-backdrop"
+          onClick={() => setShowMethodology(false)}
+          role="dialog"
+          aria-modal="true"
+          aria-label="Methodology and Data Coverage"
+        >
+          <div className="drawer-panel" onClick={(e) => e.stopPropagation()}>
+            <div className="drawer-top">
+              <div>
+                <h2 className="specimen-name" style={{ fontSize: 30 }}>
+                  Methodology &amp; Data Coverage
+                </h2>
+                <div className="specimen-sub">
+                  Primary-source audit rules, known coverage limits, and scoring formulas
+                </div>
+              </div>
+              <button
+                className="drawer-close"
+                onClick={() => setShowMethodology(false)}
+                aria-label="Close methodology"
+              >
+                ×
+              </button>
+            </div>
+
+            <div className="event-card">
+              <h3 className="event-title">1. Turbulence Index (0–100)</h3>
+              <p className="event-summary">
+                Computed strictly inside the active 36-month chart window using a smooth diminishing-returns curve:{' '}
+                <span className="mono">100 × (1 − exp(−weighted / 240))</span>. Recent 12-month verified events are
+                weighted 1.0×; 13–36m events 0.45×. Includes SEC 8-K Item 2.05/2.06 restructurings, verified
+                executive departures (excluding appointments and compensation boilerplate), in-window State WARN
+                filings, and YoY 10-K headcount contractions ≥ 4%.
+              </p>
+            </div>
+
+            <div className="event-card">
+              <h3 className="event-title">2. 10-K Rhetoric Shift Score (0–100)</h3>
+              <p className="event-summary">
+                Measured purely from symmetric per-1,000-word mention rate changes across 6 cultural themes
+                (DEI/Belonging, AI/Automation, Efficiency/Restructuring, RTO/Workplace Mode, Pay/Wellbeing,
+                Safety/Labor)—completely separated from headcount changes. Standalone &ldquo;equity&rdquo; is excluded
+                from DEI to prevent stock-award false positives.
+              </p>
+            </div>
+
+            <div className="event-card">
+              <h3 className="event-title">3. Explicit Coverage Limits</h3>
+              <p className="event-summary">
+                • <strong>State WARN:</strong> Texas TWC covers 2024–2026; California EDD publishes current fiscal
+                year only (Jul 2026–present); Oregon HECC covers active listings.<br />
+                • <strong>Form 4 Trading:</strong> Strictly filters to <span className="mono">isOfficer=1</span> and
+                excludes issuer entities; scans up to 50 recent filings/company and displays exact start date when
+                capped.<br />
+                • <strong>NLRB Labor:</strong> Paginates up to 3 pages/company and displays exact sample size (n) and
+                date span.<br />
+                • <strong>Career APIs:</strong> 14/25 open JSON APIs; untagged roles are labeled Untagged rather than
+                assumed on-site.
+              </p>
+            </div>
+          </div>
+        </div>
+      )}
 
       {activeCompany && (
         <DossierDrawer

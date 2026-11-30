@@ -51,6 +51,11 @@ def http_json(url: str, body: dict | None = None, timeout: int = 15) -> dict:
 
 
 def classify_mode(text: str) -> str:
+    """
+    Honest workplace-mode classifier: only labels 'onsite' when the ATS explicitly tags
+    on-site/in-office/store/plant work—otherwise marks 'untagged' so missing API tags
+    are never misrepresented as '100% on-site'.
+    """
     low = text.lower()
     if any(k in low for k in ["remote", "virtual", "work from home", "telecommute", "anywhere"]):
         if "hybrid" in low:
@@ -58,7 +63,9 @@ def classify_mode(text: str) -> str:
         return "remote"
     if any(k in low for k in ["hybrid", "flexible", "flex"]):
         return "hybrid"
-    return "onsite"
+    if any(k in low for k in ["on-site", "onsite", "in-office", "in office", "in-person", "store manager", "barista", "warehouse", "fulfillment", "technician", "manufacturing", "plant", "retail", "distribution"]):
+        return "onsite"
+    return "untagged"
 
 
 def summarize_jobs(
@@ -69,11 +76,11 @@ def summarize_jobs(
     jobs: list[dict],
 ) -> dict:
     sampled = len(jobs)
-    modes = {"remote": 0, "hybrid": 0, "onsite": 0}
+    modes = {"remote": 0, "hybrid": 0, "onsite": 0, "untagged": 0}
     ai_count = 0
     for j in jobs:
         mode = j.get("mode") or classify_mode(f"{j.get('title','')} {j.get('location','')} {j.get('work_mode','')}")
-        modes[mode] += 1
+        modes[mode if mode in modes else "untagged"] += 1
         if AI_ROLE_RE.search(j.get("title", "")):
             ai_count += 1
 
@@ -89,7 +96,7 @@ def summarize_jobs(
         "onsite_pct": round((modes["onsite"] / denom) * 100.0, 1),
         "ai_role_pct": round((ai_count / denom) * 100.0, 1),
         "sample_titles": [
-            {"title": j["title"], "location": j.get("location", ""), "mode": j.get("mode", "onsite")}
+            {"title": j["title"], "location": j.get("location", ""), "mode": j.get("mode", "untagged")}
             for j in jobs[:6]
         ],
         "status": "live",

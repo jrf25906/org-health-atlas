@@ -1,0 +1,202 @@
+#!/usr/bin/env python3
+"""
+Regression test suite locking every P0/P1 finding from the Fable 5.2 & GPT 6.2 Astra
+adversarial reviews—both unit parser guards and live exported `atlas.json` invariants.
+"""
+
+from __future__ import annotations
+
+import json
+import sys
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "pipeline"))
+
+from ingest_ats import classify_mode
+from ingest_form4 import is_issuer_or_entity_owner, parse_form4_xml
+from ingest_human_capital import build_rhetoric_headline, count_themes
+from ingest_nlrb import parse_nlrb_cases
+from ingest_proxy import audit_bonus_modifiers, extract_pay_ratio_section
+from ingest_sec import compute_company_metrics, extract_role_hints, skeptic_classify_8k
+
+
+class ParserRegressionTests(unittest.TestCase):
+    def test_tesla_multi_million_pay_ratio_not_truncated(self) -> None:
+        lines = [
+            "Header " * 3,
+        ] * 65 + [
+            "CEO Pay Ratio",
+            "For 2025, the median of the annual total compensation of all employees was $45,811.",
+            "The annual total compensation of our CEO was $115,544,619,614.",
+            "Based on this information, the ratio of the annual total compensation of our CEO to the median employee was 2,522,203:1.",
+        ]
+        res = extract_pay_ratio_section(lines)
+        self.assertEqual(res["ratio"], 2522203)
+        self.assertEqual(res["median_pay"], 45811)
+
+    def test_ceo_pay_never_back_computed_or_equal_to_median(self) -> None:
+        lines = ["Pad"] * 65 + [
+            "CEO Pay Ratio",
+            "The median employee annual total compensation was $145,582. The ratio was 102 to 1.",
+        ]
+        res = extract_pay_ratio_section(lines)
+        self.assertEqual(res["ratio"], 102)
+        self.assertEqual(res["median_pay"], 145582)
+        self.assertIsNone(res["ceo_pay"])
+
+    def test_bonus_modifier_rejects_generic_inclusion_and_inclusive(self) -> None:
+        false_positives = [
+            "Our median hourly employee pay was $22.79, inclusive of salary and non-equity incentive plan compensation.",
+            "The Compensation Committee reviewed and approved this report for inclusion in this Proxy Statement.",
+        ]
+        status, excerpt = audit_bonus_modifiers(false_positives)
+        self.assertEqual(status, "none")
+        self.assertIsNone(excerpt)
+
+    def test_lucid_item_507_boilerplate_not_classified_as_departure(self) -> None:
+        doc = (
+            "Item 5.02 Departure of Directors or Certain Officers; Compensatory Arrangements\n"
+            "On June 5, 2026, stockholders approved an amendment to the 2021 Equity Incentive Plan.\n"
+            "Item 5.07 Submission of Matters to a Vote of Security Holders\n"
+            "Each director nominee was elected to serve until the next annual meeting, subject to earlier resignation or removal.\n"
+        )
+        evs = skeptic_classify_8k("Lucid Group", ["5.02", "5.07"], doc)
+        self.assertEqual(len(evs), 1)
+        self.assertEqual(evs[0]["signal_category"], "comp_governance")
+        self.assertEqual(evs[0]["skeptic_status"], "downgraded_routine")
+
+    def test_equity_award_waiting_period_and_retirement_plan_not_departures(self) -> None:
+        tsla_award = (
+            "Item 5.02 Compensatory Arrangements\n"
+            "On August 3, 2025, the Board approved a performance stock option award to the Chief Executive Officer, "
+            "vesting upon termination of the waiting period under the HSR Act.\n"
+        )
+        evs1 = skeptic_classify_8k("Tesla", ["5.02"], tsla_award)
+        self.assertEqual(evs1[0]["skeptic_status"], "downgraded_routine")
+
+        ford_plan = (
+            "Item 5.02 Compensatory Arrangements\n"
+            "The Compensation Committee approved amendments to the Savings and Retirement Plan increasing matching contributions.\n"
+        )
+        evs2 = skeptic_classify_8k("Ford Motor Co.", ["5.02"], ford_plan)
+        self.assertEqual(evs2[0]["skeptic_status"], "downgraded_routine")
+
+    def test_division_ceo_not_tagged_as_parent_ceo(self) -> None:
+        roles = extract_role_hints("Richard Dickson announced the departure of the Chief Executive Officer, Old Navy.")
+        self.assertNotIn("CEO", roles)
+
+    def test_strict_36m_window_excludes_older_warn_events(self) -> None:
+        monthly = [{"month": "2023-12", "turbulence": 0}, {"month": "2026-11", "turbulence": 0}]
+        events = [
+            {
+                "occurred_at": "2023-03-31",
+                "signal_category": "layoff_warn",
+                "skeptic_status": "verified_turbulence",
+                "severity": 88,
+                "title": "Old 2023 WARN",
+            }
+        ]
+        m = compute_company_metrics(events, monthly)
+        self.assertEqual(m["turbulence_index"], 0)
+        self.assertEqual(m["verified_signals_36m"], 0)
+
+    def test_form4_excludes_issuer_and_flags_non_officer_directors(self) -> None:
+        self.assertTrue(is_issuer_or_entity_owner("Uber Technologies, Inc.", "Uber Technologies"))
+        xml = """<ownershipDocument>
+          <aff10b5One>0</aff10b5One>
+          <reportingOwner>
+            <reportingOwnerId><rptOwnerName>STEVENS MARK A</rptOwnerName></reportingOwnerId>
+            <reportingOwnerRelationship><isDirector>1</isDirector><isOfficer>0</isOfficer></reportingOwnerRelationship>
+          </reportingOwner>
+          <nonDerivativeTable><nonDerivativeTransaction>
+            <transactionDate><value>2026-10-01</value></transactionDate>
+            <transactionCoding><transactionCode>S</transactionCode></transactionCoding>
+            <transactionAmounts>
+              <transactionShares><value>100000</value></transactionShares>
+              <transactionPricePerShare><value>120.00</value></transactionPricePerShare>
+            </transactionAmounts>
+          </nonDerivativeTransaction></nonDerivativeTable>
+        </ownershipDocument>"""
+        txs = parse_form4_xml(xml, "https://sec.gov/test.xml", "2026-10-02", "0001-26-000001", "NVIDIA")
+        self.assertEqual(len(txs), 1)
+        self.assertFalse(txs[0]["is_officer"])
+        self.assertEqual(txs[0]["plan_status"], "discretionary")
+
+    def test_nlrb_location_allows_capital_r_cities(self) -> None:
+        sample_html = (
+            '<div class="wrapper-div"><h2><a href="/case/05-CA-399001">Starbucks Corporation</a></h2>'
+            'Case Number: 05-CA-399001 Date Filed: November 10, 2026 Status: Open '
+            'Location: Richmond, VA Region Assigned: Region 05</div>'
+        )
+        cases = parse_nlrb_cases("sbux", sample_html, set())
+        self.assertEqual(len(cases), 1)
+        self.assertEqual(cases[0]["location"], "Richmond, VA")
+
+    def test_10k_rhetoric_ignores_stock_equity_and_headcount_drop(self) -> None:
+        prior = "We grant equity awards to employees."
+        latest = "We grant equity awards to employees."
+        themes = count_themes(prior, latest, 100, 100)
+        dei = next(t for t in themes if t["key"] == "dei_belonging")
+        self.assertEqual(dei["prior"], 0)
+        self.assertEqual(dei["latest"], 0)
+        score, _ = build_rhetoric_headline("TestCo", themes, hc_delta_pct=-20.0, word_delta_pct=0, dropped_count=4, added_count=4)
+        self.assertEqual(score, 0)
+
+    def test_ats_untagged_not_defaulted_to_onsite(self) -> None:
+        self.assertEqual(classify_mode("Senior Software Engineer Seattle WA"), "untagged")
+        self.assertEqual(classify_mode("Staff ML Engineer Hybrid San Francisco"), "hybrid")
+        self.assertEqual(classify_mode("Store Manager Cary NC"), "onsite")
+
+
+class LiveAtlasSnapshotInvariants(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls) -> None:
+        cls.atlas = json.loads((ROOT / "web" / "public" / "data" / "atlas.json").read_text(encoding="utf-8"))
+        cls.by_id = {c["id"]: c for c in cls.atlas["companies"]}
+
+    def test_25_companies_and_25_ten_k_diffs(self) -> None:
+        self.assertEqual(len(self.atlas["companies"]), 25)
+        self.assertEqual(self.atlas["summary"]["ten_k_diffs_analyzed"], 25)
+
+    def test_tesla_pay_ratio_not_truncated(self) -> None:
+        tsla_ratio = self.by_id["tsla"]["proxy_governance"]["ceo_pay_ratio_latest"]
+        self.assertIsNotNone(tsla_ratio)
+        self.assertGreater(tsla_ratio, 1_000_000)
+
+    def test_lululemon_not_false_positive_removed(self) -> None:
+        lulu_shift = self.by_id["lulu"]["proxy_governance"]["bonus_modifier_shift"]
+        self.assertNotEqual(lulu_shift, "removed")
+
+    def test_walmart_has_no_pre_window_warn_events(self) -> None:
+        wmt = self.by_id["wmt"]
+        win_start = wmt["metrics"]["window_start"]
+        for ev in wmt["events"]:
+            if ev["signal_category"] == "layoff_warn":
+                self.assertGreaterEqual(ev["occurred_at"], win_start)
+
+    def test_nvidia_form4_excludes_director_and_uber_excludes_issuer(self) -> None:
+        nvda_f4 = self.by_id["nvda"]["form4_insider"]
+        self.assertLess(nvda_f4["discretionary_sale_usd"], 200_000_000)
+        uber_f4 = self.by_id["uber"]["form4_insider"]
+        for tx in uber_f4["top_discretionary"]:
+            self.assertNotIn("uber technologies", tx["owner"].lower())
+
+    def test_salesforce_amy_weaver_flagged_also_in_8k(self) -> None:
+        crm_roster = self.by_id["crm"]["leadership_roster"]
+        weaver = [o for o in crm_roster["removed"] if "weaver" in o["name"].lower()]
+        if weaver:
+            self.assertTrue(weaver[0].get("also_in_8k"))
+
+    def test_no_boilerplate_false_positive_departures(self) -> None:
+        for c in self.atlas["companies"]:
+            for ev in c["events"]:
+                if ev["signal_category"] == "exec_departure":
+                    ex = (ev.get("raw_excerpt") or "").lower()
+                    self.assertNotIn("subject to earlier resignation", ex)
+                    self.assertNotIn("termination of the waiting period", ex)
+
+
+if __name__ == "__main__":
+    unittest.main()

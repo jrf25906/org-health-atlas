@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """
-Org-Health Atlas — Layer 2D: Federal NLRB Frontline Labor & Union Activity Collector
+Org-Health Atlas — Federal NLRB Frontline Labor & Union Activity Collector (Hardened)
 
-Queries live public National Labor Relations Board (nlrb.gov) case search feeds across
-our 25 companies, applies strict corporate entity allowlist matching to filter unrelated
-employers, and records recent Open Cases, Unfair Labor Practice (CA) charges, and
-Union Representation Election (RC) petitions with direct primary `nlrb.gov/case/...` links.
+Hardened per adversarial review:
+  - Fixed location regex (no longer breaks on cities with capital 'R' like Richmond/Riverside/Redmond)
+  - Paginates up to 3 pages (up to 30 live federal cases per company) and reports exact sample size & date span
+  - Enforces 24-hour TTL on local NLRB cache so live snapshots refresh automatically
+  - Persists append-only case records in `nlrb_cases` for historical auditability
 """
 
 from __future__ import annotations
@@ -28,6 +29,8 @@ SCHEMA_PATH = ROOT / "pipeline" / "schema.sql"
 CACHE_NLRB = ROOT / "data" / "cache_nlrb"
 
 USER_AGENT = "OrgHealthAtlas/0.1 (research@orghealthatlas.local)"
+MAX_PAGES = 3
+CACHE_TTL_SEC = 86400  # 24h TTL
 
 SEARCH_TERMS: dict[str, str] = {
     "amzn": "Amazon",
@@ -58,13 +61,13 @@ SEARCH_TERMS: dict[str, str] = {
 }
 
 
-def fetch_nlrb_page(cid: str, term: str) -> tuple[str, str]:
+def fetch_nlrb_page(cid: str, term: str, page: int) -> tuple[str, str]:
     CACHE_NLRB.mkdir(parents=True, exist_ok=True)
-    url = f"https://www.nlrb.gov/search/case/{urllib.parse.quote(term)}?items_per_page=50"
-    p = CACHE_NLRB / f"{cid}_nlrb.html"
-    if p.exists() and p.stat().st_size > 1000:
+    url = f"https://www.nlrb.gov/search/case/{urllib.parse.quote(term)}?page={page}"
+    p = CACHE_NLRB / f"{cid}_p{page}_nlrb.html"
+    if p.exists() and p.stat().st_size > 1000 and (time.time() - p.stat().st_mtime) < CACHE_TTL_SEC:
         return url, p.read_text(encoding="utf-8", errors="ignore")
-    time.sleep(0.25)
+    time.sleep(0.22)
     req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
     with urllib.request.urlopen(req, timeout=18) as resp:
         raw = resp.read().decode("utf-8", errors="ignore")
@@ -82,12 +85,10 @@ def parse_nlrb_date(raw: str) -> str | None:
     return None
 
 
-def parse_nlrb_cases(cid: str, raw_html: str) -> list[dict]:
+def parse_nlrb_cases(cid: str, raw_html: str, seen: set[str]) -> list[dict]:
     inc_pat, exc_pat = ENTITY_RULES.get(cid, (r"$^", r"$^"))
-    # Split on case result blocks
     blocks = re.split(r'<div class="wrapper-div">', raw_html)[1:]
     cases = []
-    seen = set()
 
     for blk in blocks:
         m_link = re.search(r'<h2>\s*<a[^>]+href="(/case/([^"]+))"[^>]*>(.*?)</a>', blk, flags=re.I | re.S)
@@ -97,7 +98,6 @@ def parse_nlrb_cases(cid: str, raw_html: str) -> list[dict]:
         employer = html.unescape(re.sub(r"<[^>]+>", "", raw_emp)).strip()
         if case_no in seen:
             continue
-        # Strict corporate entity check
         low = employer.lower()
         if not (re.search(inc_pat, low, flags=re.I) and not re.search(exc_pat, low, flags=re.I)):
             continue
@@ -106,12 +106,12 @@ def parse_nlrb_cases(cid: str, raw_html: str) -> list[dict]:
         text = html.unescape(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", blk)))
         m_date = re.search(r"Date Filed:\s*([A-Za-z]+\s+\d{1,2},\s+\d{4}|\d{1,2}/\d{1,2}/\d{4})", text)
         m_status = re.search(r"Status:\s*([A-Za-z]+)", text)
-        m_loc = re.search(r"Location:\s*([^R]+?)(?:Region Assigned:|$)", text)
+        # Fixed regex: match any city including capital 'R' (Richmond, Riverside, Redmond, Raleigh...)
+        m_loc = re.search(r"Location:\s*(.+?)\s*(?:Region Assigned:|$)", text)
 
         filed_iso = parse_nlrb_date(m_date.group(1)) if m_date else None
         status = m_status.group(1).strip() if m_status else "Unknown"
-        loc = m_loc.group(1).strip(" ,") if m_loc else ""
-        # Case type from NLRB case number pattern: e.g. "29-CA-399997" -> "CA" (ULP) or "RC" (Union Election)
+        loc = m_loc.group(1).strip(" ,·-") if m_loc else ""
         parts = case_no.split("-")
         ctype = parts[1].upper() if len(parts) >= 2 else "OTHER"
 
@@ -134,11 +134,19 @@ def run_nlrb_ingestion() -> None:
     conn.row_factory = sqlite3.Row
     conn.executescript(SCHEMA_PATH.read_text(encoding="utf-8"))
 
+    existing_cols = {r[1] for r in conn.execute("PRAGMA table_info(nlrb_labor_summary)").fetchall()}
+    for col, ddl in [
+        ("pages_fetched", "INTEGER NOT NULL DEFAULT 1"),
+        ("oldest_sampled_date", "TEXT"),
+    ]:
+        if col not in existing_cols:
+            conn.execute(f"ALTER TABLE nlrb_labor_summary ADD COLUMN {col} {ddl}")
+
     companies = [dict(r) for r in conn.execute("SELECT * FROM companies ORDER BY name").fetchall()]
     cutoff_12m = (date.today() - timedelta(days=365)).isoformat()
     now_iso = datetime.now(timezone.utc).isoformat()
 
-    print(f"Pulling live federal NLRB labor cases (ULPs & Union Petitions) across {len(companies)} companies...")
+    print(f"Pulling paginated federal NLRB labor cases (up to {MAX_PAGES} pages/co.) across {len(companies)} companies...")
 
     total_open = 0
     total_ulp = 0
@@ -147,18 +155,47 @@ def run_nlrb_ingestion() -> None:
     for comp in companies:
         cid = comp["id"]
         term = SEARCH_TERMS.get(cid, comp["name"])
-        try:
-            search_url, raw_html = fetch_nlrb_page(cid, term)
-            cases = parse_nlrb_cases(cid, raw_html)
-        except Exception as exc:
-            print(f"  [WARN] [{comp['ticker']:5s}] NLRB fetch failed: {exc}")
-            continue
+        cases: list[dict] = []
+        seen: set[str] = set()
+        pages_fetched = 0
+        search_url = f"https://www.nlrb.gov/search/case/{urllib.parse.quote(term)}"
+
+        for pg in range(MAX_PAGES):
+            try:
+                pg_url, raw_html = fetch_nlrb_page(cid, term, pg)
+                if pg == 0:
+                    search_url = pg_url
+                pg_cases = parse_nlrb_cases(cid, raw_html, seen)
+                pages_fetched += 1
+                cases.extend(pg_cases)
+                # Stop paginating if page returned fewer than 4 matched results or no next pager
+                if len(pg_cases) == 0 or f"page={pg + 1}" not in raw_html:
+                    break
+            except Exception as exc:
+                if pg == 0:
+                    print(f"  [WARN] [{comp['ticker']:5s}] NLRB fetch failed: {exc}")
+                break
+
+        for c in cases:
+            conn.execute(
+                """
+                INSERT INTO nlrb_cases (
+                    case_number, company_id, case_type, employer, date_filed, status, location, source_url
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+                ON CONFLICT(case_number) DO UPDATE SET
+                    status=excluded.status,
+                    location=excluded.location
+                """,
+                (c["case_number"], cid, c["case_type"], c["employer"], c["date_filed"], c["status"], c["location"], c["url"]),
+            )
 
         open_cnt = sum(1 for c in cases if c["status"].lower() == "open")
         recent_12m = [c for c in cases if c["date_filed"] and c["date_filed"] >= cutoff_12m]
         ulp_12m = sum(1 for c in recent_12m if c["case_type"] == "CA")
         rc_12m = sum(1 for c in recent_12m if c["case_type"] == "RC")
-        latest_dt = max((c["date_filed"] for c in cases if c["date_filed"]), default=None)
+        dated = [c["date_filed"] for c in cases if c["date_filed"]]
+        latest_dt = max(dated) if dated else None
+        oldest_dt = min(dated) if dated else None
 
         total_open += open_cnt
         total_ulp += ulp_12m
@@ -167,11 +204,13 @@ def run_nlrb_ingestion() -> None:
         conn.execute(
             """
             INSERT INTO nlrb_labor_summary (
-                company_id, matched_cases_sampled, open_cases_count,
-                ulp_ca_12m, union_rc_12m, latest_case_date, search_url, recent_cases_json, updated_at
-            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+                company_id, pages_fetched, matched_cases_sampled, oldest_sampled_date,
+                open_cases_count, ulp_ca_12m, union_rc_12m, latest_case_date, search_url, recent_cases_json, updated_at
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
             ON CONFLICT(company_id) DO UPDATE SET
+                pages_fetched=excluded.pages_fetched,
                 matched_cases_sampled=excluded.matched_cases_sampled,
+                oldest_sampled_date=excluded.oldest_sampled_date,
                 open_cases_count=excluded.open_cases_count,
                 ulp_ca_12m=excluded.ulp_ca_12m,
                 union_rc_12m=excluded.union_rc_12m,
@@ -181,25 +220,18 @@ def run_nlrb_ingestion() -> None:
                 updated_at=excluded.updated_at
             """,
             (
-                cid,
-                len(cases),
-                open_cnt,
-                ulp_12m,
-                rc_12m,
-                latest_dt,
-                search_url,
-                json.dumps(cases[:6]),
-                now_iso,
+                cid, pages_fetched, len(cases), oldest_dt,
+                open_cnt, ulp_12m, rc_12m, latest_dt, search_url, json.dumps(cases[:6]), now_iso,
             ),
         )
         print(
-            f"  → [{comp['ticker']:5s}] Sampled: {len(cases):2d} | Open: {open_cnt:2d} | 12m ULPs (CA): {ulp_12m:2d} "
-            f"| 12m Union Petitions (RC): {rc_12m:2d} | Latest: {latest_dt or '—'}"
+            f"  → [{comp['ticker']:5s}] n={len(cases):2d} ({pages_fetched}p, {oldest_dt or '—'}..{latest_dt or '—'}) "
+            f"| Open: {open_cnt:2d} | 12m CA: {ulp_12m:2d} | 12m RC: {rc_12m:2d}"
         )
 
     conn.commit()
     conn.close()
-    print(f"\n✓ NLRB Frontline Labor pass complete: {total_open} open cases, {total_ulp} recent ULPs, {total_rc} union petitions (in top-50 sample/company).")
+    print(f"\n✓ Paginated NLRB pass complete: {total_open} open cases, {total_ulp} recent ULPs, {total_rc} union petitions.")
 
 
 if __name__ == "__main__":

@@ -44,21 +44,21 @@ export const GovernanceMoat: React.FC<GovernanceMoatProps> = ({ companies, onOpe
   return (
     <div className="weather-stack">
       {/* Table A: Proxy Skin-in-the-Game Audit */}
-      <section className="matrix-wrap" aria-label="Proxy Skin in the Game Audit">
+      <section className="matrix-wrap" aria-label="Executive Pay and Governance Audit">
         <div className="weather-head">
           <div>
             <div className="kicker-title">
-              Layer 1C · Proxy &ldquo;Skin in the Game&rdquo; Audit (DEF 14A + 8-K Item 5.07)
+              Executive Pay &amp; Shareholder Governance (DEF 14A · Form 8-K Item 5.07)
             </div>
             <p className="matrix-sub">
-              Contrasts CEO-to-median-worker pay ratios, median employee pay, executive bonus DEI/culture
-              modifiers, and exact Say-on-Pay shareholder dissent votes directly from SEC filings.
+              Contrasts reported CEO-to-median-worker pay ratios, median employee pay, explicit executive bonus
+              modifiers, and Say-on-Pay shareholder dissent votes directly from SEC filings. Note: part-time retail
+              workforces and CEO mega-grants strongly affect raw ratios.
             </p>
           </div>
           <div className="rto-legend">
             <span className="event-badge vermilion">High Dissent ≥ 15%</span>
-            <span className="event-badge vermilion">Modifier Removed</span>
-            <span className="event-badge teal">Modifier Retained</span>
+            <span className="event-badge teal">Explicit Modifier</span>
           </div>
         </div>
 
@@ -209,23 +209,23 @@ export const GovernanceMoat: React.FC<GovernanceMoatProps> = ({ companies, onOpe
         </div>
       </section>
 
-      {/* Table B: Silent Leadership Roster Diffs (Below SEC 8-K Threshold) */}
-      <section className="matrix-wrap" aria-label="Silent Executive Officer Roster Diffs">
+      {/* Table B: Executive Officer Roster Diffs */}
+      <section className="matrix-wrap" aria-label="Executive Officer Roster Changes">
         <div className="weather-head">
           <div>
             <div className="kicker-title">
-              Layer 1D · Executive Officer Roster Diffs (Catching Exits Below the 8-K Threshold)
+              Executive Officer Roster Changes (10-K Annual Roster Diffs · {rosterCompanies.length} of {companies.length} Companies)
             </div>
             <p className="matrix-sub">
-              Diffs official Executive Officer rosters across consecutive filings to catch EVP, SVP, and Chief
-              People Officer departures that never triggered an SEC Form 8-K Item 5.02 filing.
+              Compares Form 10-K Executive Officer rosters year-over-year and cross-checks each departure against
+              Form 8-K Item 5.02 filings to flag exits that occurred below the 8-K reporting threshold.
             </p>
           </div>
           <div className="weather-stat-box">
             <span className="mono" style={{ fontSize: 22, fontWeight: 600, color: 'var(--ochre)' }}>
               {totalSilentExits}
             </span>
-            <span className="mini-lbl">YoY Departures ({rosterCompanies.length} rosters)</span>
+            <span className="mini-lbl">YoY Roster Departures ({rosterCompanies.length} rosters)</span>
           </div>
         </div>
 
@@ -270,8 +270,13 @@ export const GovernanceMoat: React.FC<GovernanceMoatProps> = ({ companies, onOpe
                       {lr.removed.length > 0 ? (
                         <div className="officer-pill-list">
                           {lr.removed.map((o) => (
-                            <span key={o.name} className="officer-chip removed" title={o.title}>
+                            <span
+                              key={o.name}
+                              className="officer-chip removed"
+                              title={o.title}
+                            >
                               − {o.name}
+                              {o.also_in_8k ? ' (8-K)' : ' (roster-only)'}
                             </span>
                           ))}
                         </div>
@@ -313,23 +318,24 @@ export const GovernanceMoat: React.FC<GovernanceMoatProps> = ({ companies, onOpe
         </div>
       </section>
 
-      {/* Table C: SEC Form 4 Discretionary C-Suite Selling vs. 10b5-1 Filter */}
-      <section className="matrix-wrap" aria-label="SEC Form 4 Discretionary Insider Selling">
+      {/* Table C: SEC Form 4 Discretionary Officer Selling vs. 10b5-1 Filter */}
+      <section className="matrix-wrap" aria-label="SEC Form 4 Discretionary Officer Selling">
         <div className="weather-head">
           <div>
             <div className="kicker-title">
-              Layer 2C · SEC Form 4 Discretionary Selling vs. Scheduled 10b5-1 Filter (12m Sample)
+              Executive Officer Form 4 Trading (Discretionary vs. Rule 10b5-1 · Up to 50 Recent Filings / Co.)
             </div>
             <p className="matrix-sub">
-              Uses the SEC&apos;s <span className="mono">&lt;aff10b5One&gt;</span> XML flag to strip out routine
-              pre-scheduled 10b5-1 sales and isolate discretionary non-10b5-1 open-market officer sales.
+              Strictly filters to company officers (<span className="mono">isOfficer=1</span>, excluding non-officer
+              board directors and issuer entities) and uses the SEC <span className="mono">&lt;aff10b5One&gt;</span>{' '}
+              flag to separate discretionary open-market sales from pre-scheduled 10b5-1 plans.
             </p>
           </div>
           <div className="weather-stat-box">
             <span className="mono" style={{ fontSize: 20, fontWeight: 600, color: 'var(--vermilion)' }}>
               ${totalDiscM.toFixed(1)}M
             </span>
-            <span className="mini-lbl">Discretionary · ${totalSchedM.toFixed(1)}M 10b5-1 filtered</span>
+            <span className="mini-lbl">Officer Discretionary · ${totalSchedM.toFixed(1)}M 10b5-1 filtered</span>
           </div>
         </div>
 
@@ -338,10 +344,10 @@ export const GovernanceMoat: React.FC<GovernanceMoatProps> = ({ companies, onOpe
             <thead>
               <tr>
                 <th>Company</th>
-                <th className="num">Discretionary Sales</th>
+                <th className="num">Officer Discretionary</th>
                 <th className="num">10b5-1 Filtered</th>
                 <th className="num">Open-Market Buys</th>
-                <th>Largest Discretionary Filing</th>
+                <th>Largest Officer Discretionary Sale</th>
                 <th />
               </tr>
             </thead>
@@ -349,6 +355,7 @@ export const GovernanceMoat: React.FC<GovernanceMoatProps> = ({ companies, onOpe
               {form4Sorted.map((comp) => {
                 const f4 = comp.form4_insider!;
                 const top = f4.top_discretionary[0];
+                const dirUsd = f4.director_sale_usd ?? 0;
                 return (
                   <tr key={comp.id} className="matrix-row" onClick={() => onOpenDossier(comp)}>
                     <td>
@@ -359,7 +366,7 @@ export const GovernanceMoat: React.FC<GovernanceMoatProps> = ({ companies, onOpe
                         <span className="specimen-ticker">{comp.ticker}</span>
                       </div>
                       <div style={{ fontSize: 11, color: 'var(--ink-muted)' }}>
-                        {f4.filings_inspected} recent Form 4 XMLs
+                        {f4.filings_inspected} filings ({f4.hit_filing_cap ? `since ${f4.coverage_since}` : 'full 12m'})
                       </div>
                     </td>
 
@@ -375,8 +382,11 @@ export const GovernanceMoat: React.FC<GovernanceMoatProps> = ({ companies, onOpe
                       </span>
                       {f4.discretionary_sellers_count > 0 && (
                         <span className="delta-chip muted">
-                          {f4.discretionary_sellers_count} insider{f4.discretionary_sellers_count > 1 ? 's' : ''}
+                          {f4.discretionary_sellers_count} officer{f4.discretionary_sellers_count > 1 ? 's' : ''}
                         </span>
+                      )}
+                      {dirUsd >= 1_000_000 && (
+                        <span className="delta-chip muted">dir: {fmtM(dirUsd)}</span>
                       )}
                     </td>
 

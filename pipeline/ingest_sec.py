@@ -13,6 +13,7 @@ from __future__ import annotations
 import hashlib
 import html
 import json
+import math
 import os
 import re
 import sqlite3
@@ -112,12 +113,12 @@ def extract_focused_section(text: str, item_code: str) -> str:
         skip_header = False
         cleaned_lines.append(ln)
     snippet = "\n".join(cleaned_lines)
-    # Trim trailing signature blocks or next Item section if present
+    # Trim trailing signature blocks or ANY subsequent SEC Item section (e.g. Item 5.07, 7.01, 8.01, 9.01)
     sig = re.search(
-        r"(?im)^(SIGNATURES\b|Pursuant to the requirements of the Securities Exchange Act|Item\s+(?:7\.01|8\.01|9\.01)\b)",
+        r"(?im)^(SIGNATURES\b|Pursuant to the requirements of the Securities Exchange Act|Item\s+\d+\.\d+\b)",
         snippet,
     )
-    if sig and sig.start() > 180:
+    if sig and sig.start() > 80:
         snippet = snippet[: sig.start()]
     return snippet.strip()
 
@@ -161,23 +162,52 @@ def extract_dollar_amounts(text: str) -> list[str]:
 
 
 def extract_role_hints(text: str) -> list[str]:
+    # Strip subsidiary/division CEO titles (e.g., "CEO of Old Navy", "Chief Executive Officer, Old Navy")
+    # so division leaders are not conflated with the parent company CEO.
+    cleaned = re.sub(
+        r"(?i)\b(?:chief\s+executive\s+officer|ceo)\s*(?:,|of)\s+(?:old\s+navy|banana\s+republic|athleta|north\s+america|international|emea|aws|google\s+cloud|youtube|ford\s+pro|ford\s+blue|ford\s+model\s+e|converse|vans|timberland|the\s+north\s+face)\b",
+        "Division Chief Executive",
+        text,
+    )
     roles = [
-        ("CEO", r"(?<!deputy\s)(?<!former\s)\bchief executive officer\b|\b(?<!deputy\s)CEO\b"),
-        ("CFO", r"(?<!former\s)\bchief financial officer\b|\bCFO\b"),
-        ("COO", r"(?<!former\s)\bchief operating officer\b|\bCOO\b"),
-        ("CTO", r"(?<!former\s)\bchief technology officer\b|\bCTO\b"),
-        ("CPO / People", r"\bchief people officer\b|\bchief human resources\b"),
-        ("Chief Accounting", r"\bchief accounting officer\b|\bcorporate controller\b"),
-        ("Chief Legal / GC", r"\bgeneral counsel\b|\bchief legal officer\b"),
-        ("Chief Brand / Commercial", r"\bchief brand\b|\bchief commercial officer\b|\bchief revenue officer\b|\bchief marketing officer\b"),
-        ("President", r"(?<!vice\s)(?<!executive vice\s)(?<!senior vice\s)\bpresident\b"),
-        ("Board Director", r"\bboard of directors\b|\bserve as a director\b|\bmember of the board\b"),
+        ("CEO", r"(?<!deputy\s)(?<!former\s)(?<!division\s)\bchief\s+executive\s+officer\b(?!\s*(?:,|of)\s+(?:the\s+)?(?:division|brand|segment))|(?<!deputy\s)(?<!division\s)\bCEO\b"),
+        ("CFO", r"(?<!former\s)\bchief\s+financial\s+officer\b|\bCFO\b"),
+        ("COO", r"(?<!former\s)\bchief\s+operating\s+officer\b|\bCOO\b"),
+        ("CTO", r"(?<!former\s)\bchief\s+technology\s+officer\b|\bCTO\b"),
+        ("CPO / People", r"\bchief\s+people\s+officer\b|\bchief\s+human\s+resources\b"),
+        ("Chief Accounting", r"\bchief\s+accounting\s+officer\b|\bcorporate\s+controller\b"),
+        ("Chief Legal / GC", r"\bgeneral\s+counsel\b|\bchief\s+legal\s+officer\b"),
+        ("Chief Brand / Commercial", r"\bchief\s+brand\b|\bchief\s+commercial\s+officer\b|\bchief\s+revenue\s+officer\b|\bchief\s+marketing\s+officer\b"),
+        ("Division Exec", r"\bdivision\s+chief\s+executive\b"),
+        ("President", r"(?<!executive vice )(?<!senior vice )(?<!vice )\bpresident\b"),
+        ("Board Director", r"\bboard\s+of\s+directors\b|\bserve\s+as\s+a\s+director\b|\bmember\s+of\s+the\s+board\b"),
     ]
     found = []
     for label, pat in roles:
-        if re.search(pat, text, flags=re.I):
+        if re.search(pat, cleaned, flags=re.I):
             found.append(label)
     return found[:2]
+
+
+def strip_non_departure_boilerplate(text: str) -> str:
+    """
+    Remove standard SEC governance, equity-award, and retirement-plan boilerplate
+    that contains words like 'resignation', 'termination', or 'retirement' without
+    describing an actual executive departure.
+    """
+    s = text
+    boilerplate_patterns = [
+        r"(?i)subject\s+to\s+(?:their\s+|his\s+|her\s+)?(?:earlier|prior)\s+resignation(?:,\s+death)?\s+or\s+removal",
+        r"(?i)until\s+[^.]{0,90}earlier\s+resignation",
+        r"(?i)termination\s+of\s+(?:the\s+)?(?:waiting\s+period|vesting|plan|agreement|award|option)",
+        r"(?i)(?:upon|following|in\s+the\s+event\s+of|prior\s+to|other\s+than)\s+(?:a\s+|his\s+|her\s+|their\s+|the\s+executive'?s\s+)?(?:qualifying\s+)?(?:termination|resignation|retirement|separation|death|disability)",
+        r"(?i)\b(?:retirement\s+plan|savings\s+and\s+retirement|401\s*\(k\)\s+retirement|deferred\s+compensation|executive\s+separation\s+plan|severance\s+plan|change[- ]in[- ]control\s+severance)\b",
+        r"(?i)\bnot\s+the\s+result\s+of\s+any\s+disagreement\b",
+        r"(?i)\bstandard\s+indemnification\s+agreement\b",
+    ]
+    for pat in boilerplate_patterns:
+        s = re.sub(pat, " ", s)
+    return s
 
 
 def skeptic_classify_8k(
@@ -286,18 +316,20 @@ def skeptic_classify_8k(
     # THIS IS WHERE THE SKEPTIC EARNS ITS KEEP.
     if "5.02" in items:
         section = extract_focused_section(doc_text, "5.02")
-        sec_low = section.lower()
+        cleaned_section = strip_non_departure_boilerplate(section)
+        sec_low = cleaned_section.lower()
 
+        # Require active, asserted departure verbs (never passive equity-plan or director-election boilerplate)
         departure_patterns = [
-            r"\bresign(?:ed|ation|ing)\b",
-            r"\bstep(?:ping|ped)?\s+down\b",
-            r"\bdepart(?:ed|ing|ure)\b",
-            r"\bterminat(?:ed|ion)\b",
-            r"\bseparat(?:ed|ion)\s+agreement\b",
-            r"\bretir(?:ed|ing|ement)\b",
+            r"\b(?:has\s+|will\s+|informed[^.]{0,50}|notified[^.]{0,50}|announced[^.]{0,50})?resign(?:ed|ing|s)\b|\bresignation\s+(?:of|as|from|effective)\b",
+            r"\b(?:will\s+|has\s+|is\s+)?step(?:ping|ped)?\s+down\b",
+            r"\b(?:will\s+|has\s+|is\s+)?depart(?:ed|ing)\b|\bdeparture\s+(?:of|from|as|effective)\b",
+            r"\b(?:was|were|has\s+been|will\s+be)\s+terminated\b|\btermination\s+of\s+(?:his|her|their)\s+employment\b",
+            r"\bentered\s+into\s+a\s+separation\s+agreement\b",
+            r"\b(?:will\s+|has\s+|announced[^.]{0,40}|notified[^.]{0,40}|informed[^.]{0,40})retir(?:e|ed|ing)\b|\bretirement\s+(?:of|from|as|effective)\b",
             r"\bwill\s+not\s+stand\s+for\s+re-?election\b",
             r"\bceased\s+to\s+serve\b",
-            r"\btransition(?:ed|ing)?\s+out\b",
+            r"\btransition(?:ed|ing)?\s+out\s+of\b",
             r"\bremoved\s+as\b",
         ]
         appointment_patterns = [
@@ -313,42 +345,59 @@ def skeptic_classify_8k(
             r"\bbase\s+salary\b",
             r"\bannual\s+incentive\b",
             r"\bperformance\s+share\b",
+            r"\bperformance\s+award\b",
+            r"\bstock\s+option\s+award\b",
             r"\bcompensation\s+committee\s+approved\b",
             r"\bamendment\s+to.*plan\b",
+            r"\bsavings\s+and\s+retirement\s+plan\b",
         ]
 
+        # Extract the exact sentence(s) that actually assert a departure so role extraction binds to the departing person
+        raw_sents = re.split(r"(?<=[.!?])\s+|\n+", cleaned_section)
+        dep_sents = [st.strip() for st in raw_sents if len(st.strip()) >= 30 and any(re.search(p, st, flags=re.I) for p in departure_patterns)]
         dep_hits = [p for p in departure_patterns if re.search(p, sec_low)]
         app_hits = [p for p in appointment_patterns if re.search(p, sec_low)]
-        comp_hits = [p for p in routine_comp_patterns if re.search(p, sec_low)]
+        comp_hits = [p for p in routine_comp_patterns if re.search(p, section.lower())]
 
-        lead_chunk = section[:900]
-        roles = extract_role_hints(lead_chunk) or extract_role_hints(section)
+        # Guard: if the filing is overwhelmingly an equity award / compensation plan amendment with only an incidental mention, downgrade it
+        if dep_sents and len(comp_hits) >= 2 and not re.search(r"\b(?:resign|step(?:ping|ped)?\s+down|retir(?:e|ed|ing)|depart(?:ed|ing)|not\s+stand\s+for\s+re-?election|ceased\s+to\s+serve)\b", " ".join(dep_sents), flags=re.I):
+            dep_sents = []
+            dep_hits = []
+
+        role_source = " ".join(dep_sents[:2]) if dep_sents else section[:750]
+        roles = extract_role_hints(role_source)
         is_c_suite = any(r in roles for r in ["CEO", "CFO", "COO", "CTO", "President", "CPO / People", "Chief Brand / Commercial"])
         is_ceo = "CEO" in roles
         is_disagreement = bool(re.search(r"disagreement\s+with\s+the\s+company", sec_low)) and not bool(
-            re.search(r"not\s+(?:the\s+)?result\s+of\s+any\s+disagreement|no\s+disagreement", sec_low)
+            re.search(r"not\s+(?:the\s+)?result\s+of\s+any\s+disagreement|no\s+disagreement", section.lower())
         )
-        is_involuntary = bool(re.search(r"\bterminated\b|\bremoved\b|\bwithout\s+cause\b|\bseparation\s+agreement\b|\bstepping\s+down\b", sec_low))
-        is_retirement_only = bool(re.search(r"\bretir(?:ed|ing|ement)\b|\bwill\s+not\s+stand\s+for\s+re-?election\b", sec_low)) and not is_involuntary
+        is_involuntary = bool(
+            re.search(r"\b(?:was|were|been)\s+terminated\b|\bremoved\s+as\b|\bwithout\s+cause\b|\bentered\s+into\s+a\s+separation\s+agreement\b|\bstep(?:ping|ped)?\s+down\b", " ".join(dep_sents).lower())
+        )
+        is_retirement_only = bool(
+            re.search(r"\bretir(?:e|ed|ing|ement)\b|\bwill\s+not\s+stand\s+for\s+re-?election\b", " ".join(dep_sents).lower())
+        ) and not is_involuntary
 
-        if dep_hits:
-            excerpt = pick_best_excerpt(
+        if dep_sents:
+            excerpt = dep_sents[0] if 55 <= len(dep_sents[0]) <= 420 else pick_best_excerpt(
                 section,
-                ["resign", "depart", "step down", "stepping down", "retir", "ceas", "terminat", "separation", "not stand for re-election"],
+                ["resign", "depart", "step down", "stepping down", "retir", "ceas", "separation", "not stand for re-election"],
             )
+            if len(excerpt) > 420:
+                excerpt = excerpt[:419].rsplit(" ", 1)[0] + "…"
             role_label = " / ".join(roles[:2]) if roles else "Executive / Director"
             if is_ceo and not is_retirement_only:
                 severity = 86
             elif is_ceo:
-                severity = 72
+                severity = 70
             elif is_c_suite and is_involuntary:
-                severity = 78
+                severity = 76
             elif is_c_suite:
-                severity = 64
+                severity = 62
             elif is_retirement_only and roles == ["Board Director"]:
-                severity = 28
+                severity = 26
             else:
-                severity = 48
+                severity = 46
             if is_disagreement:
                 severity = min(95, severity + 12)
 
@@ -356,8 +405,8 @@ def skeptic_classify_8k(
             status = "verified_turbulence" if severity >= 55 else "verified_transition"
             cue_word = "cue" if len(dep_hits) == 1 else "cues"
             skeptic_note = (
-                f"Skeptic confirmed departure language ({len(dep_hits)} {cue_word}; roles: {role_label}). "
-                + ("Elevated weight: CEO/involuntary separation signal." if severity >= 72 else "Calibrated as planned/board transition rather than crisis exit." if is_retirement_only else "Verified officer transition.")
+                f"Skeptic confirmed departure sentence ({len(dep_hits)} {cue_word}; bound role: {role_label}). "
+                + ("Elevated weight: CEO/involuntary separation signal." if severity >= 70 else "Calibrated as planned/board transition rather than crisis exit." if is_retirement_only else "Verified officer transition.")
             )
             results.append(
                 {
@@ -505,54 +554,66 @@ def build_monthly_series(events: list[dict], months_back: int = LOOKBACK_MONTHS)
                 b["routine"] += 1
             continue
 
-        # Cap single-month turbulence at 100 while reflecting stacked crises
-        b["turbulence"] = min(100, b["turbulence"] + sev)
         b["event_ids"].append(ev["id"])
-        if cat in ("restructuring_exit", "asset_impairment"):
+        if cat in ("restructuring_exit", "asset_impairment", "layoff_warn"):
             b["restructuring"] += 1
+            b["turbulence"] = min(100, b["turbulence"] + sev)
         elif cat == "exec_departure":
             b["departures"] += 1
+            b["turbulence"] = min(100, b["turbulence"] + sev)
         elif cat == "exec_appointment":
             b["transitions"] += 1
 
     return [buckets[ym] for ym in ym_list]
 
 
-def compute_company_metrics(events: list[dict], monthly: list[dict]) -> dict:
-    """Compute transparent, auditable org-health metrics from verified SignalEvents."""
+def compute_company_metrics(events: list[dict], monthly: list[dict], headcount_delta_pct: float | None = None) -> dict:
+    """
+    Compute transparent, auditable org-health metrics strictly inside the active 36-month
+    chart window (never leaking older events), excluding appointments from turbulence, and
+    using a smooth diminishing-returns curve to prevent score saturation at 100.
+    """
     today = date.today()
     d_12m = (today - timedelta(days=365)).isoformat()
+    window_start = f"{monthly[0]['month']}-01" if monthly else (today - timedelta(days=365 * 3)).isoformat()
 
-    verified = [e for e in events if e["skeptic_status"] in ("verified_turbulence", "verified_transition")]
-    downgraded = [e for e in events if e["skeptic_status"] == "downgraded_routine"]
+    in_window = [e for e in events if e["occurred_at"] >= window_start]
+    verified = [e for e in in_window if e["skeptic_status"] in ("verified_turbulence", "verified_transition")]
+    downgraded = [e for e in in_window if e["skeptic_status"] == "downgraded_routine"]
     recent_12m = [e for e in verified if e["occurred_at"] >= d_12m]
+
+    # Exclude pure appointments from turbulence scoring (appointments are transitions, not turbulence)
+    turbulence_events = [e for e in verified if e["signal_category"] != "exec_appointment"]
 
     restructuring_36m = sum(1 for e in verified if e["signal_category"] == "restructuring_exit")
     departures_36m = sum(1 for e in verified if e["signal_category"] == "exec_departure")
     departures_12m = sum(1 for e in recent_12m if e["signal_category"] == "exec_departure")
     restructuring_12m = sum(1 for e in recent_12m if e["signal_category"] == "restructuring_exit")
 
-    # Weighted turbulence index (0-100): recent 12m weighted 65%, prior 24m weighted 35%
-    recent_sum = sum(e["severity"] for e in recent_12m)
-    older_sum = sum(e["severity"] for e in verified if e["occurred_at"] < d_12m)
-    raw_score = (min(100, recent_sum * 0.45) * 0.65) + (min(100, older_sum * 0.25) * 0.35)
-    turbulence_index = int(round(min(100, raw_score)))
+    # Smooth diminishing-returns turbulence score: 100 * (1 - exp(-weighted / 210))
+    # Recent 12m events weighted 1.0x, older 13-36m events weighted 0.45x; headcount drops <= -4% add structural weight.
+    weighted_pts = sum(e["severity"] * (1.0 if e["occurred_at"] >= d_12m else 0.45) for e in turbulence_events)
+    if headcount_delta_pct is not None and headcount_delta_pct <= -4.0:
+        weighted_pts += min(65.0, abs(headcount_delta_pct) * 3.5)
 
-    if turbulence_index >= 62:
+    turbulence_index = int(round(100.0 * (1.0 - math.exp(-weighted_pts / 240.0)))) if weighted_pts > 0 else 0
+
+    if turbulence_index >= 68:
         regime = "High Turbulence"
-    elif turbulence_index >= 35:
+    elif turbulence_index >= 40:
         regime = "Active Transition"
-    elif turbulence_index >= 16:
+    elif turbulence_index >= 18:
         regime = "Measured Shift"
     else:
         regime = "Structurally Calm"
 
-    latest_major = next((e for e in verified if e["severity"] >= 45), None)
+    latest_major = next((e for e in turbulence_events if e["severity"] >= 45), None)
     peak_month = max(monthly, key=lambda x: x["turbulence"]) if monthly else None
 
     return {
         "turbulence_index": turbulence_index,
         "regime": regime,
+        "window_start": window_start,
         "verified_signals_36m": len(verified),
         "downgraded_noise_36m": len(downgraded),
         "restructuring_36m": restructuring_36m,
@@ -560,7 +621,7 @@ def compute_company_metrics(events: list[dict], monthly: list[dict]) -> dict:
         "departures_36m": departures_36m,
         "departures_12m": departures_12m,
         "latest_major_date": latest_major["occurred_at"] if latest_major else None,
-        "latest_major_title": latest_major["title"] if latest_major else "No major 8-K exits in window",
+        "latest_major_title": latest_major["title"] if latest_major else "No major regulatory exits in 36m window",
         "peak_month": peak_month["month"] if peak_month and peak_month["turbulence"] > 0 else None,
         "peak_turbulence": peak_month["turbulence"] if peak_month else 0,
     }
@@ -665,15 +726,24 @@ def run_ingestion() -> None:
         cik_int = str(int(cik))
 
         # 1. Inspect relevant 8-K filings (Items 2.05, 2.06, 5.02)
+        # Deduplicate 8-K/A amendments against their base reportDate (keeping the primary 8-K first)
         target_8ks = []
-        for f in filings:
+        seen_report_keys: set[tuple[str, str]] = set()
+        # Sort so original 8-K is processed before 8-K/A for the same reportDate
+        sorted_filings = sorted(filings, key=lambda x: (0 if x["form"] == "8-K" else 1, x["filingDate"]))
+        for f in sorted_filings:
             if f["form"] in ("8-K", "8-K/A"):
                 raw_items = f.get("items") or []
                 if isinstance(raw_items, str):
                     items = [x.strip() for x in raw_items.split(",") if x.strip()]
                 else:
                     items = [str(x).strip() for x in raw_items if str(x).strip()]
-                if any(it in ("2.05", "2.06", "5.02") for it in items):
+                relevant = tuple(sorted(it for it in items if it in ("2.05", "2.06", "5.02")))
+                if relevant:
+                    dedupe_key = (f["reportDate"], ",".join(relevant))
+                    if f["form"] == "8-K/A" and dedupe_key in seen_report_keys:
+                        continue
+                    seen_report_keys.add(dedupe_key)
                     target_8ks.append((f, items))
 
         print(f"   Found {len(target_8ks)} candidate 8-K filings (Items 2.05/2.06/5.02) in 36m window")

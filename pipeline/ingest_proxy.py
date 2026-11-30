@@ -114,15 +114,19 @@ def extract_pay_ratio_section(lines: list[str]) -> dict:
     best = max(candidate_blocks, key=lambda b: len(re.findall(r"\$\s?\d[\d,]+", b)))
     flat = re.sub(r"\s+", " ", best)
 
-    # 1. Extract CEO-to-median ratio (e.g., "666 to 1", "1,400:1", "43-to-1")
+    # 1. Extract CEO-to-median ratio (supports up to 10,000,000:1, e.g. Tesla 2,522,203:1)
+    # Use negative lookbehind (?<![\d,]) so multi-million ratios are NEVER truncated to trailing digits.
     ratio = None
     for pat in [
-        r"(?:ratio\s+(?:of|was|is)\s+(?:approximately\s+)?|(?:estimated|approximately)\s+)([\d,]{1,6})\s*(?:\.\d+)?\s*(?:[\-\s]to[\-\s]|:\s*)1\b",
-        r"\b([\d,]{1,6})\s*(?:\.\d+)?\s*(?:[\-\s]to[\-\s]|:\s*)1\b",
+        r"(?:ratio\s+(?:of|was|is)\s+(?:approximately\s+)?|(?:estimated|approximately)\s+)(?<![\d,])([\d,]{1,10})(?:\.\d+)?\s*(?:[\-\s]to[\-\s]|:\s*)1\b",
+        r"(?<![\d,])([\d,]{1,10})(?:\.\d+)?\s*(?:[\-\s]to[\-\s]|:\s*)1\b",
     ]:
         for m in re.finditer(pat, flat, flags=re.I):
-            val = int(m.group(1).replace(",", ""))
-            if 2 <= val <= 50000:
+            raw_digits = m.group(1).replace(",", "")
+            if not raw_digits.isdigit():
+                continue
+            val = int(raw_digits)
+            if 2 <= val <= 10_000_000:
                 ratio = val
                 break
         if ratio is not None:
@@ -143,7 +147,7 @@ def extract_pay_ratio_section(lines: list[str]) -> dict:
                 median_pay = v
                 break
 
-    # 3. Extract CEO Annual Total Compensation
+    # 3. Extract CEO Annual Total Compensation directly from filing (NEVER back-compute as ratio * median)
     ceo_pay = None
     ceo_patterns = [
         r"(?:annual\s+total\s+compensation\s+(?:of|for)\s+(?:our\s+|the\s+)?(?:ceo|chief\s+executive\s+officer)|ceo(?:'s)?\s+(?:annual\s+)?total\s+compensation|chief\s+executive\s+officer(?:'s)?\s+(?:annual\s+)?total\s+compensation)[^$.]{0,140}\$\s?([\d,]+(?:\.\d+)?(?:\s*(?:million|billion))?)",
@@ -153,15 +157,14 @@ def extract_pay_ratio_section(lines: list[str]) -> dict:
         m = re.search(pat, flat, flags=re.I)
         if m:
             v = parse_dollar(m.group(1))
-            if v and v >= 100_000:
+            # Reject false match if equal to median_pay when ratio > 2 (e.g. Rivian prior)
+            if v and v >= 100_000 and not (median_pay and v == median_pay and (ratio or 0) > 2):
                 ceo_pay = v
                 break
 
-    # Cross-check: if ratio and median_pay exist but ceo_pay missed (or vice versa), validate plausibility
-    if median_pay and ceo_pay and not ratio and median_pay > 0:
+    # Only compute ratio if missing and both reported CEO and median figures are valid
+    if median_pay and ceo_pay and not ratio and median_pay > 0 and ceo_pay >= median_pay:
         ratio = int(round(ceo_pay / median_pay))
-    if ratio and median_pay and not ceo_pay:
-        ceo_pay = ratio * median_pay
 
     # Extract clean verbatim sentence containing ratio or median pay
     excerpt = None
@@ -180,25 +183,32 @@ def extract_pay_ratio_section(lines: list[str]) -> dict:
 
 def audit_bonus_modifiers(lines: list[str]) -> tuple[str, str | None]:
     """
-    Check Compensation Discussion & Analysis (CD&A) for explicit DEI / Inclusion / Culture /
-    Human Capital / ESG modifiers or metrics tied to executive annual bonus payouts.
+    Strictly audit CD&A text for explicit executive bonus modifiers tied to DEI/workforce
+    representation/culture/human capital metrics.
+    Eliminates generic English false positives like 'inclusive of salary' or 'for inclusion in this Proxy'.
     """
-    full = "\n".join(lines)
-    # Look for explicit sentences linking incentive/bonus/modifier/scorecard to DEI/Inclusion/Culture/ESG/People
+    # Require explicit incentive-plan/payout context (never bare 'compensation committee')
     bonus_re = re.compile(
-        r"\b(?:annual\s+incentive|short-term\s+incentive|cash\s+bonus|bonus\s+plan|executive\s+bonus|"
-        r"incentive\s+plan|performance\s+modifier|esg\s+modifier|individual\s+performance\s+factor|"
-        r"leadership\s+scorecard|people\s+metric|human\s+capital\s+metric|compensation\s+committee)\b",
+        r"\b(?:annual\s+incentive(?:\s+plan|\s+program|\s+bonus)?|short-term\s+incentive|cash\s+bonus\s+plan|"
+        r"executive\s+bonus|performance\s+modifier|esg\s+modifier|people\s+modifier|human\s+capital\s+modifier|"
+        r"leadership\s+scorecard|individual\s+performance\s+factor|payout\s+modifier)\b",
         flags=re.I,
     )
+    # Require explicit multi-word workforce/DEI/culture terms (NEVER standalone 'inclusion', 'inclusive', or 'equity')
     culture_re = re.compile(
-        r"\b(?:diversity|inclusion|inclusive|belonging|representation|equity\s+goals|dei|de&i|"
-        r"workforce\s+diversity|gender\s+representation|human\s+capital\s+goals|culture\s+and\s+people|"
-        r"employee\s+engagement\s+metric|workplace\s+safety\s+metric)\b",
+        r"\b(?:workforce\s+diversity|diversity,?\s+equity|inclusion\s+and\s+diversity|diversity\s+and\s+inclusion|"
+        r"representation\s+goals?|diversity\s+goals?|dei\s+(?:goals?|metrics?|modifier)|de&i|"
+        r"human\s+capital\s+(?:goals?|metrics?|modifier|objectives?)|culture\s+and\s+people\s+goals?|"
+        r"employee\s+engagement\s+(?:metric|goal)|workplace\s+safety\s+(?:metric|goal))\b",
+        flags=re.I,
+    )
+    # Exclude proxy-statement boilerplate and pay-ratio prose
+    exclude_re = re.compile(
+        r"\b(?:for\s+inclusion\s+in\s+this\s+proxy|inclusive\s+of\s+salary|median\s+employee|pay\s+ratio)\b",
         flags=re.I,
     )
     removal_re = re.compile(
-        r"\b(?:eliminated|removed|discontinued|replaced|no\s+longer\s+include|stopped\s+using)\b",
+        r"\b(?:eliminated|removed|discontinued|no\s+longer\s+include|stopped\s+using)\b",
         flags=re.I,
     )
 
@@ -206,14 +216,13 @@ def audit_bonus_modifiers(lines: list[str]) -> tuple[str, str | None]:
     best_removed_sent = None
 
     for ln in lines:
-        if len(ln) < 60 or len(ln) > 700:
+        if len(ln) < 60 or len(ln) > 750:
             continue
-        if bonus_re.search(ln) and culture_re.search(ln):
-            # Split into sentences
+        if bonus_re.search(ln) and culture_re.search(ln) and not exclude_re.search(ln):
             for sent in re.split(r"(?<=[.!?])\s+", ln):
                 if not (60 <= len(sent) <= 420):
                     continue
-                if bonus_re.search(sent) and culture_re.search(sent):
+                if bonus_re.search(sent) and culture_re.search(sent) and not exclude_re.search(sent):
                     if removal_re.search(sent):
                         if not best_removed_sent:
                             best_removed_sent = sent.strip()
@@ -354,10 +363,14 @@ def run_proxy_audit() -> None:
             except Exception as exc:
                 print(f"  [WARN] {comp['ticker']} prior proxy error: {exc}")
 
-        if mod_latest == "explicitly_removed" or (mod_prior == "active" and mod_latest == "none"):
+        # NEVER infer "removed" purely from absence; only mark "removed" on explicit proxy statement of removal.
+        if mod_latest == "explicitly_removed":
             mod_shift = "removed"
             mod_removed += 1
-            mod_excerpt = mod_latest_ex or mod_prior_ex
+            mod_excerpt = mod_latest_ex
+        elif mod_prior == "active" and mod_latest == "none":
+            mod_shift = "prior_only"
+            mod_excerpt = mod_prior_ex
         elif mod_prior == "none" and mod_latest == "active":
             mod_shift = "added"
             mod_excerpt = mod_latest_ex
@@ -410,8 +423,8 @@ def run_proxy_audit() -> None:
             """,
             (
                 cid,
-                f"FY{prior_pr['filed_at'][:4]}" if prior_pr else None,
-                f"FY{latest_pr['filed_at'][:4]}" if latest_pr else None,
+                f"{prior_pr['filed_at'][:4]} Proxy" if prior_pr else None,
+                f"{latest_pr['filed_at'][:4]} Proxy" if latest_pr else None,
                 prior_pr["primary_source_url"] if prior_pr else None,
                 latest_pr["primary_source_url"] if latest_pr else None,
                 prior_res["ratio"],

@@ -50,10 +50,13 @@ export const HiringWeather: React.FC<HiringWeatherProps> = ({ companies, onOpenD
       <section className="matrix-wrap" aria-label="State WARN Layoff Ledger">
         <div className="weather-head">
           <div>
-            <div className="kicker-title">Layer 2A · Official State WARN Act Layoff Ledger (CA · TX · OR)</div>
+            <div className="kicker-title">
+              Official State WARN Act Layoff Notices (TX 2024–2026 · CA Jul 2026–Present · OR)
+            </div>
             <p className="matrix-sub">
-              Catches verified mass layoffs filed with state labor agencies—including layoffs that never triggered
-              an SEC Form 8-K Item 2.05 restructuring filing.
+              Tracks mass layoffs filed with state labor agencies inside the active 36-month window—including
+              layoffs that fell below SEC Form 8-K Item 2.05 materiality thresholds. Coverage note: California EDD
+              publishes current fiscal-year spreadsheets only (Jul 2026+).
             </p>
           </div>
           <div className="weather-stat-box">
@@ -135,19 +138,20 @@ export const HiringWeather: React.FC<HiringWeatherProps> = ({ companies, onOpenD
         <div className="weather-head">
           <div>
             <div className="kicker-title">
-              Layer 2D · Federal NLRB Frontline Labor &amp; Union Activity (Top-50 Recent Case Sample / Co.)
+              Federal NLRB Labor &amp; Union Activity (Paginated Sample · Up to 3 Pages / Co.)
             </div>
             <p className="matrix-sub">
-              Live federal National Labor Relations Board filings—separating Unfair Labor Practice charges (
+              Live National Labor Relations Board filings—separating Unfair Labor Practice charges (
               <span className="mono">CA</span>) and Union Representation Election petitions (
-              <span className="mono">RC</span>) verified via strict corporate entity matching.
+              <span className="mono">RC</span>) with exact sampled case count (<span className="mono">n</span>) and
+              date span shown per company.
             </p>
           </div>
           <div className="weather-stat-box">
             <span className="mono" style={{ fontSize: 22, fontWeight: 600, color: 'var(--ochre)' }}>
               {totalNlrbOpen}
             </span>
-            <span className="mini-lbl">Open Cases · {totalNlrbRc} Union Petitions (12m)</span>
+            <span className="mini-lbl">Open in Sample · {totalNlrbRc} Union Petitions (12m)</span>
           </div>
         </div>
 
@@ -179,7 +183,9 @@ export const HiringWeather: React.FC<HiringWeatherProps> = ({ companies, onOpenD
                           </span>
                           <span className="specimen-ticker">{comp.ticker}</span>
                         </div>
-                        <div style={{ fontSize: 11, color: 'var(--ink-muted)' }}>{comp.sector}</div>
+                        <div style={{ fontSize: 11, color: 'var(--ink-muted)' }}>
+                          n={nl.matched_cases_sampled} ({nl.oldest_sampled_date || '—'}..{nl.latest_case_date || '—'})
+                        </div>
                       </td>
 
                       <td className="num mono" style={{ fontWeight: 600, fontSize: 14, color: nl.open_cases_count >= 10 ? 'var(--vermilion)' : 'var(--ink)' }}>
@@ -200,7 +206,8 @@ export const HiringWeather: React.FC<HiringWeatherProps> = ({ companies, onOpenD
                             <span className="mono" style={{ fontWeight: 600, color: 'var(--ink)' }}>
                               {latest.case_number}
                             </span>{' '}
-                            · {latest.date_filed || '—'} · {latest.location} ({latest.status})
+                            · {latest.date_filed || '—'}
+                            {latest.location ? ` · ${latest.location}` : ''} ({latest.status})
                           </>
                         ) : (
                           '—'
@@ -240,27 +247,30 @@ export const HiringWeather: React.FC<HiringWeatherProps> = ({ companies, onOpenD
       </section>
 
       {/* Section 3: Live ATS Hiring & RTO Mix */}
-      <section className="matrix-wrap" aria-label="Live ATS Hiring and RTO Weather">
+      <section className="matrix-wrap" aria-label="Public Career Board Hiring and Workplace Mix">
         <div className="weather-head">
           <div>
             <div className="kicker-title">
-              Layer 2B · Live ATS Hiring Velocity &amp; Workplace Mode Mix ({liveCount} of {companies.length} Live APIs)
+              Public Career Board Hiring &amp; Workplace Mode Mix ({liveCount} of {companies.length} Open APIs)
             </div>
             <p className="matrix-sub">
-              Timestamped snapshots captured directly from official public career APIs (Workday CXS, Eightfold
-              PCSX, Amazon Jobs, Oracle Recruiting, Jibe). Subsequent runs track week-over-week hiring velocity
-              and RTO tightening.
+              Snapshots captured from public career JSON APIs. Roles lacking explicit workplace tags are marked{' '}
+              <strong>Untagged</strong> rather than assumed on-site; totals of 2,000 or 10,000 reflect API pagination
+              caps.
             </p>
           </div>
           <div className="rto-legend">
             <span className="legend-item">
-              <span className="swatch" style={{ background: 'var(--ink)' }} /> On-Site
+              <span className="swatch" style={{ background: 'var(--ink)' }} /> Tagged On-Site
             </span>
             <span className="legend-item">
               <span className="swatch ochre" /> Hybrid
             </span>
             <span className="legend-item">
               <span className="swatch teal" /> Remote
+            </span>
+            <span className="legend-item">
+              <span className="swatch stone" /> Untagged
             </span>
           </div>
         </div>
@@ -315,40 +325,51 @@ export const HiringWeather: React.FC<HiringWeatherProps> = ({ companies, onOpenD
 
                     <td>
                       {ats ? (
-                        <div>
-                          <div className="rto-bar" title={`On-site ${ats.onsite_pct}% · Hybrid ${ats.hybrid_pct}% · Remote ${ats.remote_pct}%`}>
-                            {ats.onsite_pct > 0 && (
-                              <div className="rto-seg onsite" style={{ width: `${ats.onsite_pct}%` }} />
-                            )}
-                            {ats.hybrid_pct > 0 && (
-                              <div className="rto-seg hybrid" style={{ width: `${ats.hybrid_pct}%` }} />
-                            )}
-                            {ats.remote_pct > 0 && (
-                              <div className="rto-seg remote" style={{ width: `${ats.remote_pct}%` }} />
-                            )}
-                          </div>
-                          <div className="mono" style={{ fontSize: 10.5, color: 'var(--ink-muted)', marginTop: 4 }}>
-                            {ats.onsite_pct.toFixed(0)}% on-site · {ats.hybrid_pct.toFixed(0)}% hybrid ·{' '}
-                            {ats.remote_pct.toFixed(0)}% remote
-                          </div>
-                        </div>
+                        (() => {
+                          const untagged = Math.max(0, Math.round(100 - ats.onsite_pct - ats.hybrid_pct - ats.remote_pct));
+                          return (
+                            <div>
+                              <div className="rto-bar">
+                                {ats.onsite_pct > 0 && (
+                                  <div className="rto-seg onsite" style={{ width: `${ats.onsite_pct}%` }} />
+                                )}
+                                {ats.hybrid_pct > 0 && (
+                                  <div className="rto-seg hybrid" style={{ width: `${ats.hybrid_pct}%` }} />
+                                )}
+                                {ats.remote_pct > 0 && (
+                                  <div className="rto-seg remote" style={{ width: `${ats.remote_pct}%` }} />
+                                )}
+                                {untagged > 0 && (
+                                  <div className="rto-seg untagged" style={{ width: `${untagged}%` }} />
+                                )}
+                              </div>
+                              <div className="mono" style={{ fontSize: 10.5, color: 'var(--ink-muted)', marginTop: 4 }}>
+                                {ats.onsite_pct.toFixed(0)}% on-site · {ats.hybrid_pct.toFixed(0)}% hybrid ·{' '}
+                                {ats.remote_pct.toFixed(0)}% remote{untagged > 0 ? ` · ${untagged}% untagged` : ''}
+                              </div>
+                            </div>
+                          );
+                        })()
                       ) : (
                         <span style={{ fontSize: 12, color: 'var(--ink-muted)' }}>
-                          Requires browser connector (zero fabricated estimates)
+                          Portal gated (not estimated)
                         </span>
                       )}
                     </td>
 
                     <td className="num mono">
                       {ats ? (
-                        <span
-                          style={{
-                            fontWeight: 600,
-                            color: ats.ai_role_pct >= 8 ? 'var(--cobalt)' : 'var(--ink-secondary)',
-                          }}
-                        >
-                          {ats.ai_role_pct.toFixed(1)}%
-                        </span>
+                        <>
+                          <span
+                            style={{
+                              fontWeight: 600,
+                              color: ats.ai_role_pct >= 8 ? 'var(--cobalt)' : 'var(--ink-secondary)',
+                            }}
+                          >
+                            {ats.ai_role_pct.toFixed(1)}%
+                          </span>
+                          <span className="delta-chip muted">n={ats.sampled_roles}</span>
+                        </>
                       ) : (
                         '—'
                       )}

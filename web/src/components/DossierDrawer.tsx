@@ -143,7 +143,7 @@ export const DossierDrawer: React.FC<DossierDrawerProps> = ({
             <div className="dossier-ats-top">
               <div>
                 <span className="mono" style={{ fontSize: 10, letterSpacing: '0.08em', color: 'var(--ink-muted)' }}>
-                  LAYER 2 · LIVE ATS HIRING &amp; RTO SNAPSHOT ({company.ats_pulse.ats_provider.toUpperCase()})
+                  PUBLIC CAREER BOARD SNAPSHOT ({company.ats_pulse.ats_provider.toUpperCase()})
                 </span>
                 <div className="mono" style={{ fontSize: 13.5, fontWeight: 600, marginTop: 2 }}>
                   {company.ats_pulse.total_open_roles.toLocaleString('en-US')} open roles ·{' '}
@@ -184,7 +184,7 @@ export const DossierDrawer: React.FC<DossierDrawerProps> = ({
           <div className="dossier-ats-box" style={{ borderLeft: '3px solid var(--cobalt)' }}>
             <div className="dossier-ats-top">
               <span className="mono" style={{ fontSize: 10, letterSpacing: '0.08em', color: 'var(--ink-muted)' }}>
-                LAYERS 1C &amp; 1D · PROXY PAY REALITY &amp; EXECUTIVE ROSTER
+                EXECUTIVE PAY, GOVERNANCE &amp; OFFICER ROSTER
               </span>
               <div style={{ display: 'flex', gap: 10 }}>
                 {proxy?.latest_proxy_url && (
@@ -330,7 +330,7 @@ export const DossierDrawer: React.FC<DossierDrawerProps> = ({
             className={`pill ${tab === 'verified' ? 'active' : ''}`}
             onClick={() => setTab('verified')}
           >
-            Verified 8-Ks ({counts.verified})
+            Verified Filings ({counts.verified})
           </button>
           <button
             className={`pill ${tab === 'say_vs_do' ? 'active' : ''}`}

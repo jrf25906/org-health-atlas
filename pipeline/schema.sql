@@ -140,9 +140,12 @@ CREATE TABLE IF NOT EXISTS form4_insider_summary (
     company_id TEXT PRIMARY KEY REFERENCES companies(id),
     window_months INTEGER NOT NULL DEFAULT 12,
     filings_inspected INTEGER NOT NULL DEFAULT 0,
+    coverage_since TEXT,
+    hit_filing_cap INTEGER NOT NULL DEFAULT 0,
     discretionary_sale_count INTEGER NOT NULL DEFAULT 0,
     discretionary_sale_usd REAL NOT NULL DEFAULT 0,
     discretionary_sellers_count INTEGER NOT NULL DEFAULT 0,
+    director_sale_usd REAL NOT NULL DEFAULT 0,
     scheduled_10b5_1_count INTEGER NOT NULL DEFAULT 0,
     scheduled_10b5_1_usd REAL NOT NULL DEFAULT 0,
     open_market_buy_count INTEGER NOT NULL DEFAULT 0,
@@ -151,9 +154,28 @@ CREATE TABLE IF NOT EXISTS form4_insider_summary (
     updated_at TEXT NOT NULL DEFAULT (datetime('now'))
 );
 
+CREATE TABLE IF NOT EXISTS form4_transactions (
+    id TEXT PRIMARY KEY,
+    company_id TEXT NOT NULL REFERENCES companies(id),
+    accession TEXT NOT NULL,
+    tx_date TEXT NOT NULL,
+    owner_name TEXT NOT NULL,
+    owner_title TEXT NOT NULL,
+    is_officer INTEGER NOT NULL,
+    tx_code TEXT NOT NULL,
+    plan_status TEXT NOT NULL,      -- discretionary | rule_10b5_1 | unknown
+    shares INTEGER NOT NULL,
+    price REAL NOT NULL,
+    usd REAL NOT NULL,
+    source_url TEXT NOT NULL,
+    captured_at TEXT NOT NULL DEFAULT (datetime('now'))
+);
+
 CREATE TABLE IF NOT EXISTS nlrb_labor_summary (
     company_id TEXT PRIMARY KEY REFERENCES companies(id),
+    pages_fetched INTEGER NOT NULL DEFAULT 1,
     matched_cases_sampled INTEGER NOT NULL DEFAULT 0,
+    oldest_sampled_date TEXT,
     open_cases_count INTEGER NOT NULL DEFAULT 0,
     ulp_ca_12m INTEGER NOT NULL DEFAULT 0,
     union_rc_12m INTEGER NOT NULL DEFAULT 0,
@@ -161,6 +183,18 @@ CREATE TABLE IF NOT EXISTS nlrb_labor_summary (
     search_url TEXT NOT NULL,
     recent_cases_json TEXT NOT NULL DEFAULT '[]',
     updated_at TEXT NOT NULL DEFAULT (datetime('now'))
+);
+
+CREATE TABLE IF NOT EXISTS nlrb_cases (
+    case_number TEXT PRIMARY KEY,
+    company_id TEXT NOT NULL REFERENCES companies(id),
+    case_type TEXT NOT NULL,
+    employer TEXT NOT NULL,
+    date_filed TEXT,
+    status TEXT NOT NULL,
+    location TEXT NOT NULL,
+    source_url TEXT NOT NULL,
+    captured_at TEXT NOT NULL DEFAULT (datetime('now'))
 );
 
 

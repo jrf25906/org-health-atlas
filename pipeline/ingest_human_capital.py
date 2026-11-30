@@ -34,7 +34,8 @@ THEMES: list[tuple[str, str, str]] = [
     (
         "dei_belonging",
         "DEI & Belonging",
-        r"\b(?:diversity|diverse|inclusion|inclusive|equity|equitable|belonging|underrepresented|dei|de&i|racial|equal\s+opportunity|inclusion\s+and\s+diversity)\b",
+        # Exclude standalone 'equity' / 'equitable' so stock equity awards never inflate DEI counts
+        r"\b(?:diversity|diverse|belonging|underrepresented|dei|de&i|racial|equal\s+opportunity|inclusion\s+and\s+diversity|diversity\s+and\s+inclusion|diversity,?\s+equity|inclusive\s+(?:culture|workplace|environment|workforce))\b",
     ),
     (
         "ai_automation",
@@ -363,12 +364,17 @@ def diff_clauses(prior_text: str, latest_text: str) -> tuple[list[dict], list[di
     return added, dropped
 
 
-def count_themes(prior_text: str, latest_text: str) -> list[dict]:
+def count_themes(prior_text: str, latest_text: str, prior_words: int, latest_words: int) -> list[dict]:
     out = []
+    p_k = max(0.1, prior_words / 1000.0)
+    l_k = max(0.1, latest_words / 1000.0)
     for key, label, pat in THEMES:
         p_cnt = len(re.findall(pat, prior_text, flags=re.I))
         l_cnt = len(re.findall(pat, latest_text, flags=re.I))
+        p_rate = round(p_cnt / p_k, 1)
+        l_rate = round(l_cnt / l_k, 1)
         delta = l_cnt - p_cnt
+        rate_delta = round(l_rate - p_rate, 1)
         pct = None
         if p_cnt > 0:
             pct = int(round(((l_cnt - p_cnt) / p_cnt) * 100))
@@ -382,6 +388,9 @@ def count_themes(prior_text: str, latest_text: str) -> list[dict]:
                 "latest": l_cnt,
                 "delta": delta,
                 "delta_pct": pct,
+                "prior_per_1k": p_rate,
+                "latest_per_1k": l_rate,
+                "rate_delta": rate_delta,
             }
         )
     return out
@@ -395,52 +404,44 @@ def build_rhetoric_headline(
     dropped_count: int,
     added_count: int,
 ) -> tuple[int, str]:
+    """
+    Score pure rhetoric shift using symmetric per-1,000-word rate changes across ALL 6 themes
+    (strictly separated from headcount contraction and free of clause-cap padding).
+    """
     tmap = {t["key"]: t for t in themes}
     dei = tmap["dei_belonging"]
     ai = tmap["ai_automation"]
     eff = tmap["efficiency_restruct"]
     rto = tmap["workplace_rto"]
 
-    # Score how dramatic the rhetoric shift is (0-100)
-    score = 0
-    if dei["prior"] >= 3 and dei["delta"] <= -3:
-        score += min(40, abs(dei["delta"]) * 4)
-    if ai["delta"] >= 2:
-        score += min(25, ai["delta"] * 5)
-    if eff["delta"] >= 2:
-        score += min(20, eff["delta"] * 5)
-    if rto["delta"] != 0:
-        score += min(15, abs(rto["delta"]) * 5)
-    if hc_delta_pct is not None and hc_delta_pct <= -3.0:
-        score += min(25, int(abs(hc_delta_pct) * 2.5))
-    score += min(15, (added_count + dropped_count) * 2)
-    score = min(100, score)
+    # Symmetric per-1,000-word rate shift across all 6 cultural lenses (no headcount leakage, no free clause points)
+    total_rate_shift = sum(abs(t["rate_delta"]) for t in themes)
+    length_penalty = min(20, int(abs(word_delta_pct) * 0.3)) if abs(word_delta_pct) >= 25 else 0
+    score = int(round(min(100, total_rate_shift * 2.8 + length_penalty)))
 
     cues = []
-    if dei["prior"] >= 4 and dei["delta_pct"] is not None and dei["delta_pct"] <= -35:
-        cues.append(f"DEI & Belonging mentions dropped {abs(dei['delta_pct'])}% ({dei['prior']}→{dei['latest']})")
-    elif dei["delta"] >= 3:
-        cues.append(f"DEI & Belonging mentions rose ({dei['prior']}→{dei['latest']})")
+    if word_delta_pct <= -40:
+        cues.append(f"Human Capital section cut {abs(word_delta_pct)}% in length (rate-adjusted)")
+    if dei["prior"] >= 3 and dei["rate_delta"] <= -2.5:
+        cues.append(f"DEI density fell {dei['prior_per_1k']}→{dei['latest_per_1k']}/1k words ({dei['prior']}→{dei['latest']})")
+    elif dei["rate_delta"] >= 2.5:
+        cues.append(f"DEI density rose {dei['prior_per_1k']}→{dei['latest_per_1k']}/1k words")
 
     if ai["delta"] >= 2:
-        cues.append(f"AI & Automation references jumped ({ai['prior']}→{ai['latest']})")
+        cues.append(f"AI/Automation mentions rose ({ai['prior']}→{ai['latest']})")
 
     if eff["delta"] >= 2:
         cues.append(f"Efficiency/Restructuring language expanded ({eff['prior']}→{eff['latest']})")
 
     if rto["delta"] >= 1:
-        cues.append(f"In-person / RTO emphasis increased ({rto['prior']}→{rto['latest']})")
-
-    if hc_delta_pct is not None and abs(hc_delta_pct) >= 3.0:
-        direction = "contracted" if hc_delta_pct < 0 else "expanded"
-        cues.append(f"reported headcount {direction} {abs(hc_delta_pct):.1f}% YoY")
+        cues.append(f"In-person / RTO mentions rose ({rto['prior']}→{rto['latest']})")
 
     if not cues:
-        if abs(word_delta_pct) >= 15:
+        if abs(word_delta_pct) >= 20:
             verb = "expanded" if word_delta_pct > 0 else "trimmed"
-            cues.append(f"Human Capital section {verb} {abs(word_delta_pct)}% in length with modest thematic drift")
+            cues.append(f"Human Capital disclosure {verb} {abs(word_delta_pct)}% with steady thematic mix")
         else:
-            cues.append("Human Capital framing remained largely steady year-over-year")
+            cues.append("Human Capital framing remained steady year-over-year")
 
     headline = "; ".join(cues[:2])
     headline = headline[0].upper() + headline[1:] + "."
@@ -502,7 +503,7 @@ def run_human_capital_diff() -> None:
         if latest_headcount and prior_headcount and prior_headcount > 0:
             hc_delta_pct = round(((latest_headcount - prior_headcount) / prior_headcount) * 100.0, 1)
 
-        themes = count_themes(prior_hc, latest_hc)
+        themes = count_themes(prior_hc, latest_hc, prior_words, latest_words)
         added, dropped = diff_clauses(prior_hc, latest_hc)
         word_delta_pct = int(round(((latest_words - prior_words) / max(1, prior_words)) * 100))
 

@@ -88,6 +88,9 @@ export interface RhetoricThemeDelta {
   latest: number;
   delta: number;
   delta_pct: number | null;
+  prior_per_1k?: number;
+  latest_per_1k?: number;
+  rate_delta?: number;
 }
 
 export interface RhetoricClause {
@@ -144,6 +147,7 @@ export interface ExecOfficer {
   name: string;
   age: number | null;
   title: string;
+  also_in_8k?: boolean;
 }
 
 export interface LeadershipRoster {
@@ -176,9 +180,12 @@ export interface Form4Summary {
   company_id: string;
   window_months: number;
   filings_inspected: number;
+  coverage_since?: string | null;
+  hit_filing_cap?: number;
   discretionary_sale_count: number;
   discretionary_sale_usd: number;
   discretionary_sellers_count: number;
+  director_sale_usd?: number;
   scheduled_10b5_1_count: number;
   scheduled_10b5_1_usd: number;
   open_market_buy_count: number;
@@ -198,7 +205,9 @@ export interface NlrbCase {
 
 export interface NlrbSummary {
   company_id: string;
+  pages_fetched?: number;
   matched_cases_sampled: number;
+  oldest_sampled_date?: string | null;
   open_cases_count: number;
   ulp_ca_12m: number;
   union_rc_12m: number;

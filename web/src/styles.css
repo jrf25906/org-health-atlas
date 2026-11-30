@@ -1313,3 +1313,7 @@ a:hover {
   color: var(--teal);
   border-color: rgba(31, 101, 82, 0.25);
 }
+
+.rto-seg.untagged {
+  background: #d5cfc3;
+}
