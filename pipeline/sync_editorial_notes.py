@@ -1,7 +1,10 @@
 #!/usr/bin/env python3
 """
 Syncs `data/editorial_notes.json` (James's EX Taxonomy & Executive Notes) into
-SQLite `editorial_notes` and refreshes `web/public/data/atlas.json`.
+SQLite `editorial_notes` and atomically refreshes `web/public/data/atlas.json`.
+
+Safety guarantee: refuses to wipe SQLite `editorial_notes` if the source JSON file
+is empty (0 bytes), malformed, or not a JSON object.
 """
 
 from __future__ import annotations
@@ -19,14 +22,22 @@ ALLOWED_TAXONOMIES = {"Healthy Reset", "Managed Transition", "Acute Strain", "St
 ALLOWED_CONVICTIONS = {"high", "medium", "watch"}
 
 
-def sync_editorial_notes(conn: sqlite3.Connection) -> int:
-    """Upsert `data/editorial_notes.json` into SQLite `editorial_notes` (deleting removed entries)."""
-    if not NOTES_PATH.exists():
+def sync_editorial_notes(conn: sqlite3.Connection, notes_path: Path = NOTES_PATH) -> int:
+    """
+    Upsert `editorial_notes.json` into SQLite `editorial_notes` (deleting explicitly removed entries).
+    Raises ValueError on 0-byte, unreadable, or malformed JSON so corrupted files never wipe notes.
+    """
+    if not notes_path.exists():
         return 0
+    raw_text = notes_path.read_text(encoding="utf-8")
+    if not raw_text.strip():
+        raise ValueError(f"Refusing to sync empty editorial notes file: {notes_path}")
     try:
-        raw = json.loads(NOTES_PATH.read_text(encoding="utf-8") or "{}")
-    except json.JSONDecodeError:
-        return 0
+        raw = json.loads(raw_text)
+    except json.JSONDecodeError as exc:
+        raise ValueError(f"Refusing to sync malformed JSON in {notes_path}: {exc}") from exc
+    if not isinstance(raw, dict):
+        raise ValueError(f"Refusing to sync non-object editorial notes JSON in {notes_path}")
 
     valid_cids = {r[0] for r in conn.execute("SELECT id FROM companies").fetchall()}
     keep_ids: set[str] = set()
@@ -37,10 +48,10 @@ def sync_editorial_notes(conn: sqlite3.Connection) -> int:
             continue
         tax = note.get("taxonomy")
         if tax is not None and tax not in ALLOWED_TAXONOMIES:
-            tax = None
+            raise ValueError(f"Invalid taxonomy '{tax}' for {cid}")
         conv = str(note.get("conviction") or "medium").lower()
         if conv not in ALLOWED_CONVICTIONS:
-            conv = "medium"
+            raise ValueError(f"Invalid conviction '{conv}' for {cid}")
         headline = str(note.get("headline") or "").strip()[:180]
         body = str(note.get("note_body") or "").strip()[:4000]
         updated = str(note.get("updated_at") or now_iso)

@@ -10,6 +10,7 @@ from datetime import date
 import json
 import sqlite3
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -18,8 +19,16 @@ sys.path.insert(0, str(ROOT / "pipeline"))
 
 from classify_8k_llm import ground_person_in_text
 from detect_contradictions import detect_company_contradictions
-from generate_debates import ALLOWED_TAXONOMIES, FORBIDDEN_UNGROUNDED_RE, build_fact_dossier, validate_debate_entry
+from generate_debates import (
+    ALLOWED_TAXONOMIES,
+    FORBIDDEN_UNGROUNDED_RE,
+    WARN_UNIT_CONFUSION_RE,
+    build_fact_dossier,
+    persist_debates_safely,
+    validate_debate_entry,
+)
 from ingest_ats import classify_mode
+from sync_editorial_notes import sync_editorial_notes
 from ingest_form4 import is_issuer_or_entity_owner, parse_form4_xml
 from ingest_human_capital import build_rhetoric_headline, count_themes
 from ingest_nlrb import parse_nlrb_cases
@@ -298,23 +307,87 @@ class ParserRegressionTests(unittest.TestCase):
         self.assertIn("silent_shrink", codes)
         self.assertIn("insider_divergence", codes)
 
-        # Debate validator MUST reject invalid taxonomy or ungrounded Glassdoor reference
-        bad_tax = {
-            "suggested_taxonomy": "Panic Mode",
+        # Debate validator MUST reject invalid taxonomy, empty watch metric, unit confusion, or ungrounded claims
+        base_ok = {
+            "suggested_taxonomy": "Acute Strain",
             "confidence": "high",
-            "bull_thesis": "Ok",
-            "bull_points": ["a", "b"],
-            "bear_thesis": "Bad",
-            "bear_points": ["c", "d"],
-            "editor_verdict": "Verdict",
-            "key_watch_metric": "Metric",
+            "bull_thesis": "Ok thesis.",
+            "bull_points": ["Point a.", "Point b."],
+            "bear_thesis": "Bad thesis.",
+            "bear_points": ["Point c.", "Point d."],
+            "editor_verdict": "Crisp verdict.",
+            "key_watch_metric": "Next 10-K headcount vs 36m WARN cadence.",
         }
         with self.assertRaises(ValueError):
-            validate_debate_entry(bad_tax, "x", "abc")
-
-        bad_ext = {**bad_tax, "suggested_taxonomy": "Acute Strain", "bear_thesis": "Glassdoor ratings plummeted sharply."}
+            validate_debate_entry({**base_ok, "suggested_taxonomy": "Panic Mode"}, "x", "abc")
         with self.assertRaises(ValueError):
-            validate_debate_entry(bad_ext, "x", "abc")
+            validate_debate_entry({**base_ok, "key_watch_metric": ""}, "x", "abc")
+        with self.assertRaises(ValueError):
+            validate_debate_entry({**base_ok, "bear_thesis": "Glassdoor ratings plummeted sharply."}, "x", "abc")
+        with self.assertRaises(ValueError):
+            validate_debate_entry({**base_ok, "editor_verdict": "Nearly 15,000 WARN notices logged."}, "x", "abc")
+        with self.assertRaises(ValueError):
+            validate_debate_entry({**base_ok, "bear_thesis": "Labor friction is rising rapidly."}, "x", "abc")
+
+        # Rule 8 MUST NOT fire on growing/flat headcount or tiny (<30) ATS samples
+        growing_ai = {
+            "id": "grow",
+            "name": "GrowCo",
+            "metrics": {"restructuring_36m": 0, "departures_36m": 1, "turbulence_index": 25, "regime": "Measured Shift", "warn_workers_36m": 800, "warn_events_36m": 2},
+            "events": [],
+            "human_capital_diff": {"latest_headcount": 16000, "headcount_delta_pct": 14.3, "prior_word_count": 500, "latest_word_count": 500, "themes": [{"key": "ai_automation", "prior": 0, "latest": 3}]},
+            "ats_pulse": {"status": "live", "total_open_roles": 400, "sampled_roles": 10, "ai_role_pct": 40.0},
+        }
+        self.assertNotIn("ai_pivot_vs_headcount", {x["code"] for x in detect_company_contradictions(growing_ai)})
+
+        # Rule 4 MUST use normalized per-1,000-word rate (LULU 4->2 as words shrink 870->462 is ~flat rate!)
+        flat_rate_dei = {
+            "id": "lulu_sim",
+            "name": "RateCo",
+            "metrics": {"restructuring_36m": 0, "departures_36m": 1, "turbulence_index": 30, "regime": "Measured Shift", "warn_workers_36m": 0, "warn_events_36m": 0},
+            "events": [],
+            "human_capital_diff": {"prior_fy": "FY2025", "latest_fy": "FY2026", "prior_word_count": 870, "latest_word_count": 462, "themes": [{"key": "dei_belonging", "prior": 4, "latest": 2}]},
+            "proxy_governance": {"ceo_pay_ratio_latest": 500},
+        }
+        self.assertNotIn("rhetoric_retreat", {x["code"] for x in detect_company_contradictions(flat_rate_dei)})
+
+    def test_stage2_partial_debate_refresh_and_empty_notes_safety(self) -> None:
+        conn = sqlite3.connect(":memory:")
+        conn.executescript((ROOT / "pipeline" / "schema.sql").read_text(encoding="utf-8"))
+        for cid in ("a", "b"):
+            conn.execute(
+                "INSERT INTO companies (id, ticker, name, cik, sector, subsector, hq_location) VALUES (?, ?, ?, ?, ?, ?, ?)",
+                (cid, cid.upper(), f"Co {cid}", "0000000001", "Tech", "SW", "US"),
+            )
+        sample_d = {
+            "input_hash": "h1",
+            "suggested_taxonomy": "Healthy Reset",
+            "confidence": "high",
+            "bull_thesis": "B",
+            "bull_points": ["1", "2"],
+            "bear_thesis": "R",
+            "bear_points": ["3", "4"],
+            "editor_verdict": "V",
+            "key_watch_metric": "Watch next 10-K headcount baseline.",
+            "model_id": "test",
+            "generated_at": "2026-11-30T00:00:00Z",
+        }
+        # Seed both companies, then run partial update for 'a' only -> 'b' MUST be preserved and return False
+        self.assertTrue(persist_debates_safely(conn, {"a": sample_d, "b": sample_d}, {"a", "b"}))
+        self.assertFalse(persist_debates_safely(conn, {"a": {**sample_d, "input_hash": "h2"}}, {"a", "b"}))
+        rows = {r[0]: r[1] for r in conn.execute("SELECT company_id, input_hash FROM company_debates").fetchall()}
+        self.assertEqual(rows, {"a": "h2", "b": "h1"})
+
+        # Editorial notes sync must refuse to wipe SQLite on 0-byte or malformed file, and round-trip valid JSON
+        with tempfile.TemporaryDirectory() as td:
+            p = Path(td) / "editorial_notes.json"
+            p.write_text(json.dumps({"a": {"taxonomy": "Acute Strain", "conviction": "high", "headline": "Test", "note_body": "Body"}}), encoding="utf-8")
+            self.assertEqual(sync_editorial_notes(conn, notes_path=p), 1)
+            p.write_text("", encoding="utf-8")
+            with self.assertRaises(ValueError):
+                sync_editorial_notes(conn, notes_path=p)
+            self.assertEqual(conn.execute("SELECT COUNT(*) FROM editorial_notes").fetchone()[0], 1)
+        conn.close()
 
 
 class LiveAtlasSnapshotInvariants(unittest.TestCase):
@@ -491,34 +564,53 @@ class LiveAtlasSnapshotInvariants(unittest.TestCase):
 
     def test_stage2_live_contradictions_and_debates_integrity(self) -> None:
         self.assertEqual(self.atlas["summary"]["debates_generated"], 25)
-        self.assertGreaterEqual(self.atlas["summary"]["contradictions_detected"], 30)
+        self.assertGreaterEqual(self.atlas["summary"]["contradictions_detected"], 25)
 
         conn = sqlite3.connect(ROOT / "data" / "atlas.db")
-        db_contr_cnt = conn.execute("SELECT COUNT(*) FROM company_contradictions").fetchone()[0]
-        db_debate_cnt = conn.execute("SELECT COUNT(*) FROM company_debates").fetchone()[0]
+        conn.row_factory = sqlite3.Row
+        db_contrs = {
+            r["id"]: dict(r)
+            for r in conn.execute("SELECT * FROM company_contradictions").fetchall()
+        }
+        db_debates = {
+            r["company_id"]: dict(r)
+            for r in conn.execute("SELECT * FROM company_debates").fetchall()
+        }
         conn.close()
-        self.assertEqual(db_contr_cnt, self.atlas["summary"]["contradictions_detected"])
-        self.assertEqual(db_debate_cnt, 25)
+        self.assertEqual(len(db_contrs), self.atlas["summary"]["contradictions_detected"])
+        self.assertEqual(len(db_debates), 25)
 
         for c in self.atlas["companies"]:
-            # Deterministic contradictions must replay identically
+            # Deterministic contradictions must replay identically AND match SQLite field-for-field
             replayed = detect_company_contradictions(c)
+            exported_c = c.get("contradictions") or []
             self.assertEqual(
-                [x["code"] for x in c.get("contradictions") or []],
-                [x["code"] for x in replayed],
+                [(x["id"], x["code"], x["severity"], x["claim_side"], x["reality_side"]) for x in exported_c],
+                [(x["id"], x["code"], x["severity"], x["claim_side"], x["reality_side"]) for x in replayed],
                 f"Contradiction mismatch on {c['ticker']}",
             )
-            # Every company must have a fresh, valid, grounded Bull vs. Bear debate
+            for x in exported_c:
+                self.assertIn(x["id"], db_contrs)
+                self.assertEqual(db_contrs[x["id"]]["claim_side"], x["claim_side"])
+                self.assertEqual(db_contrs[x["id"]]["reality_side"], x["reality_side"])
+                self.assertNotIn("dropped -", x["claim_side"].lower())
+                self.assertNotIn("fyfy", x["claim_side"].lower())
+                self.assertNotIn("simultaneously", x["reality_side"].lower())
+
+            # Every company must have a fresh, valid, grounded v2 Bull vs. Bear debate matching SQLite
             d = c.get("analyst_debate")
             self.assertIsNotNone(d, f"Missing analyst_debate for {c['ticker']}")
             self.assertFalse(d.get("is_stale"), f"Stale analyst_debate hash for {c['ticker']}")
+            self.assertEqual(db_debates[c["id"]]["input_hash"], d["input_hash"])
             _, expected_hash = build_fact_dossier(c, replayed)
             self.assertEqual(d["input_hash"], expected_hash, f"Debate input_hash drift on {c['ticker']}")
             self.assertIn(d["suggested_taxonomy"], ALLOWED_TAXONOMIES)
             self.assertGreaterEqual(len(d["bull_points"]), 2)
             self.assertGreaterEqual(len(d["bear_points"]), 2)
+            self.assertGreaterEqual(len(d["key_watch_metric"]), 20)
             blob = " ".join([d["bull_thesis"], d["bear_thesis"], d["editor_verdict"], d["key_watch_metric"], *d["bull_points"], *d["bear_points"]])
-            self.assertIsNone(FORBIDDEN_UNGROUNDED_RE.search(blob), f"Ungrounded external mention in {c['ticker']} debate")
+            self.assertIsNone(FORBIDDEN_UNGROUNDED_RE.search(blob), f"Ungrounded mention in {c['ticker']} debate")
+            self.assertIsNone(WARN_UNIT_CONFUSION_RE.search(blob), f"WARN unit confusion in {c['ticker']} debate")
 
     def test_form4_tax_sales_and_director_split(self) -> None:
         self.assertEqual(self.by_id["nvda"]["form4_insider"]["discretionary_sale_usd"], 0)

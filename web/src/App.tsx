@@ -29,6 +29,7 @@ export const App: React.FC = () => {
   const [activeCompanyId, setActiveCompanyId] = useState<string | null>(null);
   const [drawerInitialTab, setDrawerInitialTab] = useState<LedgerTab>('debate');
   const [showMethodology, setShowMethodology] = useState<boolean>(false);
+  const [notesApiAvailable, setNotesApiAvailable] = useState<boolean>(false);
 
   useEffect(() => {
     fetch('/data/atlas.json')
@@ -37,20 +38,26 @@ export const App: React.FC = () => {
         return res.json();
       })
       .then(async (data: AtlasBundle) => {
-        // In local dev, overlay live editorial_notes.json if available so unsynced saves never lag
+        // In local dev, treat live /api/editorial-notes as authoritative (so cleared overrides stay cleared)
         try {
           const notesRes = await fetch('/api/editorial-notes');
-          if (notesRes.ok) {
+          const ct = (notesRes.headers.get('content-type') || '').toLowerCase();
+          if (notesRes.ok && ct.includes('application/json')) {
             const notesMap = (await notesRes.json()) as Record<string, EditorialNote>;
+            setNotesApiAvailable(true);
             data = {
               ...data,
-              companies: data.companies.map((c) =>
-                notesMap[c.id] !== undefined ? { ...c, editorial_note: notesMap[c.id] } : c,
-              ),
+              companies: data.companies.map((c) => ({
+                ...c,
+                editorial_note: notesMap[c.id] ?? null,
+              })),
             };
+          } else {
+            setNotesApiAvailable(false);
           }
         } catch {
-          // Static production mode — use published notes inside atlas.json
+          // Static production mode — use published notes inside atlas.json read-only
+          setNotesApiAvailable(false);
         }
         setAtlas(data);
       })
@@ -479,7 +486,7 @@ export const App: React.FC = () => {
                     <div className="card-ex-strip">
                       {effTax.label ? (
                         <span className={`tax-badge tone-${taxonomyTone(effTax.label)}`}>
-                          {effTax.source === 'editor' ? '★ ' : ''}
+                          {effTax.source === 'editor' ? '★ Editor: ' : 'AI Draft: '}
                           {effTax.label}
                         </span>
                       ) : (
@@ -703,6 +710,7 @@ export const App: React.FC = () => {
           company={activeCompany}
           showNoise={showNoise}
           initialTab={drawerInitialTab}
+          notesEditable={notesApiAvailable}
           onClose={() => setActiveCompanyId(null)}
           onNoteSaved={handleNoteSaved}
         />

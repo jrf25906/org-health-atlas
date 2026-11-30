@@ -20,6 +20,7 @@ from __future__ import annotations
 import hashlib
 import html
 import json
+import os
 import re
 import sqlite3
 import statistics
@@ -1056,21 +1057,15 @@ def rebuild_atlas_json(conn: sqlite3.Connection) -> None:
             "form4_insider": form4_rows.get(comp["id"]),
             "nlrb_labor": nlrb_rows.get(comp["id"]),
         }
-        # Always compute deterministic cross-signal contradictions fresh from the exported entry
-        try:
-            from detect_contradictions import detect_company_contradictions
-            entry["contradictions"] = detect_company_contradictions(entry)
-        except Exception:
-            entry["contradictions"] = []
+        # Always compute deterministic cross-signal contradictions fresh (never silently swallow errors)
+        from detect_contradictions import detect_company_contradictions
+        entry["contradictions"] = detect_company_contradictions(entry)
 
         debate_obj = debate_rows.get(comp["id"])
         if debate_obj:
-            try:
-                from generate_debates import build_fact_dossier
-                _, cur_hash = build_fact_dossier(entry, entry["contradictions"])
-                debate_obj = {**debate_obj, "is_stale": debate_obj.get("input_hash") != cur_hash}
-            except Exception:
-                pass
+            from generate_debates import build_fact_dossier
+            _, cur_hash = build_fact_dossier(entry, entry["contradictions"])
+            debate_obj = {**debate_obj, "is_stale": debate_obj.get("input_hash") != cur_hash}
         entry["analyst_debate"] = debate_obj
         entry["editorial_note"] = notes_rows.get(comp["id"])
 
@@ -1253,7 +1248,10 @@ def rebuild_atlas_json(conn: sqlite3.Connection) -> None:
         "sectors": sectors,
         "companies": enriched_companies,
     }
-    EXPORT_PATH.write_text(json.dumps(payload, indent=2), encoding="utf-8")
+    # Atomic write via temporary file + os.replace so concurrent readers never observe partial JSON
+    tmp_path = EXPORT_PATH.with_suffix(".json.tmp")
+    tmp_path.write_text(json.dumps(payload, indent=2), encoding="utf-8")
+    os.replace(tmp_path, EXPORT_PATH)
 
 
 if __name__ == "__main__":

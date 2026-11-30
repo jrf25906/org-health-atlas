@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-30T05:24:41.285856+00:00",
+  "generated_at": "2026-11-30T05:38:24.740814+00:00",
   "window_months": 36,
   "summary": {
     "companies_tracked": 25,
@@ -28,8 +28,8 @@
     "form4_10b5_1_filtered_usd": 1119522571.38,
     "nlrb_open_cases_sampled": 205,
     "nlrb_union_petitions_12m": 15,
-    "contradictions_detected": 44,
-    "high_contradictions_detected": 20,
+    "contradictions_detected": 36,
+    "high_contradictions_detected": 17,
     "debates_generated": 25,
     "editorial_notes_saved": 0,
     "taxonomy_counts": {
@@ -1933,24 +1933,24 @@
       "contradictions": [],
       "analyst_debate": {
         "company_id": "lcid",
-        "input_hash": "eb59a15ad7cf3d6f",
+        "input_hash": "d170d5cc9d0ff7e9",
         "suggested_taxonomy": "Acute Strain",
         "confidence": "high",
-        "bull_thesis": "Lucid is growing, not shrinking: headcount rose 32.4% to 9,000 while a new CEO (Silvio Napoli) and CFO (Alexander De Bock) were installed through filed 8-K appointments.",
-        "bear_thesis": "Lucid's C-suite is churning faster than it can settle: two 2026 restructuring filings, a COO who resumed the role and left 23 days later, and a CFO exit weeks after that.",
-        "editor_verdict": "The Bear has the stronger hand. Headcount growth of 32.4% and calm pay governance are real, but a new CEO, a departed COO and CFO, and two restructuring filings within four months of 2026 add up to high-severity upheaval at the top. This is Acute Strain concentrated in the C-suite, not the workforce base.",
-        "key_watch_metric": "Next 10-K headcount vs. the 9,000 baseline and any new CA WARN cluster, plus whether CFO De Bock's finance bench holds without further Item 5.02 exits.",
-        "model_id": "claude-sonnet-debate-v1",
-        "generated_at": "2026-11-30T05:19:04.369078+00:00",
+        "bull_thesis": "Lucid entered 2026 with a growing workforce, very low pay dissent and no open sampled labor cases, and it has a new CEO and an incoming CFO named.",
+        "bear_thesis": "Two Item 2.05 restructurings in 12 months, an eliminated COO role and an announced CFO transition show high-severity strain at the top.",
+        "editor_verdict": "The Bear case wins. The FY2025 headcount gain came before the two 2026 Item 2.05 plans. Between June 1 and July 1, 2026, the top team went through a CEO handover, an eliminated COO role and an announced CFO transition. Low Say-on-Pay dissent and zero open sampled NLRB cases keep this short of Structural Rot.",
+        "key_watch_metric": "Whether the next 10-K reports headcount below FY2025's 9,000 after two 2026 Item 2.05 plans, and whether any new CA WARN filings appear.",
+        "model_id": "claude-sonnet-debate_v2_source_linked",
+        "generated_at": "2026-11-30T05:35:03.379255+00:00",
         "bull_points": [
-          "Headcount reached 9,000, up 32.4%, so 711 CA WARN workers across 3 clusters read as targeted trims inside a growing base.",
-          "Succession was sequenced: Napoli named incoming CEO 2026-04-09 and confirmed CEO 2026-05-30; the CFO swap from Boussaid to De Bock was filed the same day, 2026-07-01.",
-          "Governance is calm: 66:1 CEO pay ratio, $147,069 median worker pay, 2.1% say-on-pay dissent, zero NLRB cases and no Form 4 insider selling."
+          "Headcount rose 32.4%, from 6,800 (FY2024) to 9,000 (FY2025), and the ATS lists 518 open roles.",
+          "Say-on-Pay drew just 2.1% dissent on June 4, 2026. The CEO pay ratio is 66 and median worker pay is $147,069.",
+          "Silvio Napoli was announced as CEO on April 9, 2026 and appointed effective June 1, 2026. Alexander De Bock was appointed incoming CFO on July 1, 2026."
         ],
         "bear_points": [
-          "Two of 3 restructuring 8-Ks in 36 months landed in 2026: 2026-02-20 ($500 million, $40 million) and 2026-06-22 ($158 million, $32 million).",
-          "COO Marc Winterhoff resumed the role 2026-05-30 and departed 2026-06-22, the same day as a severity-92 restructuring filing.",
-          "The finance bench drained: CFO Taoufiq Boussaid left 2026-07-01 and SVP Finance and Accounting Gagan Dhingra left 2026-08-24; 3 officer/board exits in 12 months."
+          "Two Item 2.05 restructuring filings in 12 months (Feb 20 and June 22, 2026) and three in 36 months.",
+          "On June 22, 2026, COO Marc Winterhoff departed effective immediately after the COO position was eliminated, three weeks after he resumed the role on June 1.",
+          "711 affected workers across 3 CA WARN clusters in 36 months. 7 officer/board exits in 36 months and 3 in 12, including an announced CFO transition after Q2 2026 earnings."
         ],
         "is_stale": false
       },
@@ -3546,13 +3546,16 @@
           "id": "dfe37624785721f5",
           "company_id": "nke",
           "code": "rhetoric_retreat",
-          "title": "10-K Culture Rhetoric Retreat Amid Pay / Labor Tension",
+          "title": "10-K DEI Disclosure Rate Declined Amid Pay / Labor Pressure",
           "severity": "high",
-          "claim_side": "Form 10-K DEI & Belonging disclosures dropped -80% YoY (5 \u2192 1 mentions from FY2025 to FY2026).",
-          "reality_side": "Coincides with measurable workforce/governance friction: 746:1 CEO-to-median pay ratio, 32.2% Say-on-Pay shareholder dissent.",
+          "claim_side": "Form 10-K DEI & Belonging mention rate declined 79% YoY (5 \u2192 1 mentions; 4.2 \u2192 0.9 per 1k words, FY2025 to FY2026).",
+          "reality_side": "Observed alongside: 746:1 CEO-to-median pay ratio, 32.2% Say-on-Pay dissent (2026).",
           "evidence": {
             "dei_prior": 5,
             "dei_latest": 1,
+            "prior_rate_per_1k": 4.23,
+            "latest_rate_per_1k": 0.89,
+            "rate_drop_pct": 79,
             "ceo_pay_ratio_latest": 746,
             "nlrb_open_cases": 2,
             "say_on_pay_dissent_pct": 32.2
@@ -3562,37 +3565,38 @@
           "id": "18fec3020687372d",
           "company_id": "nke",
           "code": "shareholder_pay_revolt",
-          "title": "Shareholder Say-on-Pay Pushback",
+          "title": "Elevated Say-on-Pay Shareholder Dissent Alongside Pay / Strain",
           "severity": "high",
-          "claim_side": "CEO-to-median worker pay ratio stands at 746:1.",
-          "reality_side": "Shareholders cast 32.2% dissent against executive pay in Form 8-K Item 5.07 (2026-09-08).",
+          "claim_side": "Governance context: 746:1 CEO-to-median worker pay ratio; Atlas Turbulence Index 85/100 (High Turbulence).",
+          "reality_side": "Shareholders recorded 32.2% dissent on executive compensation in Form 8-K Item 5.07 (2026-09-08).",
           "evidence": {
             "say_on_pay_dissent_pct": 32.2,
             "ceo_pay_ratio_latest": 746,
-            "say_on_pay_date": "2026-09-08"
+            "say_on_pay_date": "2026-09-08",
+            "turbulence_index": 85
           }
         }
       ],
       "analyst_debate": {
         "company_id": "nke",
-        "input_hash": "7364ca0ee5ba2e05",
+        "input_hash": "aec83f54d1f26fb6",
         "suggested_taxonomy": "Acute Strain",
         "confidence": "high",
-        "bull_thesis": "Nike is running a deliberate finance and operations reset: a new CFO, CAO and COO installed through same-day 8-K handoffs, with insiders buying $2.73M of stock.",
-        "bear_thesis": "Nike pairs two 2026 restructuring filings and 5 officer/board exits in 12 months with a 746:1 pay ratio that drew 32.2% say-on-pay dissent: a governance revolt in progress.",
-        "editor_verdict": "The Bear wins on governance: 32.2% say-on-pay dissent, an escalating restructuring and 5 exits in 12 months outweigh orderly CFO and COO handoffs and net insider buying. Workforce contraction (-6.2%, 817 WARN workers) looks contained, but executive and shareholder pressure is acute.",
-        "key_watch_metric": "Execution of the 2026-10-01 restructuring: next 10-K headcount vs. 73,000, new OR/CA WARN clusters, and any further Item 5.02 exits in the finance chain.",
-        "model_id": "claude-sonnet-debate-v1",
-        "generated_at": "2026-11-30T05:19:04.369601+00:00",
+        "bull_thesis": "Nike sequenced its CFO change, kept WARN exposure to 817 workers against a 73,000-person workforce, and insiders bought more stock than they sold under 10b5-1 plans.",
+        "bear_thesis": "Two Item 2.05 programs in 12 months, a 6.2% headcount drop, 32.2% Say-on-Pay dissent and a 79% drop in DEI language point to acute strain.",
+        "editor_verdict": "The Bear case wins. A second, larger Item 2.05 program within 12 months, headcount contraction, heavy turnover in finance and on the board, and a one-third Say-on-Pay rebuke outweigh the orderly CFO sequencing and net insider buying. This is Acute Strain, not Structural Rot: WARN exposure is modest for Nike's size and no ULP filings appear in the last 12 months.",
+        "key_watch_metric": "New OR/CA WARN notices or further Item 2.05 or 5.02 8-Ks as the Oct 1, 2026 ~$1.0B program is carried out.",
+        "model_id": "claude-sonnet-debate_v2_source_linked",
+        "generated_at": "2026-11-30T05:35:03.379874+00:00",
         "bull_points": [
-          "Handoffs were same-day: CFO Friend to Denton on 2026-06-16; Craig Williams' exit paired with COO Venkatesh Alagirisamy's appointment on 2025-12-01.",
-          "Form 4 insider buys of $2,734,112 exceed $2,117,996 in planned 10b5-1 sales, with zero discretionary officer or director selling.",
-          "Headcount fell only 6.2% to 73,000; WARN totals 817 workers in CA/OR across 2 clusters, and there were zero NLRB ULP or RC filings in 12 months."
+          "David Denton became CFO effective Aug 16, 2026, the same date Matthew Friend stopped serving as CFO and moved to advisor to the CEO.",
+          "Insider buys of $2,734,112 exceed all-insider 10b5-1 sales of $2,117,996 in the Form 4 window since Jan 5, 2026 (filing cap hit).",
+          "WARN: 817 affected workers in 2 clusters (CA, OR) over 36 months, against 73,000 employees. NLRB shows 0 ULP filings in the last 12 months."
         ],
         "bear_points": [
-          "Restructuring escalated: 2026-02-27 ($300 million), then 2026-10-01 ($1.0 billion, $0.3 billion, severity 97), for 3 restructuring 8-Ks in 36 months.",
-          "Shareholders cast 32.2% dissent on pay (8-K Item 5.07, 2026-09-08) against a 746:1 CEO pay ratio and $48,695 median worker pay.",
-          "10-K DEI and belonging mentions fell from 5 to 1 (-80%) as the accounting chain turned over: CAO Nielsen left 2026-08-04 and McKenzie was appointed 2026-11-04."
+          "Two Item 2.05 filings in 12 months: a $300M plan approved Feb 27, 2026, then ~$1.0B in pre-tax charges approved Oct 1, 2026 on top of ~$0.3B in severance already recognized.",
+          "Headcount fell 6.2% (77,800 to 73,000, FY2025 to FY2026). 10-K DEI mentions fell from 5 to 1, a 79% drop in mention rate.",
+          "Say-on-Pay drew 32.2% dissent on Sept 8, 2026. The CEO pay ratio is 746 against $48,695 median pay. 5 officer/board exits in 12 months."
         ],
         "is_stale": false
       },
@@ -5469,13 +5473,16 @@
           "id": "37bf4f0e68866e7c",
           "company_id": "sbux",
           "code": "rhetoric_retreat",
-          "title": "10-K Culture Rhetoric Retreat Amid Pay / Labor Tension",
+          "title": "10-K DEI Disclosure Rate Declined Amid Pay / Labor Pressure",
           "severity": "high",
-          "claim_side": "Form 10-K DEI & Belonging disclosures dropped -75% YoY (4 \u2192 1 mentions from FY2025 to FY2026).",
-          "reality_side": "Coincides with measurable workforce/governance friction: 1,794:1 CEO-to-median pay ratio, 30 open NLRB cases in sample.",
+          "claim_side": "Form 10-K DEI & Belonging mention rate declined 73% YoY (4 \u2192 1 mentions; 3.1 \u2192 0.8 per 1k words, FY2025 to FY2026).",
+          "reality_side": "Observed alongside: 1,794:1 CEO-to-median pay ratio, 30 open NLRB cases in sample.",
           "evidence": {
             "dei_prior": 4,
             "dei_latest": 1,
+            "prior_rate_per_1k": 3.05,
+            "latest_rate_per_1k": 0.83,
+            "rate_drop_pct": 73,
             "ceo_pay_ratio_latest": 1794,
             "nlrb_open_cases": 30,
             "say_on_pay_dissent_pct": 11.4
@@ -5485,12 +5492,13 @@
           "id": "cef7119646a59e8a",
           "company_id": "sbux",
           "code": "cut_and_reload",
-          "title": "Cut & Reload Talent Churn",
+          "title": "Active Open Hiring Alongside 36m Layoff Filings",
           "severity": "medium",
-          "claim_side": "Starbucks currently lists 20,914+ open public roles (0.0% AI/ML tagged via Eightfold PCSX).",
-          "reality_side": "Simultaneously logged 2,589 state WARN layoffs (WA) inside the 36-month window\u2014indicating structural skill swap rather than clean growth.",
+          "claim_side": "Current public career API (Eightfold PCSX) lists 20,914+ open roles (0.0% AI/ML tagged across 50 sampled postings).",
+          "reality_side": "Inside the 36-month window, Starbucks also recorded 2,589 state WARN workers across 7 notice clusters (WA).",
           "evidence": {
             "open_roles": 20914,
+            "sampled_roles": 50,
             "ai_role_pct": 0.0,
             "warn_workers_36m": 2589,
             "restructuring_36m": 3
@@ -5500,12 +5508,12 @@
           "id": "675dfeb4f89fbc1b",
           "company_id": "sbux",
           "code": "quiet_bench_drain",
-          "title": "Quiet Leadership Bench Exit (10-K Roster Without 8-K)",
+          "title": "No Longer Listed as 10-K Executive Officer (No 5.02 on File)",
           "severity": "medium",
-          "claim_side": "No matching Form 8-K Item 5.02 departure filing for Pilar Ramos.",
-          "reality_side": "Removed from the Form 10-K Executive Officer roster between FY2025 and FY2026 (1 roster-only exit).",
+          "claim_side": "No matching Form 8-K Item 5.02 departure filing on record for Pilar Ramos (Item 5.02 covers Principal/Named Executive Officers only).",
+          "reality_side": "Removed from the FY2025 \u2192 FY2026 Form 10-K Executive Officer table (1 roster change; reflects either an unfiled departure or an internal role reclassification).",
           "evidence": {
-            "silent_exits": [
+            "roster_removed_no_502": [
               "Pilar Ramos"
             ],
             "prior_fy": "FY2025",
@@ -5515,24 +5523,24 @@
       ],
       "analyst_debate": {
         "company_id": "sbux",
-        "input_hash": "fe3e37e2641dd5aa",
+        "input_hash": "f527989b78fab014",
         "suggested_taxonomy": "Acute Strain",
-        "confidence": "medium",
-        "bull_thesis": "Starbucks' C-suite has been stable for 12 months with zero officer/board exits, and 20,914 open roles show an operator that is reinvesting, not just shrinking.",
-        "bear_thesis": "Starbucks filed three restructurings in 12 months while headcount fell 19.7% and 30 NLRB cases sit open: frontline friction compounding a deep contraction.",
-        "editor_verdict": "The Bear is decisive on the workforce: three restructurings in a year, a 19.7% headcount drop and 30 open NLRB cases are high-severity strain. Twelve months of C-suite stability is what keeps this short of Structural Rot, and the 20,914 open roles read as cut-and-reload, not growth.",
-        "key_watch_metric": "NLRB docket (30 open, 19 ULP in 12m) vs. the next WA WARN cluster and 10-K headcount against 306,000 as the 2026-09-22 restructuring executes.",
-        "model_id": "claude-sonnet-debate-v1",
-        "generated_at": "2026-11-30T05:19:04.369737+00:00",
+        "confidence": "high",
+        "bull_thesis": "Leadership has been stable under CEO Brian Niccol, with zero officer/board exits in 12 months, and 20,914 open roles show hiring at scale continues.",
+        "bear_thesis": "Three Item 2.05 plans, a 19.7% headcount drop, 2,589 WA WARN workers and 30 open NLRB cases point to acute strain across several layers.",
+        "editor_verdict": "The Bear case wins. Deep workforce contraction, repeated closure-driven restructurings and dense NLRB activity outweigh a quiet C-suite. Zero executive exits in 12 months keep this at Acute Strain rather than Structural Rot, but frontline friction is the main pressure point.",
+        "key_watch_metric": "Whether WA WARN notices or new NLRB ULP/RC filings follow the Sept 22, 2026 coffeehouse-closure plan over the next 90 days.",
+        "model_id": "claude-sonnet-debate_v2_source_linked",
+        "generated_at": "2026-11-30T05:35:03.380067+00:00",
         "bull_points": [
-          "Zero officer/board exits in the last 12 months; the appointments of CFO Cathy R. Smith (2025-03-04) and COO Mike Grams (2025-06-04) have held.",
-          "20,914 open public roles signal hiring capacity far larger than the 2,589 WA WARN workers logged across 7 clusters in 36 months.",
-          "Say-on-pay dissent of 11.4% shows broad shareholder backing despite a 1,794:1 CEO pay ratio; all insider sales were 10b5-1 plans ($2,487,622)."
+          "0 officer/board exits in the last 12 months. Brian Niccol has served as CEO and Chairman since Sept 9, 2024.",
+          "The ATS lists 20,914 open roles (0% AI-tagged in a 50-role sample).",
+          "Say-on-Pay dissent was 11.4% on Mar 25, 2026. The COO role was reinstated in June 2025 and filled by Mike Grams, then EVP and North America chief coffeehouse officer."
         ],
         "bear_points": [
-          "Restructuring 8-Ks on 2025-09-23 ($1 billion, $150 million), 2026-05-13 ($2 billion, $400 million, severity 97) and 2026-09-22 ($300 million, $200 million); headcount down 19.7% to 306,000.",
-          "Frontline labor friction: 30 open NLRB cases, 19 ULP charges and 9 union RC petitions in 12 months, plus 2,589 WARN workers across 7 WA clusters.",
-          "Quiet signals: Pilar Ramos left the 10-K executive roster with no Item 5.02 filing; DEI mentions fell from 4 to 1; 1,794:1 pay ratio; zero insider buys."
+          "Headcount fell 19.7% (381,000 to 306,000, FY2025 to FY2026) alongside three Item 2.05 filings in 36 months, two of them in 12 months (May 13 and Sept 22, 2026).",
+          "2,589 affected workers across 7 WA WARN clusters in 36 months. All 30 NLRB cases sampled since Oct 16, 2026 are open; 19 ULP and 9 RC filings in the last 12 months.",
+          "10-K DEI mentions fell from 4 to 1, a 73% drop in mention rate. The CEO pay ratio is 1,794. Pilar Ramos no longer appears on the 10-K officer roster and has no matching 5.02 filing."
         ],
         "is_stale": false
       },
@@ -7003,24 +7011,24 @@
       "contradictions": [],
       "analyst_debate": {
         "company_id": "uaa",
-        "input_hash": "b7ce5015804aabc8",
+        "input_hash": "6970bfc8490bd6be",
         "suggested_taxonomy": "Managed Transition",
         "confidence": "medium",
-        "bull_thesis": "Under Armour insiders bought $22.4M of stock with zero sales while headcount dipped just 2.1%: a contained restructuring with no WARN or NLRB fallout.",
-        "bear_thesis": "Four restructuring 8-Ks in 36 months, plus a 948:1 pay ratio on a $12,232 median wage, suggest a turnaround that keeps being re-scoped.",
-        "editor_verdict": "The Bull holds more evidence: heavy insider buying, near-flat headcount, no WARN or NLRB activity and 1 exit in 12 months point to a contained reset. But four restructuring filings with an expanding headline figure keep this a Managed Transition rather than a Healthy Reset until the plan stops growing.",
-        "key_watch_metric": "Whether a fifth restructuring 8-K follows 2026-05-11, vs. next 10-K headcount against 14,100 and any first WARN filing.",
-        "model_id": "claude-sonnet-debate-v1",
-        "generated_at": "2026-11-30T05:19:04.369844+00:00",
+        "bull_thesis": "Under Armour's workforce is nearly flat (-2.1%), with zero WARN affected workers, zero sampled NLRB cases and $22.4M in insider buys.",
+        "bear_thesis": "Four Item 2.05 filings in 36 months, a FY2025 restructuring plan updated twice, and a 948 CEO pay ratio against $12,232 median pay signal fatigue from repeated resets.",
+        "editor_verdict": "Managed Transition. The repeated Item 2.05 updates are a real bear signal, but only one came in the last 12 months, headcount barely moved, and no WARN or NLRB activity appears. Missing Say-on-Pay, ATS and NLRB data caps confidence at medium.",
+        "key_watch_metric": "Any further Item 2.05 update to the FY2025 restructuring plan, or a first WARN filing, in the next 90 days.",
+        "model_id": "claude-sonnet-debate_v2_source_linked",
+        "generated_at": "2026-11-30T05:35:03.380265+00:00",
         "bull_points": [
-          "Form 4 insider buys total $22,414,474 against $0 in officer, director or 10b5-1 sales, the strongest insider conviction signal in the dossier.",
-          "Headcount moved only 2.1% to 14,100, with zero WARN workers, zero NLRB cases and a 10-K rhetoric shift score of 0.",
-          "CFO succession was orderly: David Bergman's exit and Reza Taleghani's appointment were filed the same day (2025-11-03); just 1 officer/board exit in 12 months."
+          "Headcount dipped only 2.1% (14,400 to 14,100, FY2025 to FY2026). No WARN affected workers were recorded in 36 months.",
+          "Insider buys totaled $22,414,474, with $0 in 10b5-1 sales, in the Form 4 window since Jan 29, 2026 (filing cap hit).",
+          "The CFO change was announced in advance: Reza Taleghani was named Nov 6, 2025 and joined Feb 11, 2026, and David Bergman was expected to step down when he arrived."
         ],
         "bear_points": [
-          "Restructuring filings on 2024-05-15 and 2024-09-05 ($70M, $90M), 2025-11-13 ($160M, $95M) and 2026-05-11 ($255M, $50M): the first headline figure kept climbing.",
-          "Product and consumer leadership turned over: Chief Product Officer Yassine Saidi left 2026-01-14; Chief Consumer Officer Jim Dausch left 2024-08-06.",
-          "Pay gap is extreme: 948:1 CEO-to-median ratio on $12,232 median worker pay, with say-on-pay and ATS hiring data unavailable to test it."
+          "Four Item 2.05 filings in 36 months, including updates to the FY2025 restructuring plan on Nov 13, 2025 and May 12, 2026 ($255M, $50M).",
+          "5 officer exits in 36 months: CEO Stephanie Linnartz, Chief People Officer Tchernavia Rocker, Chief Consumer Officer Jim Dausch, CFO David Bergman and Chief Product Officer Yassine Saidi.",
+          "The CEO pay ratio is 948 against $12,232 median worker pay. There is no Say-on-Pay, ATS or NLRB sample data, so visibility into the frontline is limited."
         ],
         "is_stale": false
       },
@@ -8570,44 +8578,27 @@
           }
         ]
       },
-      "contradictions": [
-        {
-          "id": "803e8e1ea09b2a43",
-          "company_id": "lulu",
-          "code": "rhetoric_retreat",
-          "title": "10-K Culture Rhetoric Retreat Amid Pay / Labor Tension",
-          "severity": "medium",
-          "claim_side": "Form 10-K DEI & Belonging disclosures dropped -50% YoY (4 \u2192 2 mentions from FY2025 to FY2026).",
-          "reality_side": "Coincides with measurable workforce/governance friction: 709:1 CEO-to-median pay ratio.",
-          "evidence": {
-            "dei_prior": 4,
-            "dei_latest": 2,
-            "ceo_pay_ratio_latest": 709,
-            "nlrb_open_cases": 0,
-            "say_on_pay_dissent_pct": null
-          }
-        }
-      ],
+      "contradictions": [],
       "analyst_debate": {
         "company_id": "lulu",
-        "input_hash": "341dca49fd870fbf",
+        "input_hash": "20f40b12418627de",
         "suggested_taxonomy": "Managed Transition",
         "confidence": "medium",
-        "bull_thesis": "Lululemon is completing a deliberate leadership rebuild (new CEO, President/CPO and COO) with zero restructuring filings and headcount flat at 39,000.",
-        "bear_thesis": "Five officer/board exits in 12 months, a CEO departure and a 38-point 10-K rhetoric shift (highest in this set) signal a culture in flux, with officers net selling.",
-        "editor_verdict": "This is a top-down rebuild, not a workforce crisis: flat headcount, no restructurings and 128 WARN workers support the Bull. The Bear rightly flags turnover from CEO through COO and discretionary officer selling, but the replacements were filed in an orderly sequence. Managed Transition, contingent on the new bench holding.",
-        "key_watch_metric": "Q1 Form 4 officer selling vs. retention of the O'Neill/Gauger/Godsey bench, and whether the first O'Neill-era 10-K reports headcount below 39,000.",
-        "model_id": "claude-sonnet-debate-v1",
-        "generated_at": "2026-11-30T05:19:04.369959+00:00",
+        "bull_thesis": "Lululemon carried out an orderly CEO succession with no Item 2.05 restructuring, flat 39,000 headcount and a single 128-worker WARN cluster.",
+        "bear_thesis": "Five officer/board exits in 12 months, a CEO change, two C-suite departures and a 38-point rhetoric shift show a leadership bench being rebuilt mid-transition.",
+        "editor_verdict": "Managed Transition. Turnover is heavy but orderly: interim co-CEOs, a named successor and newly created roles. There are no Item 2.05 filings, headcount is flat, and WARN and NLRB exposure is minimal. The risk is execution: the rebuilt top team has to settle without further exits.",
+        "key_watch_metric": "Any new Item 5.02 filings or WA WARN notices over the next 90 days as the Gauger and Godsey roles and O'Neill's team settle in.",
+        "model_id": "claude-sonnet-debate_v2_source_linked",
+        "generated_at": "2026-11-30T05:35:03.380415+00:00",
         "bull_points": [
-          "No restructuring 8-Ks in 36 months; headcount steady at 39,000 (0.0% change); WARN limited to 128 workers in a single WA cluster.",
-          "Succession was staged: Executive Chair Marti Morfitt bridged from 2025-12-03; Heidi O'Neill was named CEO 2026-04-21 and seated as a Class II director 2026-09-08.",
-          "The new team arrived in one move on 2026-09-30, with Maggie Gauger as President and CPO and Joseph Godsey as COO; zero NLRB cases."
+          "0 Item 2.05 filings in 36 months. Headcount held at 39,000 from FY2025 to FY2026.",
+          "The CEO handover was staged: Calvin McDonald stepped down effective Jan 31, 2026, Frank and Maestrini served as interim co-CEOs, and Heidi O'Neill was named CEO under an Apr 21, 2026 agreement.",
+          "128 affected workers in one WA WARN cluster over 36 months. NLRB shows 0 open cases among 2 sampled since July 20, 2022. Insiders bought $1,994,952."
         ],
         "bear_points": [
-          "CEO Calvin McDonald departed 2025-12-03 (severity 86); Lead Director David Mussafer and Director Shane Grant left in 2026; 5 officer/board exits in 12 months.",
-          "Two chiefs left the day the new team arrived: Brand and Product Activation (Nikki Neuburger) and Supply Chain (Ted Dagnese), both 2026-09-30, severity 76.",
-          "Officer discretionary Form 4 sales of $3,418,145 exceed $1,994,952 in buys; DEI mentions halved from 4 to 2 alongside a 709:1 pay ratio."
+          "5 officer/board exits in 12 months: CEO Calvin McDonald, directors Mussafer and Grant, and Neuburger and Dagnese (departing Nov 6, 2026).",
+          "Two newly created roles, President & CPO (Maggie Gauger) and COO (Joseph Godsey), took effect Oct 26, 2026 and reshape the top team under a new CEO.",
+          "Rhetoric shift score of 38, with 10-K DEI mentions down from 4 to 2. Officers made $3,418,145 in discretionary Form 4 sales since Dec 17, 2025."
         ],
         "is_stale": false
       },
@@ -9989,27 +9980,29 @@
           "id": "4e5d1d80b0c97793",
           "company_id": "f",
           "code": "frontline_below_sec",
-          "title": "Frontline Labor Friction Below SEC Radar",
+          "title": "Active NLRB Frontline Docket Without SEC Restructuring Filings",
           "severity": "high",
-          "claim_side": "Corporate SEC filings register 0 Item 2.05 restructurings and an Active Transition score (56/100).",
-          "reality_side": "Federal NLRB docket shows 24 open cases in recent sample (11 ULP charges, 3 union election petitions in 12m).",
+          "claim_side": "Zero Form 8-K Item 2.05 restructuring filings recorded over 36 months (Atlas Index 56/100).",
+          "reality_side": "Federal NLRB sample (29 cases since 2026-07-22) shows 24 open cases, including 11 ULP (CA) charges and 3 union representation (RC) petitions.",
           "evidence": {
             "nlrb_open_cases": 24,
+            "nlrb_sampled_cases": 29,
+            "nlrb_oldest_date": "2026-07-22",
             "nlrb_ulp_12m": 11,
             "nlrb_rc_12m": 3,
-            "turbulence_index": 56
+            "sec_205_count": 0
           }
         },
         {
           "id": "450205c0ebf30038",
           "company_id": "f",
           "code": "quiet_bench_drain",
-          "title": "Quiet Leadership Bench Exit (10-K Roster Without 8-K)",
+          "title": "No Longer Listed as 10-K Executive Officer (No 5.02 on File)",
           "severity": "medium",
-          "claim_side": "No matching Form 8-K Item 5.02 departure filing for Marin Gjaja, Mark Kosman.",
-          "reality_side": "Removed from the Form 10-K Executive Officer roster between FY2024 and FY2025 (2 roster-only exits).",
+          "claim_side": "No matching Form 8-K Item 5.02 departure filing on record for Marin Gjaja, Mark Kosman (Item 5.02 covers Principal/Named Executive Officers only).",
+          "reality_side": "Removed from the FY2024 \u2192 FY2025 Form 10-K Executive Officer table (2 roster changes; reflects either an unfiled departure or an internal role reclassification).",
           "evidence": {
-            "silent_exits": [
+            "roster_removed_no_502": [
               "Marin Gjaja",
               "Mark Kosman"
             ],
@@ -10020,24 +10013,24 @@
       ],
       "analyst_debate": {
         "company_id": "f",
-        "input_hash": "7bb75ec198feada3",
+        "input_hash": "b9411ca431c38e19",
         "suggested_taxonomy": "Managed Transition",
         "confidence": "medium",
-        "bull_thesis": "Ford's 169,000-person workforce is holding nearly flat while finance leadership turns over in a planned sequence and insiders buy, not sell.",
-        "bear_thesis": "Ford is writing down billions and losing its EV and finance architects while a 24-case NLRB docket shows frontline friction the SEC filings never mention.",
-        "editor_verdict": "The Bear has the sharper evidence: $3.4B in impairments, the loss of the EV chief and 24 open NLRB cases are real pressure points. But headcount fell only 1.2%, WARN exposure is a single 263-worker CA cluster, and the finance seats were refilled in an orderly way while insiders bought shares. This is a contained transition, not a breakdown, though frontline labor friction is the risk to watch.",
-        "key_watch_metric": "NLRB open-case and ULP count vs. 24/11 baseline, plus any 8-K 5.02 naming Lawler's Vice Chair successor or new EV leadership.",
-        "model_id": "claude-sonnet-debate-v1",
-        "generated_at": "2026-11-30T05:19:41.398515+00:00",
+        "bull_thesis": "Ford's org signals are contained: no Item 2.05 restructurings, a 1.2% headcount dip, one 263-worker CA WARN cluster, and sequenced finance succession.",
+        "bear_thesis": "Leadership exits keep coming while frontline labor filings stack up below the SEC radar, and two officers left the 10-K roster with no Item 5.02.",
+        "editor_verdict": "On structure, Ford reads as orderly: no formal restructurings, a 1.2% headcount drop and one 263-worker WARN cluster. The pressure is at the top and on the frontline: four officer/board exits in 36 months, an announced Vice Chair retirement, and 24 open NLRB cases in a short sample. That points to a Managed Transition, with frontline labor activity as the open risk.",
+        "key_watch_metric": "Whether an 8-K names a successor or redistributes duties around Lawler's Jan 1, 2027 retirement, and whether the open NLRB count moves from 24 in the next sample.",
+        "model_id": "claude-sonnet-debate_v2_source_linked",
+        "generated_at": "2026-11-30T05:35:54.260520+00:00",
         "bull_points": [
-          "Headcount moved just -1.2% to 169,000, with only 263 WARN workers in one CA cluster and zero Item 2.05 restructurings over 36 months.",
-          "Finance seats were refilled on the same day: Sherry House was named CFO on 2025-02-05, and Kyle Crockett was appointed CAO on 2025-05-07.",
-          "Form 4 shows $148,880 in insider buys against $0 in officer, 10b5-1 or director sales. Say-on-Pay dissent is a low 3.7%."
+          "Zero Item 2.05 restructuring 8-Ks in 12m and 36m; headcount moved only from 171,000 to 169,000 (-1.2%) between FY2024 and FY2025.",
+          "WARN exposure is one CA notice cluster covering 263 affected workers over 36 months.",
+          "CFO handoff was sequenced: Sherry House appointed Feb 4, 2025, effective Feb 6, succeeding John Lawler, who had been named Vice Chair effective June 3, 2024."
         ],
         "bear_points": [
-          "Material impairments of $3B (2025-12-09) and $400M (2024-08-19), followed by the exit of EV/Digital/Design chief J. Douglas Field on 2026-04-15.",
-          "The NLRB docket lists 24 open cases, with 11 ULP charges and 3 union election petitions in 12 months, despite 0 Item 2.05 filings.",
-          "Marin Gjaja and Mark Kosman left the 10-K officer roster with no 8-K 5.02 filing. Vice Chair John Lawler retired on 2026-11-17."
+          "24 open NLRB cases among 29 sampled since July 22, 2026, including 11 ULP charges and 3 RC petitions in 12m, against zero Item 2.05 filings.",
+          "Chief EV, Digital & Design Officer J. Douglas Field announced on Apr 15, 2026 he would leave the next month; Vice Chair Lawler retires effective Jan 1, 2027.",
+          "Marin Gjaja and Mark Kosman dropped off the FY2025 officer roster with no 5.02; Kyle Crockett was appointed CAO in May 2025. Material impairments: $400M (2024) and $3B (2025)."
         ],
         "is_stale": false
       },
@@ -11291,24 +11284,24 @@
       "contradictions": [],
       "analyst_debate": {
         "company_id": "uber",
-        "input_hash": "e5974927cb52784b",
+        "input_hash": "8e48042ccd40f1b6",
         "suggested_taxonomy": "Managed Transition",
         "confidence": "medium",
-        "bull_thesis": "Uber is growing headcount 9.3% to 34,000 while installing a COO and a new CFO, and insiders are net buyers by more than 3 to 1.",
-        "bear_thesis": "The C-suite keeps turning over: CFO, Chief People Officer and a President appointed in May then gone by November, while 10-K labor-safety language climbs.",
-        "editor_verdict": "The Bear is right that a six-month Presidency and the CPO's exit point to an unsettled top team, not routine succession. But headcount grew 9.3%, the NLRB docket is empty, and insider buying outweighs selling more than 3 to 1, so the core organization looks stable. This is a transition at the top, not strain in the workforce.",
-        "key_watch_metric": "8-K 5.02 filings naming a Chief People Officer or Corporate Affairs successor, and the next WA/CA WARN clusters vs. the 556-worker baseline.",
-        "model_id": "claude-sonnet-debate-v1",
-        "generated_at": "2026-11-30T05:19:41.398879+00:00",
+        "bull_thesis": "Uber is growing (+9.3% headcount) with no Item 2.05 restructurings, no open NLRB cases in sample, and a dated CFO handoff to a sitting finance VP.",
+        "bear_thesis": "C-suite churn is concentrated in 2026: CFO, Chief People Officer and a newly created President role turned over within months.",
+        "editor_verdict": "Growth, no formal restructurings and a dated CFO handoff support the Bull. The Bear's point is the 2026 turnover cluster: three of five 36-month officer/board exits came in the last 12 months, including a President who served about six months and a CPO with no named successor in the record. The verdict is Managed Transition, contingent on how fast the open roles are filled.",
+        "key_watch_metric": "Whether an 8-K names successors for Hazelbaker's President/CCAO role (exit Nov 30, 2026) or the vacant CPO seat, and FY2026 10-K headcount vs. 34,000.",
+        "model_id": "claude-sonnet-debate_v2_source_linked",
+        "generated_at": "2026-11-30T05:35:54.260912+00:00",
         "bull_points": [
-          "Headcount rose 9.3% to 34,000. The 556 WARN workers across 4 CA/WA clusters equal about 1.6% of staff, with 0 Item 2.05 restructurings.",
-          "Each seat was refilled on the same day: Mac Macdonald became President & COO (2025-06-02) and Balaji Krishnamurthy became CFO (2026-01-30).",
-          "Form 4 shows $15.3M in insider buys vs. $4.5M in discretionary officer sales. The NLRB docket shows 0 open cases."
+          "Headcount rose from 31,100 to 34,000 (+9.3%) FY2024\u2192FY2025, with zero Item 2.05 restructuring 8-Ks in 12m or 36m.",
+          "CFO Mahendra-Rajah stepped down Feb 16, 2026; Balaji Krishnamurthy, then VP Strategic Finance, assumed CFO on that same date.",
+          "0 open NLRB cases among 26 sampled since 2015; insider buys of $15.3M vs. $4.5M officer discretionary sales since May 19, 2026."
         ],
         "bear_points": [
-          "Jill Hazelbaker was appointed President on 2026-05-05 and her departure was filed on 2026-11-04, about six months later.",
-          "Chief People Officer Nikki Krishnamurthy left on 2026-05-05. There were 3 officer/board exits in 12m and 5 in 36m.",
-          "10-K labor_safety mentions rose 14\u219218. WARN notices hit 4 clusters in CA and WA while officers sold $4.5M in discretionary stock."
+          "Jill Hazelbaker was named President & Chief Corporate Affairs Officer in May 2026, then announced Nov 4 she steps down Nov 30, 2026 for an external opportunity.",
+          "Chief People Officer Nikki Krishnamurthy stepped down (announced May 11, 2026); the dossier shows no CPO appointment 8-K.",
+          "556 affected workers across 4 WARN clusters in CA and WA over 36m; 10-K labor/safety mentions rose from 14 to 18; CEO pay ratio 360."
         ],
         "is_stale": false
       },
@@ -12684,24 +12677,24 @@
       "contradictions": [],
       "analyst_debate": {
         "company_id": "vfc",
-        "input_hash": "5e73ec7967250f66",
+        "input_hash": "4d2771b191dc84d0",
         "suggested_taxonomy": "Managed Transition",
         "confidence": "medium",
-        "bull_thesis": "VF is promoting from within and cutting slowly, with insider buying, 1,247 open roles and almost no frontline labor friction.",
-        "bear_thesis": "VF is shrinking under heavy top-level churn, and a 564:1 pay ratio over a $33,567 median worker shows a wide gap between executives and the workforce.",
-        "editor_verdict": "Seven exits in three years is real churn. But the key seats went to insiders or were filled the same day, insiders are buying, and there is no NLRB activity. The 3.7% headcount decline and the 564:1 pay ratio are the real fault lines, yet so far they look orderly, not acute.",
-        "key_watch_metric": "Next 10-K headcount vs. the 26,000 baseline, and whether TX WARN activity spreads beyond the single 125-worker cluster.",
-        "model_id": "claude-sonnet-debate-v1",
-        "generated_at": "2026-11-30T05:19:41.399016+00:00",
+        "bull_thesis": "VF's leadership moves are mostly orderly: an internal CFO handoff to its COO, advisory transitions, no Item 2.05 filings, and net insider buying.",
+        "bear_thesis": "Seven officer/board exits in 36 months, three CFOs in that span, a 3.7% headcount cut and a 564:1 CEO pay ratio point to persistent bench churn.",
+        "editor_verdict": "The Bull is supported by orderly handoffs: the COO-to-CFO move, advisory roles for the outgoing executives, no formal restructurings and minimal WARN or NLRB exposure. The Bear points to cumulative churn: seven exits in 36 months, three CFOs and a 3.7% headcount decline. The pace has slowed to two exits in the last 12 months, which supports Managed Transition.",
+        "key_watch_metric": "Whether an 8-K or filing names a new Chief People Officer after Hyder's Jan 28, 2026 move to CCO, and any new WARN notices beyond the single TX cluster.",
+        "model_id": "claude-sonnet-debate_v2_source_linked",
+        "generated_at": "2026-11-30T05:35:54.261099+00:00",
         "bull_points": [
-          "COO Abhishek Dalmia (appointed 2025-04-03) was promoted to CFO on 2026-07-29, the same day Paul Vogel left. That is an internal succession.",
-          "The CAO retirement (2025-05-27) and the CCO swap to Brent Hyder (2026-01-26) were each filled the same day. NLRB shows 0 open cases.",
-          "$1.30M in Form 4 buys vs. $142K in director sales. ATS lists 1,247 open roles, and WARN exposure is a single 125-worker TX cluster."
+          "Abhishek Dalmia, COO since Apr 3, 2025, became CFO effective Aug 1, 2026; Paul Vogel moved to an advisory capacity to assist the transition.",
+          "Zero Item 2.05 restructuring 8-Ks; WARN limited to one TX cluster of 125 affected workers in 36 months; no NLRB cases sampled.",
+          "Insider buys of $1.30M vs. $142K director discretionary sales since Dec 30, 2025; say-on-pay dissent was 4.0% (Jul 22, 2025)."
         ],
         "bear_points": [
-          "7 officer/board exits in 36m, including the CFO (sev 76), the Chief Commercial Officer and The North Face brand president Nicole Otto.",
-          "Headcount fell 3.7% to 26,000 even though 0 Item 2.05 restructurings were filed.",
-          "The CEO pay ratio is 564:1 against median worker pay of $33,567. ATS shows 0.0% AI roles among 1,247 openings."
+          "CFO seat turned over twice: Matthew Puckett's departure (Feb 2024), Paul Vogel (effective Jul 8, 2024), then Vogel's exit from the role as of Aug 1, 2026.",
+          "Headcount fell from 27,000 to 26,000 (-3.7%); The North Face president Nicole Otto's 2024 exit was an involuntary termination without cause.",
+          "CEO pay ratio 564 vs. $33,567 median worker pay; Brent Hyder left the Chief People Officer role to become CCO, with no CPO successor in the dossier."
         ],
         "is_stale": false
       },
@@ -14152,25 +14145,27 @@
           "id": "d2a1cf5ac05851ab",
           "company_id": "aapl",
           "code": "frontline_below_sec",
-          "title": "Frontline Labor Friction Below SEC Radar",
+          "title": "Active NLRB Frontline Docket Without SEC Restructuring Filings",
           "severity": "medium",
-          "claim_side": "Corporate SEC filings register 0 Item 2.05 restructurings and an Active Transition score (53/100).",
-          "reality_side": "Federal NLRB docket shows 13 open cases in recent sample (12 ULP charges, 0 union election petitions in 12m).",
+          "claim_side": "Zero Form 8-K Item 2.05 restructuring filings recorded over 36 months (Atlas Index 53/100).",
+          "reality_side": "Federal NLRB sample (17 cases since 2024-12-16) shows 13 open cases, including 12 ULP (CA) charges and 0 union representation (RC) petitions.",
           "evidence": {
             "nlrb_open_cases": 13,
+            "nlrb_sampled_cases": 17,
+            "nlrb_oldest_date": "2024-12-16",
             "nlrb_ulp_12m": 12,
             "nlrb_rc_12m": 0,
-            "turbulence_index": 53
+            "sec_205_count": 0
           }
         },
         {
           "id": "59d7f35fd965e1b1",
           "company_id": "aapl",
           "code": "silent_shrink",
-          "title": "Silent Workforce Contraction (WARN Without 8-K 2.05)",
+          "title": "State WARN Layoffs Without SEC 8-K Item 2.05",
           "severity": "medium",
-          "claim_side": "Zero Form 8-K Item 2.05 restructuring charges filed with the SEC in the active 36-month window.",
-          "reality_side": "1,017 affected workers recorded across 5 official state WARN notice clusters (CA, MD) (0.61% of 167,000 global staff).",
+          "claim_side": "Zero Form 8-K Item 2.05 restructuring filings recorded in the active 36-month window.",
+          "reality_side": "1,017 affected workers logged across 5 official U.S. state WARN notice clusters (CA, MD, 36m window) (equivalent to 0.61% of 167,000 global staff).",
           "evidence": {
             "sec_205_count": 0,
             "warn_workers_36m": 1017,
@@ -14178,30 +14173,31 @@
             "warn_states": [
               "CA",
               "MD"
-            ]
+            ],
+            "warn_pct_of_global_hc": 0.61
           }
         }
       ],
       "analyst_debate": {
         "company_id": "aapl",
-        "input_hash": "596a6429e4988a46",
+        "input_hash": "6fdc48f57b9e98b3",
         "suggested_taxonomy": "Managed Transition",
-        "confidence": "medium",
-        "bull_thesis": "Apple is running a scripted generational handoff. Every top seat from CEO to GC was filled the same day, while headcount grew and insider sales were pre-scheduled.",
-        "bear_thesis": "In 20 months Apple replaced its CEO, COO, CFO, GC and PAO, while insiders sold about $243M, bought nothing, and ULP charges piled up.",
-        "editor_verdict": "The Bear is right that turning over the entire C-suite in 20 months is a high-stakes reset, and $243M in insider sales with zero buys is a notable divergence. But each seat was refilled immediately, headcount grew, the officer sales were pre-scheduled, and WARN exposure equals 0.61% of staff. This is a heavy but orderly succession, with the 12 ULP charges as the frontline risk to watch.",
-        "key_watch_metric": "Q1 Form 4 director/10b5-1 selling vs. Ternus-era bench retention (8-K 5.02), and the NLRB ULP count vs. the 12-charge baseline.",
-        "model_id": "claude-sonnet-debate-v1",
-        "generated_at": "2026-11-30T05:19:41.399138+00:00",
+        "confidence": "high",
+        "bull_thesis": "Apple is running a sequenced, largely internal succession program across CEO, CFO, COO and General Counsel, with flat-to-up headcount and no Item 2.05 filings.",
+        "bear_thesis": "Simultaneous turnover across nearly every top seat, layoffs absent from SEC filings, and active NLRB charges raise execution and frontline risk.",
+        "editor_verdict": "The breadth of turnover is real: CEO, CFO, COO, General Counsel and PAO have all changed. But the filings describe announced, sequenced transitions, with Cook moving to Executive Chair and Adams staying until late 2026. Headcount growth and WARN exposure at 0.61% of global headcount keep this at Managed Transition. NLRB activity is the frontline item to watch.",
+        "key_watch_metric": "Filings on Kate Adams's retirement as she exits government affairs in late 2026, and whether open NLRB cases move from 13 or new CA/MD WARN clusters are filed.",
+        "model_id": "claude-sonnet-debate_v2_source_linked",
+        "generated_at": "2026-11-30T05:35:54.261328+00:00",
         "bull_points": [
-          "John Ternus was appointed CEO on 2026-04-17, the day Tim Cook's departure was filed. Sabih Khan replaced COO Jeff Williams on 2025-07-08.",
-          "Kevan Parekh (CFO) and Jennifer Newstead (GC) succeeded Maestri and Adams. Headcount rose 0.6% to 167,000.",
-          "$124.6M in officer sales ran through 10b5-1 plans with $0 discretionary. The 1,017 WARN workers equal 0.61% of staff."
+          "Board appointed John Ternus, SVP Hardware Engineering, as CEO; Tim Cook transitions to Executive Chair rather than leaving (announced Apr 20, 2026).",
+          "Kevan Parekh's CFO move was a 'planned succession', effective Jan 1, 2025; Sabih Khan became COO effective Jul 25, 2025, as Jeff Williams handed off the role.",
+          "Headcount rose from 166,000 to 167,000 (+0.6%) with zero Item 2.05 restructurings; median worker pay $139,483."
         ],
         "bear_points": [
-          "Cook, Williams, Maestri, Adams and Kondo all left between 2024-08-26 and 2026-04-17. There were 3 officer/board exits in the last 12m.",
-          "Insiders sold $124.6M through 10b5-1 plans plus $118.5M from directors, with $0 in Form 4 buys.",
-          "The NLRB docket shows 13 open cases with 12 ULP charges in 12m. There were 1,017 WARN workers across 5 CA/MD clusters and 0 Item 2.05 filings."
+          "1,017 affected workers across 5 WARN clusters in CA and MD over 36m (0.61% of global headcount) with no Item 2.05 filing.",
+          "13 open NLRB cases among 17 sampled since Dec 16, 2024, including 12 ULP charges in 12m; 8.6% say-on-pay dissent (Feb 24, 2026) on a 533:1 pay ratio.",
+          "$124.6M in all-insider 10b5-1 sales and $118.5M director discretionary sales since Feb 3, 2026; CEO, CFO, COO, GC and PAO all changed within 36m."
         ],
         "is_stale": false
       },
@@ -15643,14 +15639,16 @@
           "id": "0d4edb537cbd1a0d",
           "company_id": "adbe",
           "code": "insider_divergence",
-          "title": "Discretionary Officer Selling Into Org Strain",
+          "title": "Discretionary Officer Form 4 Sales During Strain Period",
           "severity": "high",
-          "claim_side": "Active organizational strain signals: Turbulence Index 52/100 (Active Transition).",
-          "reality_side": "3 executive officers sold $50.2M in non-10b5-1 discretionary Form 4 stock sales (separately from $0.0M in scheduled 10b5-1 plans).",
+          "claim_side": "Concurrent strain indicators: Atlas Turbulence Index 52/100 (Active Transition).",
+          "reality_side": "3 executive officers recorded $50.2M in non-10b5-1 Form 4 sales (50-filing cap since 2026-01-27), separate from $0.0M in scheduled 10b5-1 insider sales.",
           "evidence": {
             "discretionary_sale_usd": 50237341.59,
             "discretionary_sellers_count": 3,
             "scheduled_10b5_1_usd": 0.0,
+            "coverage_since": "2026-01-27",
+            "hit_filing_cap": true,
             "turbulence_index": 52
           }
         },
@@ -15658,13 +15656,16 @@
           "id": "6a94c5c6747ac051",
           "company_id": "adbe",
           "code": "rhetoric_retreat",
-          "title": "10-K Culture Rhetoric Retreat Amid Pay / Labor Tension",
+          "title": "10-K DEI Disclosure Rate Declined Amid Pay / Labor Pressure",
           "severity": "high",
-          "claim_side": "Form 10-K DEI & Belonging disclosures dropped -93% YoY (15 \u2192 1 mentions from FY2024 to FY2025).",
-          "reality_side": "Coincides with measurable workforce/governance friction: 49.3% Say-on-Pay shareholder dissent.",
+          "claim_side": "Form 10-K DEI & Belonging mention rate declined 89% YoY (15 \u2192 1 mentions; 15.4 \u2192 1.6 per 1k words, FY2024 to FY2025).",
+          "reality_side": "Observed alongside: 49.3% Say-on-Pay dissent (2026).",
           "evidence": {
             "dei_prior": 15,
             "dei_latest": 1,
+            "prior_rate_per_1k": 15.42,
+            "latest_rate_per_1k": 1.63,
+            "rate_drop_pct": 89,
             "ceo_pay_ratio_latest": 217,
             "nlrb_open_cases": 0,
             "say_on_pay_dissent_pct": 49.3
@@ -15674,37 +15675,38 @@
           "id": "bdcba1b5d2a78865",
           "company_id": "adbe",
           "code": "shareholder_pay_revolt",
-          "title": "Shareholder Say-on-Pay Pushback",
+          "title": "Elevated Say-on-Pay Shareholder Dissent Alongside Pay / Strain",
           "severity": "high",
-          "claim_side": "CEO-to-median worker pay ratio stands at 217:1.",
-          "reality_side": "Shareholders cast 49.3% dissent against executive pay in Form 8-K Item 5.07 (2026-04-15).",
+          "claim_side": "Governance context: 217:1 CEO-to-median worker pay ratio; Atlas Turbulence Index 52/100 (Active Transition).",
+          "reality_side": "Shareholders recorded 49.3% dissent on executive compensation in Form 8-K Item 5.07 (2026-04-15).",
           "evidence": {
             "say_on_pay_dissent_pct": 49.3,
             "ceo_pay_ratio_latest": 217,
-            "say_on_pay_date": "2026-04-15"
+            "say_on_pay_date": "2026-04-15",
+            "turbulence_index": 52
           }
         }
       ],
       "analyst_debate": {
         "company_id": "adbe",
-        "input_hash": "e57f8051e7a2614d",
+        "input_hash": "7b3e85a1f60eb674",
         "suggested_taxonomy": "Acute Strain",
-        "confidence": "high",
-        "bull_thesis": "Adobe's workforce looks calm: headcount up 2.1%, zero WARN or NLRB activity, and an internal successor named CEO.",
-        "bear_thesis": "Adobe lost its CEO and CFO within three months, runs finance on an interim basis, faced near-majority pay dissent and dropped DEI language.",
-        "editor_verdict": "The calm workforce is real: headcount is growing and there are no WARN or NLRB signals. But the Bear wins on governance. Losing the CEO, CFO and a business-unit President in six months, keeping an interim CFO, near-majority pay dissent and $50.2M in discretionary officer sales add up to acute strain at the top, not a managed handoff.",
-        "key_watch_metric": "An 8-K 5.02 naming a permanent CFO to replace interim Steven Day, and the next 8-K 5.07 Say-on-Pay vote vs. the 49.3% dissent baseline.",
-        "model_id": "claude-sonnet-debate-v1",
-        "generated_at": "2026-11-30T05:19:41.399259+00:00",
+        "confidence": "medium",
+        "bull_thesis": "Despite C-suite turnover, Adobe's workforce base is expanding, with no Item 2.05 restructurings, no WARN filings, no NLRB cases, and an internal CEO pick.",
+        "bear_thesis": "CEO, CFO and a business-unit president all turned over in six months, alongside near-majority say-on-pay dissent and $50M of officer discretionary sales.",
+        "editor_verdict": "The workforce data is healthy: headcount is growing, with no restructurings, WARN filings or NLRB cases. But the top of the house is under strain: CEO, CFO and business-unit president turnover inside six months, an interim CFO, 49.3% say-on-pay dissent, and $50M of unscheduled officer sales. The governance and leadership signals outweigh the stable base, so this is Acute Strain.",
+        "key_watch_metric": "Whether Chakravarthy takes over as CEO on Dec 1, 2026 as filed, and whether an 8-K names a permanent CFO to replace interim CFO Steven Day.",
+        "model_id": "claude-sonnet-debate_v2_source_linked",
+        "generated_at": "2026-11-30T05:35:54.261515+00:00",
         "bull_points": [
-          "Headcount rose 2.1% to 31,360, with 0 WARN workers, 0 NLRB cases and 0 Item 2.05 restructurings over 36 months.",
-          "Anil Chakravarthy was appointed President, CEO and Director on 2026-09-02, filling the seat Shantanu Narayen left on 2026-03-09.",
-          "8.3% of 266 open ATS roles are AI-focused, and median worker pay is $235,989 at a moderate 217:1 CEO pay ratio."
+          "Headcount grew from 30,709 to 31,360 (+2.1%) FY2024\u2192FY2025, with zero Item 2.05 restructuring 8-Ks and zero WARN affected workers in 36m.",
+          "Board appointed Anil Chakravarthy, the company's current President of Customer Experience Orchestration, as CEO effective Dec 1, 2026.",
+          "No NLRB cases sampled; median worker pay $235,989 and a 217:1 CEO pay ratio; 266 open roles, with 8.3% of 60 sampled being AI roles."
         ],
         "bear_points": [
-          "CEO Narayen left (sev 86, 2026-03-09), then CFO Daniel Durn (2026-06-08, Steven Day interim). President David Wadhwani left on 2026-09-02.",
-          "Say-on-Pay dissent hit 49.3% (2026-04-15). 10-K DEI & Belonging mentions fell 15\u21921, a rhetoric shift score of 76.",
-          "3 officers sold $50.2M in discretionary, non-10b5-1 stock vs. just $1.95M in buys during the leadership upheaval."
+          "Narayen gave notice of his CEO transition Mar 9, 2026; CFO Durn resigned effective Jun 15, 2026 (Steven Day is interim); Wadhwani stepped down effective Sep 27, 2026.",
+          "Say-on-pay dissent reached 49.3% at the Apr 15, 2026 vote.",
+          "$50.2M of officer discretionary Form 4 sales by 3 sellers since Jan 27, 2026, with $0 under 10b5-1; 10-K DEI/belonging mentions fell from 15 to 1."
         ],
         "is_stale": false
       },
@@ -17002,24 +17004,24 @@
       "contradictions": [],
       "analyst_debate": {
         "company_id": "nvda",
-        "input_hash": "6321e3e8fedc18b8",
-        "suggested_taxonomy": "Managed Transition",
+        "input_hash": "8416f2eb3051e841",
+        "suggested_taxonomy": "Acute Strain",
         "confidence": "medium",
-        "bull_thesis": "NVIDIA is scaling fast with no layoff footprint; its 8-K churn reads as orderly succession, with Jen-Hsun Huang reappointed CEO 11 days after his departure filing.",
-        "bear_thesis": "An 11-day CEO departure and reappointment, 4 officer/board exits in 12 months and a sharp retreat in people disclosures point to governance volatility behind the growth story.",
-        "editor_verdict": "Growth fundamentals favour the Bull: headcount is up 16.7%, there is no WARN or NLRB footprint, and each exit was backfilled (Gawel for Robertson as CAO). But an 11-day CEO departure and reappointment, a gutted people-disclosure section and $1.4B in director selling are real governance signals. This is a managed transition with a leadership-continuity question mark, not strain.",
-        "key_watch_metric": "Any follow-up 8-K explaining the Nov 2026 CEO departure and reappointment, against the Q1 Form 4 director and officer selling pace.",
-        "model_id": "claude-sonnet-debate-v1",
-        "generated_at": "2026-11-30T05:20:18.639004+00:00",
+        "bull_thesis": "Headcount grew 16.7% to 42,000 with no Item 2.05 restructurings or WARN notices, and Jen-Hsun Huang was reinstated as CEO 11 days after resigning.",
+        "bear_thesis": "The CEO resigned and was reinstated within 11 days in November 2026, while 10-K people-theme language collapsed (rhetoric shift score 80).",
+        "editor_verdict": "The workforce picture is expansionary and calm: +16.7% headcount and no restructuring or WARN signal. But an 11-day CEO resignation and reinstatement, a named interim CEO and a pending field-operations succession are acute C-suite upheaval. That outweighs the growth for now.",
+        "key_watch_metric": "Any new Item 5.02 8-K in the next 90 days clarifying Colette Kress's interim CEO status or naming Ajay Puri's successor and their employment start date.",
+        "model_id": "claude-sonnet-debate_v2_source_linked",
+        "generated_at": "2026-11-30T05:36:32.758007+00:00",
         "bull_points": [
-          "10-K headcount rose 16.7% to 42,000, with zero WARN workers, zero WARN clusters and zero Item 2.05 restructurings in 36 months.",
-          "Succession was covered: CFO Colette Kress served as interim CEO on 2026-11-11, and Huang's reappointment was filed on 2026-11-22.",
-          "Zero open NLRB cases, about 2,000 open ATS roles (6.7% AI-tagged) and a $282,050 median pay point to an expanding, well-paid workforce."
+          "Headcount rose from 36,000 to 42,000 (+16.7%) between FY2025 and FY2026, with zero Item 2.05 restructurings and zero WARN-affected workers in 36 months.",
+          "The CAO handoff was orderly: Donald Robertson's retirement and Scott Gawel's start were both effective May 4, 2026.",
+          "The ATS shows 2,000 open roles (6.7% AI-tagged in a 60-role sample). Median worker pay is $282,050 and the CEO pay ratio is 129."
         ],
         "bear_points": [
-          "A severity-86 CEO departure 8-K (2026-11-11), with Kress as interim CEO, is unexplained in the dossier and sits beside 5 officer/board exits in 36 months.",
-          "Rhetoric shift score of 80: 10-K DEI mentions fell 12\u21921, pay/wellbeing 9\u21923 and labor/safety 7\u21922 year over year.",
-          "Directors sold $1.40B and officers sold $96.1M under 10b5-1 plans, with $0 in insider buys."
+          "The Board accepted Huang's resignation effective November 11, 2026, appointed CFO Colette Kress interim CEO pending a search, then reinstated Huang on November 22, 2026.",
+          "10-K theme mentions fell from FY2025 to FY2026: DEI/belonging 12\u21921, pay/wellbeing 9\u21923, labor/safety 7\u21922 and RTO 2\u21920.",
+          "There were 5 officer/board exits in 36 months (4 in 12m). Ajay Puri announced his retirement as EVP Worldwide Field Operations, and Persis Drell resigned from the board and its Compensation Committee."
         ],
         "is_stale": false
       },
@@ -18528,10 +18530,10 @@
           "id": "2f6f3d29c020f1d8",
           "company_id": "meta",
           "code": "silent_shrink",
-          "title": "Silent Workforce Contraction (WARN Without 8-K 2.05)",
+          "title": "State WARN Layoffs Without SEC 8-K Item 2.05",
           "severity": "high",
-          "claim_side": "Zero Form 8-K Item 2.05 restructuring charges filed with the SEC in the active 36-month window.",
-          "reality_side": "6,145 affected workers recorded across 9 official state WARN notice clusters (CA, WA) (7.79% of 78,865 global staff).",
+          "claim_side": "Zero Form 8-K Item 2.05 restructuring filings recorded in the active 36-month window.",
+          "reality_side": "6,145 affected workers logged across 9 official U.S. state WARN notice clusters (CA, WA, 36m window) (equivalent to 7.79% of 78,865 global staff).",
           "evidence": {
             "sec_205_count": 0,
             "warn_workers_36m": 6145,
@@ -18539,46 +18541,31 @@
             "warn_states": [
               "CA",
               "WA"
-            ]
-          }
-        },
-        {
-          "id": "9364b7cdd8154f92",
-          "company_id": "meta",
-          "code": "ai_pivot_vs_headcount",
-          "title": "AI Rhetoric / Hiring Surge vs. Workforce Contraction",
-          "severity": "medium",
-          "claim_side": "10-K AI & Automation mentions rose 0 \u2192 2, signaling aggressive automation/AI investment.",
-          "reality_side": "Paired with 6,145 WARN layoffs\u2014pointing to AI-era operating-model compression.",
-          "evidence": {
-            "ai_prior": 0,
-            "ai_latest": 2,
-            "ai_role_pct": 0.0,
-            "headcount_delta_pct": 6.5,
-            "warn_workers_36m": 6145
+            ],
+            "warn_pct_of_global_hc": 7.79
           }
         }
       ],
       "analyst_debate": {
         "company_id": "meta",
-        "input_hash": "37fb8803ca3ddb57",
+        "input_hash": "ecb13a945a7d05b7",
         "suggested_taxonomy": "Managed Transition",
         "confidence": "medium",
-        "bull_thesis": "Meta is reshaping its workforce, not shrinking it: headcount still grew 6.5% to 78,865 while the board and C-suite were reset in an orderly way.",
-        "bear_thesis": "6,145 WARN-noticed workers across 9 CA/WA clusters with zero Item 2.05 filings means material layoffs ran below the SEC disclosure radar.",
-        "editor_verdict": "The Bear's silent-shrink finding is the sharpest fact here: 6,145 WARN workers with no Item 2.05 filing is a disclosure gap worth tracking. Net 6.5% headcount growth and contained executive moves, though, argue for a skill-swap restructuring rather than strain. This is a managed transition with an opacity penalty.",
-        "key_watch_metric": "New CA/WA WARN cluster filings against next 10-K headcount, and whether any Item 2.05 8-K is filed.",
-        "model_id": "claude-sonnet-debate-v1",
-        "generated_at": "2026-11-30T05:20:18.639350+00:00",
+        "bull_thesis": "Headcount grew 6.5% to 78,865, and board changes were announced as non-re-elections or role transitions rather than abrupt exits.",
+        "bear_thesis": "6,145 WARN-affected workers across 9 CA/WA notice clusters, with no Item 2.05 8-K, form a high-severity silent-shrink signal.",
+        "editor_verdict": "Net headcount growth and orderly, announced board transitions point to managed change. But 6,145 WARN-affected workers with no Item 2.05 disclosure is a material gap between labor filings and SEC filings. Managed Transition, flagged for silent shrink.",
+        "key_watch_metric": "New CA or WA WARN filings by Meta in the next 90 days, and whether any Item 2.05 8-K accompanies them.",
+        "model_id": "claude-sonnet-debate_v2_source_linked",
+        "generated_at": "2026-11-30T05:36:32.758354+00:00",
         "bull_points": [
-          "10-K headcount rose 6.5% to 78,865 even as WARN notices were filed, which looks like a skill swap rather than net contraction.",
-          "Dina Powell McCormick left the board on 2025-12-19 and was appointed President and Vice Chairman on 2026-01-12, an internal-to-executive handoff.",
-          "Officers made $0 in discretionary Form 4 sales; officer selling ran only through $115.3M of scheduled 10b5-1 plans."
+          "Headcount rose from 74,067 to 78,865 (+6.5%) between FY2024 and FY2025, with zero Item 2.05 restructurings in 36 months.",
+          "Dina Powell McCormick resigned from the board on December 19, 2025, then was appointed President and Vice Chairman effective January 12, 2026: a role transition, not a departure.",
+          "Hock E. Tan and Tracey T. Travis chose not to stand for re-election at the 2026 Annual Meeting. Median worker pay is $388,200 with a CEO pay ratio of 65."
         ],
         "bear_points": [
-          "High-severity silent shrink: 6,145 WARN workers (7.79% of staff) across 9 clusters, yet 0 Item 2.05 restructuring 8-Ks in 36 months.",
-          "10-K AI/automation mentions went from 0 to 2 alongside those layoffs, consistent with AI-era operating-model compression.",
-          "4 open NLRB cases and 2 ULP charges in 12 months, plus board exits by Hock Tan and Tracey Travis on 2026-04-08."
+          "WARN filings show 6,145 affected workers in 9 notice clusters across CA and WA over 36 months, about 7.79% of global headcount, against zero Item 2.05 filings.",
+          "In a capped sample of 8 NLRB cases since January 12, 2023, 4 remain open, and 2 ULP charges were filed in the last 12 months.",
+          "Insider 10b5-1 sales totalled $115.3M across all insiders since August 18, 2026 (filing cap hit), plus $12.8M in director discretionary sales."
         ],
         "is_stale": false
       },
@@ -20028,38 +20015,40 @@
           "id": "fb7303bfbd81da0f",
           "company_id": "tgt",
           "code": "insider_divergence",
-          "title": "Discretionary Officer Selling Into Org Strain",
+          "title": "Discretionary Officer Form 4 Sales During Strain Period",
           "severity": "high",
-          "claim_side": "Active organizational strain signals: Turbulence Index 49/100 (Active Transition); -5.7% YoY 10-K headcount.",
-          "reality_side": "6 executive officers sold $33.3M in non-10b5-1 discretionary Form 4 stock sales (separately from $0.0M in scheduled 10b5-1 plans).",
+          "claim_side": "Concurrent strain indicators: Atlas Turbulence Index 49/100 (Active Transition); -5.7% YoY 10-K headcount.",
+          "reality_side": "6 executive officers recorded $33.3M in non-10b5-1 Form 4 sales (12m window), separate from $0.0M in scheduled 10b5-1 insider sales.",
           "evidence": {
             "discretionary_sale_usd": 33288508.95,
             "discretionary_sellers_count": 6,
             "scheduled_10b5_1_usd": 0.0,
+            "coverage_since": "2026-03-11",
+            "hit_filing_cap": false,
             "turbulence_index": 49
           }
         }
       ],
       "analyst_debate": {
         "company_id": "tgt",
-        "input_hash": "6f514c2eea00dbfa",
-        "suggested_taxonomy": "Acute Strain",
+        "input_hash": "ef0784d1a77cb0c5",
+        "suggested_taxonomy": "Managed Transition",
         "confidence": "medium",
-        "bull_thesis": "Target's CEO handoff was a planned bench promotion: Fiddelke went from COO (2024-01-16) to CEO (2025-08-15), with every key seat backfilled from inside.",
-        "bear_thesis": "A 5.7% headcount drop, a full C-suite rebuild and $33.3M in discretionary officer selling add up to a workforce under strain while insiders cash out.",
-        "editor_verdict": "The Bull is right that the CEO succession was orderly. But a 5.7% contraction on a 415,000 base, three EVP departures inside 9 months and $33.3M in discretionary officer selling go beyond a contained transition. Acute Strain, driven by insider behaviour and frontline pay distance more than by layoffs.",
-        "key_watch_metric": "Next-quarter Form 4 discretionary officer sales against retention of Fiddelke's new EVP bench, including Roath as COO.",
-        "model_id": "claude-sonnet-debate-v1",
-        "generated_at": "2026-11-30T05:20:18.639499+00:00",
+        "bull_thesis": "The CEO succession was announced months ahead: an internal COO elevated, and the outgoing CEO retained as Executive Chair.",
+        "bear_thesis": "Headcount fell 5.7% amid C-suite reshuffles, while officers sold $33.3M at their own discretion and frontline pay sits at a 794x CEO pay ratio.",
+        "editor_verdict": "The CEO handoff was telegraphed, internal and stabilized by an Executive Chair, and the WARN footprint is negligible. A 5.7% headcount contraction and concentrated discretionary officer selling keep pressure on, but the evidence reads as an orderly transition rather than acute strain.",
+        "key_watch_metric": "Officer Form 4 filings in the next 90 days: whether discretionary sales continue beyond the $33.3M logged since March 11, 2026.",
+        "model_id": "claude-sonnet-debate_v2_source_linked",
+        "generated_at": "2026-11-30T05:36:32.758509+00:00",
         "bull_points": [
-          "Michael Fiddelke was appointed COO in Jan 2024 before succeeding Brian Cornell as CEO in Aug 2025, a telegraphed succession.",
-          "Seats were refilled quickly: Lisa Roath was named COO on 2026-02-06 and Jim Lee became CFO in Sept 2024; only 1 officer/board exit in the last 12 months.",
-          "The layoff footprint is light (85 WARN workers, 1 CA cluster), with about 2,000 open ATS roles still listed."
+          "Announced August 2025: Michael Fiddelke, then EVP and COO, would become CEO effective February 1, 2026, with Brian Cornell staying as Executive Chair.",
+          "Lisa Roath was appointed EVP and COO and Rick Gomez stepped down as Chief Commercial Officer, both effective February 15, 2026.",
+          "WARN exposure is minimal: 85 affected workers in 1 CA cluster over 36 months, with zero Item 2.05 restructurings."
         ],
         "bear_points": [
-          "10-K headcount fell 5.7% to 415,000 with no Item 2.05 filing, so contraction ran through attrition or hiring freezes rather than disclosed restructuring.",
-          "High-severity insider divergence: 6 officers sold $33.3M in non-10b5-1 discretionary Form 4 sales, against $0 in buys.",
-          "A 794:1 CEO pay ratio on a $27,506 median worker, plus 2 open NLRB ULP cases; the CCO, CSO and CLO all exited (2025-2026)."
+          "Headcount dropped from 440,000 to 415,000 (-5.7%) between FY2025 and FY2026.",
+          "Since March 11, 2026, 6 sellers made $33.3M in discretionary officer sales and $0 in 10b5-1 sales (no filing cap): a high-severity insider divergence.",
+          "Median worker pay is $27,506 against a CEO pay ratio of 794. The Chief Strategy and Chief Legal officers both stepped down in May 2025."
         ],
         "is_stale": false
       },
@@ -21408,27 +21397,30 @@
           "id": "7083fe2a55b8a4cb",
           "company_id": "gm",
           "code": "frontline_below_sec",
-          "title": "Frontline Labor Friction Below SEC Radar",
+          "title": "Active NLRB Frontline Docket Without SEC Restructuring Filings",
           "severity": "high",
-          "claim_side": "Corporate SEC filings register 0 Item 2.05 restructurings and an Active Transition score (48/100).",
-          "reality_side": "Federal NLRB docket shows 28 open cases in recent sample (14 ULP charges, 0 union election petitions in 12m).",
+          "claim_side": "Zero Form 8-K Item 2.05 restructuring filings recorded over 36 months (Atlas Index 48/100).",
+          "reality_side": "Federal NLRB sample (30 cases since 2026-08-06) shows 28 open cases, including 14 ULP (CA) charges and 0 union representation (RC) petitions.",
           "evidence": {
             "nlrb_open_cases": 28,
+            "nlrb_sampled_cases": 30,
+            "nlrb_oldest_date": "2026-08-06",
             "nlrb_ulp_12m": 14,
             "nlrb_rc_12m": 0,
-            "turbulence_index": 48
+            "sec_205_count": 0
           }
         },
         {
           "id": "4b42b9b27ad46e67",
           "company_id": "gm",
           "code": "cut_and_reload",
-          "title": "Cut & Reload Talent Churn",
+          "title": "Active Open Hiring Alongside 36m Layoff Filings",
           "severity": "medium",
-          "claim_side": "General Motors currently lists 581+ open public roles (11.7% AI/ML tagged via Workday CXS).",
-          "reality_side": "Simultaneously logged 1,483 state WARN layoffs (CA) inside the 36-month window\u2014indicating structural skill swap rather than clean growth.",
+          "claim_side": "Current public career API (Workday CXS) lists 581+ open roles (11.7% AI/ML tagged across 60 sampled postings).",
+          "reality_side": "Inside the 36-month window, General Motors also recorded 1,483 state WARN workers across 7 notice clusters (CA).",
           "evidence": {
             "open_roles": 581,
+            "sampled_roles": 60,
             "ai_role_pct": 11.7,
             "warn_workers_36m": 1483,
             "restructuring_36m": 0
@@ -21438,40 +21430,41 @@
           "id": "7ac9b5a3e0de1206",
           "company_id": "gm",
           "code": "silent_shrink",
-          "title": "Silent Workforce Contraction (WARN Without 8-K 2.05)",
+          "title": "State WARN Layoffs Without SEC 8-K Item 2.05",
           "severity": "medium",
-          "claim_side": "Zero Form 8-K Item 2.05 restructuring charges filed with the SEC in the active 36-month window.",
-          "reality_side": "1,483 affected workers recorded across 7 official state WARN notice clusters (CA) (0.95% of 156,000 global staff).",
+          "claim_side": "Zero Form 8-K Item 2.05 restructuring filings recorded in the active 36-month window.",
+          "reality_side": "1,483 affected workers logged across 7 official U.S. state WARN notice clusters (CA, 36m window) (equivalent to 0.95% of 156,000 global staff).",
           "evidence": {
             "sec_205_count": 0,
             "warn_workers_36m": 1483,
             "warn_clusters": 7,
             "warn_states": [
               "CA"
-            ]
+            ],
+            "warn_pct_of_global_hc": 0.95
           }
         }
       ],
       "analyst_debate": {
         "company_id": "gm",
-        "input_hash": "2abedbb2e7119ecd",
+        "input_hash": "dd108720fab541b6",
         "suggested_taxonomy": "Managed Transition",
         "confidence": "medium",
-        "bull_thesis": "GM's leadership is stable and its hiring mix is tilting toward AI (11.7% of 581 roles), which reads as a deliberate skill swap rather than decline.",
-        "bear_thesis": "28 open NLRB cases sit beneath a clean SEC record, and two material impairments plus quiet CA cuts suggest frontline friction the 8-Ks don't show.",
-        "editor_verdict": "The leadership bench is calm and the hiring tilt toward AI is real, which supports an orderly transition at the top. The Bear's NLRB docket (28 open, 14 ULPs) is the dominant risk signal, but it reflects friction at the frontline rather than collapse at the top. Managed Transition, with labor relations as the pressure point.",
-        "key_watch_metric": "Change in open NLRB cases and ULP filings against new CA WARN clusters and next 10-K headcount.",
-        "model_id": "claude-sonnet-debate-v1",
-        "generated_at": "2026-11-30T05:20:18.639623+00:00",
+        "bull_thesis": "There were no Item 2.05 restructurings, executive exits were announced well ahead with named successors, and Say-on-Pay dissent was 6.5%.",
+        "bear_thesis": "28 of 30 sampled NLRB cases are open, with 14 ULP charges in 12 months, alongside 1,483 WARN-affected workers and no Item 2.05.",
+        "editor_verdict": "Leadership succession at GM is orderly and telegraphed, and WARN exposure is under 1% of headcount. But the concentration of open NLRB cases in a recent sample is a real frontline pressure point. Managed Transition, with labor friction as the key risk.",
+        "key_watch_metric": "Dispositions or new filings among GM's 28 open NLRB cases over the next 90 days, and any 8-K naming Hatto's CAO successor before April 1, 2027.",
+        "model_id": "claude-sonnet-debate_v2_source_linked",
+        "generated_at": "2026-11-30T05:36:32.758654+00:00",
         "bull_points": [
-          "Exits are confined to retirements and a planned legal handoff (Glidden to Dixton, 2024-06-24); there were no CEO-level 8-Ks in the window.",
-          "581 open roles, 11.7% AI/ML-tagged, signal active reskilling even as headcount eased 3.7% to 156,000.",
-          "Say-on-pay dissent was only 6.5%, and WARN impact is 0.95% of staff (1,483 workers, all in CA)."
+          "CAO Christopher Hatto announced on October 23, 2026 that he will retire effective April 1, 2027, giving a long runway.",
+          "When Craig Glidden left in 2024, the Board elected Grant Dixton as his successor as EVP and Chief Legal and Public Policy Officer.",
+          "Say-on-Pay dissent was 6.5% at the June 2, 2026 vote. The ATS shows 581 open roles, 11.7% AI-tagged in a 60-role sample."
         ],
         "bear_points": [
-          "High-severity frontline gap: 28 open NLRB cases and 14 ULP charges in 12 months, against 0 Item 2.05 filings.",
-          "Material asset impairments filed on 2024-12-02 and 2025-10-07 ($1.6B) point to repeated strategic write-downs.",
-          "Cut and reload: 1,483 WARN layoffs across 7 CA clusters alongside 581 open roles, plus $151.3M in 10b5-1 officer selling."
+          "28 of 30 NLRB cases sampled since August 6, 2026 are open, and 14 ULP charges were filed in 12 months: frontline friction not visible in SEC filings.",
+          "WARN filings show 1,483 affected workers in 7 CA clusters over 36 months while hiring continues (581 open roles): a cut-and-reload signal.",
+          "Headcount fell from 162,000 to 156,000 (-3.7%). The Audit Committee approved $1.6B in GM North America charges in October 2025."
         ],
         "is_stale": false
       },
@@ -22665,13 +22658,16 @@
           "id": "e9dfd3de293c945f",
           "company_id": "rivn",
           "code": "rhetoric_retreat",
-          "title": "10-K Culture Rhetoric Retreat Amid Pay / Labor Tension",
-          "severity": "high",
-          "claim_side": "Form 10-K DEI & Belonging disclosures dropped -86% YoY (7 \u2192 1 mentions from FY2024 to FY2025).",
-          "reality_side": "Coincides with measurable workforce/governance friction: 4,458:1 CEO-to-median pay ratio.",
+          "title": "10-K DEI Disclosure Rate Declined Amid Pay / Labor Pressure",
+          "severity": "medium",
+          "claim_side": "Form 10-K DEI & Belonging mention rate declined 63% YoY (7 \u2192 1 mentions; 7.0 \u2192 2.6 per 1k words, FY2024 to FY2025).",
+          "reality_side": "Observed alongside: 4,458:1 CEO-to-median pay ratio.",
           "evidence": {
             "dei_prior": 7,
             "dei_latest": 1,
+            "prior_rate_per_1k": 7.0,
+            "latest_rate_per_1k": 2.56,
+            "rate_drop_pct": 63,
             "ceo_pay_ratio_latest": 4458,
             "nlrb_open_cases": 0,
             "say_on_pay_dissent_pct": null
@@ -22680,24 +22676,24 @@
       ],
       "analyst_debate": {
         "company_id": "rivn",
-        "input_hash": "3e0c20628955eab3",
+        "input_hash": "cf1fbc81a8e627a5",
         "suggested_taxonomy": "Managed Transition",
         "confidence": "medium",
-        "bull_thesis": "Rivian is a growing scale-up with modest, targeted layoffs, no labor disputes and an insider buy, which looks like a company maturing rather than cracking.",
-        "bear_thesis": "A finance seat that turns over repeatedly, a 4,458:1 pay ratio and a near-total DEI retreat suggest governance strain at the top of a cash-sensitive company.",
-        "editor_verdict": "Workforce signals favour the Bull: headcount is growing, there is no NLRB activity and an insider made a buy. The Bear's concern sits at the top, with an interim CFO two months after the permanent CFO left, an extreme pay ratio and DEI language gutted. Managed Transition, but finance-seat continuity is the swing factor.",
-        "key_watch_metric": "Whether a permanent CFO 8-K is filed within 90 days, against new CA/MD WARN clusters.",
-        "model_id": "claude-sonnet-debate-v1",
-        "generated_at": "2026-11-30T05:20:18.639770+00:00",
+        "bull_thesis": "The CFO exit was announced two months ahead, with the current VP of Finance named interim CFO on the same effective date, while headcount grew 2.5%.",
+        "bear_thesis": "The CFO seat is interim-held, finance leadership has churned, DEI language fell 63% per 1k words, and the CEO pay ratio is 4,458.",
+        "editor_verdict": "Rivian's workforce is growing and restructuring signals are absent, so the strain is concentrated in finance leadership and in rhetoric. With an interim CFO and a 4,458x pay ratio, this is a transition to watch, but the evidence remains contained.",
+        "key_watch_metric": "An Item 5.02 8-K within 90 days naming a permanent CFO to succeed interim CFO Derek Mulvey.",
+        "model_id": "claude-sonnet-debate_v2_source_linked",
+        "generated_at": "2026-11-30T05:36:32.758792+00:00",
         "bull_points": [
-          "10-K headcount rose 2.5% to 15,232 with 998 open ATS roles; WARN impact is limited to 480 workers across 3 CA/MD clusters.",
-          "Zero open NLRB cases and zero ULP or union petitions in 12 months.",
-          "Insiders bought $251,460 of stock, and only $3.0M was sold under 10b5-1 plans, with no discretionary officer sales."
+          "Claire McDonough gave notice on August 24, 2026 of a resignation effective October 30, 2026. VP of Finance Derek Mulvey was named interim CFO effective the same day.",
+          "Headcount rose from 14,861 to 15,232 (+2.5%) between FY2024 and FY2025, with zero Item 2.05 restructurings in 36 months.",
+          "There were 0 sampled NLRB cases, the ATS shows 998 open roles, and insiders recorded $251,460 in Form 4 buys since March 24, 2026."
         ],
         "bear_points": [
-          "CFO Claire McDonough left on 2026-08-24, and only an interim CFO (Derek Mulvey) was named, on 2026-10-27, after the 2024 CAO exit.",
-          "High-severity rhetoric retreat: 10-K DEI and belonging mentions fell 7\u21921 (-86%) year over year.",
-          "A 4,458:1 CEO-to-median pay ratio, and the CCO and President of Business Growth (Kjell Gruner) departed in July 2024."
+          "There have been repeated finance exits: CAO Jeffrey Baker resigned in July 2024 and CFO McDonough in October 2026, leaving an interim CFO in place.",
+          "10-K DEI/belonging mentions fell from 7 to 1 between FY2024 and FY2025, a 63% drop in rate per 1k words. The CEO pay ratio is 4,458 against $90,316 median pay.",
+          "WARN filings show 480 affected workers in 3 notice clusters across CA and MD over 36 months. Rose Marcario resigned from the board effective January 1, 2026."
         ],
         "is_stale": false
       },
@@ -23910,85 +23906,59 @@
           "id": "03d365b039827d98",
           "company_id": "nflx",
           "code": "rhetoric_retreat",
-          "title": "10-K Culture Rhetoric Retreat Amid Pay / Labor Tension",
+          "title": "10-K DEI Disclosure Rate Declined Amid Pay / Labor Pressure",
           "severity": "high",
-          "claim_side": "Form 10-K DEI & Belonging disclosures dropped -88% YoY (8 \u2192 1 mentions from FY2024 to FY2025).",
-          "reality_side": "Coincides with measurable workforce/governance friction: 255:1 CEO-to-median pay ratio, 7 open NLRB cases in sample.",
+          "claim_side": "Form 10-K DEI & Belonging mention rate declined 84% YoY (8 \u2192 1 mentions; 9.2 \u2192 1.4 per 1k words, FY2024 to FY2025).",
+          "reality_side": "Observed alongside: 255:1 CEO-to-median pay ratio, 7 open NLRB cases in sample.",
           "evidence": {
             "dei_prior": 8,
             "dei_latest": 1,
+            "prior_rate_per_1k": 9.22,
+            "latest_rate_per_1k": 1.44,
+            "rate_drop_pct": 84,
             "ceo_pay_ratio_latest": 255,
             "nlrb_open_cases": 7,
             "say_on_pay_dissent_pct": null
           }
         },
         {
-          "id": "5f6f48472b482ec4",
-          "company_id": "nflx",
-          "code": "ai_pivot_vs_headcount",
-          "title": "AI Rhetoric / Hiring Surge vs. Workforce Contraction",
-          "severity": "medium",
-          "claim_side": "40.0% of sampled open ATS roles are AI/ML focused, signaling aggressive automation/AI investment.",
-          "reality_side": "Paired with 553 WARN layoffs\u2014pointing to AI-era operating-model compression.",
-          "evidence": {
-            "ai_prior": 0,
-            "ai_latest": 0,
-            "ai_role_pct": 40.0,
-            "headcount_delta_pct": 14.3,
-            "warn_workers_36m": 553
-          }
-        },
-        {
-          "id": "06bd624ba38d4cdc",
-          "company_id": "nflx",
-          "code": "cut_and_reload",
-          "title": "Cut & Reload Talent Churn",
-          "severity": "medium",
-          "claim_side": "Netflix currently lists 447+ open public roles (40.0% AI/ML tagged via Netflix Eightfold).",
-          "reality_side": "Simultaneously logged 553 state WARN layoffs (CA) inside the 36-month window\u2014indicating structural skill swap rather than clean growth.",
-          "evidence": {
-            "open_roles": 447,
-            "ai_role_pct": 40.0,
-            "warn_workers_36m": 553,
-            "restructuring_36m": 0
-          }
-        },
-        {
           "id": "81a8e70e3e672485",
           "company_id": "nflx",
           "code": "insider_divergence",
-          "title": "Discretionary Officer Selling Into Org Strain",
+          "title": "Discretionary Officer Form 4 Sales During Strain Period",
           "severity": "medium",
-          "claim_side": "Active organizational strain signals: 553 WARN workers.",
-          "reality_side": "4 executive officers sold $7.7M in non-10b5-1 discretionary Form 4 stock sales (separately from $11.2M in scheduled 10b5-1 plans).",
+          "claim_side": "Concurrent strain indicators: 553 36m WARN workers.",
+          "reality_side": "4 executive officers recorded $7.7M in non-10b5-1 Form 4 sales (50-filing cap since 2026-08-04), separate from $11.2M in scheduled 10b5-1 insider sales.",
           "evidence": {
             "discretionary_sale_usd": 7653799.7,
             "discretionary_sellers_count": 4,
             "scheduled_10b5_1_usd": 11211966.85,
+            "coverage_since": "2026-08-04",
+            "hit_filing_cap": true,
             "turbulence_index": 42
           }
         }
       ],
       "analyst_debate": {
         "company_id": "nflx",
-        "input_hash": "a81ea3595fa2b007",
+        "input_hash": "012b968c4c948813",
         "suggested_taxonomy": "Managed Transition",
         "confidence": "medium",
-        "bull_thesis": "Netflix is growing (+14.3% headcount to 16,000) while retiring its founder-era board in a staged, filed sequence and pivoting hiring hard toward AI.",
-        "bear_thesis": "Netflix is shedding its founding governance, quietly dropping DEI language (8 to 1 mentions) and swapping workers for AI roles while officers sell discretionary stock.",
-        "editor_verdict": "The Bull has the stronger hand on fundamentals: 14.3% headcount growth and no 2.05 filings do not describe a company in strain. The Bear's best point is cultural, not operational: the -88% DEI rhetoric retreat and $7.7M in discretionary insider sales show where priorities are moving. The board turnover is real but sequenced, so this is a managed handoff.",
-        "key_watch_metric": "Next 10-K: DEI mention count and headcount vs. any new CA WARN clusters, plus officer discretionary Form 4 sales after Sweeney's board exit.",
-        "model_id": "claude-sonnet-debate-v1",
-        "generated_at": "2026-11-30T05:20:55.719403+00:00",
+        "bull_thesis": "Netflix grew headcount 14.3% to 16,000 with no Item 2.05 restructurings, and its board changes are dated, announced 8-K exits rather than operating upheaval.",
+        "bear_thesis": "DEI language fell 84% while the board kept turning over and insiders sold at their own discretion. Netflix's people story is getting thinner as governance shifts.",
+        "editor_verdict": "The workforce side is calm: no Item 2.05 restructurings, headcount up 14.3%, and limited CA WARN exposure. The pressure is in governance and messaging. A founder is stepping back over two cycles, a director left mid-term, and the DEI language collapsed. That reads as an orderly but real transition. Neither filing shows strain.",
+        "key_watch_metric": "Next 10-K: whether headcount holds at or above 16,000 and dei_belonging mentions stay at 1, plus any 8-K Item 5.02 board appointment filling the Sweeney and Hastings seats.",
+        "model_id": "claude-sonnet-debate_v2_source_linked",
+        "generated_at": "2026-11-30T05:37:22.453784+00:00",
         "bull_points": [
-          "Headcount rose 14.3% to 16,000 with zero Form 8-K Item 2.05 restructurings in 36 months; this is a company adding people, not cutting them.",
-          "Reed Hastings stepped back in stages: Executive Chairman exit (2025-04-11), then board retirement (2026-04-10), all disclosed via 8-K.",
-          "447 open roles with 40.0% AI/ML-tagged, against 553 CA WARN workers (~3.5% of staff), reads as a deliberate skill swap."
+          "Headcount rose from 14,000 to 16,000 (+14.3%) between FY2024 and FY2025, with zero Item 2.05 restructuring 8-Ks in 12 or 36 months.",
+          "Reed Hastings' 4/11/2025 8-K describes an intent to move out of his executive officer role, and the 4/10/2026 8-K says he won't stand for re-election. It's a staged handoff, not an abrupt exit.",
+          "WARN exposure is 553 affected workers across 2 notice clusters, all in CA. That's small next to a 16,000 headcount, and the ATS sample shows 447 open roles."
         ],
         "bear_points": [
-          "Four board exits in 36 months, including Hastings twice, Comp Committee chair Timothy Haley (2025-04-11) and Anne Sweeney (2026-07-26), thin out institutional memory.",
-          "10-K DEI & Belonging mentions fell 8 to 1 (-88%) YoY alongside a 255:1 CEO pay ratio and 7 open NLRB cases.",
-          "4 officers sold $7.7M in discretionary non-10b5-1 Form 4 sales, beyond $11.2M in scheduled plans, while 553 CA workers got WARN notices."
+          "dei_belonging mentions in the 10-K fell from 8 to 1 (FY2024\u2192FY2025), a drop from 9.22 to 1.44 per 1k words (-84%).",
+          "Four officer/board exits in 36 months, including Anne Sweeney's resignation effective 7/26/2026 and Hastings not standing for re-election at the 2026 meeting.",
+          "Four officers sold $7.65M at their discretion, and all insiders sold $11.2M under 10b5-1 plans since 2026-08-04. The filing cap was hit, so the window is partial."
         ],
         "is_stale": false
       },
@@ -25553,10 +25523,10 @@
           "id": "f2b47b60dd97b091",
           "company_id": "msft",
           "code": "silent_shrink",
-          "title": "Silent Workforce Contraction (WARN Without 8-K 2.05)",
+          "title": "State WARN Layoffs Without SEC 8-K Item 2.05",
           "severity": "high",
-          "claim_side": "Zero Form 8-K Item 2.05 restructuring charges filed with the SEC in the active 36-month window.",
-          "reality_side": "6,897 affected workers recorded across 15 official state WARN notice clusters (CA, WA) (3.09% of 223,000 global staff).",
+          "claim_side": "Zero Form 8-K Item 2.05 restructuring filings recorded in the active 36-month window.",
+          "reality_side": "6,897 affected workers logged across 15 official U.S. state WARN notice clusters (CA, WA, 36m window) (equivalent to 3.09% of 223,000 global staff).",
           "evidence": {
             "sec_205_count": 0,
             "warn_workers_36m": 6897,
@@ -25564,20 +25534,22 @@
             "warn_states": [
               "CA",
               "WA"
-            ]
+            ],
+            "warn_pct_of_global_hc": 3.09
           }
         },
         {
           "id": "a37e689f417251a6",
           "company_id": "msft",
           "code": "ai_pivot_vs_headcount",
-          "title": "AI Rhetoric / Hiring Surge vs. Workforce Contraction",
+          "title": "AI Disclosure / Hiring Rise Alongside 10-K Headcount Contraction",
           "severity": "medium",
-          "claim_side": "10-K AI & Automation mentions rose 3 \u2192 4, signaling aggressive automation/AI investment.",
-          "reality_side": "Paired with -2.2% YoY 10-K headcount, 6,897 WARN layoffs\u2014pointing to AI-era operating-model compression.",
+          "claim_side": "10-K AI & Automation mentions increased 3 \u2192 4 (FY2025 to FY2026).",
+          "reality_side": "Reported alongside -2.2% YoY 10-K global headcount contraction and 6,897 36m WARN workers.",
           "evidence": {
             "ai_prior": 3,
             "ai_latest": 4,
+            "sampled_roles": 50,
             "ai_role_pct": 10.0,
             "headcount_delta_pct": -2.2,
             "warn_workers_36m": 6897
@@ -25587,12 +25559,13 @@
           "id": "0aa9e8d680035273",
           "company_id": "msft",
           "code": "cut_and_reload",
-          "title": "Cut & Reload Talent Churn",
+          "title": "Active Open Hiring Alongside 36m Layoff Filings",
           "severity": "medium",
-          "claim_side": "Microsoft currently lists 2,148+ open public roles (10.0% AI/ML tagged via Eightfold PCSX).",
-          "reality_side": "Simultaneously logged 6,897 state WARN layoffs (CA, WA) inside the 36-month window\u2014indicating structural skill swap rather than clean growth.",
+          "claim_side": "Current public career API (Eightfold PCSX) lists 2,148+ open roles (10.0% AI/ML tagged across 50 sampled postings).",
+          "reality_side": "Inside the 36-month window, Microsoft also recorded 6,897 state WARN workers across 15 notice clusters (CA, WA).",
           "evidence": {
             "open_roles": 2148,
+            "sampled_roles": 50,
             "ai_role_pct": 10.0,
             "warn_workers_36m": 6897,
             "restructuring_36m": 0
@@ -25602,14 +25575,16 @@
           "id": "c74e499989b7f991",
           "company_id": "msft",
           "code": "insider_divergence",
-          "title": "Discretionary Officer Selling Into Org Strain",
+          "title": "Discretionary Officer Form 4 Sales During Strain Period",
           "severity": "medium",
-          "claim_side": "Active organizational strain signals: 6,897 WARN workers.",
-          "reality_side": "2 executive officers sold $9.9M in non-10b5-1 discretionary Form 4 stock sales (separately from $72.1M in scheduled 10b5-1 plans).",
+          "claim_side": "Concurrent strain indicators: 6,897 36m WARN workers.",
+          "reality_side": "2 executive officers recorded $9.9M in non-10b5-1 Form 4 sales (50-filing cap since 2026-07-01), separate from $72.1M in scheduled 10b5-1 insider sales.",
           "evidence": {
             "discretionary_sale_usd": 9922174.06,
             "discretionary_sellers_count": 2,
             "scheduled_10b5_1_usd": 72114313.3,
+            "coverage_since": "2026-07-01",
+            "hit_filing_cap": true,
             "turbulence_index": 38
           }
         },
@@ -25617,12 +25592,12 @@
           "id": "2b83da96e5cdb923",
           "company_id": "msft",
           "code": "quiet_bench_drain",
-          "title": "Quiet Leadership Bench Exit (10-K Roster Without 8-K)",
+          "title": "No Longer Listed as 10-K Executive Officer (No 5.02 on File)",
           "severity": "medium",
-          "claim_side": "No matching Form 8-K Item 5.02 departure filing for Kathleen T. Hogan.",
-          "reality_side": "Removed from the Form 10-K Executive Officer roster between FY2025 and FY2026 (1 roster-only exit).",
+          "claim_side": "No matching Form 8-K Item 5.02 departure filing on record for Kathleen T. Hogan (Item 5.02 covers Principal/Named Executive Officers only).",
+          "reality_side": "Removed from the FY2025 \u2192 FY2026 Form 10-K Executive Officer table (1 roster change; reflects either an unfiled departure or an internal role reclassification).",
           "evidence": {
-            "silent_exits": [
+            "roster_removed_no_502": [
               "Kathleen T. Hogan"
             ],
             "prior_fy": "FY2025",
@@ -25632,24 +25607,24 @@
       ],
       "analyst_debate": {
         "company_id": "msft",
-        "input_hash": "865995990c65daba",
+        "input_hash": "955bad2f112beab1",
         "suggested_taxonomy": "Managed Transition",
         "confidence": "medium",
-        "bull_thesis": "Microsoft is rebalancing a 223,000-person workforce toward AI without a formal restructuring charge, while still listing 2,148 open roles.",
-        "bear_thesis": "Microsoft cut 6,897 workers across 15 WARN clusters without one Item 2.05 filing, while its executive bench and board quietly thinned.",
-        "editor_verdict": "The Bull is right about proportion: 3.09% of staff in WARN notices and a -2.2% headcount move are manageable at Microsoft's size. The Bear is right about transparency: 15 WARN clusters with no 2.05 filing and Hogan's roster-only exit make this transition less visible than it should be. Orderly, but opaque.",
-        "key_watch_metric": "Next CA/WA WARN cluster cadence vs. next 10-K headcount, and whether NLRB ULP charges keep pace with the 10 filed in the past 12 months.",
-        "model_id": "claude-sonnet-debate-v1",
-        "generated_at": "2026-11-30T05:20:55.719829+00:00",
+        "bull_thesis": "At Microsoft's scale, a 2.2% headcount dip with 2,148 open roles reads as a skill shift, and the board exits are orderly re-election decisions.",
+        "bear_thesis": "6,897 WARN-affected workers across 15 clusters, with no Item 2.05 filing, is the pattern of a quiet shrink: cuts made without formal restructuring disclosure.",
+        "editor_verdict": "The Bear has the stronger evidence. Two-state WARN volume with no Item 2.05 filing, plus a live NLRB docket, is real pressure. But a 2.2% net contraction, 2,148 open roles and board-only exits in 2025\u201326 keep this an orderly reshaping. It doesn't rise to acute strain.",
+        "key_watch_metric": "New CA/WA WARN notices in the next 90 days. Check whether any Item 2.05 8-K accompanies them, and whether a 5.02 filing clarifies Kathleen T. Hogan's status.",
+        "model_id": "claude-sonnet-debate_v2_source_linked",
+        "generated_at": "2026-11-30T05:37:22.454219+00:00",
         "bull_points": [
-          "WARN layoffs of 6,897 equal 3.09% of 223,000 staff, and headcount fell just 2.2%: a contained trim at this scale, not a collapse.",
-          "2,148 open roles (10.0% AI/ML) alongside rising 10-K AI mentions (3 to 4) point to a structural skill swap, not a hiring freeze.",
-          "Most insider selling ran through plans: $72.1M in scheduled 10b5-1 sales vs. $9.9M discretionary from 2 officers."
+          "Headcount moved from 228,000 to 223,000 (-2.2%) FY2025\u2192FY2026, with zero Item 2.05 restructuring 8-Ks in 36 months.",
+          "The ATS shows 2,148 open roles (10% AI in a 50-role sample), and the 10-K AI/automation theme rose from 3 to 4, which suggests rehiring toward new skills.",
+          "Three of four 36-month exits are directors declining re-election (Rodriguez, Hoffman, Walmsley). Only one executive resigned: Christopher D. Young, on 1/22/2025."
         ],
         "bear_points": [
-          "Zero Form 8-K Item 2.05 restructuring filings despite 6,897 WARN workers across 15 CA and WA clusters: silent shrink below SEC materiality.",
-          "Kathleen T. Hogan left the 10-K executive officer roster with no matching Item 5.02 filing; EVP Christopher D. Young departed 2025-01-22.",
-          "Labor friction is rising: 10 ULP charges and 1 union petition in 12 months, 9 open NLRB cases, and a 421:1 CEO pay ratio."
+          "WARN filings cover 6,897 affected workers in 15 notice clusters across CA and WA, about 3.09% of global headcount, yet no Item 2.05 8-K was filed.",
+          "NLRB: 10 ULP charges and 1 RC petition in the past 12 months, and 9 cases are open in a capped 28-case sample dating back to 2008-11-26.",
+          "Kathleen T. Hogan left the officer roster between FY2025 and FY2026 with no matching 5.02 filing. All insiders sold $72.1M via 10b5-1 since 2026-07-01 (filing cap hit)."
         ],
         "is_stale": false
       },
@@ -27225,12 +27200,13 @@
           "id": "479371f6aeca9cf7",
           "company_id": "crm",
           "code": "cut_and_reload",
-          "title": "Cut & Reload Talent Churn",
+          "title": "Active Open Hiring Alongside 36m Layoff Filings",
           "severity": "medium",
-          "claim_side": "Salesforce currently lists 1,560+ open public roles (8.3% AI/ML tagged via Workday CXS).",
-          "reality_side": "Simultaneously logged 979 state WARN layoffs (CA, OR, WA) inside the 36-month window\u2014indicating structural skill swap rather than clean growth.",
+          "claim_side": "Current public career API (Workday CXS) lists 1,560+ open roles (8.3% AI/ML tagged across 60 sampled postings).",
+          "reality_side": "Inside the 36-month window, Salesforce also recorded 979 state WARN workers across 9 notice clusters (CA, OR, WA).",
           "evidence": {
             "open_roles": 1560,
+            "sampled_roles": 60,
             "ai_role_pct": 8.3,
             "warn_workers_36m": 979,
             "restructuring_36m": 0
@@ -27240,53 +27216,39 @@
           "id": "631e09cbb7773a76",
           "company_id": "crm",
           "code": "quiet_bench_drain",
-          "title": "Quiet Leadership Bench Exit (10-K Roster Without 8-K)",
+          "title": "No Longer Listed as 10-K Executive Officer (No 5.02 on File)",
           "severity": "medium",
-          "claim_side": "No matching Form 8-K Item 5.02 departure filing for David Schmaier.",
-          "reality_side": "Removed from the Form 10-K Executive Officer roster between FY2025 and FY2026 (1 roster-only exit).",
+          "claim_side": "No matching Form 8-K Item 5.02 departure filing on record for David Schmaier (Item 5.02 covers Principal/Named Executive Officers only).",
+          "reality_side": "Removed from the FY2025 \u2192 FY2026 Form 10-K Executive Officer table (1 roster change; reflects either an unfiled departure or an internal role reclassification).",
           "evidence": {
-            "silent_exits": [
+            "roster_removed_no_502": [
               "David Schmaier"
             ],
             "prior_fy": "FY2025",
             "latest_fy": "FY2026"
           }
-        },
-        {
-          "id": "4a883d0db9e6638c",
-          "company_id": "crm",
-          "code": "shareholder_pay_revolt",
-          "title": "Shareholder Say-on-Pay Pushback",
-          "severity": "medium",
-          "claim_side": "Executive compensation submitted to annual Say-on-Pay vote.",
-          "reality_side": "Shareholders cast 23.1% dissent against executive pay in Form 8-K Item 5.07 (2025-06-05).",
-          "evidence": {
-            "say_on_pay_dissent_pct": 23.1,
-            "ceo_pay_ratio_latest": null,
-            "say_on_pay_date": "2025-06-05"
-          }
         }
       ],
       "analyst_debate": {
         "company_id": "crm",
-        "input_hash": "28150b2c70910d7b",
+        "input_hash": "ebb1dcd83118f143",
         "suggested_taxonomy": "Managed Transition",
         "confidence": "medium",
-        "bull_thesis": "Salesforce is growing headcount 9.0% to 83,334 while filling top seats with clean, filed successions and directors buying stock.",
-        "bear_thesis": "Salesforce has lost three Presidents in two years, a fourth executive left with no 8-K, and nearly a quarter of shareholders rejected pay.",
-        "editor_verdict": "The Bear has the sharper point on leadership: three President-titled exits in two years plus a silent roster exit is a lot of churn at the top. But the Bull's evidence holds: 9.0% headcount growth, insider buying and minimal NLRB activity don't describe an organization under strain. The top floor is turning over; the building is steady.",
-        "key_watch_metric": "2026 say-on-pay dissent vs. 23.1% prior year, and whether Tallapragada's role is backfilled via 8-K Item 5.02 within 90 days.",
-        "model_id": "claude-sonnet-debate-v1",
-        "generated_at": "2026-11-30T05:20:55.719999+00:00",
+        "bull_thesis": "Salesforce added 6,881 employees (+9.0%) with no Item 2.05 restructurings, and an insider was buying, not just selling.",
+        "bear_thesis": "Three President-level departures in two years and a 23.1% Say-on-Pay dissent point to an unsettled top bench.",
+        "editor_verdict": "Net hiring, no formal restructurings, and insider buying anchor the Bull case. But turnover in the President seat is persistent, and the Tallapragada 8-K names no successor for engineering and customer success. Shareholder dissent above 20% shows governance friction. The pattern is still succession-driven, not structural.",
+        "key_watch_metric": "Any 8-K Item 5.02 naming a successor for Tallapragada's engineering and customer success responsibilities, or confirming David Schmaier's role status.",
+        "model_id": "claude-sonnet-debate_v2_source_linked",
+        "generated_at": "2026-11-30T05:37:22.454442+00:00",
         "bull_points": [
-          "Headcount rose 9.0% to 83,334 with zero Item 2.05 restructurings; 979 WARN workers is about 1.2% of staff.",
-          "Brian Millham's retirement (2025-02-05) was filed alongside Robin Washington's same-day appointment as President and COO/CFO.",
-          "Insiders bought $999,451 in stock; officers made zero discretionary or 10b5-1 sales, and only 2 NLRB cases are open."
+          "Headcount rose from 76,453 to 83,334 (+9.0%) FY2025\u2192FY2026, with zero Item 2.05 restructuring 8-Ks in 36 months.",
+          "Insider purchases total $999,451 since 2026-05-26. Officers made $0 discretionary sales and $0 10b5-1 sales were recorded in that window (filing cap hit).",
+          "Finance roles were filled by dated appointments: Robin Washington as President and COO/CFO effective 3/21/2025, and Guy Wanger as CAO effective 6/15/2026."
         ],
         "bear_points": [
-          "President-level exits: Amy Weaver (2024-08-28), Brian Millham (2025-02-05) and Srini Tallapragada (2026-08-05), each a severity-62 departure.",
-          "David Schmaier dropped off the 10-K executive officer roster with no matching Form 8-K Item 5.02 filing.",
-          "Say-on-pay drew 23.1% dissent (8-K Item 5.07, 2025-06-05), and 979 workers got WARN notices across 9 CA, OR and WA clusters."
+          "President-level exits: Amy Weaver (8/28/2024 8-K), Brian Millham (2/5/2025 8-K), and Srini Tallapragada, who stepped down effective 8/6/2026.",
+          "Say-on-Pay drew 23.1% dissent at the 6/5/2025 vote. David Schmaier left the FY2026 officer roster with no matching 5.02 filing.",
+          "WARN filings cover 979 affected workers in 9 notice clusters across CA, OR and WA, while 1,560 roles are open, a cut-and-reload pattern."
         ],
         "is_stale": false
       },
@@ -28483,38 +28445,40 @@
           "id": "6e87d0212cc94da4",
           "company_id": "cost",
           "code": "frontline_below_sec",
-          "title": "Frontline Labor Friction Below SEC Radar",
+          "title": "Active NLRB Frontline Docket Without SEC Restructuring Filings",
           "severity": "high",
-          "claim_side": "Corporate SEC filings register 0 Item 2.05 restructurings and a Measured Shift score (32/100).",
-          "reality_side": "Federal NLRB docket shows 20 open cases in recent sample (13 ULP charges, 2 union election petitions in 12m).",
+          "claim_side": "Zero Form 8-K Item 2.05 restructuring filings recorded over 36 months (Atlas Index 32/100).",
+          "reality_side": "Federal NLRB sample (30 cases since 2025-02-21) shows 20 open cases, including 13 ULP (CA) charges and 2 union representation (RC) petitions.",
           "evidence": {
             "nlrb_open_cases": 20,
+            "nlrb_sampled_cases": 30,
+            "nlrb_oldest_date": "2025-02-21",
             "nlrb_ulp_12m": 13,
             "nlrb_rc_12m": 2,
-            "turbulence_index": 32
+            "sec_205_count": 0
           }
         }
       ],
       "analyst_debate": {
         "company_id": "cost",
-        "input_hash": "332b194bc30904fb",
+        "input_hash": "2e1b368e6143792d",
         "suggested_taxonomy": "Managed Transition",
         "confidence": "medium",
-        "bull_thesis": "Costco grew headcount 4.1% to 355,000 with zero WARN notices while handing off a long-tenured finance and operations leadership bench in order.",
-        "bear_thesis": "Costco's calm SEC record hides a frontline labor fight and a steady drain of senior operators, while officers sold $12.9M with no trading plans.",
-        "editor_verdict": "The Bull wins on the workforce numbers: no WARN notices and 4.1% growth is the calmest profile here. The Bear's NLRB evidence is the real story, though: 13 ULP charges and 2 election petitions show frontline friction the corporate filings never register. Leadership succession looks orderly; labor relations are the risk to watch.",
-        "key_watch_metric": "NLRB ULP charges and union election petitions over the next 90 days vs. the 13 ULP / 2 RC filed in the trailing 12 months.",
-        "model_id": "claude-sonnet-debate-v1",
-        "generated_at": "2026-11-30T05:20:55.720123+00:00",
+        "bull_thesis": "Costco grew to 355,000 employees with zero WARN activity and long-dated, pre-announced executive retirements.",
+        "bear_thesis": "The pressure is frontline, not in SEC filings: 13 ULP charges and 2 RC petitions in 12 months, against a median worker pay of $49,186.",
+        "editor_verdict": "On SEC and WARN evidence, Costco looks like a healthy reset: steady growth, no layoffs, and retirements announced months ahead. The open NLRB docket in a recent sample is the real counterweight. It keeps the profile in managed transition until frontline friction shows signs of easing.",
+        "key_watch_metric": "Say-on-Pay dissent at the next annual meeting versus 12.0% on 1/15/2026, plus any new NLRB ULP or RC filings beyond the 13 ULP and 2 RC recorded in the past 12 months.",
+        "model_id": "claude-sonnet-debate_v2_source_linked",
+        "generated_at": "2026-11-30T05:37:22.454630+00:00",
         "bull_points": [
-          "Zero WARN workers, zero Item 2.05 restructurings and 4.1% headcount growth to 355,000: no sign of workforce contraction.",
-          "Richard Galanti's CFO retirement (2024-02-05) was filed with Gary Millerchip's same-day appointment: a planned finance handoff.",
-          "10-K pay & wellbeing mentions rose 7 to 8, and say-on-pay dissent was a modest 12.0%."
+          "Headcount rose from 341,000 to 355,000 (+4.1%) FY2025\u2192FY2026, with 0 WARN-affected workers and zero Item 2.05 restructurings in 36 months.",
+          "Succession was pre-announced. Galanti's CFO retirement and Millerchip's succession were both effective 3/15/2024, and Russ Miller's retirement was announced 8/4/2025, effective Feb 2026.",
+          "The 10-K pay/wellbeing theme rose from 7 to 8, and Say-on-Pay dissent was 12.0% at the 1/15/2026 vote."
         ],
         "bear_points": [
-          "NLRB docket: 20 open cases, 13 ULP charges and 2 union election petitions in 12 months, none visible in SEC restructuring filings.",
-          "Five exits in 36 months, including COO Russ Miller (2025-08-04), Principal Accounting Officer Dan Hines and director Helena Foulkes.",
-          "Officers sold $12.9M discretionary with $0 under 10b5-1 plans; the 283:1 pay ratio sits on a $49,186 median worker."
+          "NLRB: 13 ULP charges and 2 union RC petitions in 12 months, and 20 of 30 sampled cases are open (sample since 2025-02-21). None of this appears in an Item 2.05 filing.",
+          "CEO pay ratio is 283 against median worker pay of $49,186. The 10-K labor/safety theme slipped from 5 to 4 mentions.",
+          "Officers sold $12.9M and directors $1.28M at their discretion since 2025-12-17, with $0 under 10b5-1 plans. Helena B. Foulkes resigned from the board on 11/7/2026."
         ],
         "is_stale": false
       },
@@ -29674,43 +29638,27 @@
           }
         ]
       },
-      "contradictions": [
-        {
-          "id": "cebb4efba3f39e25",
-          "company_id": "hd",
-          "code": "frontline_below_sec",
-          "title": "Frontline Labor Friction Below SEC Radar",
-          "severity": "medium",
-          "claim_side": "Corporate SEC filings register 0 Item 2.05 restructurings and a Measured Shift score (31/100).",
-          "reality_side": "Federal NLRB docket shows 10 open cases in recent sample (9 ULP charges, 0 union election petitions in 12m).",
-          "evidence": {
-            "nlrb_open_cases": 10,
-            "nlrb_ulp_12m": 9,
-            "nlrb_rc_12m": 0,
-            "turbulence_index": 31
-          }
-        }
-      ],
+      "contradictions": [],
       "analyst_debate": {
         "company_id": "hd",
-        "input_hash": "ccc2619b12911ba2",
+        "input_hash": "94b8eb69c5218a20",
         "suggested_taxonomy": "Managed Transition",
         "confidence": "medium",
-        "bull_thesis": "Home Depot replaced its CEO with an internal successor and filled President/COO and CFO seats the same day: a pre-built bench, not a scramble.",
-        "bear_thesis": "Home Depot just lost its CEO in a severity-86 departure after months under an interim leader, while officers sold $16.8M off-plan.",
-        "editor_verdict": "A CEO exit is serious, but the Bull is right that this one landed with an interim period and three internal appointments filed the same day. The Bear's strongest points are the $16.8M in off-plan selling and 9 ULP charges, which deserve scrutiny during a fresh top-team reset. Orderly so far, but only two weeks old.",
-        "key_watch_metric": "Officer discretionary Form 4 sales under McPhail's new top team over the next 90 days, plus any further 8-K Item 5.02 senior exits.",
-        "model_id": "claude-sonnet-debate-v1",
-        "generated_at": "2026-11-30T05:20:55.720235+00:00",
+        "bull_thesis": "Home Depot filled its CEO, President/COO and CFO seats in one coordinated 8-K, and the workforce held flat at 472,400.",
+        "bear_thesis": "The CEO stepped down by agreement with the board, after an interim principal executive officer was named in August. That points to C-suite instability ahead of the formal handoff.",
+        "editor_verdict": "The Bear points to a real top-level shake-up: an interim designation, then a board-agreed CEO exit and three seats changing together. But the successors are named in one filing, the workforce is flat, WARN exposure is minimal and shareholder dissent is low. That contains the strain for now.",
+        "key_watch_metric": "Filings confirming the Effective Date and Decker's separation terms, plus any further 8-K Item 5.02 changes below the new CEO, President/COO and CFO lineup.",
+        "model_id": "claude-sonnet-debate_v2_source_linked",
+        "generated_at": "2026-11-30T05:37:22.454803+00:00",
         "bull_points": [
-          "On 2026-11-13, Richard McPhail (CEO), Ann-Marie Campbell (President & COO) and Jordan Broggi (CFO) were all appointed alongside Decker's exit.",
-          "McPhail served as Interim Principal Executive Officer from 2026-08-11, giving the board three months to test the successor.",
-          "Workforce is stable: headcount +0.5% to 472,400, only 125 WARN workers (MD), zero Item 2.05 restructurings, 6.2% say-on-pay dissent."
+          "The 11/13/2026 8-K appoints EVP and CFO Richard McPhail as CEO and Senior EVP Ann-Marie Campbell as President and COO, both current company executives, effective on the Effective Date.",
+          "Headcount went from 470,100 to 472,400 (+0.5%), with zero Item 2.05 restructurings. WARN covers just 125 affected workers in 2 MD notice clusters.",
+          "Say-on-Pay dissent was 6.2% at the 5/21/2026 vote. 10-K pay/wellbeing (10) and labor/safety (7) mentions were unchanged year over year."
         ],
         "bear_points": [
-          "CEO Edward Decker's departure (2026-11-13) is the highest-severity event in this set, after McPhail had run the company as interim since 2026-08-11.",
-          "Officers sold $16.8M in discretionary Form 4 sales with $0 under 10b5-1 plans, the largest discretionary total in this group.",
-          "Frontline friction: 10 open NLRB cases including 9 ULP charges in 12 months, absent from any SEC restructuring disclosure."
+          "The 11/13/2026 8-K says the Board and Mr. Decker agreed he will step down as President and CEO. McPhail had been interim principal executive officer since the 8/11/2026 8-K.",
+          "CEO, President/COO and CFO all change at once, so three of the top seats turn over together. Jordan Broggi takes the CFO role.",
+          "NLRB: 9 ULP charges in 12 months, and 10 of 30 sampled cases are open (since 2023-01-12). Officers sold $16.8M at their discretion since 2026-03-02 (filing cap hit)."
         ],
         "is_stale": false
       },
@@ -31364,28 +31312,33 @@
           "id": "aaf033ef4cf5ff07",
           "company_id": "wmt",
           "code": "frontline_below_sec",
-          "title": "Frontline Labor Friction Below SEC Radar",
+          "title": "Active NLRB Frontline Docket Without SEC Restructuring Filings",
           "severity": "high",
-          "claim_side": "Corporate SEC filings register 0 Item 2.05 restructurings and a Measured Shift score (31/100).",
-          "reality_side": "Federal NLRB docket shows 22 open cases in recent sample (27 ULP charges, 0 union election petitions in 12m).",
+          "claim_side": "Zero Form 8-K Item 2.05 restructuring filings recorded over 36 months (Atlas Index 31/100).",
+          "reality_side": "Federal NLRB sample (30 cases since 2025-09-29) shows 22 open cases, including 27 ULP (CA) charges and 0 union representation (RC) petitions.",
           "evidence": {
             "nlrb_open_cases": 22,
+            "nlrb_sampled_cases": 30,
+            "nlrb_oldest_date": "2025-09-29",
             "nlrb_ulp_12m": 27,
             "nlrb_rc_12m": 0,
-            "turbulence_index": 31
+            "sec_205_count": 0
           }
         },
         {
           "id": "52f5ade51b849b37",
           "company_id": "wmt",
           "code": "rhetoric_retreat",
-          "title": "10-K Culture Rhetoric Retreat Amid Pay / Labor Tension",
+          "title": "10-K DEI Disclosure Rate Declined Amid Pay / Labor Pressure",
           "severity": "high",
-          "claim_side": "Form 10-K DEI & Belonging disclosures dropped -71% YoY (7 \u2192 2 mentions from FY2025 to FY2026).",
-          "reality_side": "Coincides with measurable workforce/governance friction: 958:1 CEO-to-median pay ratio, 22 open NLRB cases in sample.",
+          "claim_side": "Form 10-K DEI & Belonging mention rate declined 68% YoY (7 \u2192 2 mentions; 6.2 \u2192 2.0 per 1k words, FY2025 to FY2026).",
+          "reality_side": "Observed alongside: 958:1 CEO-to-median pay ratio, 22 open NLRB cases in sample.",
           "evidence": {
             "dei_prior": 7,
             "dei_latest": 2,
+            "prior_rate_per_1k": 6.16,
+            "latest_rate_per_1k": 1.98,
+            "rate_drop_pct": 68,
             "ceo_pay_ratio_latest": 958,
             "nlrb_open_cases": 22,
             "say_on_pay_dissent_pct": 3.9
@@ -31395,10 +31348,10 @@
           "id": "1345779f272a8d8f",
           "company_id": "wmt",
           "code": "silent_shrink",
-          "title": "Silent Workforce Contraction (WARN Without 8-K 2.05)",
-          "severity": "high",
-          "claim_side": "Zero Form 8-K Item 2.05 restructuring charges filed with the SEC in the active 36-month window.",
-          "reality_side": "4,339 affected workers recorded across 13 official state WARN notice clusters (CA, MD, TX, WA) (0.21% of 2,100,000 global staff).",
+          "title": "State WARN Layoffs Without SEC 8-K Item 2.05",
+          "severity": "medium",
+          "claim_side": "Zero Form 8-K Item 2.05 restructuring filings recorded in the active 36-month window.",
+          "reality_side": "4,339 affected workers logged across 13 official U.S. state WARN notice clusters (CA, MD, TX, WA, 36m window) (equivalent to 0.21% of 2,100,000 global staff).",
           "evidence": {
             "sec_205_count": 0,
             "warn_workers_36m": 4339,
@@ -31408,46 +31361,31 @@
               "MD",
               "TX",
               "WA"
-            ]
-          }
-        },
-        {
-          "id": "f253ec8d0f4fa2b6",
-          "company_id": "wmt",
-          "code": "ai_pivot_vs_headcount",
-          "title": "AI Rhetoric / Hiring Surge vs. Workforce Contraction",
-          "severity": "medium",
-          "claim_side": "10-K AI & Automation mentions rose 0 \u2192 3, signaling aggressive automation/AI investment.",
-          "reality_side": "Paired with +0.0% YoY 10-K headcount, 4,339 WARN layoffs\u2014pointing to AI-era operating-model compression.",
-          "evidence": {
-            "ai_prior": 0,
-            "ai_latest": 3,
-            "ai_role_pct": 0.0,
-            "headcount_delta_pct": 0.0,
-            "warn_workers_36m": 4339
+            ],
+            "warn_pct_of_global_hc": 0.21
           }
         }
       ],
       "analyst_debate": {
         "company_id": "wmt",
-        "input_hash": "c547bb30b1133c7e",
+        "input_hash": "7876e66f4de027bb",
         "suggested_taxonomy": "Managed Transition",
-        "confidence": "medium",
-        "bull_thesis": "Walmart ran a planned CEO handoff from McMillon to Furner, then a coordinated segment reshuffle, with no Item 2.05 restructurings and WARN exposure of just 0.21% of staff.",
-        "bear_thesis": "Behind the calm SEC record sit 22 open NLRB cases, a 958:1 pay ratio, and a 10-K that cut DEI and pay/wellbeing language sharply while labor-safety mentions rose.",
-        "editor_verdict": "The C-suite turnover looks orderly: a retirement-driven CEO handoff and same-day segment appointments read as a planned succession, not upheaval. The Bear's frontline case is real, though: 27 ULP charges and a deliberate retreat in DEI and pay language mean the friction is happening below the SEC record. This is a Managed Transition at the top with unresolved labor strain underneath.",
-        "key_watch_metric": "Next 10-K headcount and DEI/pay theme counts vs NLRB open-case and ULP trend under the new Furner/Guggina leadership bench.",
-        "model_id": "claude-sonnet-debate-v1",
-        "generated_at": "2026-11-30T05:21:30.576765+00:00",
+        "confidence": "high",
+        "bull_thesis": "Walmart replaced its CEO and three segment chiefs through 8-Ks that set a single February 1, 2026 effective date, with no Item 2.05 filing and headcount flat at 2.1M.",
+        "bear_thesis": "Calm SEC filings sit beside frontline friction: 22 open NLRB cases and 27 ULP charges in 12 months, falling DEI language, and a 958:1 CEO pay ratio against $30,520 median pay.",
+        "editor_verdict": "The Bull case holds at the top. A CEO succession and a full segment-leadership reset were sequenced through 8-Ks to one Feb 1, 2026 effective date, with no 2.05 restructurings and flat headcount. The Bear's frontline signals are real: 22 open NLRB cases and DEI mentions down from 7 to 2. But WARN impact is about 0.21% of headcount. On primary sources this is an orderly transition with labor friction to watch.",
+        "key_watch_metric": "Over the next 90 days, watch for any new Item 5.02 or 2.05 8-K and for how the 22 open NLRB cases in the sample are resolved.",
+        "model_id": "claude-sonnet-debate_v2_source_linked",
+        "generated_at": "2026-11-30T05:38:01.063638+00:00",
         "bull_points": [
-          "8-K 2025-11-11: CEO C. Douglas McMillon retires; John R. Furner appointed CEO and Director. An internal, orderly succession.",
-          "8-K 2026-01-15: three segment CEOs named on one day (Guggina U.S., Nicholas Intl, Watkins Sam's Club), a coordinated bench rebuild.",
-          "4,339 WARN workers across 13 clusters is 0.21% of 2,100,000 staff, with flat headcount (+0.0%) and zero Item 2.05 restructuring filings."
+          "McMillon gave notice Nov 11, 2025; the board named John R. Furner CEO on Nov 13, 2025, effective Feb 1, 2026. This was an announced succession, not an abrupt exit.",
+          "Guggina (Walmart U.S.), Nicholas (International) and Watkins (Sam's Club U.S.) were all appointed Jan 16, 2026, effective Feb 1, 2026. The whole segment slate moved on one date.",
+          "Zero Item 2.05 restructuring 8-Ks in 36 months. Headcount held at 2,100,000 from FY2025 to FY2026, and Say-on-Pay dissent was 3.9% on June 4, 2026."
         ],
         "bear_points": [
-          "NLRB docket: 22 open cases and 27 ULP charges in 12m, with zero Item 2.05 restructurings to explain the frontline friction.",
-          "10-K themes: DEI 7\u21922 (-71%) and pay/wellbeing 14\u21927, while labor/safety rose 4\u21927 and AI/automation rose 0\u21923.",
-          "958:1 CEO pay ratio vs $30,520 median pay; officers sold $3.41M discretionary plus $34.4M under 10b5-1, with $0 in insider buys."
+          "22 of 30 sampled NLRB cases since Sep 29, 2025 are open, with 27 ULP charges in 12 months. This is a recent capped sample, not a trend.",
+          "DEI/belonging mentions in the 10-K fell from 7 to 2 (FY2025 to FY2026) and pay/wellbeing from 14 to 7, while labor/safety rose from 4 to 7.",
+          "13 WARN clusters affected 4,339 workers across CA, MD, TX and WA in 36 months with no Item 2.05 filing, about 0.21% of global headcount."
         ],
         "is_stale": false
       },
@@ -33046,25 +32984,43 @@
           "id": "4aa469151641745c",
           "company_id": "amzn",
           "code": "frontline_below_sec",
-          "title": "Frontline Labor Friction Below SEC Radar",
+          "title": "Active NLRB Frontline Docket Without SEC Restructuring Filings",
           "severity": "high",
-          "claim_side": "Corporate SEC filings register 0 Item 2.05 restructurings and a Measured Shift score (27/100).",
-          "reality_side": "Federal NLRB docket shows 22 open cases in recent sample (23 ULP charges, 0 union election petitions in 12m).",
+          "claim_side": "Zero Form 8-K Item 2.05 restructuring filings recorded over 36 months (Atlas Index 27/100).",
+          "reality_side": "Federal NLRB sample (23 cases since 2026-09-16) shows 22 open cases, including 23 ULP (CA) charges and 0 union representation (RC) petitions.",
           "evidence": {
             "nlrb_open_cases": 22,
+            "nlrb_sampled_cases": 23,
+            "nlrb_oldest_date": "2026-09-16",
             "nlrb_ulp_12m": 23,
             "nlrb_rc_12m": 0,
-            "turbulence_index": 27
+            "sec_205_count": 0
+          }
+        },
+        {
+          "id": "7e788801947afb1f",
+          "company_id": "amzn",
+          "code": "cut_and_reload",
+          "title": "Active Open Hiring Alongside 36m Layoff Filings",
+          "severity": "medium",
+          "claim_side": "Current public career API (Amazon Jobs API) lists 10,000+ open roles (2.0% AI/ML tagged across 50 sampled postings).",
+          "reality_side": "Inside the 36-month window, Amazon also recorded 14,891 state WARN workers across 22 notice clusters (CA, MD, WA).",
+          "evidence": {
+            "open_roles": 10000,
+            "sampled_roles": 50,
+            "ai_role_pct": 2.0,
+            "warn_workers_36m": 14891,
+            "restructuring_36m": 0
           }
         },
         {
           "id": "3b3fb0dc726326e5",
           "company_id": "amzn",
           "code": "silent_shrink",
-          "title": "Silent Workforce Contraction (WARN Without 8-K 2.05)",
-          "severity": "high",
-          "claim_side": "Zero Form 8-K Item 2.05 restructuring charges filed with the SEC in the active 36-month window.",
-          "reality_side": "14,891 affected workers recorded across 22 official state WARN notice clusters (CA, MD, WA) (0.94% of 1,576,000 global staff).",
+          "title": "State WARN Layoffs Without SEC 8-K Item 2.05",
+          "severity": "medium",
+          "claim_side": "Zero Form 8-K Item 2.05 restructuring filings recorded in the active 36-month window.",
+          "reality_side": "14,891 affected workers logged across 22 official U.S. state WARN notice clusters (CA, MD, WA, 36m window) (equivalent to 0.94% of 1,576,000 global staff).",
           "evidence": {
             "sec_205_count": 0,
             "warn_workers_36m": 14891,
@@ -33073,61 +33029,31 @@
               "CA",
               "MD",
               "WA"
-            ]
-          }
-        },
-        {
-          "id": "cb69239803aa8b63",
-          "company_id": "amzn",
-          "code": "ai_pivot_vs_headcount",
-          "title": "AI Rhetoric / Hiring Surge vs. Workforce Contraction",
-          "severity": "medium",
-          "claim_side": "10-K AI & Automation mentions rose 0 \u2192 2, signaling aggressive automation/AI investment.",
-          "reality_side": "Paired with 14,891 WARN layoffs\u2014pointing to AI-era operating-model compression.",
-          "evidence": {
-            "ai_prior": 0,
-            "ai_latest": 2,
-            "ai_role_pct": 2.0,
-            "headcount_delta_pct": 1.3,
-            "warn_workers_36m": 14891
-          }
-        },
-        {
-          "id": "7e788801947afb1f",
-          "company_id": "amzn",
-          "code": "cut_and_reload",
-          "title": "Cut & Reload Talent Churn",
-          "severity": "medium",
-          "claim_side": "Amazon currently lists 10,000+ open public roles (2.0% AI/ML tagged via Amazon Jobs API).",
-          "reality_side": "Simultaneously logged 14,891 state WARN layoffs (CA, MD, WA) inside the 36-month window\u2014indicating structural skill swap rather than clean growth.",
-          "evidence": {
-            "open_roles": 10000,
-            "ai_role_pct": 2.0,
-            "warn_workers_36m": 14891,
-            "restructuring_36m": 0
+            ],
+            "warn_pct_of_global_hc": 0.94
           }
         }
       ],
       "analyst_debate": {
         "company_id": "amzn",
-        "input_hash": "c5ff10a588a8e28b",
+        "input_hash": "1ec26c625681aee1",
         "suggested_taxonomy": "Managed Transition",
         "confidence": "medium",
-        "bull_thesis": "Amazon is swapping skills, not shrinking: headcount grew 1.3% to 1,576,000 with 10,000+ open roles, and insider selling ran entirely through 10b5-1 plans.",
-        "bear_thesis": "14,891 WARN layoffs across 22 clusters with zero Item 2.05 filings shows large-scale cuts staying off SEC disclosure, amid 22 open NLRB cases.",
-        "editor_verdict": "The Bull's headline holds: headcount grew and insider selling was fully plan-based, which undercuts a contraction or divergence story. But nearly 15,000 WARN notices with no Item 2.05 filing, plus 23 ULP charges, show restructuring absorbed through layoffs rather than disclosed as one. This is a managed skill swap with real frontline cost.",
-        "key_watch_metric": "WA/CA WARN filing cadence vs Amazon Jobs API open-role count and AI/ML-tagged share over the next 90 days.",
-        "model_id": "claude-sonnet-debate-v1",
-        "generated_at": "2026-11-30T05:21:30.577110+00:00",
+        "bull_thesis": "Amazon grew headcount to 1,576,000 (+1.3%) with no Item 2.05 restructuring and only one officer exit in 36 months, while showing 10,000 open roles.",
+        "bear_thesis": "14,891 WARN-affected workers in 22 clusters with no Item 2.05 disclosure, 22 open NLRB cases, and $434.6M of 10b5-1 insider sales make this a cut-and-reload profile.",
+        "editor_verdict": "Net headcount growth, 10,000 open roles and one dated 2024 executive exit support a Managed Transition reading. The Bear rightly flags that 14,891 WARN-affected workers came with no 2.05 disclosure, and that 22 of 23 sampled NLRB cases are open. The cutting looks regional and paired with reloading rather than systemic. Confidence is medium given the frontline sample.",
+        "key_watch_metric": "Over the next 90 days, watch for new WARN clusters in CA, MD or WA, any Item 2.05 8-K, and outcomes among the 22 open NLRB cases sampled since Sep 16, 2026.",
+        "model_id": "claude-sonnet-debate_v2_source_linked",
+        "generated_at": "2026-11-30T05:38:01.064069+00:00",
         "bull_points": [
-          "10-K headcount +1.3% to 1,576,000 despite WARN activity. Net growth, not contraction.",
-          "10,000+ open roles on the Amazon Jobs API, 2.0% AI/ML-tagged: active reinvestment in talent.",
-          "$0 discretionary officer Form 4 sales; all $434.6M sold under pre-scheduled 10b5-1 plans. One officer exit in 36m (Selipsky, AWS, 2024-05-14)."
+          "Headcount rose from 1,556,000 to 1,576,000 (+1.3%) between the FY2024 and FY2025 10-Ks.",
+          "One officer exit in 36 months: AWS CEO Adam Selipsky resigned, announced May 14, 2024, effective June 3, 2024. No exits in the last 12 months.",
+          "The ATS shows 10,000 open roles. Only 2.0% of the 50 sampled roles are AI-tagged, which points to broad hiring rather than a narrow AI pivot."
         ],
         "bear_points": [
-          "14,891 WARN workers across 22 clusters (CA, MD, WA) and zero Form 8-K Item 2.05 restructuring charges in 36 months.",
-          "NLRB docket: 22 open cases and 23 ULP charges in 12m. Frontline friction the SEC record does not register.",
-          "Cut-and-reload pattern: 14,891 WARN exits run alongside 10,000+ open roles, and AI/automation 10-K mentions rose 0\u21922."
+          "22 WARN clusters affected 14,891 workers across CA, MD and WA in 36 months, about 0.94% of global headcount, with zero Item 2.05 8-Ks.",
+          "22 of 23 sampled NLRB cases since Sep 16, 2026 are open, with 23 ULP charges in 12 months. This is a capped recent sample.",
+          "All insiders sold $434,590,828 under 10b5-1 plans since Apr 16, 2026 (filing cap reached). Officer discretionary sales were $0."
         ],
         "is_stale": false
       },
@@ -34168,10 +34094,10 @@
           "id": "97eca81ffcdf2d6a",
           "company_id": "tsla",
           "code": "silent_shrink",
-          "title": "Silent Workforce Contraction (WARN Without 8-K 2.05)",
+          "title": "State WARN Layoffs Without SEC 8-K Item 2.05",
           "severity": "high",
-          "claim_side": "Zero Form 8-K Item 2.05 restructuring charges filed with the SEC in the active 36-month window.",
-          "reality_side": "6,966 affected workers recorded across 5 official state WARN notice clusters (CA, NY, TX) (5.17% of 134,785 global staff).",
+          "claim_side": "Zero Form 8-K Item 2.05 restructuring filings recorded in the active 36-month window.",
+          "reality_side": "6,966 affected workers logged across 5 official U.S. state WARN notice clusters (CA, NY, TX, 36m window) (equivalent to 5.17% of 134,785 global staff).",
           "evidence": {
             "sec_205_count": 0,
             "warn_workers_36m": 6966,
@@ -34180,30 +34106,31 @@
               "CA",
               "NY",
               "TX"
-            ]
+            ],
+            "warn_pct_of_global_hc": 5.17
           }
         }
       ],
       "analyst_debate": {
         "company_id": "tsla",
-        "input_hash": "241b6ad80372a537",
+        "input_hash": "596c2f237370dd73",
         "suggested_taxonomy": "Managed Transition",
         "confidence": "medium",
-        "bull_thesis": "Tesla grew 10-K headcount 7.3% to 134,785, with one senior exit in 36 months and a light NLRB docket. That reads as resilience, not retreat.",
-        "bear_thesis": "6,966 WARN layoffs equal 5.17% of global staff with no Item 2.05 filing, set against a 2,522,203:1 pay ratio and $83.6M in insider selling.",
-        "editor_verdict": "A 5.17% WARN footprint is the steepest relative cut in this set, and it went undisclosed as an Item 2.05 restructuring, which is a fair Bear point. But headcount still rose 7.3%, and leadership churn and labor friction stayed contained. The pay ratio is a governance flag, not evidence of operational strain. This is a sharp but contained reset, so Managed Transition rather than Acute Strain.",
-        "key_watch_metric": "Next 10-K headcount vs any new CA/TX/NY WARN clusters, plus Q1 director Form 4 selling vs insider buys.",
-        "model_id": "claude-sonnet-debate-v1",
-        "generated_at": "2026-11-30T05:21:30.577252+00:00",
+        "bull_thesis": "Tesla grew headcount 7.3% to 134,785 with no Item 2.05 filing, one dated 2024 officer exit and only 4 ULP charges in 12 months.",
+        "bear_thesis": "6,966 WARN-affected workers, about 5.17% of headcount, came with no Item 2.05 filing, beside a 2,522,203:1 CEO pay ratio and $25.6M in director discretionary sales.",
+        "editor_verdict": "The Bear's strongest point is scale: 6,966 WARN-affected workers equal about 5.17% of headcount with no 2.05 disclosure. Net headcount still grew 7.3%, leadership churn is limited to one 2024 exit, and NLRB activity is light. That reads as a sizeable but absorbed regional cut, a Managed Transition. Confidence is medium.",
+        "key_watch_metric": "Over the next 90 days, watch for new WARN filings in CA, NY or TX and whether any arrive with an Item 2.05 8-K.",
+        "model_id": "claude-sonnet-debate_v2_source_linked",
+        "generated_at": "2026-11-30T05:38:01.064248+00:00",
         "bull_points": [
-          "10-K headcount +7.3% to 134,785, net expansion despite WARN activity.",
-          "Only one officer exit in 36m: Andrew Baglino, SVP Powertrain & Energy Engineering (2024-04-14).",
-          "NLRB docket is light: 5 open cases, 4 ULP charges and 0 union petitions in 12m. Median worker pay is $62,786."
+          "Headcount rose from 125,665 to 134,785 (+7.3%) between the FY2024 and FY2025 10-Ks.",
+          "One officer exit in 36 months: SVP Andrew Baglino resigned effective April 14, 2024. No exits in the last 12 months.",
+          "5 of 30 sampled NLRB cases are open (sample since Feb 17, 2023), with 4 ULP charges and 0 union RC petitions in 12 months."
         ],
         "bear_points": [
-          "6,966 WARN workers across 5 clusters (CA, NY, TX) is 5.17% of staff, with zero Form 8-K Item 2.05 restructuring charges.",
-          "CEO pay ratio of 2,522,203:1 against a $62,786 median worker. An extreme governance outlier.",
-          "Insiders sold $58.0M under 10b5-1 and directors sold $25.6M, with $0 in buys."
+          "5 WARN clusters affected 6,966 workers across CA, NY and TX in 36 months, about 5.17% of global headcount, with zero Item 2.05 8-Ks.",
+          "The reported CEO pay ratio is 2,522,203:1 against median worker pay of $62,786.",
+          "Since Dec 9, 2025 (no filing cap), directors sold $25,606,501 in discretionary sales and all insiders sold $58,025,873 under 10b5-1. Officer discretionary sales were $0."
         ],
         "is_stale": false
       },
@@ -35553,10 +35480,10 @@
           "id": "98bfc6d115ab00ca",
           "company_id": "googl",
           "code": "silent_shrink",
-          "title": "Silent Workforce Contraction (WARN Without 8-K 2.05)",
+          "title": "State WARN Layoffs Without SEC 8-K Item 2.05",
           "severity": "medium",
-          "claim_side": "Zero Form 8-K Item 2.05 restructuring charges filed with the SEC in the active 36-month window.",
-          "reality_side": "1,448 affected workers recorded across 10 official state WARN notice clusters (CA, NY, WA) (0.76% of 190,820 global staff).",
+          "claim_side": "Zero Form 8-K Item 2.05 restructuring filings recorded in the active 36-month window.",
+          "reality_side": "1,448 affected workers logged across 10 official U.S. state WARN notice clusters (CA, NY, WA, 36m window) (equivalent to 0.76% of 190,820 global staff).",
           "evidence": {
             "sec_205_count": 0,
             "warn_workers_36m": 1448,
@@ -35565,30 +35492,31 @@
               "CA",
               "NY",
               "WA"
-            ]
+            ],
+            "warn_pct_of_global_hc": 0.76
           }
         }
       ],
       "analyst_debate": {
         "company_id": "googl",
-        "input_hash": "2980cd0fe8174c4f",
+        "input_hash": "94e18b97bc981aec",
         "suggested_taxonomy": "Healthy Reset",
         "confidence": "high",
-        "bull_thesis": "Alphabet pairs 4.1% headcount growth, a 35:1 pay ratio and minimal labor friction with orderly finance-leadership succession. That is calm fundamentals.",
-        "bear_thesis": "Two principal-accounting-officer changes in quick succession, a senior search exec exit, and steady unannounced WARN cuts suggest quiet churn in key seats.",
-        "editor_verdict": "The Bear can only point to routine seat changes and sub-1% WARN trimming, both of which are normal at this scale. Rising headcount, a 35:1 pay ratio, a quiet NLRB docket and an 11/100 rhetoric-shift score describe a company adjusting with discipline, not straining.",
-        "key_watch_metric": "Next 10-K headcount growth vs CA/WA WARN cluster cadence, and tenure stability of new Controller/PAO Marsida Saraci.",
-        "model_id": "claude-sonnet-debate-v1",
-        "generated_at": "2026-11-30T05:21:30.577355+00:00",
+        "bull_thesis": "Alphabet added headcount (+4.1% to 190,820), filed no Item 2.05, and handled finance-leadership changes through dated 8-Ks, with a 35:1 CEO pay ratio.",
+        "bear_thesis": "The PAO seat turned over in 2026, and 1,448 workers were hit by WARN notices across 10 clusters with no Item 2.05 filing, so trimming continues below the formal-disclosure line.",
+        "editor_verdict": "The Bull case dominates: headcount growth, no 2.05 restructurings, a 35:1 pay ratio and light NLRB activity. Raghavan's 2024 move to Chief Technologist was a role transition, not an exit. The 2026 PAO change and 1,448 WARN-affected workers are contained relative to scale. This is a structurally calm Healthy Reset.",
+        "key_watch_metric": "Over the next 90 days, watch for new WARN clusters in CA, NY or WA and any further Item 5.02 8-K touching finance or accounting leadership.",
+        "model_id": "claude-sonnet-debate_v2_source_linked",
+        "generated_at": "2026-11-30T05:38:01.064405+00:00",
         "bull_points": [
-          "10-K headcount +4.1% to 190,820; WARN exposure is 1,448 workers, just 0.76% of staff.",
-          "35:1 CEO pay ratio vs $310,826 median pay; NLRB shows 5 open cases, 2 ULP charges and 0 union petitions in 12m.",
-          "Orderly finance succession: Ashkenazi named CFO (2024-06-05); Saraci appointed Controller/PAO (2026-06-02) after Thuener O'Toole left."
+          "Headcount rose from 183,323 to 190,820 (+4.1%) between the FY2024 and FY2025 10-Ks, with zero Item 2.05 8-Ks in 36 months.",
+          "Anat Ashkenazi was announced as CFO on June 5, 2024, effective July 31, 2024. Marsida Saraci was named PAO effective June 5, 2026.",
+          "The CEO pay ratio is 35:1 against median pay of $310,826. 5 of 30 sampled NLRB cases are open, with 2 ULP charges in 12 months."
         ],
         "bear_points": [
-          "Controller/PAO Amie Thuener O'Toole departed 2026-03-30; successor Marsida Saraci appointed 2026-06-02, about two months later.",
-          "Prabhakar Raghavan, SVP Knowledge & Information, departed 2024-10-17. A core-product leadership exit.",
-          "1,448 WARN workers across 10 clusters (CA, NY, WA) with zero Item 2.05 filings; directors sold $6.07M with $0 in buys."
+          "PAO Amie Thuener O'Toole resigned, giving notice Mar 30, 2026, effective Apr 9, 2026. Saraci's appointment as PAO was announced June 5, 2026.",
+          "10 WARN clusters affected 1,448 workers across CA, NY and WA in 36 months, about 0.76% of global headcount, with no Item 2.05 8-K.",
+          "Directors made $6,065,609 in discretionary sales since Jul 28, 2026 (filing cap reached). All insiders' 10b5-1 sales were $322,894."
         ],
         "is_stale": false
       },
@@ -36642,24 +36570,24 @@
       "contradictions": [],
       "analyst_debate": {
         "company_id": "gap",
-        "input_hash": "440fef3849d8f091",
+        "input_hash": "201568ddd169e66f",
         "suggested_taxonomy": "Managed Transition",
         "confidence": "medium",
-        "bull_thesis": "Gap trimmed 3.7% of headcount with zero WARN notices, zero NLRB cases and no Item 2.05 charges: a quiet, contained operating reset.",
-        "bear_thesis": "Two brand-CEO exits in 13 months, a 1,690:1 pay ratio on a $10,170 median, and $46M in insider selling with zero buys point to fragile brand leadership.",
-        "editor_verdict": "Losing the heads of Old Navy and Athleta is a real brand-leadership instability signal, and director selling of $31.2M with no buys does not inspire confidence. Still, the workforce side is notably calm: no WARN, no NLRB activity and a modest 3.7% headcount decline. The strain is concentrated in the executive suite, not the workforce, so this is a Managed Transition.",
-        "key_watch_metric": "Old Navy CEO successor 8-K appointment and tenure vs Q1 director Form 4 selling and next 10-K headcount.",
-        "model_id": "claude-sonnet-debate-v1",
-        "generated_at": "2026-11-30T05:21:30.577475+00:00",
+        "bull_thesis": "Gap trimmed headcount 3.7% with no WARN clusters, no Item 2.05 filing and no open NLRB cases in its sample, while handling brand-CEO changes through dated 8-Ks.",
+        "bear_thesis": "Two brand-CEO departures in about 13 months, a 1,690:1 CEO pay ratio against $10,170 median pay, and $31.2M in director discretionary sales strain the people narrative.",
+        "editor_verdict": "Workforce contraction is modest (-3.7%) and shows no WARN or NLRB footprint, which favours the Bull. Two brand-CEO exits, at Athleta and Old Navy, are meaningful succession events, but they came through dated 8-Ks rather than abrupt upheaval. The 1,690:1 pay gap is the Bear's sharpest point. The overall picture is a Managed Transition.",
+        "key_watch_metric": "Over the next 90 days, watch for an Item 5.02 8-K naming Old Navy's next President & CEO and for any new WARN or Item 2.05 filing.",
+        "model_id": "claude-sonnet-debate_v2_source_linked",
+        "generated_at": "2026-11-30T05:38:01.064556+00:00",
         "bull_points": [
-          "Zero WARN clusters and zero restructuring 8-Ks in 36m despite a -3.7% headcount move to 79,000.",
-          "NLRB docket is clean: 0 open cases, 0 ULP charges and 0 union petitions in 12m.",
-          "10-K themes are stable: pay/wellbeing held at 12\u219212, DEI near flat at 7\u21926, labor/safety up 7\u21929."
+          "Headcount fell from 82,000 to 79,000 (-3.7%) with 0 WARN clusters and 0 affected workers in 36 months, and zero Item 2.05 8-Ks.",
+          "0 of 13 sampled NLRB cases are open (sample since Aug 8, 2005), with 0 ULP charges and 0 RC petitions in 12 months.",
+          "In the 10-K, labor/safety mentions rose from 7 to 9 and pay/wellbeing held at 12 (FY2025 to FY2026). DEI/belonging moved only from 7 to 6."
         ],
         "bear_points": [
-          "Athleta CEO Chris Blakeslee departed 2025-07-25; Old Navy CEO Horacio Barbeito departed 2026-08-27. Two brand heads lost in about 13 months.",
-          "1,690:1 CEO pay ratio against a $10,170 median worker pay.",
-          "Directors sold $31.2M, 10b5-1 sales were $13.9M and officers sold $954K discretionary, with $0 in insider buys."
+          "Athleta CEO Chris Blakeslee separated effective July 31, 2025. On Aug 27, 2026 Gap announced Old Navy CEO Horacio Barbeito will step down effective Nov 2.",
+          "The CEO pay ratio is 1,690:1 against median worker pay of $10,170.",
+          "Since Mar 17, 2026 (filing cap reached), directors made $31,220,760 in discretionary sales, all insiders sold $13,937,136 under 10b5-1, and officers sold $954,184."
         ],
         "is_stale": false
       },

@@ -17,6 +17,7 @@ interface DossierDrawerProps {
   company: CompanyRecord;
   showNoise: boolean;
   initialTab?: LedgerTab;
+  notesEditable?: boolean;
   onClose: () => void;
   onNoteSaved?: (companyId: string, note: EditorialNote | null) => void;
 }
@@ -47,6 +48,7 @@ export const DossierDrawer: React.FC<DossierDrawerProps> = ({
   company,
   showNoise,
   initialTab = 'debate',
+  notesEditable = false,
   onClose,
   onNoteSaved,
 }) => {
@@ -61,6 +63,7 @@ export const DossierDrawer: React.FC<DossierDrawerProps> = ({
   const [saveState, setSaveState] = useState<'idle' | 'saving' | 'saved' | 'error'>('idle');
   const [saveErr, setSaveErr] = useState<string>('');
 
+  // Reset form drafts ONLY when switching companies (never clobber user typing or save banner on save ack!)
   useEffect(() => {
     setTab(initialTab);
     setSelectedMonth(null);
@@ -70,7 +73,8 @@ export const DossierDrawer: React.FC<DossierDrawerProps> = ({
     setDraftBody(company.editorial_note?.note_body ?? '');
     setSaveState('idle');
     setSaveErr('');
-  }, [company.id, initialTab, company.editorial_note]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [company.id, initialTab]);
 
   const handleSaveNote = async (clearAll = false) => {
     setSaveState('saving');
@@ -90,11 +94,14 @@ export const DossierDrawer: React.FC<DossierDrawerProps> = ({
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload),
       });
-      if (!res.ok) {
-        const txt = await res.text();
-        throw new Error(txt || `Save failed (${res.status})`);
+      const ct = (res.headers.get('content-type') || '').toLowerCase();
+      if (!ct.includes('application/json')) {
+        throw new Error('Local edit API unavailable in static mode');
       }
-      const data = (await res.json()) as { ok: boolean; note: EditorialNote | null };
+      const data = (await res.json()) as { ok?: boolean; note?: EditorialNote | null; error?: string };
+      if (!res.ok || !data.ok) {
+        throw new Error(data.error || `Save failed (${res.status})`);
+      }
       if (clearAll) {
         setDraftTax(null);
         setDraftConviction('medium');
@@ -436,88 +443,114 @@ export const DossierDrawer: React.FC<DossierDrawerProps> = ({
                 )}
               </div>
 
-              <div className="ex-tax-picker" role="group" aria-label="EX Taxonomy classification">
-                {TAXONOMY_OPTIONS.map((opt) => {
-                  const selected = draftTax === opt;
-                  return (
-                    <button
-                      key={opt}
-                      type="button"
-                      className={`pill ${selected ? 'active' : ''}`}
-                      onClick={() => {
-                        setDraftTax(selected ? null : opt);
+              {notesEditable ? (
+                <>
+                  <div className="ex-tax-picker" role="group" aria-label="EX Taxonomy classification">
+                    {TAXONOMY_OPTIONS.map((opt) => {
+                      const selected = draftTax === opt;
+                      return (
+                        <button
+                          key={opt}
+                          type="button"
+                          className={`pill ${selected ? 'active' : ''}`}
+                          onClick={() => {
+                            setDraftTax(selected ? null : opt);
+                            setSaveState('idle');
+                          }}
+                        >
+                          {opt}
+                        </button>
+                      );
+                    })}
+                    <select
+                      className="sort-select"
+                      value={draftConviction}
+                      onChange={(e) => {
+                        setDraftConviction(e.target.value as 'high' | 'medium' | 'watch');
                         setSaveState('idle');
                       }}
+                      aria-label="Conviction level"
                     >
-                      {opt}
-                    </button>
-                  );
-                })}
-                <select
-                  className="sort-select"
-                  value={draftConviction}
-                  onChange={(e) => {
-                    setDraftConviction(e.target.value as 'high' | 'medium' | 'watch');
-                    setSaveState('idle');
-                  }}
-                  aria-label="Conviction level"
-                >
-                  <option value="high">Conviction: High</option>
-                  <option value="medium">Conviction: Medium</option>
-                  <option value="watch">Conviction: Watch</option>
-                </select>
-              </div>
+                      <option value="high">Conviction: High</option>
+                      <option value="medium">Conviction: Medium</option>
+                      <option value="watch">Conviction: Watch</option>
+                    </select>
+                  </div>
 
-              <input
-                type="text"
-                className="ex-input"
-                value={draftHeadline}
-                onChange={(e) => {
-                  setDraftHeadline(e.target.value);
-                  setSaveState('idle');
-                }}
-                placeholder="One-line executive thesis headline (e.g., 'Turnaround strain masking retail store culture drag')…"
-                aria-label="Executive note headline"
-              />
+                  <input
+                    type="text"
+                    className="ex-input"
+                    value={draftHeadline}
+                    maxLength={180}
+                    onChange={(e) => {
+                      setDraftHeadline(e.target.value);
+                      setSaveState('idle');
+                    }}
+                    placeholder="One-line executive thesis headline (e.g., 'Turnaround strain masking retail store culture drag')…"
+                    aria-label="Executive note headline"
+                  />
 
-              <textarea
-                className="ex-textarea"
-                value={draftBody}
-                onChange={(e) => {
-                  setDraftBody(e.target.value);
-                  setSaveState('idle');
-                }}
-                placeholder="Your seasoned EX judgment, pattern-recognition notes, or board-level takeaway (saved locally to SQLite & data/editorial_notes.json)…"
-                aria-label="Executive note body"
-              />
+                  <textarea
+                    className="ex-textarea"
+                    value={draftBody}
+                    maxLength={4000}
+                    onChange={(e) => {
+                      setDraftBody(e.target.value);
+                      setSaveState('idle');
+                    }}
+                    placeholder="Your seasoned EX judgment, pattern-recognition notes, or board-level takeaway (saved atomically to SQLite & data/editorial_notes.json)…"
+                    aria-label="Executive note body"
+                  />
 
-              <div className="ex-notes-actions">
-                <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
-                  <button
-                    type="button"
-                    className="pill active"
-                    disabled={saveState === 'saving'}
-                    onClick={() => handleSaveNote(false)}
-                  >
-                    {saveState === 'saving' ? 'Saving…' : 'Save EX Note'}
-                  </button>
-                  {(company.editorial_note || draftTax || draftHeadline || draftBody) && (
-                    <button
-                      type="button"
-                      className="pill"
-                      disabled={saveState === 'saving'}
-                      onClick={() => handleSaveNote(true)}
-                    >
-                      Clear Override
-                    </button>
+                  <div className="ex-notes-actions">
+                    <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
+                      <button
+                        type="button"
+                        className="pill active"
+                        disabled={saveState === 'saving'}
+                        onClick={() => handleSaveNote(false)}
+                      >
+                        {saveState === 'saving' ? 'Saving & syncing…' : 'Save EX Note'}
+                      </button>
+                      {(company.editorial_note || draftTax || draftHeadline || draftBody) && (
+                        <button
+                          type="button"
+                          className="pill"
+                          disabled={saveState === 'saving'}
+                          onClick={() => handleSaveNote(true)}
+                        >
+                          Clear Override
+                        </button>
+                      )}
+                    </div>
+                    <span className="mono" style={{ fontSize: 11, color: saveState === 'error' ? 'var(--vermilion)' : 'var(--teal)' }}>
+                      {saveState === 'saved' && '✓ Saved & synced to SQLite + atlas.json'}
+                      {saveState === 'error' && `⚠ ${saveErr}`}
+                      {saveState === 'idle' && company.editorial_note?.updated_at && `Last saved ${new Date(company.editorial_note.updated_at).toLocaleDateString()}`}
+                    </span>
+                  </div>
+                </>
+              ) : company.editorial_note ? (
+                <div>
+                  {company.editorial_note.headline && (
+                    <div className="serif" style={{ fontSize: 16, fontWeight: 600, marginBottom: 4 }}>
+                      {company.editorial_note.headline}
+                    </div>
                   )}
+                  {company.editorial_note.note_body && (
+                    <p style={{ margin: 0, fontSize: 13, lineHeight: 1.5, color: 'var(--ink-secondary)' }}>
+                      {company.editorial_note.note_body}
+                    </p>
+                  )}
+                  <div className="mono" style={{ fontSize: 10.5, color: 'var(--ink-muted)', marginTop: 6 }}>
+                    Published Chief EX Editor note (read-only in static view)
+                  </div>
                 </div>
-                <span className="mono" style={{ fontSize: 11, color: saveState === 'error' ? 'var(--vermilion)' : 'var(--teal)' }}>
-                  {saveState === 'saved' && '✓ Saved to SQLite & editorial_notes.json'}
-                  {saveState === 'error' && `⚠ ${saveErr}`}
-                  {saveState === 'idle' && company.editorial_note?.updated_at && `Last saved ${new Date(company.editorial_note.updated_at).toLocaleDateString()}`}
-                </span>
-              </div>
+              ) : (
+                <p className="clause-empty">
+                  No published Chief EX Editor override yet (local editing is available in the studio dev server).
+                </p>
+              )}
             </div>
 
             {/* 2. Deterministic Cross-Signal Contradictions */}
@@ -573,7 +606,7 @@ export const DossierDrawer: React.FC<DossierDrawerProps> = ({
                 <div className="editor-verdict-box">
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8, flexWrap: 'wrap', marginBottom: 6 }}>
                     <span className="exec-read-label" style={{ margin: 0 }}>
-                      Chief EX Editor Synthesis ({debate.confidence} confidence · grounded in {debate.input_hash})
+                      Chief EX Editor Synthesis ({debate.confidence} confidence · {debate.is_stale ? '⚠ STALE — refresh needed' : `grounded in ${debate.input_hash}`})
                     </span>
                     <span className={`tax-badge tone-${taxonomyTone(debate.suggested_taxonomy)}`}>
                       AI Draft: {debate.suggested_taxonomy}
