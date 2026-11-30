@@ -111,6 +111,15 @@ function editorialNotesApiPlugin(): Plugin {
             return;
           }
 
+          const allowedPayloadKeys = new Set(['company_id', 'taxonomy', 'conviction', 'headline', 'note_body']);
+          for (const k of Object.keys(payload)) {
+            if (!allowedPayloadKeys.has(k)) {
+              res.statusCode = 400;
+              res.end(JSON.stringify({ error: `Unknown field '${k}'` }));
+              return;
+            }
+          }
+
           if (typeof payload.company_id !== 'string') {
             res.statusCode = 400;
             res.end(JSON.stringify({ error: 'company_id must be a string' }));
@@ -137,7 +146,7 @@ function editorialNotesApiPlugin(): Plugin {
             return;
           }
 
-          if (payload.conviction !== undefined && payload.conviction !== null && typeof payload.conviction !== 'string') {
+          if (payload.conviction !== undefined && typeof payload.conviction !== 'string') {
             res.statusCode = 400;
             res.end(JSON.stringify({ error: 'conviction must be a string' }));
             return;
@@ -149,12 +158,12 @@ function editorialNotesApiPlugin(): Plugin {
             return;
           }
 
-          if (payload.headline !== undefined && payload.headline !== null && typeof payload.headline !== 'string') {
+          if (payload.headline !== undefined && typeof payload.headline !== 'string') {
             res.statusCode = 400;
             res.end(JSON.stringify({ error: 'headline must be a string' }));
             return;
           }
-          if (payload.note_body !== undefined && payload.note_body !== null && typeof payload.note_body !== 'string') {
+          if (payload.note_body !== undefined && typeof payload.note_body !== 'string') {
             res.statusCode = 400;
             res.end(JSON.stringify({ error: 'note_body must be a string' }));
             return;

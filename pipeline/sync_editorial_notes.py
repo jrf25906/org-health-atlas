@@ -59,54 +59,56 @@ def sync_editorial_notes(conn: sqlite3.Connection, notes_path: Path = NOTES_PATH
         unknown_keys = set(note.keys()) - ALLOWED_NOTE_KEYS
         if unknown_keys:
             raise ValueError(f"Unknown note field(s) {sorted(unknown_keys)} for '{cid}' in {notes_path}")
-        if "company_id" in note and note["company_id"] is not None:
+        if "company_id" in note:
             if not isinstance(note["company_id"], str) or note["company_id"].strip() != cid:
-                raise ValueError(f"Mismatched or non-string company_id for '{cid}' in {notes_path}")
+                raise ValueError(f"Mismatched or invalid company_id for '{cid}' in {notes_path}")
 
         tax = note.get("taxonomy")
         if tax is not None:
             if not isinstance(tax, str) or tax not in ALLOWED_TAXONOMIES:
                 raise ValueError(f"Invalid taxonomy '{tax}' for {cid}")
 
-        raw_conv = note.get("conviction")
-        if raw_conv is None:
-            conv = "medium"
-        else:
+        if "conviction" in note:
+            raw_conv = note["conviction"]
             if not isinstance(raw_conv, str):
-                raise ValueError(f"Non-string conviction '{raw_conv}' for {cid}")
+                raise ValueError(f"Invalid conviction '{raw_conv}' for {cid} (must be string)")
             conv = raw_conv.strip().lower()
             if conv not in ALLOWED_CONVICTIONS:
                 raise ValueError(f"Invalid conviction '{conv}' for {cid}")
-
-        raw_headline = note.get("headline")
-        if raw_headline is None:
-            headline = ""
         else:
+            conv = "medium"
+
+        if "headline" in note:
+            raw_headline = note["headline"]
             if not isinstance(raw_headline, str):
-                raise ValueError(f"Non-string headline '{raw_headline}' for {cid}")
+                raise ValueError(f"Invalid headline '{raw_headline}' for {cid} (must be string)")
             headline = raw_headline.strip()
-
-        raw_body = note.get("note_body")
-        if raw_body is None:
-            body = ""
         else:
+            headline = ""
+
+        if "note_body" in note:
+            raw_body = note["note_body"]
             if not isinstance(raw_body, str):
-                raise ValueError(f"Non-string note_body '{raw_body}' for {cid}")
+                raise ValueError(f"Invalid note_body '{raw_body}' for {cid} (must be string)")
             body = raw_body.strip()
+        else:
+            body = ""
 
         if len(headline) > 180 or len(body) > 4000:
             raise ValueError(f"Note length exceeded for '{cid}'")
 
-        raw_updated = note.get("updated_at")
-        if raw_updated is None:
-            updated = now_iso
-        else:
+        if "updated_at" in note:
+            raw_updated = note["updated_at"]
             if not isinstance(raw_updated, str) or not raw_updated.strip():
-                raise ValueError(f"Invalid updated_at '{raw_updated}' for {cid}")
+                raise ValueError(f"Invalid updated_at '{raw_updated}' for {cid} (must be non-empty string)")
             updated = raw_updated.strip()
+        else:
+            updated = now_iso
 
+        # Entries present in editorial_notes.json must carry at least one substantive field;
+        # intentional deletion removes the company key from the JSON object.
         if not tax and not headline and not body:
-            continue
+            raise ValueError(f"Empty editorial note entry for '{cid}' in {notes_path} (remove key to delete)")
         keep_ids.add(cid)
         validated_rows.append((cid, tax, conv, headline, body, updated))
 

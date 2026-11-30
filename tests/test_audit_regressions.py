@@ -399,8 +399,20 @@ class ParserRegressionTests(unittest.TestCase):
             p.write_text(json.dumps({"a": {"taxonomy": "Healthy Reset", "conviction": "high", "headline": "Partial", "note_body": "Should not commit"}, "b": "not-an-object"}), encoding="utf-8")
             with self.assertRaises(ValueError):
                 sync_editorial_notes(conn, notes_path=p)
-            # Strict field type checks: non-string headline/note_body/conviction (e.g. False) MUST reject and preserve all notes
-            for bad_entry in ({"headline": False}, {"note_body": 123}, {"conviction": False}, {"updated_at": False}):
+            # Strict field type & null checks: non-string, explicit null, or empty entries MUST reject and preserve all notes
+            for bad_entry in (
+                {"headline": False},
+                {"headline": None},
+                {"note_body": 123},
+                {"note_body": None},
+                {"conviction": False},
+                {"conviction": None},
+                {"updated_at": False},
+                {"updated_at": None},
+                {"company_id": None},
+                {},
+                {"taxonomy": None},
+            ):
                 p.write_text(json.dumps({"a": {"headline": "Updated"}, "b": bad_entry}), encoding="utf-8")
                 with self.assertRaises(ValueError):
                     sync_editorial_notes(conn, notes_path=p)
