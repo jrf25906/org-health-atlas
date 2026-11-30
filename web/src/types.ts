@@ -1,0 +1,180 @@
+export type SkepticStatus =
+  | 'verified_turbulence'
+  | 'verified_transition'
+  | 'downgraded_routine'
+  | 'baseline_filing';
+
+export type SignalCategory =
+  | 'restructuring_exit'
+  | 'asset_impairment'
+  | 'layoff_warn'
+  | 'exec_departure'
+  | 'exec_appointment'
+  | 'comp_governance'
+  | 'human_capital_filing';
+
+export interface SignalEvent {
+  id: string;
+  company_id: string;
+  source_type: string;
+  signal_category: SignalCategory;
+  occurred_at: string;
+  filed_at: string;
+  external_id: string;
+  item_codes: string | null;
+  title: string;
+  summary: string;
+  raw_excerpt: string | null;
+  primary_source_url: string;
+  severity: number;
+  confidence: 'high' | 'medium' | 'low';
+  skeptic_status: SkepticStatus;
+  skeptic_note: string;
+  metadata: Record<string, unknown>;
+}
+
+export interface MonthlyPoint {
+  month: string; // YYYY-MM
+  turbulence: number; // 0..100
+  restructuring: number;
+  departures: number;
+  transitions: number;
+  routine: number;
+  event_ids: string[];
+}
+
+export interface CompanyMetrics {
+  turbulence_index: number;
+  regime: 'High Turbulence' | 'Active Transition' | 'Measured Shift' | 'Structurally Calm';
+  verified_signals_36m: number;
+  downgraded_noise_36m: number;
+  restructuring_36m: number;
+  restructuring_12m: number;
+  departures_36m: number;
+  departures_12m: number;
+  latest_major_date: string | null;
+  latest_major_title: string;
+  peak_month: string | null;
+  peak_turbulence: number;
+  warn_events_36m?: number;
+  warn_workers_36m?: number;
+}
+
+export interface AtsSampleRole {
+  title: string;
+  location: string;
+  mode: 'remote' | 'hybrid' | 'onsite';
+}
+
+export interface AtsPulse {
+  company_id: string;
+  captured_at: string;
+  ats_provider: string;
+  source_url: string;
+  total_open_roles: number;
+  sampled_roles: number;
+  remote_pct: number;
+  hybrid_pct: number;
+  onsite_pct: number;
+  ai_role_pct: number;
+  sample_titles: AtsSampleRole[];
+  status: string;
+}
+
+export interface RhetoricThemeDelta {
+  key: string;
+  label: string;
+  prior: number;
+  latest: number;
+  delta: number;
+  delta_pct: number | null;
+}
+
+export interface RhetoricClause {
+  text: string;
+  themes: string[];
+  relevance: number;
+}
+
+export interface HumanCapitalDiff {
+  company_id: string;
+  prior_fy: string;
+  latest_fy: string;
+  prior_filed_at: string;
+  latest_filed_at: string;
+  prior_url: string;
+  latest_url: string;
+  prior_word_count: number;
+  latest_word_count: number;
+  word_delta_pct: number;
+  prior_headcount: number | null;
+  latest_headcount: number | null;
+  headcount_delta_pct: number | null;
+  rhetoric_shift_score: number;
+  headline: string;
+  themes: RhetoricThemeDelta[];
+  added_clauses: RhetoricClause[];
+  dropped_clauses: RhetoricClause[];
+}
+
+export interface CompanyRecord {
+  id: string;
+  ticker: string;
+  name: string;
+  cik: string;
+  sector: string;
+  subsector: string;
+  hq_location: string;
+  ats_provider: string | null;
+  ats_slug: string | null;
+  metrics: CompanyMetrics;
+  executive_read: string;
+  monthly_waveform: MonthlyPoint[];
+  events: SignalEvent[];
+  human_capital_diff?: HumanCapitalDiff | null;
+  ats_pulse?: AtsPulse | null;
+}
+
+export interface SectorSummary {
+  name: string;
+  company_count: number;
+  avg_turbulence: number;
+  total_restructurings_36m: number;
+  total_departures_36m: number;
+  total_noise_filtered_36m: number;
+  highest_turbulence_company: {
+    id: string;
+    name: string;
+    score: number;
+  };
+  calmest_company: {
+    id: string;
+    name: string;
+    score: number;
+  };
+}
+
+export interface AtlasBundle {
+  generated_at: string;
+  window_months: number;
+  summary: {
+    companies_tracked: number;
+    sectors_seeded: number;
+    filings_inspected: number;
+    verified_signals: number;
+    restructuring_filings: number;
+    exec_departures: number;
+    noise_filtered_by_skeptic: number;
+    ten_k_diffs_analyzed?: number;
+    dei_mentions_prior?: number;
+    dei_mentions_latest?: number;
+    ai_mentions_prior?: number;
+    ai_mentions_latest?: number;
+    warn_events_matched?: number;
+    warn_workers_affected?: number;
+    ats_live_feeds?: number;
+    ats_total_open_roles?: number;
+  };
+  sectors: SectorSummary[];
+  companies: CompanyRecord[];
+}

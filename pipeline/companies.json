@@ -1,0 +1,252 @@
+[
+  {
+    "id": "amzn",
+    "ticker": "AMZN",
+    "name": "Amazon",
+    "sector": "Big Tech & AI",
+    "subsector": "Cloud & E-Commerce",
+    "hq_location": "Seattle, WA",
+    "ats_provider": null,
+    "ats_slug": null
+  },
+  {
+    "id": "meta",
+    "ticker": "META",
+    "name": "Meta Platforms",
+    "sector": "Big Tech & AI",
+    "subsector": "Social & AI",
+    "hq_location": "Menlo Park, CA",
+    "ats_provider": null,
+    "ats_slug": null
+  },
+  {
+    "id": "msft",
+    "ticker": "MSFT",
+    "name": "Microsoft",
+    "sector": "Big Tech & AI",
+    "subsector": "Enterprise & Cloud",
+    "hq_location": "Redmond, WA",
+    "ats_provider": null,
+    "ats_slug": null
+  },
+  {
+    "id": "aapl",
+    "ticker": "AAPL",
+    "name": "Apple",
+    "sector": "Big Tech & AI",
+    "subsector": "Consumer Hardware & Services",
+    "hq_location": "Cupertino, CA",
+    "ats_provider": null,
+    "ats_slug": null
+  },
+  {
+    "id": "googl",
+    "ticker": "GOOGL",
+    "name": "Alphabet",
+    "sector": "Big Tech & AI",
+    "subsector": "Search, Cloud & AI",
+    "hq_location": "Mountain View, CA",
+    "ats_provider": null,
+    "ats_slug": null
+  },
+  {
+    "id": "nvda",
+    "ticker": "NVDA",
+    "name": "NVIDIA",
+    "sector": "Big Tech & AI",
+    "subsector": "AI Compute & Semiconductors",
+    "hq_location": "Santa Clara, CA",
+    "ats_provider": null,
+    "ats_slug": null
+  },
+  {
+    "id": "crm",
+    "ticker": "CRM",
+    "name": "Salesforce",
+    "sector": "Big Tech & AI",
+    "subsector": "Enterprise SaaS",
+    "hq_location": "San Francisco, CA",
+    "ats_provider": null,
+    "ats_slug": null
+  },
+  {
+    "id": "adbe",
+    "ticker": "ADBE",
+    "name": "Adobe",
+    "sector": "Big Tech & AI",
+    "subsector": "Creative & Digital Media",
+    "hq_location": "San Jose, CA",
+    "ats_provider": null,
+    "ats_slug": null
+  },
+  {
+    "id": "nflx",
+    "ticker": "NFLX",
+    "name": "Netflix",
+    "sector": "Big Tech & AI",
+    "subsector": "Streaming & Entertainment",
+    "hq_location": "Los Gatos, CA",
+    "ats_provider": null,
+    "ats_slug": null
+  },
+  {
+    "id": "nke",
+    "ticker": "NKE",
+    "name": "Nike",
+    "sector": "Consumer & Apparel",
+    "subsector": "Athletic Footwear & Apparel",
+    "hq_location": "Beaverton, OR",
+    "ats_provider": null,
+    "ats_slug": null
+  },
+  {
+    "id": "sbux",
+    "ticker": "SBUX",
+    "name": "Starbucks",
+    "sector": "Consumer & Apparel",
+    "subsector": "Global Retail & Hospitality",
+    "hq_location": "Seattle, WA",
+    "ats_provider": null,
+    "ats_slug": null
+  },
+  {
+    "id": "lulu",
+    "ticker": "LULU",
+    "name": "Lululemon",
+    "sector": "Consumer & Apparel",
+    "subsector": "Athletic Apparel",
+    "hq_location": "Vancouver, BC",
+    "ats_provider": null,
+    "ats_slug": null
+  },
+  {
+    "id": "tgt",
+    "ticker": "TGT",
+    "name": "Target",
+    "sector": "Consumer & Apparel",
+    "subsector": "Mass Retail",
+    "hq_location": "Minneapolis, MN",
+    "ats_provider": null,
+    "ats_slug": null
+  },
+  {
+    "id": "wmt",
+    "ticker": "WMT",
+    "name": "Walmart",
+    "sector": "Consumer & Apparel",
+    "subsector": "Global Mass Retail",
+    "hq_location": "Bentonville, AR",
+    "ats_provider": null,
+    "ats_slug": null
+  },
+  {
+    "id": "cost",
+    "ticker": "COST",
+    "name": "Costco",
+    "sector": "Consumer & Apparel",
+    "subsector": "Warehouse Retail",
+    "hq_location": "Issaquah, WA",
+    "ats_provider": null,
+    "ats_slug": null
+  },
+  {
+    "id": "hd",
+    "ticker": "HD",
+    "name": "Home Depot",
+    "sector": "Consumer & Apparel",
+    "subsector": "Home Improvement Retail",
+    "hq_location": "Atlanta, GA",
+    "ats_provider": null,
+    "ats_slug": null
+  },
+  {
+    "id": "gap",
+    "ticker": "GAP",
+    "name": "Gap Inc.",
+    "sector": "Consumer & Apparel",
+    "subsector": "Specialty Apparel",
+    "hq_location": "San Francisco, CA",
+    "ats_provider": null,
+    "ats_slug": null
+  },
+  {
+    "id": "uaa",
+    "ticker": "UAA",
+    "name": "Under Armour",
+    "sector": "Consumer & Apparel",
+    "subsector": "Athletic Footwear & Apparel",
+    "hq_location": "Baltimore, MD",
+    "ats_provider": null,
+    "ats_slug": null
+  },
+  {
+    "id": "vfc",
+    "ticker": "VFC",
+    "name": "VF Corporation",
+    "sector": "Consumer & Apparel",
+    "subsector": "Outdoor & Apparel Portfolio",
+    "hq_location": "Denver, CO",
+    "ats_provider": null,
+    "ats_slug": null
+  },
+  {
+    "id": "gm",
+    "ticker": "GM",
+    "name": "General Motors",
+    "sector": "Auto & Mobility",
+    "subsector": "Legacy OEM & EV",
+    "hq_location": "Detroit, MI",
+    "ats_provider": null,
+    "ats_slug": null
+  },
+  {
+    "id": "f",
+    "ticker": "F",
+    "name": "Ford Motor Co.",
+    "sector": "Auto & Mobility",
+    "subsector": "Legacy OEM & EV",
+    "hq_location": "Dearborn, MI",
+    "ats_provider": null,
+    "ats_slug": null
+  },
+  {
+    "id": "tsla",
+    "ticker": "TSLA",
+    "name": "Tesla",
+    "sector": "Auto & Mobility",
+    "subsector": "EV & Autonomy",
+    "hq_location": "Austin, TX",
+    "ats_provider": null,
+    "ats_slug": null
+  },
+  {
+    "id": "rivn",
+    "ticker": "RIVN",
+    "name": "Rivian",
+    "sector": "Auto & Mobility",
+    "subsector": "EV Startup",
+    "hq_location": "Irvine, CA",
+    "ats_provider": null,
+    "ats_slug": null
+  },
+  {
+    "id": "lcid",
+    "ticker": "LCID",
+    "name": "Lucid Group",
+    "sector": "Auto & Mobility",
+    "subsector": "Luxury EV",
+    "hq_location": "Newark, CA",
+    "ats_provider": null,
+    "ats_slug": null
+  },
+  {
+    "id": "uber",
+    "ticker": "UBER",
+    "name": "Uber Technologies",
+    "sector": "Auto & Mobility",
+    "subsector": "Mobility & Delivery",
+    "hq_location": "San Francisco, CA",
+    "ats_provider": null,
+    "ats_slug": null
+  }
+]

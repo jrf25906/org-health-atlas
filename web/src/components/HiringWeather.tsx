@@ -1,0 +1,261 @@
+import React from 'react';
+import { ArrowUpRight, ExternalLink } from 'lucide-react';
+import { CompanyRecord, SignalEvent } from '../types';
+
+interface HiringWeatherProps {
+  companies: CompanyRecord[];
+  onOpenDossier: (company: CompanyRecord) => void;
+}
+
+export const HiringWeather: React.FC<HiringWeatherProps> = ({ companies, onOpenDossier }) => {
+  // Gather all State WARN layoff events across visible companies
+  const warnRows: Array<{ company: CompanyRecord; event: SignalEvent }> = [];
+  for (const c of companies) {
+    for (const ev of c.events) {
+      if (ev.signal_category === 'layoff_warn') {
+        warnRows.push({ company: c, event: ev });
+      }
+    }
+  }
+  warnRows.sort((a, b) => b.event.occurred_at.localeCompare(a.event.occurred_at));
+
+  const totalWarnWorkers = warnRows.reduce(
+    (sum, r) => sum + Number((r.event.metadata?.workers as number) || 0),
+    0,
+  );
+
+  // Sort companies: live ATS feeds first (by AI role % or open roles), then gated portals
+  const sortedAts = [...companies].sort((a, b) => {
+    const aLive = a.ats_pulse ? 1 : 0;
+    const bLive = b.ats_pulse ? 1 : 0;
+    if (aLive !== bLive) return bLive - aLive;
+    return (b.ats_pulse?.total_open_roles ?? 0) - (a.ats_pulse?.total_open_roles ?? 0);
+  });
+
+  const liveCount = companies.filter((c) => c.ats_pulse?.status === 'live').length;
+
+  return (
+    <div className="weather-stack">
+      {/* Section 1: State WARN Act Layoff Ledger */}
+      <section className="matrix-wrap" aria-label="State WARN Layoff Ledger">
+        <div className="weather-head">
+          <div>
+            <div className="kicker-title">Layer 2A · Official State WARN Act Layoff Ledger (CA · TX · OR)</div>
+            <p className="matrix-sub">
+              Catches verified mass layoffs filed with state labor agencies—including layoffs that never triggered
+              an SEC Form 8-K Item 2.05 restructuring filing.
+            </p>
+          </div>
+          <div className="weather-stat-box">
+            <span className="mono" style={{ fontSize: 22, fontWeight: 600, color: 'var(--vermilion)' }}>
+              {totalWarnWorkers.toLocaleString('en-US')}
+            </span>
+            <span className="mini-lbl">Affected Workers ({warnRows.length} notices)</span>
+          </div>
+        </div>
+
+        {warnRows.length === 0 ? (
+          <p className="clause-empty" style={{ marginTop: 10 }}>
+            No matched CA/TX/OR WARN filings for the currently filtered sector.
+          </p>
+        ) : (
+          <div className="matrix-scroll">
+            <table className="matrix-table">
+              <thead>
+                <tr>
+                  <th>Notice Date</th>
+                  <th>Company</th>
+                  <th>Agency</th>
+                  <th className="num">Affected Workers</th>
+                  <th>Filing Details &amp; Sites</th>
+                  <th />
+                </tr>
+              </thead>
+              <tbody>
+                {warnRows.map(({ company, event }) => {
+                  const workers = Number((event.metadata?.workers as number) || 0);
+                  const agency = String(event.metadata?.agency || event.item_codes || 'State WARN');
+                  return (
+                    <tr key={event.id} className="matrix-row" onClick={() => onOpenDossier(company)}>
+                      <td className="mono" style={{ fontSize: 12, whiteSpace: 'nowrap', fontWeight: 600 }}>
+                        {event.occurred_at}
+                      </td>
+                      <td>
+                        <div className="matrix-comp">
+                          <span className="serif" style={{ fontSize: 16, fontWeight: 500 }}>
+                            {company.name}
+                          </span>
+                          <span className="specimen-ticker">{company.ticker}</span>
+                        </div>
+                        <div style={{ fontSize: 11, color: 'var(--ink-muted)' }}>
+                          8-K Item 2.05s: {company.metrics.restructuring_36m}
+                        </div>
+                      </td>
+                      <td className="mono" style={{ fontSize: 11.5, color: 'var(--ink-secondary)', whiteSpace: 'nowrap' }}>
+                        {agency}
+                      </td>
+                      <td className="num mono" style={{ fontWeight: 600, color: 'var(--vermilion)', fontSize: 14 }}>
+                        {workers.toLocaleString('en-US')}
+                      </td>
+                      <td style={{ fontSize: 12.5, color: 'var(--ink-secondary)', maxWidth: 380 }}>
+                        {event.summary}
+                      </td>
+                      <td style={{ textAlign: 'right', whiteSpace: 'nowrap' }}>
+                        <a
+                          href={event.primary_source_url}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="sec-link"
+                          onClick={(e) => e.stopPropagation()}
+                        >
+                          State File <ExternalLink size={11} />
+                        </a>
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+        )}
+      </section>
+
+      {/* Section 2: Live ATS Hiring & RTO Mix */}
+      <section className="matrix-wrap" aria-label="Live ATS Hiring and RTO Weather">
+        <div className="weather-head">
+          <div>
+            <div className="kicker-title">
+              Layer 2B · Live ATS Hiring Velocity &amp; Workplace Mode Mix ({liveCount} of {companies.length} Live APIs)
+            </div>
+            <p className="matrix-sub">
+              Timestamped snapshots captured directly from official public career APIs (Workday CXS, Eightfold
+              PCSX, Amazon Jobs, Oracle Recruiting, Jibe). Subsequent runs track week-over-week hiring velocity
+              and RTO tightening.
+            </p>
+          </div>
+          <div className="rto-legend">
+            <span className="legend-item">
+              <span className="swatch" style={{ background: 'var(--ink)' }} /> On-Site
+            </span>
+            <span className="legend-item">
+              <span className="swatch ochre" /> Hybrid
+            </span>
+            <span className="legend-item">
+              <span className="swatch teal" /> Remote
+            </span>
+          </div>
+        </div>
+
+        <div className="matrix-scroll">
+          <table className="matrix-table">
+            <thead>
+              <tr>
+                <th>Company</th>
+                <th>Live ATS Feed</th>
+                <th className="num">Open Roles</th>
+                <th style={{ minWidth: 210 }}>On-Site / Hybrid / Remote Mix</th>
+                <th className="num">AI / ML Share</th>
+                <th>Sample Live Requisitions</th>
+                <th />
+              </tr>
+            </thead>
+            <tbody>
+              {sortedAts.map((comp) => {
+                const ats = comp.ats_pulse;
+                return (
+                  <tr key={comp.id} className="matrix-row" onClick={() => onOpenDossier(comp)}>
+                    <td>
+                      <div className="matrix-comp">
+                        <span className="serif" style={{ fontSize: 16, fontWeight: 500 }}>
+                          {comp.name}
+                        </span>
+                        <span className="specimen-ticker">{comp.ticker}</span>
+                      </div>
+                      <div style={{ fontSize: 11, color: 'var(--ink-muted)' }}>{comp.sector}</div>
+                    </td>
+
+                    <td className="mono" style={{ fontSize: 11.5, whiteSpace: 'nowrap' }}>
+                      {ats ? (
+                        <a
+                          href={ats.source_url}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="sec-link"
+                          onClick={(e) => e.stopPropagation()}
+                        >
+                          {ats.ats_provider} <ExternalLink size={11} />
+                        </a>
+                      ) : (
+                        <span style={{ color: 'var(--ink-muted)' }}>Portal Gated</span>
+                      )}
+                    </td>
+
+                    <td className="num mono" style={{ fontWeight: 600, fontSize: 14 }}>
+                      {ats ? ats.total_open_roles.toLocaleString('en-US') : '—'}
+                    </td>
+
+                    <td>
+                      {ats ? (
+                        <div>
+                          <div className="rto-bar" title={`On-site ${ats.onsite_pct}% · Hybrid ${ats.hybrid_pct}% · Remote ${ats.remote_pct}%`}>
+                            {ats.onsite_pct > 0 && (
+                              <div className="rto-seg onsite" style={{ width: `${ats.onsite_pct}%` }} />
+                            )}
+                            {ats.hybrid_pct > 0 && (
+                              <div className="rto-seg hybrid" style={{ width: `${ats.hybrid_pct}%` }} />
+                            )}
+                            {ats.remote_pct > 0 && (
+                              <div className="rto-seg remote" style={{ width: `${ats.remote_pct}%` }} />
+                            )}
+                          </div>
+                          <div className="mono" style={{ fontSize: 10.5, color: 'var(--ink-muted)', marginTop: 4 }}>
+                            {ats.onsite_pct.toFixed(0)}% on-site · {ats.hybrid_pct.toFixed(0)}% hybrid ·{' '}
+                            {ats.remote_pct.toFixed(0)}% remote
+                          </div>
+                        </div>
+                      ) : (
+                        <span style={{ fontSize: 12, color: 'var(--ink-muted)' }}>
+                          Requires browser connector (zero fabricated estimates)
+                        </span>
+                      )}
+                    </td>
+
+                    <td className="num mono">
+                      {ats ? (
+                        <span
+                          style={{
+                            fontWeight: 600,
+                            color: ats.ai_role_pct >= 8 ? 'var(--cobalt)' : 'var(--ink-secondary)',
+                          }}
+                        >
+                          {ats.ai_role_pct.toFixed(1)}%
+                        </span>
+                      ) : (
+                        '—'
+                      )}
+                    </td>
+
+                    <td style={{ fontSize: 12, color: 'var(--ink-secondary)', maxWidth: 260 }}>
+                      {ats && ats.sample_titles.length > 0
+                        ? ats.sample_titles
+                            .slice(0, 2)
+                            .map((s) => s.title)
+                            .join(' · ')
+                        : '—'}
+                    </td>
+
+                    <td style={{ textAlign: 'right' }}>
+                      <span className="open-link">
+                        Dossier <ArrowUpRight size={13} />
+                      </span>
+                    </td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  );
+};

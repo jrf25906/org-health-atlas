@@ -1,0 +1,98 @@
+-- Universal SignalEvent Spine for Org-Health Atlas
+-- Designed so v1 (SEC EDGAR), v2 (WARN + ATS Hiring/RTO), and v3 (Sector Benchmarks)
+-- all write to the same canonical tables with zero schema rewrites.
+
+CREATE TABLE IF NOT EXISTS companies (
+    id TEXT PRIMARY KEY,
+    ticker TEXT NOT NULL UNIQUE,
+    name TEXT NOT NULL,
+    cik TEXT NOT NULL,
+    sector TEXT NOT NULL,
+    subsector TEXT NOT NULL,
+    hq_location TEXT NOT NULL,
+    ats_provider TEXT,          -- v2 plug-in: greenhouse | lever | ashby | workday
+    ats_slug TEXT,              -- v2 plug-in: public board identifier
+    notes TEXT,
+    created_at TEXT NOT NULL DEFAULT (datetime('now'))
+);
+
+CREATE TABLE IF NOT EXISTS signal_events (
+    id TEXT PRIMARY KEY,
+    company_id TEXT NOT NULL REFERENCES companies(id),
+    source_type TEXT NOT NULL,          -- sec_8k | sec_10k | sec_def14a | warn_notice | ats_snapshot
+    signal_category TEXT NOT NULL,      -- restructuring_exit | exec_departure | exec_appointment | asset_impairment | comp_governance | human_capital_filing
+    occurred_at TEXT NOT NULL,          -- YYYY-MM-DD (report date / event date)
+    filed_at TEXT NOT NULL,             -- YYYY-MM-DD (filing/discovery date)
+    external_id TEXT NOT NULL,          -- SEC accession number or external ID
+    item_codes TEXT,                    -- Comma-separated SEC item codes, e.g. "2.05,5.02"
+    title TEXT NOT NULL,
+    summary TEXT NOT NULL,
+    raw_excerpt TEXT,
+    primary_source_url TEXT NOT NULL,
+    severity INTEGER NOT NULL,          -- 0..100 transparent turbulence weight
+    confidence TEXT NOT NULL,           -- high | medium | low
+    skeptic_status TEXT NOT NULL,       -- verified_turbulence | verified_transition | downgraded_routine | baseline_filing
+    skeptic_note TEXT NOT NULL,
+    metadata_json TEXT NOT NULL DEFAULT '{}',
+    created_at TEXT NOT NULL DEFAULT (datetime('now'))
+);
+
+CREATE INDEX IF NOT EXISTS idx_signal_company_date
+    ON signal_events(company_id, occurred_at DESC);
+
+CREATE INDEX IF NOT EXISTS idx_signal_category
+    ON signal_events(signal_category, skeptic_status);
+
+CREATE TABLE IF NOT EXISTS ingest_runs (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    source TEXT NOT NULL,
+    started_at TEXT NOT NULL,
+    completed_at TEXT,
+    companies_processed INTEGER NOT NULL DEFAULT 0,
+    filings_inspected INTEGER NOT NULL DEFAULT 0,
+    events_stored INTEGER NOT NULL DEFAULT 0,
+    events_downgraded INTEGER NOT NULL DEFAULT 0,
+    status TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS human_capital_diffs (
+    company_id TEXT PRIMARY KEY REFERENCES companies(id),
+    prior_fy TEXT NOT NULL,
+    latest_fy TEXT NOT NULL,
+    prior_filed_at TEXT NOT NULL,
+    latest_filed_at TEXT NOT NULL,
+    prior_url TEXT NOT NULL,
+    latest_url TEXT NOT NULL,
+    prior_word_count INTEGER NOT NULL,
+    latest_word_count INTEGER NOT NULL,
+    prior_headcount INTEGER,
+    latest_headcount INTEGER,
+    headcount_delta_pct REAL,
+    rhetoric_shift_score INTEGER NOT NULL,
+    headline TEXT NOT NULL,
+    themes_json TEXT NOT NULL,
+    added_clauses_json TEXT NOT NULL,
+    dropped_clauses_json TEXT NOT NULL,
+    updated_at TEXT NOT NULL DEFAULT (datetime('now'))
+);
+
+CREATE TABLE IF NOT EXISTS ats_snapshots (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    company_id TEXT NOT NULL REFERENCES companies(id),
+    captured_at TEXT NOT NULL,
+    ats_provider TEXT NOT NULL,
+    source_url TEXT NOT NULL,
+    total_open_roles INTEGER NOT NULL,
+    sampled_roles INTEGER NOT NULL,
+    remote_pct REAL NOT NULL,
+    hybrid_pct REAL NOT NULL,
+    onsite_pct REAL NOT NULL,
+    ai_role_pct REAL NOT NULL,
+    sample_titles_json TEXT NOT NULL,
+    status TEXT NOT NULL DEFAULT 'live'
+);
+
+CREATE INDEX IF NOT EXISTS idx_ats_company_date
+    ON ats_snapshots(company_id, captured_at DESC);
+
+

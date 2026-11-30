@@ -1,0 +1,539 @@
+import React, { useEffect, useMemo, useState } from 'react';
+import { ExternalLink, ShieldCheck, X } from 'lucide-react';
+import { CompanyRecord, SignalEvent } from '../types';
+import { Seismograph } from './Seismograph';
+
+export type LedgerTab = 'verified' | 'say_vs_do' | 'all' | 'anchors';
+
+interface DossierDrawerProps {
+  company: CompanyRecord;
+  showNoise: boolean;
+  initialTab?: LedgerTab;
+  onClose: () => void;
+}
+
+function categoryBadge(ev: SignalEvent): { label: string; tone: 'vermilion' | 'ochre' | 'teal' | 'stone' } {
+  if (ev.skeptic_status === 'downgraded_routine') {
+    return { label: 'Filtered Noise', tone: 'stone' };
+  }
+  switch (ev.signal_category) {
+    case 'restructuring_exit':
+      return { label: 'Restructuring / Exit', tone: 'vermilion' };
+    case 'layoff_warn':
+      return { label: 'State WARN Layoff', tone: 'vermilion' };
+    case 'asset_impairment':
+      return { label: 'Impairment', tone: 'vermilion' };
+    case 'exec_departure':
+      return { label: 'Leadership Exit', tone: 'ochre' };
+    case 'exec_appointment':
+      return { label: 'Appointment', tone: 'teal' };
+    case 'human_capital_filing':
+      return { label: 'Annual Anchor', tone: 'stone' };
+    default:
+      return { label: 'Governance', tone: 'stone' };
+  }
+}
+
+export const DossierDrawer: React.FC<DossierDrawerProps> = ({
+  company,
+  showNoise,
+  initialTab = 'verified',
+  onClose,
+}) => {
+  const [tab, setTab] = useState<LedgerTab>(initialTab);
+  const [selectedMonth, setSelectedMonth] = useState<string | null>(null);
+
+  useEffect(() => {
+    setTab(initialTab);
+    setSelectedMonth(null);
+  }, [company.id, initialTab]);
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [onClose]);
+
+  const counts = useMemo(() => {
+    const verified = company.events.filter(
+      (e) => e.skeptic_status === 'verified_turbulence' || e.skeptic_status === 'verified_transition',
+    ).length;
+    const all8k = company.events.filter((e) => e.skeptic_status !== 'baseline_filing').length;
+    const anchors = company.events.filter((e) => e.skeptic_status === 'baseline_filing').length;
+    return { verified, all8k, anchors };
+  }, [company.events]);
+
+  const filteredEvents = useMemo(() => {
+    let list = company.events;
+    if (tab === 'verified') {
+      list = list.filter(
+        (e) => e.skeptic_status === 'verified_turbulence' || e.skeptic_status === 'verified_transition',
+      );
+    } else if (tab === 'all') {
+      list = list.filter((e) => e.skeptic_status !== 'baseline_filing');
+    } else if (tab === 'anchors') {
+      list = list.filter((e) => e.skeptic_status === 'baseline_filing');
+    } else {
+      return [];
+    }
+    if (selectedMonth) {
+      list = list.filter((e) => e.occurred_at.startsWith(selectedMonth));
+    }
+    return list;
+  }, [company.events, tab, selectedMonth]);
+
+  const scoreTone =
+    company.metrics.turbulence_index >= 62
+      ? 'high'
+      : company.metrics.turbulence_index >= 35
+      ? 'active'
+      : 'calm';
+
+  const hc = company.human_capital_diff;
+
+  return (
+    <div
+      className="drawer-backdrop"
+      onClick={onClose}
+      role="dialog"
+      aria-modal="true"
+      aria-label={`${company.name} dossier`}
+    >
+      <div className="drawer-panel" onClick={(e) => e.stopPropagation()}>
+        <div className="drawer-top">
+          <div>
+            <div className="specimen-title-row">
+              <h2 className="specimen-name" style={{ fontSize: 32 }}>
+                {company.name}
+              </h2>
+              <span className="specimen-ticker">{company.ticker}</span>
+              <span className="mono" style={{ fontSize: 11, color: 'var(--ink-muted)' }}>
+                CIK {company.cik}
+              </span>
+            </div>
+            <div className="specimen-sub">
+              {company.sector} · {company.subsector} · {company.hq_location}
+            </div>
+          </div>
+
+          <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
+            <div className="score-block">
+              <div className={`score-num ${scoreTone}`}>{company.metrics.turbulence_index}</div>
+              <span className={`regime-tag ${scoreTone}`}>{company.metrics.regime}</span>
+            </div>
+            <button className="drawer-close" onClick={onClose} aria-label="Close dossier">
+              <X size={18} />
+            </button>
+          </div>
+        </div>
+
+        {/* Executive Read */}
+        <div className="exec-read">
+          <div className="exec-read-label">Evidence-Grounded Executive Read</div>
+          <p className="exec-read-text">{company.executive_read}</p>
+        </div>
+
+        {/* Live ATS Hiring & RTO Strip (Layer 2) */}
+        {company.ats_pulse && (
+          <div className="dossier-ats-box">
+            <div className="dossier-ats-top">
+              <div>
+                <span className="mono" style={{ fontSize: 10, letterSpacing: '0.08em', color: 'var(--ink-muted)' }}>
+                  LAYER 2 · LIVE ATS HIRING &amp; RTO SNAPSHOT ({company.ats_pulse.ats_provider.toUpperCase()})
+                </span>
+                <div className="mono" style={{ fontSize: 13.5, fontWeight: 600, marginTop: 2 }}>
+                  {company.ats_pulse.total_open_roles.toLocaleString('en-US')} open roles ·{' '}
+                  <span style={{ color: 'var(--cobalt)' }}>
+                    {company.ats_pulse.ai_role_pct.toFixed(1)}% AI/ML
+                  </span>
+                </div>
+              </div>
+              <a
+                href={company.ats_pulse.source_url}
+                target="_blank"
+                rel="noreferrer"
+                className="sec-link"
+              >
+                Career Board <ExternalLink size={11} />
+              </a>
+            </div>
+            <div className="rto-bar" style={{ marginTop: 8 }}>
+              {company.ats_pulse.onsite_pct > 0 && (
+                <div className="rto-seg onsite" style={{ width: `${company.ats_pulse.onsite_pct}%` }} />
+              )}
+              {company.ats_pulse.hybrid_pct > 0 && (
+                <div className="rto-seg hybrid" style={{ width: `${company.ats_pulse.hybrid_pct}%` }} />
+              )}
+              {company.ats_pulse.remote_pct > 0 && (
+                <div className="rto-seg remote" style={{ width: `${company.ats_pulse.remote_pct}%` }} />
+              )}
+            </div>
+            <div className="mono" style={{ fontSize: 10.5, color: 'var(--ink-muted)', marginTop: 5 }}>
+              {company.ats_pulse.onsite_pct.toFixed(0)}% on-site · {company.ats_pulse.hybrid_pct.toFixed(0)}% hybrid ·{' '}
+              {company.ats_pulse.remote_pct.toFixed(0)}% remote (n={company.ats_pulse.sampled_roles} sampled)
+            </div>
+          </div>
+        )}
+
+        {/* Interactive 36-Month Seismograph */}
+        <div className="section-kicker" style={{ marginBottom: 8 }}>
+          <span className="kicker-title">36-Month Regulatory Seismograph</span>
+          {selectedMonth ? (
+            <button
+              className="pill active"
+              style={{ padding: '2px 8px', fontSize: 11 }}
+              onClick={() => setSelectedMonth(null)}
+            >
+              Filtering {selectedMonth} ×
+            </button>
+          ) : (
+            <span className="kicker-sub">Hover to inspect · Click any spike to filter</span>
+          )}
+        </div>
+
+        <Seismograph
+          data={company.monthly_waveform}
+          showNoise={showNoise || tab === 'all'}
+          height={118}
+          onSelectMonth={(m) => {
+            if (tab === 'say_vs_do') setTab('verified');
+            setSelectedMonth((prev) => (prev === m ? null : m));
+          }}
+        />
+
+        {/* Metric Summary Strip */}
+        <div className="specimen-metrics" style={{ marginTop: 16 }}>
+          <div className="mini-metric">
+            <span
+              className="mini-val"
+              style={{ color: company.metrics.restructuring_36m > 0 ? 'var(--vermilion)' : undefined }}
+            >
+              {company.metrics.restructuring_36m}
+            </span>
+            <span className="mini-lbl">Restructurings (36m)</span>
+          </div>
+          <div className="mini-metric">
+            <span
+              className="mini-val"
+              style={{ color: company.metrics.departures_36m > 0 ? 'var(--ochre)' : undefined }}
+            >
+              {company.metrics.departures_36m}{' '}
+              <span style={{ fontSize: 11, color: 'var(--ink-muted)', fontWeight: 400 }}>
+                ({company.metrics.departures_12m} in 12m)
+              </span>
+            </span>
+            <span className="mini-lbl">Verified Exec Exits</span>
+          </div>
+          <div className="mini-metric">
+            <span className="mini-val" style={{ color: 'var(--ink-secondary)' }}>
+              {hc?.latest_headcount ? hc.latest_headcount.toLocaleString('en-US') : '—'}
+              {hc?.headcount_delta_pct !== null && hc?.headcount_delta_pct !== undefined && (
+                <span
+                  style={{
+                    fontSize: 11,
+                    marginLeft: 5,
+                    color: hc.headcount_delta_pct < 0 ? 'var(--vermilion)' : 'var(--teal)',
+                  }}
+                >
+                  {hc.headcount_delta_pct > 0 ? '+' : ''}
+                  {hc.headcount_delta_pct.toFixed(1)}%
+                </span>
+              )}
+            </span>
+            <span className="mini-lbl">10-K Headcount YoY</span>
+          </div>
+        </div>
+
+        {/* Signal Ledger Tabs */}
+        <div className="ledger-tabs">
+          <button
+            className={`pill ${tab === 'verified' ? 'active' : ''}`}
+            onClick={() => setTab('verified')}
+          >
+            Verified 8-Ks ({counts.verified})
+          </button>
+          <button
+            className={`pill ${tab === 'say_vs_do' ? 'active' : ''}`}
+            onClick={() => setTab('say_vs_do')}
+          >
+            Say vs. Do · 10-K Diff{hc ? ` (${hc.rhetoric_shift_score})` : ''}
+          </button>
+          <button className={`pill ${tab === 'all' ? 'active' : ''}`} onClick={() => setTab('all')}>
+            All 8-Ks incl. Filtered ({counts.all8k})
+          </button>
+          <button
+            className={`pill ${tab === 'anchors' ? 'active' : ''}`}
+            onClick={() => setTab('anchors')}
+          >
+            10-K &amp; Proxy ({counts.anchors})
+          </button>
+        </div>
+
+        {/* Say vs. Do 10-K Diff View */}
+        {tab === 'say_vs_do' ? (
+          hc ? (
+            <div className="hc-diff-panel">
+              <div className="hc-header-bar">
+                <div className="mono" style={{ fontSize: 11, color: 'var(--ink-secondary)' }}>
+                  ITEM 1 HUMAN CAPITAL COMPARISON · <strong>{hc.prior_fy}</strong> →{' '}
+                  <strong>{hc.latest_fy}</strong>
+                </div>
+                <div style={{ display: 'flex', gap: 12 }}>
+                  <a href={hc.prior_url} target="_blank" rel="noreferrer" className="sec-link">
+                    {hc.prior_fy} 10-K <ExternalLink size={11} />
+                  </a>
+                  <a href={hc.latest_url} target="_blank" rel="noreferrer" className="sec-link">
+                    {hc.latest_fy} 10-K <ExternalLink size={11} />
+                  </a>
+                </div>
+              </div>
+
+              <div className="hc-headline-box">
+                <div className="exec-read-label">Rhetoric &amp; Headcount Verdict</div>
+                <p className="serif" style={{ fontSize: 17, margin: 0, lineHeight: 1.42 }}>
+                  {hc.headline}
+                </p>
+              </div>
+
+              <div className="hc-kpi-row">
+                <div className="hc-kpi">
+                  <span className="hc-kpi-label">Reported Headcount</span>
+                  <span className="hc-kpi-val mono">
+                    {hc.prior_headcount ? hc.prior_headcount.toLocaleString('en-US') : '—'} →{' '}
+                    {hc.latest_headcount ? hc.latest_headcount.toLocaleString('en-US') : '—'}
+                  </span>
+                  {hc.headcount_delta_pct !== null && (
+                    <span
+                      className={`delta-chip ${
+                        hc.headcount_delta_pct <= -3
+                          ? 'vermilion'
+                          : hc.headcount_delta_pct >= 3
+                          ? 'teal'
+                          : 'muted'
+                      }`}
+                    >
+                      {hc.headcount_delta_pct > 0 ? '+' : ''}
+                      {hc.headcount_delta_pct.toFixed(1)}% YoY
+                    </span>
+                  )}
+                </div>
+
+                <div className="hc-kpi">
+                  <span className="hc-kpi-label">Disclosure Length</span>
+                  <span className="hc-kpi-val mono">
+                    {hc.prior_word_count.toLocaleString('en-US')} →{' '}
+                    {hc.latest_word_count.toLocaleString('en-US')} words
+                  </span>
+                  <span className="delta-chip muted">
+                    {hc.word_delta_pct > 0 ? '+' : ''}
+                    {hc.word_delta_pct}% length
+                  </span>
+                </div>
+
+                <div className="hc-kpi">
+                  <span className="hc-kpi-label">Rhetoric Shift Score</span>
+                  <span
+                    className="hc-kpi-val mono"
+                    style={{
+                      color:
+                        hc.rhetoric_shift_score >= 40
+                          ? 'var(--vermilion)'
+                          : hc.rhetoric_shift_score >= 20
+                          ? 'var(--ochre)'
+                          : 'var(--teal)',
+                    }}
+                  >
+                    {hc.rhetoric_shift_score} / 100
+                  </span>
+                  <span className="delta-chip muted">
+                    +{hc.added_clauses.length} / -{hc.dropped_clauses.length} key clauses
+                  </span>
+                </div>
+              </div>
+
+              {/* 6-Theme Rhetoric Shift Grid */}
+              <div className="kicker-title" style={{ margin: '18px 0 10px' }}>
+                Thematic Mention Shifts ({hc.prior_fy} vs. {hc.latest_fy})
+              </div>
+              <div className="theme-grid">
+                {hc.themes.map((t) => {
+                  const maxVal = Math.max(1, t.prior, t.latest);
+                  const deltaClass =
+                    t.key === 'dei_belonging' && t.delta < 0
+                      ? 'vermilion'
+                      : t.delta > 0
+                      ? 'cobalt'
+                      : t.delta < 0
+                      ? 'ochre'
+                      : 'muted';
+                  return (
+                    <div key={t.key} className="theme-card">
+                      <div className="theme-card-top">
+                        <span className="theme-name">{t.label}</span>
+                        <span className="mono" style={{ fontSize: 12 }}>
+                          {t.prior}→<strong>{t.latest}</strong>
+                          {t.delta !== 0 && (
+                            <span className={`delta-chip ${deltaClass}`} style={{ marginLeft: 6 }}>
+                              {t.delta > 0 ? `+${t.delta}` : t.delta}
+                            </span>
+                          )}
+                        </span>
+                      </div>
+                      <div className="theme-bars">
+                        <div className="theme-bar-track" title={`${hc.prior_fy}: ${t.prior}`}>
+                          <div
+                            className="theme-bar-fill prior"
+                            style={{ width: `${(t.prior / maxVal) * 100}%` }}
+                          />
+                        </div>
+                        <div className="theme-bar-track" title={`${hc.latest_fy}: ${t.latest}`}>
+                          <div
+                            className={`theme-bar-fill latest ${deltaClass}`}
+                            style={{ width: `${(t.latest / maxVal) * 100}%` }}
+                          />
+                        </div>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+
+              {/* Verbatim Dropped vs. Added Clauses */}
+              <div className="clause-section">
+                <div className="kicker-title" style={{ color: 'var(--vermilion)', marginBottom: 8 }}>
+                  Quietly Dropped After {hc.prior_fy} ({hc.dropped_clauses.length})
+                </div>
+                {hc.dropped_clauses.length === 0 ? (
+                  <p className="clause-empty">No high-signal clauses removed year-over-year.</p>
+                ) : (
+                  hc.dropped_clauses.map((cl, idx) => (
+                    <div key={idx} className="clause-card dropped">
+                      <div className="clause-tags">
+                        <span className="event-badge vermilion">Removed</span>
+                        {cl.themes.map((tg) => (
+                          <span key={tg} className="event-badge stone">
+                            {tg}
+                          </span>
+                        ))}
+                      </div>
+                      <p className="clause-text">“{cl.text}”</p>
+                    </div>
+                  ))
+                )}
+              </div>
+
+              <div className="clause-section">
+                <div className="kicker-title" style={{ color: 'var(--teal)', marginBottom: 8 }}>
+                  Quietly Added in {hc.latest_fy} ({hc.added_clauses.length})
+                </div>
+                {hc.added_clauses.length === 0 ? (
+                  <p className="clause-empty">No high-signal clauses newly introduced year-over-year.</p>
+                ) : (
+                  hc.added_clauses.map((cl, idx) => (
+                    <div key={idx} className="clause-card added">
+                      <div className="clause-tags">
+                        <span className="event-badge teal">Added</span>
+                        {cl.themes.map((tg) => (
+                          <span key={tg} className="event-badge stone">
+                            {tg}
+                          </span>
+                        ))}
+                      </div>
+                      <p className="clause-text">“{cl.text}”</p>
+                    </div>
+                  ))
+                )}
+              </div>
+            </div>
+          ) : (
+            <div className="event-card" style={{ color: 'var(--ink-muted)', fontSize: 13 }}>
+              10-K Human Capital comparison not yet available for this company.
+            </div>
+          )
+        ) : filteredEvents.length === 0 ? (
+          <div className="event-card" style={{ color: 'var(--ink-muted)', fontSize: 13 }}>
+            No signal events in this view{selectedMonth ? ` for ${selectedMonth}` : ''}.
+          </div>
+        ) : (
+          filteredEvents.map((ev) => {
+            const badge = categoryBadge(ev);
+            return (
+              <article key={ev.id} className={`event-card cat-${ev.signal_category}`}>
+                <div className="event-meta-row">
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
+                    <span style={{ color: 'var(--ink)', fontWeight: 600 }}>{ev.occurred_at}</span>
+                    <span>·</span>
+                    <span>
+                      {ev.source_type === 'sec_8k'
+                        ? `Form 8-K (Item ${ev.item_codes})`
+                        : ev.item_codes}
+                    </span>
+                    <span className={`event-badge ${badge.tone}`}>{badge.label}</span>
+                  </div>
+                  {ev.severity > 0 && (
+                    <span style={{ fontWeight: 600, color: 'var(--ink)' }}>
+                      Weight {ev.severity}/100
+                    </span>
+                  )}
+                </div>
+
+                <h3 className="event-title">{ev.title}</h3>
+                <p className="event-summary">{ev.summary}</p>
+
+                {ev.raw_excerpt && <blockquote className="event-excerpt">“{ev.raw_excerpt}”</blockquote>}
+
+                <div className="skeptic-box">
+                  <div style={{ display: 'flex', alignItems: 'flex-start', gap: 6, flex: 1 }}>
+                    <ShieldCheck size={14} style={{ marginTop: 1, flexShrink: 0, color: 'var(--teal)' }} />
+                    <span>{ev.skeptic_note}</span>
+                  </div>
+                  <a
+                    href={ev.primary_source_url}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="sec-link"
+                  >
+                    {ev.source_type === 'warn_notice' ? 'State WARN File' : 'SEC Filing'}{' '}
+                    <ExternalLink size={12} />
+                  </a>
+                </div>
+              </article>
+            );
+          })
+        )}
+
+        {/* Universal SignalEvent Spine Status */}
+        <div
+          style={{
+            marginTop: 26,
+            paddingTop: 16,
+            borderTop: '1px solid var(--rule-strong)',
+            fontSize: 12,
+            color: 'var(--ink-muted)',
+          }}
+        >
+          <div
+            className="mono"
+            style={{ fontSize: 10, textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: 6 }}
+          >
+            SignalEvent Spine Plug-In Slots ({company.ticker})
+          </div>
+          <div style={{ display: 'flex', gap: 16, flexWrap: 'wrap' }}>
+            <span>
+              ● <strong style={{ color: 'var(--teal)' }}>v1 SEC 8-K + 10-K Diffs:</strong> Live
+            </span>
+            <span>
+              ● <strong style={{ color: 'var(--teal)' }}>v2 WARN + ATS Hiring/RTO:</strong>{' '}
+              {company.ats_pulse ? `${company.ats_pulse.ats_provider} live` : 'WARN live · ATS gated'}
+            </span>
+            <span>
+              ○ <strong style={{ color: 'var(--ochre)' }}>v3 Sector Scale (25+):</strong> {company.sector} seeded
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
