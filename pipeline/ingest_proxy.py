@@ -135,9 +135,9 @@ def extract_pay_ratio_section(lines: list[str]) -> dict:
     # 2. Extract Median Employee Annual Total Compensation ($8,000 .. $900,000)
     median_pay = None
     med_patterns = [
-        r"median\s+(?:of\s+the\s+annual\s+total\s+compensation|employee(?:'s)?|associate(?:'s)?|partner(?:'s)?|teammate(?:'s)?|team\s+member(?:'s)?|worker(?:'s)?)[^$.]{0,160}\$\s?([\d,]{5,9})",
-        r"annual\s+(?:total\s+)?compensation\s+(?:of|for)\s+(?:our\s+|the\s+)?median[^$.]{0,110}\$\s?([\d,]{5,9})",
-        r"\$\s?([\d,]{5,9})[^.]{0,100}median\s+(?:employee|associate|partner|teammate|team\s+member)",
+        r"median(?:\s+20\d{2})?\s+(?:of\s+the\s+annual\s+total\s+compensation|annual\s+total\s+compensation|employee(?:'s)?|associate(?:'s)?|partner(?:'s)?|teammate(?:'s)?|team\s+member(?:'s)?|worker(?:'s)?)[^$.]{0,260}\$\s?([\d,]{5,9})",
+        r"annual\s+(?:total\s+)?compensation\s+(?:of|for)\s+(?:our\s+|the\s+)?median[^$.]{0,220}\$\s?([\d,]{5,9})",
+        r"\$\s?([\d,]{5,9})[^.]{0,120}median(?:\s+20\d{2})?\s+(?:annual|employee|associate|partner|teammate|team\s+member)",
     ]
     for pat in med_patterns:
         m = re.search(pat, flat, flags=re.I)

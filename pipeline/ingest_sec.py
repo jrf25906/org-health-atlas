@@ -87,33 +87,40 @@ def resolve_ciks(tickers: list[str]) -> dict[str, str]:
 
 
 def extract_focused_section(text: str, item_code: str) -> str:
-    """Pull the body text starting AFTER the statutory SEC Item heading line."""
-    patterns = [
-        rf"(?im)^\s*item\s+{re.escape(item_code)}\b[^\n]*$",
-        rf"(?im)item\s+{re.escape(item_code)}\b",
-    ]
+    """Pull the body text starting AFTER the real (non-TOC) statutory SEC Item heading."""
+    # Find ALL matches of Item X.XX and choose the last one that has substantial body prose after it
+    # (skips Table of Contents entries like Amazon's 2026-09-08 filing).
+    matches = list(re.finditer(rf"(?im)^\s*item\s+{re.escape(item_code)}\b[^\n]*$", text))
+    if not matches:
+        matches = list(re.finditer(rf"(?im)\bitem\s+{re.escape(item_code)}\b", text))
+
     start_idx = 0
-    for pat in patterns:
-        m = re.search(pat, text)
-        if m:
+    for m in reversed(matches):
+        # Prefer match followed by at least 80 chars of body text before SIGNATURES
+        tail = text[m.end() : m.end() + 600]
+        if len(tail.strip()) >= 80 and not re.match(r"(?i)^\s*(?:table\s+of\s+contents|\d+\s*$)", tail.strip()):
             start_idx = m.end()
             break
+    if start_idx == 0 and matches:
+        start_idx = matches[-1].end()
+
     snippet = text[start_idx : start_idx + 4500]
-    # Remove any continuation of the statutory Item 5.02 / 2.05 / 2.06 heading on the next 1-2 lines
+    # Strip any statutory Item 5.02 / 2.05 / 2.06 heading lines anywhere near the top
+    statutory_re = re.compile(
+        r"(?i)^(?:item\s+\d+\.\d+.*|departure\s+of\s+directors|election\s+of\s+directors|appointment\s+of\s+certain\s+officers|compensatory\s+arrangements|costs\s+associated\s+with\s+exit|material\s+impairments|certain\s+officers|and\s+certain\s+officers|table\s+of\s+contents|;|\.)"
+    )
     lines = snippet.splitlines()
     cleaned_lines = []
-    skip_header = True
-    statutory_re = re.compile(
-        r"(?i)^(departure of directors|election of directors|appointment of certain officers|compensatory arrangements|costs associated with exit|material impairments|certain officers|and certain officers|;|\.)"
-    )
     for idx, ln in enumerate(lines):
         stripped = ln.strip()
-        if skip_header and idx < 4 and (not stripped or statutory_re.match(stripped) or len(stripped) < 4):
+        if idx < 8 and (not stripped or statutory_re.match(stripped) or len(stripped) < 4):
             continue
-        skip_header = False
+        # Never allow the literal statutory 5.02 title string to survive anywhere in the excerpt
+        if re.search(r"(?i)departure\s+of\s+directors\s+or\s+certain\s+officers", stripped):
+            continue
         cleaned_lines.append(ln)
     snippet = "\n".join(cleaned_lines)
-    # Trim trailing signature blocks or ANY subsequent SEC Item section (e.g. Item 5.07, 7.01, 8.01, 9.01)
+    # Trim trailing signature blocks or ANY subsequent SEC Item section
     sig = re.search(
         r"(?im)^(SIGNATURES\b|Pursuant to the requirements of the Securities Exchange Act|Item\s+\d+\.\d+\b)",
         snippet,
@@ -162,12 +169,17 @@ def extract_dollar_amounts(text: str) -> list[str]:
 
 
 def extract_role_hints(text: str) -> list[str]:
-    # Strip subsidiary/division CEO titles (e.g., "CEO of Old Navy", "Chief Executive Officer, Old Navy")
-    # so division leaders are not conflated with the parent company CEO.
+    # Strip subsidiary/division CEO titles and "Advisor/Reporting to the CEO" clauses
+    # so division leaders or advisors are never conflated with the parent company CEO.
+    cleaned = re.sub(
+        r"(?i)\b(?:special\s+)?(?:advisor|assistant|reporting|reports|counsel)\s+to\s+(?:the\s+)?(?:chief\s+executive\s+officer|ceo)\b",
+        "Special Advisor",
+        text,
+    )
     cleaned = re.sub(
         r"(?i)\b(?:chief\s+executive\s+officer|ceo)\s*(?:,|of)\s+(?:old\s+navy|banana\s+republic|athleta|north\s+america|international|emea|aws|google\s+cloud|youtube|ford\s+pro|ford\s+blue|ford\s+model\s+e|converse|vans|timberland|the\s+north\s+face)\b",
         "Division Chief Executive",
-        text,
+        cleaned,
     )
     roles = [
         ("CEO", r"(?<!deputy\s)(?<!former\s)(?<!division\s)\bchief\s+executive\s+officer\b(?!\s*(?:,|of)\s+(?:the\s+)?(?:division|brand|segment))|(?<!deputy\s)(?<!division\s)\bCEO\b"),
@@ -200,7 +212,10 @@ def strip_non_departure_boilerplate(text: str) -> str:
         r"(?i)subject\s+to\s+(?:their\s+|his\s+|her\s+)?(?:earlier|prior)\s+resignation(?:,\s+death)?\s+or\s+removal",
         r"(?i)until\s+[^.]{0,90}earlier\s+resignation",
         r"(?i)termination\s+of\s+(?:the\s+)?(?:waiting\s+period|vesting|plan|agreement|award|option)",
+        r"(?i)(?:if|should|in\s+the\s+event(?:\s+that)?)\s+[^.]{0,110}(?:terminated|resign(?:s|ed|ation)?|retire(?:s|d|ment)?|separation|death|disability)[^.]{0,90}",
         r"(?i)(?:upon|following|in\s+the\s+event\s+of|prior\s+to|other\s+than)\s+(?:a\s+|his\s+|her\s+|their\s+|the\s+executive'?s\s+)?(?:qualifying\s+)?(?:termination|resignation|retirement|separation|death|disability)",
+        r"(?i)resign(?:s|ed|ation)?\s+for\s+[\"\u201c]?good\s+reason[\"\u201d]?",
+        r"(?i)terminated\s+(?:by\s+the\s+company\s+)?without\s+[\"\u201c]?cause[\"\u201d]?",
         r"(?i)\b(?:retirement\s+plan|savings\s+and\s+retirement|401\s*\(k\)\s+retirement|deferred\s+compensation|executive\s+separation\s+plan|severance\s+plan|change[- ]in[- ]control\s+severance)\b",
         r"(?i)\bnot\s+the\s+result\s+of\s+any\s+disagreement\b",
         r"(?i)\bstandard\s+indemnification\s+agreement\b",
@@ -319,18 +334,21 @@ def skeptic_classify_8k(
         cleaned_section = strip_non_departure_boilerplate(section)
         sec_low = cleaned_section.lower()
 
-        # Require active, asserted departure verbs (never passive equity-plan or director-election boilerplate)
+        # Require active, asserted departure verbs (catching 'decision to resign', 'elected to retire/leave',
+        # 'decision to not stand for re-election', 'will cease to serve', while excluding offer-letter hypotheticals)
         departure_patterns = [
-            r"\b(?:has\s+|will\s+|informed[^.]{0,50}|notified[^.]{0,50}|announced[^.]{0,50})?resign(?:ed|ing|s)\b|\bresignation\s+(?:of|as|from|effective)\b",
-            r"\b(?:will\s+|has\s+|is\s+)?step(?:ping|ped)?\s+down\b",
+            r"\b(?:decision|decided|intent|elected|agreed|plan(?:s|ning)?)\s+to\s+(?:resign|retire|leave|step\s+down|depart)\b",
+            r"\b(?:has\s+|will\s+|informed[^.]{0,50}|notified[^.]{0,50}|announced[^.]{0,50})resign(?:ed|ing|s)\b|\bresignation\s+(?:of|as|from|effective)\b",
+            r"\b(?:will\s+|has\s+|is\s+|decided\s+to\s+)?step(?:ping|ped)?\s+down\b",
             r"\b(?:will\s+|has\s+|is\s+)?depart(?:ed|ing)\b|\bdeparture\s+(?:of|from|as|effective)\b",
             r"\b(?:was|were|has\s+been|will\s+be)\s+terminated\b|\btermination\s+of\s+(?:his|her|their)\s+employment\b",
             r"\bentered\s+into\s+a\s+separation\s+agreement\b",
-            r"\b(?:will\s+|has\s+|announced[^.]{0,40}|notified[^.]{0,40}|informed[^.]{0,40})retir(?:e|ed|ing)\b|\bretirement\s+(?:of|from|as|effective)\b",
-            r"\bwill\s+not\s+stand\s+for\s+re-?election\b",
-            r"\bceased\s+to\s+serve\b",
+            r"\b(?:will\s+|has\s+|is\s+|announced[^.]{0,40}|notified[^.]{0,40}|informed[^.]{0,40})retir(?:e|ed|ing)\b|\bretirement\s+(?:of|from|as|effective)\b",
+            r"\b(?:will\s+not|decided\s+not\s+to|decision\s+(?:not\s+to|to\s+not)|not\s+to)\s+stand\s+for\s+re-?election\b",
+            r"\b(?:will\s+)?cease(?:d)?\s+to\s+serve\b",
             r"\btransition(?:ed|ing)?\s+out\s+of\b",
             r"\bremoved\s+as\b",
+            r"\blast\s+day\s+(?:as|with\s+the\s+company)\b",
         ]
         appointment_patterns = [
             r"\bappointed\b",
@@ -352,15 +370,29 @@ def skeptic_classify_8k(
             r"\bsavings\s+and\s+retirement\s+plan\b",
         ]
 
-        # Extract the exact sentence(s) that actually assert a departure so role extraction binds to the departing person
-        raw_sents = re.split(r"(?<=[.!?])\s+|\n+", cleaned_section)
-        dep_sents = [st.strip() for st in raw_sents if len(st.strip()) >= 30 and any(re.search(p, st, flags=re.I) for p in departure_patterns)]
-        dep_hits = [p for p in departure_patterns if re.search(p, sec_low)]
+        # Extract the exact sentence(s) that actually assert a departure (ignore pure offer-letter severance clauses)
+        raw_sents = [st.strip() for st in re.split(r"(?<=[.!?])\s+|\n+", cleaned_section) if len(st.strip()) >= 30]
+        lead_two = " ".join(raw_sents[:2]).lower()
+        is_pure_hire_letter = bool(
+            re.search(r"\b(?:approved\s+the\s+appointment|appointed\s+[A-Z]|elected\s+[A-Z][^.]*as\s+a\s+director|entered\s+into\s+an\s+(?:offer\s+letter|employment\s+agreement))\b", " ".join(raw_sents[:2]), flags=re.I)
+            and not any(re.search(p, lead_two, flags=re.I) for p in departure_patterns)
+        )
+        dep_sents = (
+            []
+            if is_pure_hire_letter
+            else [
+                st
+                for st in raw_sents
+                if any(re.search(p, st, flags=re.I) for p in departure_patterns)
+                and not re.search(r"(?i)\b(?:severance\s+benefit|good\s+reason|pro[- ]rata\s+bonus|forfeited\s+upon|vesting\s+acceleration|entitled\s+to\s+receive)\b", st)
+            ]
+        )
+        dep_hits = [p for p in departure_patterns if any(re.search(p, st, flags=re.I) for st in dep_sents)]
         app_hits = [p for p in appointment_patterns if re.search(p, sec_low)]
         comp_hits = [p for p in routine_comp_patterns if re.search(p, section.lower())]
 
         # Guard: if the filing is overwhelmingly an equity award / compensation plan amendment with only an incidental mention, downgrade it
-        if dep_sents and len(comp_hits) >= 2 and not re.search(r"\b(?:resign|step(?:ping|ped)?\s+down|retir(?:e|ed|ing)|depart(?:ed|ing)|not\s+stand\s+for\s+re-?election|ceased\s+to\s+serve)\b", " ".join(dep_sents), flags=re.I):
+        if dep_sents and len(comp_hits) >= 2 and not re.search(r"\b(?:resign|step(?:ping|ped)?\s+down|retir(?:e|ed|ing)|depart(?:ed|ing)|leave\s+the\s+company|stand\s+for\s+re-?election|cease(?:d)?\s+to\s+serve)\b", " ".join(dep_sents), flags=re.I):
             dep_sents = []
             dep_hits = []
 
@@ -368,25 +400,28 @@ def skeptic_classify_8k(
         roles = extract_role_hints(role_source)
         is_c_suite = any(r in roles for r in ["CEO", "CFO", "COO", "CTO", "President", "CPO / People", "Chief Brand / Commercial"])
         is_ceo = "CEO" in roles
+        is_board_only = roles == ["Board Director"] or (not is_c_suite and "Board Director" in roles)
         is_disagreement = bool(re.search(r"disagreement\s+with\s+the\s+company", sec_low)) and not bool(
-            re.search(r"not\s+(?:the\s+)?result\s+of\s+any\s+disagreement|no\s+disagreement", section.lower())
+            re.search(r"not\s+(?:the\s+)?result\s+of\s+any\s+disagreement|no\s+disagreement|not\s+as\s+a\s+result\s+of\s+any\s+disagreement", section.lower())
         )
         is_involuntary = bool(
             re.search(r"\b(?:was|were|been)\s+terminated\b|\bremoved\s+as\b|\bwithout\s+cause\b|\bentered\s+into\s+a\s+separation\s+agreement\b|\bstep(?:ping|ped)?\s+down\b", " ".join(dep_sents).lower())
         )
         is_retirement_only = bool(
-            re.search(r"\bretir(?:e|ed|ing|ement)\b|\bwill\s+not\s+stand\s+for\s+re-?election\b", " ".join(dep_sents).lower())
+            re.search(r"\bretir(?:e|ed|ing|ement)\b|\bstand\s+for\s+re-?election\b", " ".join(dep_sents).lower())
         ) and not is_involuntary
 
         if dep_sents:
             excerpt = dep_sents[0] if 55 <= len(dep_sents[0]) <= 420 else pick_best_excerpt(
                 section,
-                ["resign", "depart", "step down", "stepping down", "retir", "ceas", "separation", "not stand for re-election"],
+                ["resign", "depart", "step down", "stepping down", "retir", "leave", "cease", "separation", "re-election"],
             )
             if len(excerpt) > 420:
                 excerpt = excerpt[:419].rsplit(" ", 1)[0] + "…"
             role_label = " / ".join(roles[:2]) if roles else "Executive / Director"
-            if is_ceo and not is_retirement_only:
+            if is_board_only:
+                severity = 26 if is_retirement_only else 34
+            elif is_ceo and not is_retirement_only:
                 severity = 86
             elif is_ceo:
                 severity = 70
@@ -394,8 +429,6 @@ def skeptic_classify_8k(
                 severity = 76
             elif is_c_suite:
                 severity = 62
-            elif is_retirement_only and roles == ["Board Director"]:
-                severity = 26
             else:
                 severity = 46
             if is_disagreement:
@@ -660,7 +693,7 @@ def generate_executive_read(company: dict, metrics: dict, events: list[dict]) ->
         )
     else:
         parts.append(
-            f"{name} exhibits minimal public regulatory turbulence over the 36-month window—zero Item 2.05 restructuring charges and zero verified officer departure filings."
+            f"No Form 8-K Item 2.05 exit charges or flagged Item 5.02 officer departures were detected for {name} in this 36-month window (review filtered filings and officer roster for additional context)."
         )
 
     if noise > 0:

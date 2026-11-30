@@ -257,7 +257,9 @@ def run_ats_ingestion() -> None:
     conn.executescript(SCHEMA_PATH.read_text(encoding="utf-8"))
 
     now_iso = datetime.now(timezone.utc).isoformat()
-    print("Pulling live ATS Hiring & RTO snapshots across 8 verified public career endpoints...")
+    # Drop pre-hardening stale rows (from before 'untagged' classifier existed) so a 429 doesn't show stale 100% onsite
+    conn.execute("DELETE FROM ats_snapshots WHERE captured_at < '2026-11-30T04:00:00'")
+    print(f"Pulling live ATS Hiring & RTO snapshots across {len(CONNECTORS)} verified public career endpoints...")
 
     ok = 0
     for cid, fn in CONNECTORS:

@@ -93,21 +93,43 @@ def parse_form4_xml(raw_xml: str, doc_url: str, filing_date: str, accession: str
     if not officer_title and is_director:
         officer_title = "Board Director"
 
+    # Map footnote IDs -> text so each transaction is checked against its OWN footnote
+    fn_map = {fn.attrib.get("id", ""): (fn.text or "").lower() for fn in root.findall(".//footnotes/footnote")}
+    all_footnotes_text = " ".join(fn_map.values())
+
     # Official SEC 2023+ Rule 10b5-1 checkbox (<aff10b5One>)
     aff_flag = xml_text(root, ".//aff10b5One").lower()
-    footnotes_text = " ".join((fn.text or "") for fn in root.findall(".//footnotes/footnote")).lower()
-    if aff_flag in ("1", "true") or ("10b5-1" in footnotes_text and "not intended to satisfy" not in footnotes_text):
-        plan_status = "rule_10b5_1"
-    elif aff_flag in ("0", "false"):
-        plan_status = "discretionary"
-    else:
-        plan_status = "unknown"
 
     txns = []
     for idx, tx in enumerate(root.findall(".//nonDerivativeTable/nonDerivativeTransaction")):
         code = xml_text(tx, ".//transactionCoding/transactionCode").upper()
         if code not in ("S", "P"):
             continue
+        # Gather footnotes specifically attached to this transaction (falling back to filing-level notes)
+        tx_fn_ids = [el.attrib.get("id", "") for el in tx.findall(".//footnoteId")]
+        tx_fn_text = " ".join(fn_map.get(fid, "") for fid in tx_fn_ids if fid in fn_map) or all_footnotes_text
+
+        # Filter involuntary RSU sell-to-cover tax withholding sales so they are NEVER mislabeled discretionary
+        if code == "S" and any(
+            k in tx_fn_text
+            for k in [
+                "tax withholding",
+                "satisfy tax",
+                "withhold",
+                "sell-to-cover",
+                "sell to cover",
+                "automatically sold",
+                "mandatory sale",
+                "tax obligation",
+            ]
+        ):
+            plan_status = "tax_withholding"
+        elif aff_flag in ("1", "true") or ("10b5-1" in tx_fn_text and "not intended to satisfy" not in tx_fn_text):
+            plan_status = "rule_10b5_1"
+        elif aff_flag in ("0", "false"):
+            plan_status = "discretionary"
+        else:
+            plan_status = "unknown"
         tx_date = xml_text(tx, ".//transactionDate/value") or filing_date
         shares_s = xml_text(tx, ".//transactionAmounts/transactionShares/value")
         price_s = xml_text(tx, ".//transactionAmounts/transactionPricePerShare/value")

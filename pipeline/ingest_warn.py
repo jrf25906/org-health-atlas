@@ -47,7 +47,7 @@ USER_AGENT = "OrgHealthAtlas/0.1 (research@orghealthatlas.local)"
 ENTITY_RULES: dict[str, tuple[str, str]] = {
     "amzn": (
         r"\bamazon(?:\.com|\s+web\s+services|\s+logistics|\s+fresh|\s+retail|\s+pharmacy|\s+fulfillment|\s+studios|\s+kuiper|\s+inc|\s+services|,|\s*$)|\bwhole\s+foods\s+market\b|\bzappos\b|\bzoox\b|\btwitch\s+interactive\b",
-        r"amazonia|amazonas",
+        r"amazonia|amazonas|accelore|delivery\s+service\s+partner|\bdsp\b|contractor|staffing",
     ),
     "meta": (
         r"\bmeta\s+platforms\b|\bfacebook\b|\binstagram\b|\bwhatsapp\b|\boculus\b",
@@ -58,7 +58,7 @@ ENTITY_RULES: dict[str, tuple[str, str]] = {
         r"microstrategy|microchip",
     ),
     "aapl": (
-        r"\bapple\s+inc\b|\bapple\s+retail\b|\bapple\s+computer\b|^apple\s*$|\bbeats\s+electronics\b",
+        r"\bapple,?\s+inc\b|\bapple\s+retail\b|\bapple\s+computer\b|^apple\s*$|\bbeats\s+electronics\b",
         r"applebee|applegate|appleton|pineapple|snapple|applewood|red\s+apple|big\s+apple|green\s+apple",
     ),
     "nke": (
@@ -87,7 +87,7 @@ ENTITY_RULES: dict[str, tuple[str, str]] = {
     ),
     "tsla": (
         r"\btesla\b",
-        r"nikola\s+tesla\s+school",
+        r"nikola\s+tesla\s+school|\btrigo\b|\bcontractor\b|\bstaffing\b",
     ),
     "rivn": (
         r"\brivian\b",

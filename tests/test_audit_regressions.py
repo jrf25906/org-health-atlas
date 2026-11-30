@@ -149,6 +149,50 @@ class ParserRegressionTests(unittest.TestCase):
         self.assertEqual(classify_mode("Staff ML Engineer Hybrid San Francisco"), "hybrid")
         self.assertEqual(classify_mode("Store Manager Cary NC"), "onsite")
 
+    def test_positive_real_departures_caught(self) -> None:
+        cases = [
+            ("Microsoft", "Item 5.02\nOn January 22, 2025, Christopher D. Young informed Microsoft Corporation of his decision to resign from the Company. He will cease to serve as Executive Vice President."),
+            ("Ford Motor Co.", "Item 5.02\nOn November 17, 2026, Ford Motor Company was notified that John Lawler, Vice Chair, has elected to retire effective January 1, 2027."),
+            ("Ford Motor Co.", "Item 5.02\nOn April 15, 2026, Ford Motor Company was notified that J. Douglas Field, Chief EV Officer, has elected to leave the Company next month."),
+            ("Netflix", "Item 5.02\nOn April 10, 2026, Reed Hastings informed the Company of his decision to not stand for re-election as a director at the annual meeting."),
+        ]
+        for co, doc in cases:
+            evs = skeptic_classify_8k(co, ["5.02"], doc)
+            self.assertEqual(evs[0]["signal_category"], "exec_departure", f"Missed real departure for {co}")
+
+    def test_negative_offer_letter_and_advisor_to_ceo(self) -> None:
+        niccol = (
+            "Item 5.02\nOn August 13, 2024, Starbucks announced that the Board approved the appointment of Brian Niccol as Chief Executive Officer.\n"
+            "If Mr. Niccol's employment is terminated without cause or he resigns for good reason, he will receive severance benefits.\n"
+        )
+        evs = skeptic_classify_8k("Starbucks", ["5.02"], niccol)
+        self.assertNotEqual(evs[0]["signal_category"], "exec_departure")
+
+        roles = extract_role_hints("Srini Tallapragada decided to step down as President and will transition to Special Advisor to the Chief Executive Officer.")
+        self.assertNotIn("CEO", roles)
+        self.assertIn("President", roles)
+
+    def test_form4_excludes_mandatory_tax_withholding_sell_to_cover(self) -> None:
+        xml = """<ownershipDocument>
+          <aff10b5One>0</aff10b5One>
+          <reportingOwner>
+            <reportingOwnerId><rptOwnerName>TANEJA VAIBHAV</rptOwnerName></reportingOwnerId>
+            <reportingOwnerRelationship><isOfficer>1</isOfficer><officerTitle>Chief Financial Officer</officerTitle></reportingOwnerRelationship>
+          </reportingOwner>
+          <nonDerivativeTable><nonDerivativeTransaction>
+            <transactionDate><value>2026-09-05</value></transactionDate>
+            <transactionCoding><transactionCode>S</transactionCode></transactionCoding>
+            <transactionAmounts>
+              <transactionShares><value>5000</value></transactionShares>
+              <transactionPricePerShare><value>250.00</value></transactionPricePerShare>
+            </transactionAmounts>
+            <footnoteId id="F1"/>
+          </nonDerivativeTransaction></nonDerivativeTable>
+          <footnotes><footnote id="F1">Shares automatically sold by the issuer to satisfy tax withholding obligations upon RSU vesting.</footnote></footnotes>
+        </ownershipDocument>"""
+        txs = parse_form4_xml(xml, "https://sec.gov/f4.xml", "2026-09-07", "0001-26-000002", "Tesla")
+        self.assertEqual(txs[0]["plan_status"], "tax_withholding")
+
 
 class LiveAtlasSnapshotInvariants(unittest.TestCase):
     @classmethod
@@ -160,10 +204,10 @@ class LiveAtlasSnapshotInvariants(unittest.TestCase):
         self.assertEqual(len(self.atlas["companies"]), 25)
         self.assertEqual(self.atlas["summary"]["ten_k_diffs_analyzed"], 25)
 
-    def test_tesla_pay_ratio_not_truncated(self) -> None:
-        tsla_ratio = self.by_id["tsla"]["proxy_governance"]["ceo_pay_ratio_latest"]
-        self.assertIsNotNone(tsla_ratio)
-        self.assertGreater(tsla_ratio, 1_000_000)
+    def test_tesla_pay_ratio_and_median_pay(self) -> None:
+        pg = self.by_id["tsla"]["proxy_governance"]
+        self.assertEqual(pg["ceo_pay_ratio_latest"], 2522203)
+        self.assertEqual(pg["median_worker_pay_latest"], 62786)
 
     def test_lululemon_not_false_positive_removed(self) -> None:
         lulu_shift = self.by_id["lulu"]["proxy_governance"]["bonus_modifier_shift"]
@@ -176,18 +220,34 @@ class LiveAtlasSnapshotInvariants(unittest.TestCase):
             if ev["signal_category"] == "layoff_warn":
                 self.assertGreaterEqual(ev["occurred_at"], win_start)
 
-    def test_nvidia_form4_excludes_director_and_uber_excludes_issuer(self) -> None:
-        nvda_f4 = self.by_id["nvda"]["form4_insider"]
-        self.assertLess(nvda_f4["discretionary_sale_usd"], 200_000_000)
-        uber_f4 = self.by_id["uber"]["form4_insider"]
-        for tx in uber_f4["top_discretionary"]:
+    def test_apple_warn_included_and_contractors_excluded(self) -> None:
+        self.assertEqual(self.by_id["aapl"]["metrics"]["warn_workers_36m"], 147)
+        self.assertGreater(self.by_id["aapl"]["metrics"]["turbulence_index"], 0)
+        self.assertEqual(self.by_id["tsla"]["metrics"]["warn_workers_36m"], 2688)
+        self.assertEqual(self.by_id["amzn"]["metrics"]["warn_workers_36m"], 94)
+
+    def test_live_positive_and_negative_8k_classifications(self) -> None:
+        # Positive: Microsoft 2025-01-22 Young, Ford 2026-11-17 Lawler, Nike 2026-11-13 Gil, Netflix 2026-04-10 Hastings
+        for cid, dt in [("msft", "2025-01-22"), ("f", "2026-11-17"), ("f", "2026-04-15"), ("nke", "2026-11-13"), ("nflx", "2026-04-10"), ("rivn", "2024-07-24")]:
+            matches = [e for e in self.by_id[cid]["events"] if e["occurred_at"] == dt and e["signal_category"] == "exec_departure"]
+            self.assertGreaterEqual(len(matches), 1, f"Expected live exec_departure for {cid} on {dt}")
+        # Negative: Amazon 2026-09-08 Mandia election and Starbucks 2024-08-11 Niccol hire are NOT departures
+        for cid, dt in [("amzn", "2026-09-08"), ("sbux", "2024-08-11")]:
+            bad = [e for e in self.by_id[cid]["events"] if e["occurred_at"] == dt and e["signal_category"] == "exec_departure"]
+            self.assertEqual(len(bad), 0, f"False positive departure on {cid} {dt}")
+
+    def test_form4_tax_sales_and_director_split(self) -> None:
+        self.assertEqual(self.by_id["nvda"]["form4_insider"]["discretionary_sale_usd"], 0)
+        self.assertGreater(self.by_id["nvda"]["form4_insider"]["director_sale_usd"], 1_000_000_000)
+        self.assertEqual(self.by_id["tsla"]["form4_insider"]["discretionary_sale_usd"], 0)
+        for tx in self.by_id["uber"]["form4_insider"]["top_discretionary"]:
             self.assertNotIn("uber technologies", tx["owner"].lower())
 
     def test_salesforce_amy_weaver_flagged_also_in_8k(self) -> None:
         crm_roster = self.by_id["crm"]["leadership_roster"]
         weaver = [o for o in crm_roster["removed"] if "weaver" in o["name"].lower()]
-        if weaver:
-            self.assertTrue(weaver[0].get("also_in_8k"))
+        self.assertEqual(len(weaver), 1)
+        self.assertTrue(weaver[0]["also_in_8k"])
 
     def test_no_boilerplate_false_positive_departures(self) -> None:
         for c in self.atlas["companies"]:
@@ -196,6 +256,7 @@ class LiveAtlasSnapshotInvariants(unittest.TestCase):
                     ex = (ev.get("raw_excerpt") or "").lower()
                     self.assertNotIn("subject to earlier resignation", ex)
                     self.assertNotIn("termination of the waiting period", ex)
+                    self.assertNotIn("departure of directors or certain officers", ex)
 
 
 if __name__ == "__main__":
