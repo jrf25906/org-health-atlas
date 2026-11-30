@@ -510,8 +510,8 @@ export const App: React.FC = () => {
             <span className="spine-dot live" /> State WARN · NLRB · Officer Form 4
           </div>
           <p className="spine-desc">
-            TX WARN covers 2024–2026; CA EDD covers Jul 2026–present. Officer Form 4 tracks up to 50 recent
-            filings/co. strictly for <span className="mono">isOfficer=1</span>.
+            6-state WARN network (CA 2023–26 · WA · TX 2024–26 · NY 2023–26 · MD 2023–26 · OR). Officer Form 4 tracks
+            up to 50 recent filings/co. strictly for <span className="mono">isOfficer=1</span>.
           </p>
         </div>
         <div>
@@ -519,7 +519,8 @@ export const App: React.FC = () => {
             <span className="spine-dot live" /> Open Career APIs ({atlas.summary.ats_live_feeds ?? 0}/25)
           </div>
           <p className="spine-desc">
-            Public JSON feeds only; 11 gated portals are marked unestimated.{' '}
+            Public JSON feeds only; {atlas.summary.companies_tracked - (atlas.summary.ats_live_feeds ?? 0)} gated or
+            temporarily rate-limited portals are left unestimated.{' '}
             <button
               className="sec-link"
               style={{ background: 'none', border: 'none', padding: 0 }}
@@ -562,10 +563,11 @@ export const App: React.FC = () => {
               <h3 className="event-title">1. Turbulence Index (0–100)</h3>
               <p className="event-summary">
                 Computed strictly inside the active 36-month chart window using a smooth diminishing-returns curve:{' '}
-                <span className="mono">100 × (1 − exp(−weighted / 240))</span>. Recent 12-month verified events are
-                weighted 1.0×; 13–36m events 0.45×. Includes SEC 8-K Item 2.05/2.06 restructurings, verified
-                executive departures (excluding appointments and compensation boilerplate), in-window State WARN
-                filings, and YoY 10-K headcount contractions ≥ 4%.
+                <span className="mono">100 × (1 − exp(−weighted / 340))</span>. Recent 12-month verified events are
+                weighted 1.0×; 13–36m events 0.45×. Combines SEC 8-K Item 2.05/2.06 restructurings, verified executive
+                departures (excluding appointments, interim handoffs, and compensation boilerplate), headcount-normalized
+                6-state WARN layoffs (capped at 140 weighted pts so mega-employers do not saturate on regional closures),
+                and YoY 10-K headcount contractions ≥ 4%.
               </p>
             </div>
 
@@ -582,15 +584,19 @@ export const App: React.FC = () => {
             <div className="event-card">
               <h3 className="event-title">3. Explicit Coverage Limits</h3>
               <p className="event-summary">
-                • <strong>State WARN:</strong> Texas TWC covers 2024–2026; California EDD publishes current fiscal
-                year only (Jul 2026–present); Oregon HECC covers active listings.<br />
-                • <strong>Form 4 Trading:</strong> Strictly filters to <span className="mono">isOfficer=1</span> and
-                excludes issuer entities; scans up to 50 recent filings/company and displays exact start date when
-                capped.<br />
+                • <strong>SEC 8-K Item 5.02:</strong> Parsed via a permanently cached, verbatim-grounded structured
+                extractor (preserving dual-event departure+appointment filings) with 210-day same-person deduplication.<br />
+                • <strong>State WARN (6 States):</strong> California EDD (full 36m: 2023–26 PDFs + current XLSX),
+                Washington ESD, Texas TWC (2024–26), New York DOL (2023–current + matched notice PDFs), Maryland DOL
+                (2023–26), and Oregon HECC.<br />
+                • <strong>Form 4 Trading:</strong> Strictly filters to <span className="mono">isOfficer=1</span>,
+                excludes corporate/foreign issuers and mandatory RSU sell-to-cover tax withholdings, scans up to 50
+                recent filings/company, and displays exact start date when capped.<br />
                 • <strong>NLRB Labor:</strong> Paginates up to 3 pages/company and displays exact sample size (n) and
                 date span.<br />
-                • <strong>Career APIs:</strong> 14/25 open JSON APIs; untagged roles are labeled Untagged rather than
-                assumed on-site.
+                • <strong>Career APIs:</strong> {atlas.summary.ats_live_feeds ?? 0}/{atlas.summary.companies_tracked}{' '}
+                live open JSON APIs in this snapshot (up to 14 configured; untagged roles are labeled Untagged rather
+                than assumed on-site).
               </p>
             </div>
           </div>

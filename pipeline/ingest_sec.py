@@ -25,6 +25,11 @@ from collections import defaultdict
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
+try:
+    from classify_8k_llm import ensure_all_502_classified
+except ImportError:
+    from pipeline.classify_8k_llm import ensure_all_502_classified
+
 ROOT = Path(__file__).resolve().parent.parent
 DB_PATH = ROOT / "data" / "atlas.db"
 SCHEMA_PATH = ROOT / "pipeline" / "schema.sql"
@@ -104,7 +109,7 @@ def extract_focused_section(text: str, item_code: str) -> str:
     if start_idx == 0 and matches:
         start_idx = matches[-1].end()
 
-    snippet = text[start_idx : start_idx + 4500]
+    snippet = text[start_idx : start_idx + 16000]
     # Strip any statutory Item 5.02 / 2.05 / 2.06 heading lines anywhere near the top
     statutory_re = re.compile(
         r"(?i)^(?:item\s+\d+\.\d+.*|departure\s+of\s+directors|election\s+of\s+directors|appointment\s+of\s+certain\s+officers|compensatory\s+arrangements|costs\s+associated\s+with\s+exit|material\s+impairments|certain\s+officers|and\s+certain\s+officers|table\s+of\s+contents|;|\.)"
@@ -225,10 +230,178 @@ def strip_non_departure_boilerplate(text: str) -> str:
     return s
 
 
+def normalize_person_key(person: str) -> tuple[str, str] | None:
+    """Stable (first_initial, surname) key to dedupe same-person follow-up 8-Ks (e.g., announcement + effective date)."""
+    tokens = [re.sub(r"[^a-zA-Z\-']", "", w).lower() for w in person.split()]
+    tokens = [
+        t
+        for t in tokens
+        if len(t) >= 2 and t not in ("mr", "ms", "mrs", "dr", "jr", "sr", "ii", "iii", "iv", "esq")
+    ]
+    if not tokens:
+        return None
+    if len(tokens) == 1:
+        return (tokens[0][0], tokens[0])
+    return (tokens[0][0], tokens[-1])
+
+
+def events_from_llm_502(company_name: str, items: list[str], llm_obj: dict) -> list[dict]:
+    """Convert grounded, cached LLM Item 5.02 JSON into canonical SignalEvent payloads (supports dual-event filings)."""
+    out: list[dict] = []
+    departures = llm_obj.get("departures") or []
+    appointments = llm_obj.get("appointments") or []
+    rationale = llm_obj.get("rationale") or "Grounded structured Item 5.02 extraction."
+
+    for d in departures:
+        person = d.get("person", "Executive / Director").strip()
+        role = d.get("role", "Executive / Director").strip()
+        quote = d.get("verbatim_quote", "")
+        role_low = role.lower()
+        quote_low = quote.lower()
+
+        # Guard 1: Interim/Acting officer simply concluding interim service when permanent hire starts (staying at company)
+        is_interim_handoff = bool(
+            re.search(r"\b(?:interim|acting)\b", role_low)
+            and re.search(
+                r"\b(?:commencement\s+of\s+service|promoted\s+to|return(?:ing)?\s+to|resume|cease(?:d)?\s+serving\s+as\s+(?:the\s+company'?s\s+)?interim)\b",
+                quote_low,
+            )
+            and not re.search(r"\b(?:resign|retir|leave\s+the\s+company|depart(?:ing|ed)?\s+from\s+the\s+company|terminated)\b", quote_low)
+        )
+        if is_interim_handoff:
+            continue
+
+        # Guard 2: Board Chair rotating to Lead Independent Director (remaining on Board, not departing)
+        is_board_rotation = bool(
+            bool(d.get("is_board_only"))
+            and re.search(r"\b(?:become|appointed|serve\s+as)\s+lead\s+independent\s+director\b", quote_low)
+            and not re.search(r"\b(?:resign|retir|step\s+down\s+from\s+the\s+board|not\s+stand\s+for\s+re-?election)\b", quote_low)
+        )
+        if is_board_rotation:
+            continue
+
+        is_ceo = bool(d.get("is_company_ceo"))
+        is_c_suite = bool(d.get("is_c_suite")) or is_ceo
+        is_board_only = bool(d.get("is_board_only")) and not is_c_suite
+        is_involuntary = bool(d.get("is_involuntary"))
+        is_retirement_only = bool(d.get("is_retirement_only")) and not is_involuntary
+        is_disagreement = bool(d.get("is_disagreement"))
+
+        if is_board_only:
+            severity = 26 if is_retirement_only else 34
+        elif is_ceo and not is_retirement_only:
+            severity = 86
+        elif is_ceo:
+            severity = 70
+        elif is_c_suite and is_involuntary:
+            severity = 76
+        elif is_c_suite:
+            severity = 62
+        else:
+            severity = 46
+        if is_disagreement:
+            severity = min(95, severity + 12)
+
+        action_word = "Retirement / Board Exit" if is_retirement_only else "Leadership Departure"
+        status = "verified_turbulence" if severity >= 55 else "verified_transition"
+        pkey = normalize_person_key(person)
+        pslug = f"{pkey[0]}_{pkey[1]}" if pkey else "exec"
+
+        out.append(
+            {
+                "signal_category": "exec_departure",
+                "event_key_suffix": f"dep_{pslug}",
+                "title": f"{role} ({person}) — {action_word}",
+                "summary": f"{company_name} filed Item 5.02 disclosing a {action_word.lower()} for {person} ({role}).",
+                "raw_excerpt": d.get("verbatim_quote", ""),
+                "severity": severity,
+                "confidence": "high",
+                "skeptic_status": status,
+                "skeptic_note": (
+                    f"Grounded 5.02 audit confirmed {person} ({role}). "
+                    + (
+                        "Elevated weight: CEO/involuntary separation signal."
+                        if severity >= 70
+                        else "Calibrated as planned retirement/board exit."
+                        if is_retirement_only
+                        else "Verified executive transition."
+                    )
+                ),
+                "metadata": {
+                    "items": items,
+                    "person": person,
+                    "person_key": list(pkey) if pkey else None,
+                    "roles": [role],
+                    "is_ceo": is_ceo,
+                    "is_c_suite": is_c_suite,
+                    "is_board_only": is_board_only,
+                    "is_retirement_only": is_retirement_only,
+                    "is_involuntary": is_involuntary,
+                    "classifier": llm_obj.get("classifier", "llm_sonnet_grounded_v1"),
+                },
+            }
+        )
+
+    for a in appointments:
+        person = a.get("person", "Officer / Director").strip()
+        role = a.get("role", "Officer / Director").strip()
+        is_c_suite = bool(a.get("is_c_suite"))
+        severity = 34 if is_c_suite else 14
+        pkey = normalize_person_key(person)
+        pslug = f"{pkey[0]}_{pkey[1]}" if pkey else "app"
+
+        out.append(
+            {
+                "signal_category": "exec_appointment",
+                "event_key_suffix": f"app_{pslug}",
+                "title": f"{role} ({person}) — Appointment",
+                "summary": f"{company_name} announced the appointment of {person} as {role} under Item 5.02.",
+                "raw_excerpt": a.get("verbatim_quote", ""),
+                "severity": severity,
+                "confidence": "high",
+                "skeptic_status": "verified_transition" if is_c_suite else "downgraded_routine",
+                "skeptic_note": (
+                    f"Grounded 5.02 audit verified appointment of {person} ({role}); "
+                    f"tracked as leadership transition (excluded from turbulence spikes)."
+                ),
+                "metadata": {
+                    "items": items,
+                    "person": person,
+                    "person_key": list(pkey) if pkey else None,
+                    "roles": [role],
+                    "is_c_suite": is_c_suite,
+                    "classifier": llm_obj.get("classifier", "llm_sonnet_grounded_v1"),
+                },
+            }
+        )
+
+    if not out:
+        out.append(
+            {
+                "signal_category": "comp_governance",
+                "event_key_suffix": "comp",
+                "title": "Executive Compensation / Governance Update",
+                "summary": f"{company_name} filed Item 5.02 for compensation or equity-plan governance—filtered out of turbulence spikes.",
+                "raw_excerpt": rationale,
+                "severity": 6,
+                "confidence": "high",
+                "skeptic_status": "downgraded_routine",
+                "skeptic_note": f"Downgraded from turbulence: {rationale}",
+                "metadata": {
+                    "items": items,
+                    "classifier": llm_obj.get("classifier", "llm_sonnet_grounded_v1"),
+                },
+            }
+        )
+
+    return out
+
+
 def skeptic_classify_8k(
     company_name: str,
     items: list[str],
     doc_text: str,
+    llm_502: dict | None = None,
 ) -> list[dict]:
     """
     Deterministic Skeptic Verifier:
@@ -328,8 +501,11 @@ def skeptic_classify_8k(
         )
 
     # 3. Item 5.02 — Departure / Appointment / Compensatory Arrangements
-    # THIS IS WHERE THE SKEPTIC EARNS ITS KEEP.
+    # Prefer grounded cached LLM extraction (handles dual-event filings cleanly); fallback to deterministic regex.
     if "5.02" in items:
+        if llm_502 is not None:
+            results.extend(events_from_llm_502(company_name, items, llm_502))
+            return results
         section = extract_focused_section(doc_text, "5.02")
         cleaned_section = strip_non_departure_boilerplate(section)
         sec_low = cleaned_section.lower()
@@ -600,11 +776,17 @@ def build_monthly_series(events: list[dict], months_back: int = LOOKBACK_MONTHS)
     return [buckets[ym] for ym in ym_list]
 
 
-def compute_company_metrics(events: list[dict], monthly: list[dict], headcount_delta_pct: float | None = None) -> dict:
+def compute_company_metrics(
+    events: list[dict],
+    monthly: list[dict],
+    headcount_delta_pct: float | None = None,
+    latest_headcount: int | None = None,
+) -> dict:
     """
-    Compute transparent, auditable org-health metrics strictly inside the active 36-month
-    chart window (never leaking older events), excluding appointments from turbulence, and
-    using a smooth diminishing-returns curve to prevent score saturation at 100.
+    Compute transparent, auditable, headcount-normalized org-health metrics strictly inside
+    the active 36-month chart window (never leaking older events). Separates SEC restructurings
+    & verified executive departures from scale-normalized State WARN layoffs so 2M-employee
+    retailers closing regional sites do not saturate above companies in formal restructuring.
     """
     today = date.today()
     d_12m = (today - timedelta(days=365)).isoformat()
@@ -623,13 +805,36 @@ def compute_company_metrics(events: list[dict], monthly: list[dict], headcount_d
     departures_12m = sum(1 for e in recent_12m if e["signal_category"] == "exec_departure")
     restructuring_12m = sum(1 for e in recent_12m if e["signal_category"] == "restructuring_exit")
 
-    # Smooth diminishing-returns turbulence score: 100 * (1 - exp(-weighted / 210))
-    # Recent 12m events weighted 1.0x, older 13-36m events weighted 0.45x; headcount drops <= -4% add structural weight.
-    weighted_pts = sum(e["severity"] * (1.0 if e["occurred_at"] >= d_12m else 0.45) for e in turbulence_events)
-    if headcount_delta_pct is not None and headcount_delta_pct <= -4.0:
-        weighted_pts += min(65.0, abs(headcount_delta_pct) * 3.5)
+    # Pillar 1 & 2: SEC 8-K restructurings, impairments, and verified executive departures
+    # Recent 12m events weighted 1.0x, older 13-36m events weighted 0.45x
+    sec_pts = sum(
+        e["severity"] * (1.0 if e["occurred_at"] >= d_12m else 0.45)
+        for e in turbulence_events
+        if e["signal_category"] in ("restructuring_exit", "asset_impairment", "exec_departure")
+    )
 
-    turbulence_index = int(round(100.0 * (1.0 - math.exp(-weighted_pts / 240.0)))) if weighted_pts > 0 else 0
+    # Pillar 3: Headcount-normalized State WARN layoff impact (capped at 140 weighted pts)
+    warn_w_eff = sum(
+        int((e.get("metadata") or {}).get("workers", 0)) * (1.0 if e["occurred_at"] >= d_12m else 0.45)
+        for e in turbulence_events
+        if e["signal_category"] == "layoff_warn"
+    )
+    if warn_w_eff > 0:
+        if latest_headcount and latest_headcount > 0:
+            warn_pct = (warn_w_eff / latest_headcount) * 100.0
+            warn_pts = min(140.0, warn_pct * 22.0 + math.sqrt(warn_w_eff) * 0.65)
+        else:
+            warn_pts = min(120.0, math.sqrt(warn_w_eff) * 1.4)
+    else:
+        # Fallback if a unit test passes a WARN event without workers metadata
+        warn_only_evs = [e for e in turbulence_events if e["signal_category"] == "layoff_warn"]
+        warn_pts = min(120.0, sum(e["severity"] * (1.0 if e["occurred_at"] >= d_12m else 0.45) for e in warn_only_evs))
+
+    # Pillar 4: Verified YoY 10-K global headcount contraction >= 4%
+    hc_drop_pts = min(75.0, abs(headcount_delta_pct) * 4.0) if (headcount_delta_pct is not None and headcount_delta_pct <= -4.0) else 0.0
+
+    weighted_pts = sec_pts + warn_pts + hc_drop_pts
+    turbulence_index = int(round(100.0 * (1.0 - math.exp(-weighted_pts / 340.0)))) if weighted_pts > 0 else 0
 
     if turbulence_index >= 68:
         regime = "High Turbulence"
@@ -724,6 +929,10 @@ def run_ingestion() -> None:
     events_stored = 0
     events_downgraded = 0
 
+    # Pass 1: Fetch/load all 8-K documents and collect Item 5.02 sections for batched cached LLM classification
+    staged_companies: list[tuple[dict, list[tuple[dict, list[str], str, str]]]] = []
+    pending_502: list[dict] = []
+
     for comp in companies:
         ticker = comp["ticker"]
         cik = cik_map.get(ticker)
@@ -759,10 +968,8 @@ def run_ingestion() -> None:
         cik_int = str(int(cik))
 
         # 1. Inspect relevant 8-K filings (Items 2.05, 2.06, 5.02)
-        # Deduplicate 8-K/A amendments against their base reportDate (keeping the primary 8-K first)
         target_8ks = []
         seen_report_keys: set[tuple[str, str]] = set()
-        # Sort so original 8-K is processed before 8-K/A for the same reportDate
         sorted_filings = sorted(filings, key=lambda x: (0 if x["form"] == "8-K" else 1, x["filingDate"]))
         for f in sorted_filings:
             if f["form"] in ("8-K", "8-K/A"):
@@ -781,6 +988,9 @@ def run_ingestion() -> None:
 
         print(f"   Found {len(target_8ks)} candidate 8-K filings (Items 2.05/2.06/5.02) in 36m window")
 
+        # Sort chronologically so same-person departure dedupe keeps the original announcement first
+        target_8ks.sort(key=lambda pair: (pair[0]["reportDate"], pair[0]["filingDate"]))
+        comp_docs: list[tuple[dict, list[str], str, str]] = []
         for f, items in target_8ks:
             filings_inspected += 1
             acc_nodash = f["accession"].replace("-", "")
@@ -791,50 +1001,17 @@ def run_ingestion() -> None:
             except Exception as exc:
                 print(f"   [WARN] Failed to fetch {doc_url}: {exc}")
                 doc_text = f"Form 8-K filing items: {', '.join(items)}"
-
-            classified = skeptic_classify_8k(comp["name"], items, doc_text)
-            for item_ev in classified:
-                eid = make_event_id(comp["id"], "sec_8k", f["accession"], item_ev["signal_category"])
-                if item_ev["skeptic_status"] == "downgraded_routine":
-                    events_downgraded += 1
-                conn.execute(
-                    """
-                    INSERT INTO signal_events (
-                        id, company_id, source_type, signal_category,
-                        occurred_at, filed_at, external_id, item_codes,
-                        title, summary, raw_excerpt, primary_source_url,
-                        severity, confidence, skeptic_status, skeptic_note, metadata_json
-                    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-                    ON CONFLICT(id) DO UPDATE SET
-                        title=excluded.title,
-                        summary=excluded.summary,
-                        raw_excerpt=excluded.raw_excerpt,
-                        severity=excluded.severity,
-                        skeptic_status=excluded.skeptic_status,
-                        skeptic_note=excluded.skeptic_note,
-                        metadata_json=excluded.metadata_json
-                    """,
-                    (
-                        eid,
-                        comp["id"],
-                        "sec_8k",
-                        item_ev["signal_category"],
-                        f["reportDate"],
-                        f["filingDate"],
-                        f["accession"],
-                        ",".join(items),
-                        item_ev["title"],
-                        item_ev["summary"],
-                        item_ev["raw_excerpt"],
-                        doc_url,
-                        item_ev["severity"],
-                        item_ev["confidence"],
-                        item_ev["skeptic_status"],
-                        item_ev["skeptic_note"],
-                        json.dumps(item_ev["metadata"]),
-                    ),
+            comp_docs.append((f, items, doc_url, doc_text))
+            if "5.02" in items:
+                pending_502.append(
+                    {
+                        "accession": f["accession"],
+                        "company_name": comp["name"],
+                        "report_date": f["reportDate"],
+                        "section_text": extract_focused_section(doc_text, "5.02"),
+                    }
                 )
-                events_stored += 1
+        staged_companies.append((comp, comp_docs))
 
         # 2. Record latest 10-K and DEF 14A (Proxy) as baseline primary-source anchors
         for form_code, src_type, label in [
@@ -878,6 +1055,89 @@ def run_ingestion() -> None:
                     ),
                 )
                 events_stored += 1
+
+    # Pass 2: Batched, permanently cached structured-LLM classification for all Item 5.02 filings
+    print(f"\nResolving structured Item 5.02 classifications across {len(pending_502)} filings...")
+    llm_502_map = ensure_all_502_classified(pending_502, batch_size=14)
+    print(f"  ✓ Structured 5.02 classifications ready for {len(llm_502_map)}/{len(pending_502)} filings.")
+
+    # Pass 3: Convert to SignalEvents with per-company 210-day same-person departure deduplication
+    deduped_departures = 0
+    for comp, comp_docs in staged_companies:
+        seen_dep_dates: dict[tuple[str, str], date] = {}
+        for f, items, doc_url, doc_text in comp_docs:
+            llm_obj = llm_502_map.get(f["accession"]) if "5.02" in items else None
+            classified = skeptic_classify_8k(comp["name"], items, doc_text, llm_502=llm_obj)
+            try:
+                cur_dt = date.fromisoformat(f["reportDate"][:10])
+            except ValueError:
+                cur_dt = date.today()
+
+            for item_ev in classified:
+                if item_ev["signal_category"] == "exec_departure":
+                    pkey_raw = item_ev.get("metadata", {}).get("person_key")
+                    pkey = tuple(pkey_raw) if isinstance(pkey_raw, list) and len(pkey_raw) == 2 else None
+                    if pkey:
+                        prev_dt = seen_dep_dates.get(pkey)
+                        if prev_dt and abs((cur_dt - prev_dt).days) <= 210:
+                            person_name = item_ev["metadata"].get("person", "executive")
+                            item_ev["skeptic_status"] = "downgraded_routine"
+                            item_ev["severity"] = 10
+                            item_ev["skeptic_note"] = (
+                                f"Deduplicated follow-up 8-K for {person_name}'s departure "
+                                f"(already recorded {prev_dt.isoformat()}); excluded from turbulence to prevent double-counting."
+                            )
+                            item_ev["metadata"]["deduped_against"] = prev_dt.isoformat()
+                            deduped_departures += 1
+                        else:
+                            seen_dep_dates[pkey] = cur_dt
+
+                cat_key = item_ev["signal_category"]
+                if item_ev.get("event_key_suffix"):
+                    cat_key = f"{cat_key}:{item_ev['event_key_suffix']}"
+                eid = make_event_id(comp["id"], "sec_8k", f["accession"], cat_key)
+                if item_ev["skeptic_status"] == "downgraded_routine":
+                    events_downgraded += 1
+                conn.execute(
+                    """
+                    INSERT INTO signal_events (
+                        id, company_id, source_type, signal_category,
+                        occurred_at, filed_at, external_id, item_codes,
+                        title, summary, raw_excerpt, primary_source_url,
+                        severity, confidence, skeptic_status, skeptic_note, metadata_json
+                    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                    ON CONFLICT(id) DO UPDATE SET
+                        title=excluded.title,
+                        summary=excluded.summary,
+                        raw_excerpt=excluded.raw_excerpt,
+                        severity=excluded.severity,
+                        skeptic_status=excluded.skeptic_status,
+                        skeptic_note=excluded.skeptic_note,
+                        metadata_json=excluded.metadata_json
+                    """,
+                    (
+                        eid,
+                        comp["id"],
+                        "sec_8k",
+                        item_ev["signal_category"],
+                        f["reportDate"],
+                        f["filingDate"],
+                        f["accession"],
+                        ",".join(items),
+                        item_ev["title"],
+                        item_ev["summary"],
+                        item_ev["raw_excerpt"],
+                        doc_url,
+                        item_ev["severity"],
+                        item_ev["confidence"],
+                        item_ev["skeptic_status"],
+                        item_ev["skeptic_note"],
+                        json.dumps(item_ev["metadata"]),
+                    ),
+                )
+                events_stored += 1
+
+    print(f"  ✓ Deduplicated {deduped_departures} follow-up same-person departure filings within 210d window.")
 
     completed_at = datetime.now(timezone.utc).isoformat()
     conn.execute(

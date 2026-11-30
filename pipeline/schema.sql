@@ -89,7 +89,8 @@ CREATE TABLE IF NOT EXISTS ats_snapshots (
     onsite_pct REAL NOT NULL,
     ai_role_pct REAL NOT NULL,
     sample_titles_json TEXT NOT NULL,
-    status TEXT NOT NULL DEFAULT 'live'
+    status TEXT NOT NULL DEFAULT 'live',
+    classifier_version INTEGER NOT NULL DEFAULT 2
 );
 
 CREATE INDEX IF NOT EXISTS idx_ats_company_date

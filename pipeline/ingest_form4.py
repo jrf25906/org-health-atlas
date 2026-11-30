@@ -230,13 +230,16 @@ def run_form4_ingestion() -> None:
                 continue
             total_inspected += 1
             for tx in parse_form4_xml(raw_xml, url, fdate, acc, comp["name"]):
-                # Append-only immutable transaction ledger
+                # Append-only ledger with plan_status refresh when classification rules improve
                 conn.execute(
                     """
-                    INSERT OR IGNORE INTO form4_transactions (
+                    INSERT INTO form4_transactions (
                         id, company_id, accession, tx_date, owner_name, owner_title,
                         is_officer, tx_code, plan_status, shares, price, usd, source_url
                     ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                    ON CONFLICT(id) DO UPDATE SET
+                        is_officer=excluded.is_officer,
+                        plan_status=excluded.plan_status
                     """,
                     (
                         tx["id"], cid, tx["accession"], tx["date"], tx["owner"], tx["title"],

@@ -20,7 +20,9 @@ import json
 import re
 import sqlite3
 import statistics
+import subprocess
 import time
+import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
 import zipfile
@@ -82,7 +84,7 @@ ENTITY_RULES: dict[str, tuple[str, str]] = {
         r"general\s+mills|general\s+medical",
     ),
     "f": (
-        r"\bford\s+motor\b|\bford\s+credit\b|\bford\s+direct\b",
+        r"\bford\s+motor\b|\bford\s+credit\b|\bford\s+direct\b|\bford\s+design\s+studio\b",
         r"fordham|stanford|hartford|oxford|bedford|milford|stafford|bradford|crawford|ashford|sanford|clifford|stratford|weatherford|ford\s+dealership|auto\s+group",
     ),
     "tsla": (
@@ -225,14 +227,122 @@ def read_xlsx_sheet(path: Path, sheet_xml: str) -> list[list[str]]:
         return rows
 
 
+GLOBAL_CONTRACTOR_EXCLUDE = re.compile(
+    r"\b(?:abm\s+general\s+services|abm\s+industry|sodexo|aramark|compass\s+group|bon\s+appetit|"
+    r"guckenheimer|securitas|allied\s+universal|iss\s+facility|cbre|jones\s+lang|cushman\s*&\s*wakefield|"
+    r"trigo|accelore|randstad|adecco|manpower|kelly\s+services|delivery\s+service\s+partner|staffing)\b"
+    r"|\b(?:inc\.?|llc|corp\.?|services)\s+at\s+",
+    flags=re.I,
+)
+
+
 def match_company(employer: str) -> str | None:
     low = employer.lower().strip()
-    if not low:
+    if not low or GLOBAL_CONTRACTOR_EXCLUDE.search(low):
         return None
     for cid, (inc_pat, exc_pat) in ENTITY_RULES.items():
         if re.search(inc_pat, low, flags=re.I) and not re.search(exc_pat, low, flags=re.I):
             return cid
     return None
+
+
+SWIFT_PDF_SCRIPT = r"""
+import Foundation
+import PDFKit
+let url = URL(fileURLWithPath: CommandLine.arguments[1])
+guard let doc = PDFDocument(url: url) else { exit(1) }
+for i in 0..<doc.pageCount {
+    if let s = doc.page(at: i)?.string {
+        print(s)
+    }
+}
+"""
+
+
+def extract_pdf_text(pdf_path: Path) -> str:
+    """Extract text from a PDF using native macOS PDFKit via Swift (zero pip deps), cached alongside as .txt."""
+    txt_path = pdf_path.with_suffix(".txt")
+    if txt_path.exists() and txt_path.stat().st_mtime >= pdf_path.stat().st_mtime and txt_path.stat().st_size > 20:
+        return txt_path.read_text(encoding="utf-8", errors="ignore")
+    out = subprocess.check_output(["swift", "-e", SWIFT_PDF_SCRIPT, str(pdf_path)], text=True, timeout=60)
+    txt_path.write_text(out, encoding="utf-8")
+    return out
+
+
+CA_COUNTIES_PATTERN = "|".join(
+    sorted(
+        [
+            "Alameda", "Alpine", "Amador", "Butte", "Calaveras", "Colusa", "Contra Costa",
+            "Del Norte", "El Dorado", "Fresno", "Glenn", "Humboldt", "Imperial", "Inyo",
+            "Kern", "Kings", "Lake", "Lassen", "Los Angeles", "Madera", "Marin", "Mariposa",
+            "Mendocino", "Merced", "Modoc", "Mono", "Monterey", "Napa", "Nevada", "Orange",
+            "Placer", "Plumas", "Riverside", "Sacramento", "San Benito", "San Bernardino",
+            "San Diego", "San Francisco", "San Joaquin", "San Luis Obispo", "San Mateo",
+            "Santa Barbara", "Santa Clara", "Santa Cruz", "Shasta", "Sierra", "Siskiyou",
+            "Solano", "Sonoma", "Stanislaus", "Sutter", "Tehama", "Trinity", "Tulare",
+            "Tuolumne", "Ventura", "Yolo", "Yuba",
+        ],
+        key=len,
+        reverse=True,
+    )
+)
+
+
+def parse_ca_warn_pdf(url: str, filename: str) -> list[dict]:
+    """Parse an annual CA EDD historical WARN PDF (7/1–6/30 fiscal year) via native PDFKit."""
+    try:
+        path = download_warn(url, filename, ttl_sec=86400 * 7)
+        text = extract_pdf_text(path)
+    except Exception as exc:
+        print(f"[WARN] CA PDF {filename} fetch/parse failed: {exc}")
+        return []
+
+    notices: list[dict] = []
+    line_re = re.compile(
+        rf"^(\d{{2}}/\d{{2}}/\d{{4}})\s+(\d{{2}}/\d{{2}}/\d{{4}})\s+(\d{{2}}/\d{{2}}/\d{{4}})\s+"
+        rf"(.+?)\s+((?:{CA_COUNTIES_PATTERN})\s+County|Multiple\s+Counties|Out\s+of\s+State)\s+"
+        rf"(\d[\d,]*)\s+(Layoff|Closure|Relocation)(.*)$"
+    )
+    for raw_ln in text.splitlines():
+        ln = re.sub(r"\s+", " ", raw_ln).strip()
+        m = line_re.match(ln)
+        if not m:
+            continue
+        notice_raw, rec_raw, eff_raw, emp_name, county, count_raw, ltype_head, tail = m.groups()
+        employer = html.unescape(emp_name).strip()
+        cid = match_company(employer)
+        if not cid:
+            continue
+        notice_dt = excel_date_to_iso(notice_raw) or excel_date_to_iso(rec_raw)
+        eff_dt = excel_date_to_iso(eff_raw) or notice_dt
+        if not notice_dt:
+            continue
+        emp_num = int(count_raw.replace(",", ""))
+        tail_clean = tail.strip()
+        # Separate Permanent/Temporary/Unknown subtype from street address if present
+        m_sub = re.match(r"^(Permanent|Temporary|Not known at this time|Unknown)\s*(.*)$", tail_clean, flags=re.I)
+        if m_sub:
+            ltype = f"{ltype_head} {m_sub.group(1)}"
+            address = m_sub.group(2).strip()
+        else:
+            ltype = ltype_head
+            address = tail_clean
+        notices.append(
+            {
+                "company_id": cid,
+                "state": "CA",
+                "agency": "California EDD",
+                "employer": employer,
+                "notice_date": notice_dt,
+                "effective_date": eff_dt,
+                "employees": emp_num,
+                "layoff_type": ltype,
+                "location": f"{county}, CA",
+                "address": address,
+                "source_url": url,
+            }
+        )
+    return notices
 
 
 def parse_ca_warn() -> list[dict]:
@@ -275,6 +385,15 @@ def parse_ca_warn() -> list[dict]:
                 "source_url": url,
             }
         )
+
+    # Backfill full 36-month CA history via official CA EDD annual fiscal-year PDFs (Jul 2023 – Jun 2026)
+    pdf_sources = [
+        ("https://edd.ca.gov/siteassets/files/jobs_and_training/warn/warn-report-for-7-1-25-to-6-30-26.pdf", "ca_2025_26.pdf"),
+        ("https://edd.ca.gov/siteassets/files/jobs_and_training/warn/warn-report-for-7-1-2024-to-06-30-2025.pdf", "ca_2024_25.pdf"),
+        ("https://edd.ca.gov/siteassets/files/jobs_and_training/warn/warn-report-for-7-1-2023-to-06-30-2024.pdf", "ca_2023_24.pdf"),
+    ]
+    for pdf_url, fname in pdf_sources:
+        notices.extend(parse_ca_warn_pdf(pdf_url, fname))
     return notices
 
 
@@ -368,6 +487,237 @@ def parse_or_warn() -> list[dict]:
     return notices
 
 
+def parse_wa_warn() -> list[dict]:
+    """Query Washington State ESD official WARN database for our roster & key subsidiaries."""
+    url = "https://fortress.wa.gov/esd/file/warn/Public/SearchWARN.aspx"
+    search_terms = [
+        "Amazon", "Whole Foods", "Microsoft", "LinkedIn", "Starbucks", "Costco",
+        "Meta", "Google", "Apple", "NVIDIA", "Salesforce", "Adobe", "Netflix",
+        "Nike", "Lululemon", "Target", "Walmart", "Home Depot", "Gap",
+        "Under Armour", "VF", "General Motors", "Ford", "Tesla", "Rivian", "Lucid", "Uber",
+    ]
+    CACHE_DIR.mkdir(parents=True, exist_ok=True)
+    fields: dict[str, str] | None = None
+    notices: list[dict] = []
+
+    def ensure_fields() -> dict[str, str]:
+        nonlocal fields
+        if fields is None:
+            raw = urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": USER_AGENT}), timeout=20).read().decode("utf-8", errors="ignore")
+            fields = dict(re.findall(r'<input[^>]+name="([^"]+)"[^>]+value="([^"]*)"', raw))
+        return fields
+
+    for term in search_terms:
+        slug = re.sub(r"[^a-z0-9]+", "_", term.lower()).strip("_")
+        cpath = CACHE_DIR / f"wa_{slug}.html"
+        if cpath.exists() and cpath.stat().st_size > 200 and (time.time() - cpath.stat().st_mtime) < 86400:
+            res_html = cpath.read_text(encoding="utf-8", errors="ignore")
+        else:
+            try:
+                f = ensure_fields()
+                post_data = {
+                    "__EVENTTARGET": "",
+                    "__EVENTARGUMENT": "",
+                    "__VIEWSTATE": f.get("__VIEWSTATE", ""),
+                    "__VIEWSTATEGENERATOR": f.get("__VIEWSTATEGENERATOR", ""),
+                    "__EVENTVALIDATION": f.get("__EVENTVALIDATION", ""),
+                    "ucPSW$txtSearch": term,
+                    "ucPSW$btnSearchCompany": "Search Company",
+                }
+                req = urllib.request.Request(url, data=urllib.parse.urlencode(post_data).encode(), headers={"User-Agent": USER_AGENT})
+                res_html = urllib.request.urlopen(req, timeout=20).read().decode("utf-8", errors="ignore")
+                cpath.write_text(res_html, encoding="utf-8")
+                time.sleep(0.15)
+            except Exception as exc:
+                print(f"[WARN] WA WARN query '{term}' failed: {exc}")
+                continue
+
+        for tr in re.findall(r"<tr[^>]*>(.*?)</tr>", res_html, flags=re.I | re.S):
+            cells = [
+                html.unescape(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", c))).strip()
+                for c in re.findall(r"<td[^>]*>(.*?)</td>", tr, flags=re.I | re.S)
+            ]
+            if len(cells) < 7 or not cells[3].replace(",", "").isdigit():
+                continue
+            employer, loc, start_raw, emp_raw, closure_type, perm_type, received_raw = cells[:7]
+            cid = match_company(employer)
+            if not cid:
+                continue
+            notice_dt = excel_date_to_iso(received_raw) or excel_date_to_iso(start_raw)
+            eff_dt = excel_date_to_iso(start_raw) or notice_dt
+            if not notice_dt:
+                continue
+            notices.append(
+                {
+                    "company_id": cid,
+                    "state": "WA",
+                    "agency": "Washington ESD",
+                    "employer": employer,
+                    "notice_date": notice_dt,
+                    "effective_date": eff_dt,
+                    "employees": int(emp_raw.replace(",", "")),
+                    "layoff_type": f"{closure_type} {perm_type}".strip() or "WARN Layoff",
+                    "location": f"{loc}, WA" if loc else "Washington",
+                    "address": loc,
+                    "source_url": url,
+                }
+            )
+    return notices
+
+
+def parse_md_warn() -> list[dict]:
+    """Parse Maryland DOL official WARN HTML tables (2023–2026)."""
+    pages = [
+        ("https://labor.maryland.gov/employment/warn.shtml", "md_2026.html", 86400),
+        ("https://labor.maryland.gov/employment/warn2025.shtml", "md_2025.html", 86400 * 7),
+        ("https://labor.maryland.gov/employment/warn2024.shtml", "md_2024.html", 86400 * 7),
+        ("https://labor.maryland.gov/employment/warn2023.shtml", "md_2023.html", 86400 * 7),
+    ]
+    notices: list[dict] = []
+    for url, fname, ttl in pages:
+        try:
+            path = download_warn(url, fname, ttl_sec=ttl)
+            raw = path.read_text(encoding="utf-8", errors="ignore")
+        except Exception as exc:
+            print(f"[WARN] MD WARN {fname} fetch failed: {exc}")
+            continue
+        for tr in re.findall(r"<tr[^>]*>(.*?)</tr>", raw, flags=re.I | re.S):
+            cells = [
+                html.unescape(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", c))).strip()
+                for c in re.findall(r"<td[^>]*>(.*?)</td>", tr, flags=re.I | re.S)
+            ]
+            if len(cells) < 7:
+                continue
+            notice_raw, _naics, employer, location, local_area, emp_raw, eff_raw = cells[:7]
+            ltype = cells[7] if len(cells) > 7 else "WARN Layoff"
+            cid = match_company(employer)
+            if not cid:
+                continue
+            notice_dt = excel_date_to_iso(notice_raw.split(" ")[0])
+            m_eff = re.search(r"\d{1,2}/\d{1,2}/\d{2,4}", eff_raw)
+            eff_dt = excel_date_to_iso(m_eff.group(0)) if m_eff else notice_dt
+            if not notice_dt:
+                continue
+            m_emp = re.search(r"(\d[\d,]*)", emp_raw)
+            emp_num = int(m_emp.group(1).replace(",", "")) if m_emp else 0
+            area_clean = local_area if local_area and local_area.lower() != "statewide" else location[:40]
+            notices.append(
+                {
+                    "company_id": cid,
+                    "state": "MD",
+                    "agency": "Maryland DOL",
+                    "employer": employer,
+                    "notice_date": notice_dt,
+                    "effective_date": eff_dt,
+                    "employees": emp_num,
+                    "layoff_type": ltype or "WARN Layoff",
+                    "location": f"{area_clean}, MD" if area_clean else "Maryland",
+                    "address": location,
+                    "source_url": url,
+                }
+            )
+    return notices
+
+
+def parse_ny_warn() -> list[dict]:
+    """Parse New York DOL WARN index (2023–current) and fetch detail PDFs ONLY for matched roster companies."""
+    pages = [
+        ("https://dol.ny.gov/warn-notices", "ny_current.html", 86400),
+        ("https://dol.ny.gov/2024-warn-notices", "ny_2024.html", 86400 * 7),
+        ("https://dol.ny.gov/2023-warn-notices", "ny_2023.html", 86400 * 7),
+    ]
+    notices: list[dict] = []
+    for url, fname, ttl in pages:
+        try:
+            path = download_warn(url, fname, ttl_sec=ttl)
+            raw = path.read_text(encoding="utf-8", errors="ignore")
+        except Exception as exc:
+            print(f"[WARN] NY WARN {fname} fetch failed: {exc}")
+            continue
+        for tr in re.findall(r"<tr[^>]*>(.*?)</tr>", raw, flags=re.I | re.S):
+            cells = [
+                html.unescape(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", c))).strip()
+                for c in re.findall(r"<td[^>]*>(.*?)</td>", tr, flags=re.I | re.S)
+            ]
+            if len(cells) < 4:
+                continue
+            employer, region, date_posted, notice_dated = cells[:4]
+            cid = match_company(employer)
+            if not cid:
+                continue
+            # Extract first date from notice_dated or date_posted
+            m_nd = re.search(r"\d{1,2}/\d{1,2}/\d{2,4}", notice_dated) or re.search(r"\d{1,2}/\d{1,2}/\d{2,4}", date_posted)
+            notice_dt = excel_date_to_iso(m_nd.group(0)) if m_nd else None
+            if not notice_dt:
+                continue
+
+            hrefs = re.findall(r'href="([^"]+)"', tr)
+            detail_url = url
+            emp_num = 0
+            eff_dt = notice_dt
+            ltype = "WARN Layoff"
+            if hrefs:
+                href = hrefs[0].strip()
+                detail_url = href if href.startswith("http") else f"https://dol.ny.gov{href}"
+                pdf_key = hashlib.sha256(detail_url.encode("utf-8")).hexdigest()[:12]
+                try:
+                    pdf_path = download_warn(detail_url, f"ny_{pdf_key}.pdf", ttl_sec=86400 * 30)
+                    head_bytes = pdf_path.read_bytes()[:5]
+                    if head_bytes == b"%PDF-":
+                        pdf_txt = extract_pdf_text(pdf_path)
+                    else:
+                        pdf_txt = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", pdf_path.read_text(encoding="utf-8", errors="ignore")))
+                    m_tot = re.search(r"Total\s+Number\s+of\s+Affected\s+(?:Workers|Employees)\s*:\s*([\d,]+)", pdf_txt, flags=re.I)
+                    if m_tot:
+                        emp_num = int(m_tot.group(1).replace(",", ""))
+                    else:
+                        site_nums = [int(x.replace(",", "")) for x in re.findall(r"Number\s+of\s+Affected\s+Employees\s+at\s+Site\s*:\s*([\d,]+)", pdf_txt, flags=re.I)]
+                        if site_nums:
+                            emp_num = sum(site_nums)
+                    m_reason = re.search(r"Reason\s+For\s+Layoff\s*:\s*([^\n]+)", pdf_txt, flags=re.I)
+                    if m_reason:
+                        ltype = f"WARN ({m_reason.group(1).strip()[:40]})"
+                except Exception as exc:
+                    print(f"[WARN] NY detail PDF fetch failed for {employer}: {exc}")
+
+            notices.append(
+                {
+                    "company_id": cid,
+                    "state": "NY",
+                    "agency": "New York DOL",
+                    "employer": employer,
+                    "notice_date": notice_dt,
+                    "effective_date": eff_dt,
+                    "employees": emp_num,
+                    "layoff_type": ltype,
+                    "location": f"{region}, NY" if region else "New York",
+                    "address": region,
+                    "source_url": detail_url,
+                }
+            )
+    return notices
+
+
+def dedupe_raw_notices(raw_notices: list[dict]) -> list[dict]:
+    """Deduplicate identical notices across overlapping annual PDFs / XLSX files or subsidiary queries."""
+    seen: set[tuple] = set()
+    clean: list[dict] = []
+    for n in raw_notices:
+        key = (
+            n["company_id"],
+            n["state"],
+            n["notice_date"],
+            re.sub(r"[^a-z0-9]", "", n["employer"].lower())[:24],
+            n["employees"],
+            re.sub(r"[^a-z0-9]", "", n["location"].lower())[:20],
+        )
+        if key in seen:
+            continue
+        seen.add(key)
+        clean.append(n)
+    return clean
+
+
 def aggregate_notices(raw_notices: list[dict]) -> list[dict]:
     """
     Aggregate same-company, same-state, same-month multi-site WARN filings into clean
@@ -441,12 +791,19 @@ def run_warn_ingestion() -> None:
     conn.row_factory = sqlite3.Row
     conn.executescript(SCHEMA_PATH.read_text(encoding="utf-8"))
 
-    print("Pulling live official State WARN datasets (CA EDD, TX TWC 2024-2026, OR HECC)...")
+    print("Pulling live official State WARN datasets (CA 2023-26, WA ESD, TX 2024-26, NY 2023-26, MD 2023-26, OR)...")
     ca_notices = parse_ca_warn()
+    wa_notices = parse_wa_warn()
     tx_notices = parse_tx_warn()
+    ny_notices = parse_ny_warn()
+    md_notices = parse_md_warn()
     or_notices = parse_or_warn()
-    all_raw = ca_notices + tx_notices + or_notices
-    print(f"  Matched raw employer notices: CA={len(ca_notices)}, TX={len(tx_notices)}, OR={len(or_notices)}")
+    all_raw = dedupe_raw_notices(ca_notices + wa_notices + tx_notices + ny_notices + md_notices + or_notices)
+    print(
+        f"  Matched raw employer notices (deduped={len(all_raw)}): "
+        f"CA={len(ca_notices)}, WA={len(wa_notices)}, TX={len(tx_notices)}, "
+        f"NY={len(ny_notices)}, MD={len(md_notices)}, OR={len(or_notices)}"
+    )
 
     events = aggregate_notices(all_raw)
     conn.execute("DELETE FROM signal_events WHERE source_type = 'warn_notice'")
@@ -486,7 +843,7 @@ def run_warn_ingestion() -> None:
     rebuild_atlas_json(conn)
     conn.close()
     total_workers = sum(e["metadata"]["workers"] for e in events)
-    print(f"\n✓ Stored {len(events)} aggregated WARN SignalEvents covering {total_workers:,} workers across CA/TX/OR.")
+    print(f"\n✓ Stored {len(events)} aggregated WARN SignalEvents covering {total_workers:,} workers across CA/WA/TX/NY/MD/OR.")
 
 
 def rebuild_atlas_json(conn: sqlite3.Connection) -> None:
@@ -573,16 +930,24 @@ def rebuild_atlas_json(conn: sqlite3.Connection) -> None:
 
         hc_row = hc_rows.get(comp["id"])
         hc_delta = hc_row["headcount_delta_pct"] if hc_row else None
-        metrics = compute_company_metrics(evs, monthly, headcount_delta_pct=hc_delta)
+        latest_hc = hc_row["latest_headcount"] if hc_row else None
+        metrics = compute_company_metrics(
+            evs,
+            monthly,
+            headcount_delta_pct=hc_delta,
+            latest_headcount=latest_hc,
+        )
         warn_evs = [e for e in evs if e["signal_category"] == "layoff_warn"]
         metrics["warn_events_36m"] = len(warn_evs)
         metrics["warn_workers_36m"] = sum(int(e["metadata"].get("workers", 0)) for e in warn_evs)
 
         exec_read = generate_executive_read(comp, metrics, evs)
         if metrics["warn_workers_36m"] > 0:
+            warn_states = sorted({e["metadata"].get("state", "") for e in warn_evs if e["metadata"].get("state")})
+            state_str = ", ".join(warn_states) if warn_states else "tracked states"
             exec_read += (
                 f" Official state WARN filings in this 36m window record {metrics['warn_workers_36m']:,} affected workers "
-                f"across {metrics['warn_events_36m']} notice cluster{'s' if metrics['warn_events_36m'] != 1 else ''} (TX 2024–26 · CA Jul 2026+ · OR)."
+                f"across {metrics['warn_events_36m']} notice cluster{'s' if metrics['warn_events_36m'] != 1 else ''} ({state_str})."
             )
 
         # Cross-check removed officers against verified 8-K departure excerpts so we NEVER mislabel
@@ -676,7 +1041,7 @@ def rebuild_atlas_json(conn: sqlite3.Connection) -> None:
 
     # Compute strict in-window totals so summary numbers always match the exported company cards
     in_win_events = [e for c in enriched_companies for e in c["events"]]
-    sec_8k_count = sum(1 for e in in_win_events if e["source_type"] == "sec_8k")
+    sec_8k_count = len({e["external_id"] for e in in_win_events if e["source_type"] == "sec_8k"})
     verified_total = sum(1 for e in in_win_events if e["skeptic_status"] in ("verified_turbulence", "verified_transition"))
     restructuring_total = sum(
         1 for e in in_win_events if e["signal_category"] == "restructuring_exit" and e["skeptic_status"] == "verified_turbulence"

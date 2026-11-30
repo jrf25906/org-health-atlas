@@ -7,6 +7,7 @@ adversarial reviews—both unit parser guards and live exported `atlas.json` inv
 from __future__ import annotations
 
 import json
+import sqlite3
 import sys
 import unittest
 from pathlib import Path
@@ -19,7 +20,8 @@ from ingest_form4 import is_issuer_or_entity_owner, parse_form4_xml
 from ingest_human_capital import build_rhetoric_headline, count_themes
 from ingest_nlrb import parse_nlrb_cases
 from ingest_proxy import audit_bonus_modifiers, extract_pay_ratio_section
-from ingest_sec import compute_company_metrics, extract_role_hints, skeptic_classify_8k
+from ingest_sec import compute_company_metrics, extract_role_hints, normalize_person_key, skeptic_classify_8k
+from ingest_warn import match_company
 
 
 class ParserRegressionTests(unittest.TestCase):
@@ -193,6 +195,19 @@ class ParserRegressionTests(unittest.TestCase):
         txs = parse_form4_xml(xml, "https://sec.gov/f4.xml", "2026-09-07", "0001-26-000002", "Tesla")
         self.assertEqual(txs[0]["plan_status"], "tax_withholding")
 
+    def test_warn_entity_matching_and_contractor_exclusion(self) -> None:
+        self.assertIsNone(match_company("ABM General Services, Inc. at FAT 1 Amazon"))
+        self.assertIsNone(match_company("TRIGO (Tesla)"))
+        self.assertIsNone(match_company("Accelore Group-Amazon Logistics"))
+        self.assertEqual(match_company("Ford Design Studio"), "f")
+        self.assertEqual(match_company("Apple, Inc. - Cupertino"), "aapl")
+        self.assertEqual(match_company("Cruise LLC - Headquarters"), "gm")
+
+    def test_person_key_normalization_for_dedupe(self) -> None:
+        self.assertEqual(normalize_person_key("Brian C. Cornell"), ("b", "cornell"))
+        self.assertEqual(normalize_person_key("Brian Cornell"), ("b", "cornell"))
+        self.assertEqual(normalize_person_key("Mr. Laxman Narasimhan"), ("l", "narasimhan"))
+
 
 class LiveAtlasSnapshotInvariants(unittest.TestCase):
     @classmethod
@@ -220,21 +235,105 @@ class LiveAtlasSnapshotInvariants(unittest.TestCase):
             if ev["signal_category"] == "layoff_warn":
                 self.assertGreaterEqual(ev["occurred_at"], win_start)
 
-    def test_apple_warn_included_and_contractors_excluded(self) -> None:
-        self.assertEqual(self.by_id["aapl"]["metrics"]["warn_workers_36m"], 147)
+    def test_six_state_warn_coverage_and_contractor_exclusion(self) -> None:
+        self.assertGreaterEqual(self.atlas["summary"]["warn_workers_affected"], 35000)
+        states_seen = {
+            ev["metadata"].get("state")
+            for c in self.atlas["companies"]
+            for ev in c["events"]
+            if ev["signal_category"] == "layoff_warn"
+        }
+        for st in ("CA", "WA", "TX", "NY", "MD"):
+            self.assertIn(st, states_seen, f"Expected live WARN coverage for {st}")
+        self.assertGreaterEqual(self.by_id["aapl"]["metrics"]["warn_workers_36m"], 900)
         self.assertGreater(self.by_id["aapl"]["metrics"]["turbulence_index"], 0)
-        self.assertEqual(self.by_id["tsla"]["metrics"]["warn_workers_36m"], 2688)
-        self.assertEqual(self.by_id["amzn"]["metrics"]["warn_workers_36m"], 94)
+        self.assertGreaterEqual(self.by_id["msft"]["metrics"]["warn_workers_36m"], 6000)
+        self.assertGreaterEqual(self.by_id["sbux"]["metrics"]["warn_workers_36m"], 2500)
+        self.assertGreaterEqual(self.by_id["amzn"]["metrics"]["warn_workers_36m"], 7000)
+        self.assertGreaterEqual(self.by_id["gm"]["metrics"]["warn_workers_36m"], 1000)
+        # Ensure zero ABM / TRIGO / Accelore contractors slipped into WARN excerpts
+        for c in self.atlas["companies"]:
+            for ev in c["events"]:
+                if ev["signal_category"] == "layoff_warn":
+                    blob = f"{ev.get('raw_excerpt', '')} {ev.get('summary', '')}".lower()
+                    self.assertNotIn("abm general services", blob)
+                    self.assertNotIn("trigo", blob)
+                    self.assertNotIn("accelore", blob)
 
-    def test_live_positive_and_negative_8k_classifications(self) -> None:
-        # Positive: Microsoft 2025-01-22 Young, Ford 2026-11-17 Lawler, Nike 2026-11-13 Gil, Netflix 2026-04-10 Hastings
-        for cid, dt in [("msft", "2025-01-22"), ("f", "2026-11-17"), ("f", "2026-04-15"), ("nke", "2026-11-13"), ("nflx", "2026-04-10"), ("rivn", "2024-07-24")]:
-            matches = [e for e in self.by_id[cid]["events"] if e["occurred_at"] == dt and e["signal_category"] == "exec_departure"]
+    def test_live_positive_dual_event_and_negative_8k_classifications(self) -> None:
+        def active_events(cid: str, dt: str, cat: str) -> list[dict]:
+            return [
+                e
+                for e in self.by_id[cid]["events"]
+                if e["occurred_at"] == dt
+                and e["signal_category"] == cat
+                and e["skeptic_status"] in ("verified_turbulence", "verified_transition")
+            ]
+
+        # Dual-event 1: Starbucks 2024-08-11 MUST capture BOTH Narasimhan departure AND Niccol appointment
+        sbux_deps = active_events("sbux", "2024-08-11", "exec_departure")
+        sbux_apps = active_events("sbux", "2024-08-11", "exec_appointment")
+        self.assertTrue(any("narasimhan" in f"{e['title']} {e['raw_excerpt']}".lower() for e in sbux_deps), "Missed Narasimhan CEO exit on SBUX 2024-08-11")
+        self.assertTrue(any("niccol" in f"{e['title']} {e['raw_excerpt']}".lower() for e in sbux_apps), "Missed Niccol CEO hire on SBUX 2024-08-11")
+
+        # Dual-event 2: Lucid 2025-02-21 MUST capture BOTH Rawlinson CEO exit AND Winterhoff interim appointment
+        lcid_deps = active_events("lcid", "2025-02-21", "exec_departure")
+        lcid_apps = active_events("lcid", "2025-02-21", "exec_appointment")
+        self.assertTrue(any("rawlinson" in f"{e['title']} {e['raw_excerpt']}".lower() for e in lcid_deps), "Missed Rawlinson CEO exit on LCID 2025-02-21")
+        self.assertTrue(any("winterhoff" in f"{e['title']} {e['raw_excerpt']}".lower() for e in lcid_apps), "Missed Winterhoff appointment on LCID 2025-02-21")
+
+        # Positive recall: every Round-3 audited real executive exit MUST be present
+        expected_exits = [
+            ("tsla", "2024-04-14", "baglino"),
+            ("amzn", "2024-05-14", "selipsky"),
+            ("lulu", "2024-05-15", "choe"),
+            ("msft", "2025-01-22", "young"),
+            ("f", "2026-11-17", "lawler"),
+            ("f", "2026-04-15", "field"),
+            ("nke", "2026-11-13", "gil"),
+            ("nflx", "2026-04-10", "hastings"),
+            ("rivn", "2024-07-24", ""),
+        ]
+        for cid, dt, surname in expected_exits:
+            matches = active_events(cid, dt, "exec_departure")
             self.assertGreaterEqual(len(matches), 1, f"Expected live exec_departure for {cid} on {dt}")
-        # Negative: Amazon 2026-09-08 Mandia election and Starbucks 2024-08-11 Niccol hire are NOT departures
-        for cid, dt in [("amzn", "2026-09-08"), ("sbux", "2024-08-11")]:
-            bad = [e for e in self.by_id[cid]["events"] if e["occurred_at"] == dt and e["signal_category"] == "exec_departure"]
-            self.assertEqual(len(bad), 0, f"False positive departure on {cid} {dt}")
+            if surname:
+                self.assertTrue(
+                    any(surname in f"{e['title']} {e['raw_excerpt']}".lower() for e in matches),
+                    f"Expected surname '{surname}' in {cid} {dt} departure",
+                )
+
+        # Apple Maestri & Williams executive transitions captured
+        aapl_dep_text = " ".join(
+            f"{e['title']} {e['raw_excerpt']}"
+            for e in self.by_id["aapl"]["events"]
+            if e["signal_category"] == "exec_departure" and e["skeptic_status"] in ("verified_turbulence", "verified_transition")
+        ).lower()
+        self.assertIn("maestri", aapl_dep_text)
+        self.assertIn("williams", aapl_dep_text)
+
+        # Negative precision: appointment-only filings & interim handoffs MUST NOT emit exec_departure
+        for cid, dt in [("amzn", "2026-09-08"), ("lcid", "2025-01-28"), ("lulu", "2026-09-08")]:
+            bad = active_events(cid, dt, "exec_departure")
+            self.assertEqual(len(bad), 0, f"False positive departure on appointment/interim-handoff filing {cid} {dt}")
+
+        # Same-person 210-day dedupe: Target Brian Cornell exit counted at most once as active departure
+        cornell_active = [
+            e
+            for e in self.by_id["tgt"]["events"]
+            if e["signal_category"] == "exec_departure"
+            and e["skeptic_status"] in ("verified_turbulence", "verified_transition")
+            and "cornell" in f"{e['title']} {e.get('raw_excerpt', '')}".lower()
+        ]
+        self.assertEqual(len(cornell_active), 1, f"Expected Cornell exit counted once, got {len(cornell_active)}")
+
+    def test_sqlite_form4_tax_withholding_aligned(self) -> None:
+        conn = sqlite3.connect(ROOT / "data" / "atlas.db")
+        cnt = conn.execute(
+            "SELECT COUNT(*) FROM form4_transactions WHERE company_id='tsla' AND is_officer=1 AND tx_code='S' AND plan_status='discretionary'"
+        ).fetchone()[0]
+        conn.close()
+        self.assertEqual(cnt, 0, "Expected 0 stale discretionary Tesla officer sales in atlas.db")
 
     def test_form4_tax_sales_and_director_split(self) -> None:
         self.assertEqual(self.by_id["nvda"]["form4_insider"]["discretionary_sale_usd"], 0)

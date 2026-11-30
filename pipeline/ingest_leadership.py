@@ -144,11 +144,16 @@ def extract_officers_from_10k(lines: list[str]) -> list[dict]:
                     officers.append({"name": name, "age": age, "title": title[:110]})
             elif TITLE_KEYWORDS.search(nxt1) and len(nxt1) <= 120 and not is_plausible_name(nxt1):
                 name = ln.strip()
-                title = re.split(r",?\s+effective\b|\bhas\s+served\b", nxt1, flags=re.I)[0].strip(" ,;-")
+                age_val = None
+                m_lead_age = re.match(r"^([3-8]\d)\s+(.+)$", nxt1)
+                raw_t = m_lead_age.group(2) if m_lead_age else nxt1
+                if m_lead_age:
+                    age_val = int(m_lead_age.group(1))
+                title = re.split(r",?\s+effective\b|\bhas\s+served\b", raw_t, flags=re.I)[0].strip(" ,;-")
                 key = normalize_name_key(name)
                 if key not in seen_keys and len(title) >= 5:
                     seen_keys.add(key)
-                    officers.append({"name": name, "age": None, "title": title[:110]})
+                    officers.append({"name": name, "age": age_val, "title": title[:110]})
 
         if len(officers) >= 24:
             break

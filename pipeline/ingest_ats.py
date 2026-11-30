@@ -257,8 +257,11 @@ def run_ats_ingestion() -> None:
     conn.executescript(SCHEMA_PATH.read_text(encoding="utf-8"))
 
     now_iso = datetime.now(timezone.utc).isoformat()
-    # Drop pre-hardening stale rows (from before 'untagged' classifier existed) so a 429 doesn't show stale 100% onsite
-    conn.execute("DELETE FROM ats_snapshots WHERE captured_at < '2026-11-30T04:00:00'")
+    # Ensure classifier_version column exists on legacy DBs and purge pre-v2 snapshots lacking 'untagged' tracking
+    cols = {r["name"] for r in conn.execute("PRAGMA table_info(ats_snapshots)").fetchall()}
+    if "classifier_version" not in cols:
+        conn.execute("ALTER TABLE ats_snapshots ADD COLUMN classifier_version INTEGER NOT NULL DEFAULT 1")
+    conn.execute("DELETE FROM ats_snapshots WHERE classifier_version < 2")
     print(f"Pulling live ATS Hiring & RTO snapshots across {len(CONNECTORS)} verified public career endpoints...")
 
     ok = 0
@@ -270,8 +273,8 @@ def run_ats_ingestion() -> None:
                 INSERT INTO ats_snapshots (
                     company_id, captured_at, ats_provider, source_url,
                     total_open_roles, sampled_roles, remote_pct, hybrid_pct, onsite_pct,
-                    ai_role_pct, sample_titles_json, status
-                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                    ai_role_pct, sample_titles_json, status, classifier_version
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 2)
                 """,
                 (
                     cid,
