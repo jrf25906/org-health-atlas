@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-30T05:54:47.965889+00:00",
+  "generated_at": "2026-11-30T06:09:55.654824+00:00",
   "window_months": 36,
   "summary": {
     "companies_tracked": 25,
@@ -34,8 +34,8 @@
     "editorial_notes_saved": 0,
     "taxonomy_counts": {
       "Healthy Reset": 0,
-      "Managed Transition": 22,
-      "Acute Strain": 3,
+      "Managed Transition": 21,
+      "Acute Strain": 4,
       "Structural Rot": 0
     }
   },
@@ -774,7 +774,7 @@
           "confidence": "high",
           "skeptic_status": "verified_turbulence",
           "skeptic_note": "Entity-verified against official California EDD WARN dataset (strict corporate allowlist; 1 site filing, 136 workers).",
-          "created_at": "2026-11-30 05:13:18",
+          "created_at": "2026-11-30 06:09:55",
           "metadata": {
             "state": "CA",
             "agency": "California EDD",
@@ -998,7 +998,7 @@
           "confidence": "high",
           "skeptic_status": "verified_turbulence",
           "skeptic_note": "Entity-verified against official California EDD WARN dataset (strict corporate allowlist; 1 site filing, 319 workers).",
-          "created_at": "2026-11-30 05:13:18",
+          "created_at": "2026-11-30 06:09:55",
           "metadata": {
             "state": "CA",
             "agency": "California EDD",
@@ -1397,7 +1397,7 @@
           "confidence": "high",
           "skeptic_status": "verified_turbulence",
           "skeptic_note": "Entity-verified against official California EDD WARN dataset (strict corporate allowlist; 1 site filing, 256 workers).",
-          "created_at": "2026-11-30 05:13:18",
+          "created_at": "2026-11-30 06:09:55",
           "metadata": {
             "state": "CA",
             "agency": "California EDD",
@@ -1933,24 +1933,24 @@
       "contradictions": [],
       "analyst_debate": {
         "company_id": "lcid",
-        "input_hash": "f8f687cb4e8bb6b9",
+        "input_hash": "1f54faa08f2935e9",
         "suggested_taxonomy": "Acute Strain",
         "confidence": "high",
-        "bull_thesis": "Lucid filled its CEO seat with Silvio Napoli effective June 1, 2026, named an incoming CFO, and still reports headcount up 32.4% to 9,000.",
-        "bear_thesis": "Two Item 2.05 restructurings in 12 months, an eliminated COO role, and a CFO handoff show the new leadership is still reshaping the company.",
-        "editor_verdict": "The bull is right that the CEO question is resolved and the workforce grew. But two Item 2.05 plans in 12 months, a COO role that was eliminated, and turnover across the CFO and finance chain make this active strain, not a settled reset. The 711 WARN-affected workers in California across 3 clusters add frontline exposure.",
-        "key_watch_metric": "Next 90 days: any further Item 2.05 or 5.02 8-K, and a filing confirming the CFO handoff from Boussaid to Alexander De Bock is complete.",
+        "bull_thesis": "Lucid is still building: headcount up 32.4% to 9,000, 518 open roles, a new CEO in place since June 1, 2026, and a completed CFO handoff.",
+        "bear_thesis": "Lucid shows acute strain: two Item 2.05 plans in 12 months (three in 36), 711 WARN-affected California workers, and CEO, COO and CFO turnover since Feb 2025.",
+        "editor_verdict": "Hiring and headcount growth are real, but two Item 2.05 plans four months apart, 711 WARN-affected workers and a CEO\u2013COO\u2013CFO rotation since Feb 2025 dominate the record. With a new CEO and CFO now seated, the next quarter tests whether the June 2026 plan holds without a further filing.",
+        "key_watch_metric": "Any new Item 2.05 8-K or California WARN cluster in the next 90 days, as Boussaid's senior-advisor term ends Dec 31, 2026.",
         "model_id": "claude-sonnet-debate_v3_numeric_grounded",
-        "generated_at": "2026-11-30T05:46:54.226385+00:00",
+        "generated_at": "2026-11-30T06:09:16.398603+00:00",
         "bull_points": [
-          "10-K headcount rose from 6,800 to 9,000 (+32.4%), so the restructurings sit beside net workforce growth, not contraction.",
-          "The CEO gap that opened with Peter Rawlinson's Feb 21, 2025 resignation closed when Napoli became CEO effective June 1, 2026.",
-          "Say-on-pay dissent was 2.1% at the 2026-06-04 vote; 0 open NLRB cases among 7 sampled since 2022-08-09."
+          "Headcount grew 32.4% (6,800 to 9,000) across the FY2024\u2013FY2025 10-Ks, and the ATS shows 518 open roles.",
+          "CFO handoff is complete: De Bock was appointed incoming CFO July 1, 2026, and a Sept 4, 2026 agreement calls Boussaid the former CFO, now senior advisor through Dec 31, 2026.",
+          "Say-on-pay dissent was 2.1% (June 4, 2026 vote); the NLRB sample shows 0 open cases among 7 since Aug 9, 2022, with 0 ULP and 0 RC filings in 12 months."
         ],
         "bear_points": [
-          "Item 2.05 filings: 2 in 12m (Feb 20, 2026; June 22, 2026), 3 in 36m. The May 2024 plan cut about 400 employees, roughly 6%.",
-          "June 22, 2026: COO Marc Winterhoff departed when the COO position was eliminated, weeks after resuming that role on June 1, 2026.",
-          "CFO Taoufiq Boussaid is leaving after a post-Q2 2026 transition; SVP Finance Gagan Dhingra left effective Aug 14, 2026 (filed Aug 28)."
+          "3 Item 2.05 restructuring 8-Ks in 36 months, 2 in the last 12: Feb 20, 2026 (operating-expense optimization) and June 22, 2026 (streamlining toward profitability).",
+          "711 WARN-affected workers across 3 California notice clusters in 36 months.",
+          "CEO Rawlinson resigned Feb 21, 2025; COO Winterhoff departed June 22, 2026 as the COO position was eliminated; SVP Finance Dhingra left effective Aug 14, 2026."
         ],
         "is_stale": false
       },
@@ -3132,7 +3132,7 @@
           "confidence": "high",
           "skeptic_status": "verified_turbulence",
           "skeptic_note": "Entity-verified against official California EDD WARN dataset (strict corporate allowlist; 2 site filings, 77 workers).",
-          "created_at": "2026-11-30 05:13:18",
+          "created_at": "2026-11-30 06:09:55",
           "metadata": {
             "state": "CA",
             "agency": "California EDD",
@@ -3201,7 +3201,7 @@
           "confidence": "high",
           "skeptic_status": "verified_turbulence",
           "skeptic_note": "Entity-verified against official Oregon HECC WARN dataset (strict corporate allowlist; 1 site filing, 740 workers).",
-          "created_at": "2026-11-30 05:13:18",
+          "created_at": "2026-11-30 06:09:55",
           "metadata": {
             "state": "OR",
             "agency": "Oregon HECC",
@@ -4049,7 +4049,7 @@
           "confidence": "high",
           "skeptic_status": "verified_turbulence",
           "skeptic_note": "Entity-verified against official Washington ESD WARN dataset (strict corporate allowlist; 1 site filing, 51 workers).",
-          "created_at": "2026-11-30 05:13:18",
+          "created_at": "2026-11-30 06:09:55",
           "metadata": {
             "state": "WA",
             "agency": "Washington ESD",
@@ -4137,7 +4137,7 @@
           "confidence": "high",
           "skeptic_status": "verified_turbulence",
           "skeptic_note": "Entity-verified against official Washington ESD WARN dataset (strict corporate allowlist; 1 site filing, 224 workers).",
-          "created_at": "2026-11-30 05:13:18",
+          "created_at": "2026-11-30 06:09:55",
           "metadata": {
             "state": "WA",
             "agency": "Washington ESD",
@@ -4202,7 +4202,7 @@
           "confidence": "high",
           "skeptic_status": "verified_turbulence",
           "skeptic_note": "Entity-verified against official Washington ESD WARN dataset (strict corporate allowlist; 2 site filings, 313 workers).",
-          "created_at": "2026-11-30 05:13:18",
+          "created_at": "2026-11-30 06:09:55",
           "metadata": {
             "state": "WA",
             "agency": "Washington ESD",
@@ -4268,7 +4268,7 @@
           "confidence": "high",
           "skeptic_status": "verified_turbulence",
           "skeptic_note": "Entity-verified against official Washington ESD WARN dataset (strict corporate allowlist; 1 site filing, 69 workers).",
-          "created_at": "2026-11-30 05:13:18",
+          "created_at": "2026-11-30 06:09:55",
           "metadata": {
             "state": "WA",
             "agency": "Washington ESD",
@@ -4321,7 +4321,7 @@
           "confidence": "high",
           "skeptic_status": "verified_turbulence",
           "skeptic_note": "Entity-verified against official Washington ESD WARN dataset (strict corporate allowlist; 2 site filings, 1,312 workers).",
-          "created_at": "2026-11-30 05:13:18",
+          "created_at": "2026-11-30 06:09:55",
           "metadata": {
             "state": "WA",
             "agency": "Washington ESD",
@@ -4584,7 +4584,7 @@
           "confidence": "high",
           "skeptic_status": "verified_transition",
           "skeptic_note": "Entity-verified against official Washington ESD WARN dataset (strict corporate allowlist; 1 site filing, 8 workers).",
-          "created_at": "2026-11-30 05:13:18",
+          "created_at": "2026-11-30 06:09:55",
           "metadata": {
             "state": "WA",
             "agency": "Washington ESD",
@@ -4713,7 +4713,7 @@
           "confidence": "high",
           "skeptic_status": "verified_turbulence",
           "skeptic_note": "Entity-verified against official Washington ESD WARN dataset (strict corporate allowlist; 1 site filing, 612 workers).",
-          "created_at": "2026-11-30 05:13:18",
+          "created_at": "2026-11-30 06:09:55",
           "metadata": {
             "state": "WA",
             "agency": "Washington ESD",
@@ -7011,24 +7011,24 @@
       "contradictions": [],
       "analyst_debate": {
         "company_id": "uaa",
-        "input_hash": "ada1e8daaa25e661",
+        "input_hash": "7cd098a09d0a8018",
         "suggested_taxonomy": "Managed Transition",
         "confidence": "medium",
-        "bull_thesis": "Under Armour's workforce is nearly flat, there are no WARN filings, and the CFO handoff ran to schedule, with insiders buying $22.4M.",
-        "bear_thesis": "Four Item 2.05 filings in 36 months and repeated changes to the FY2025 plan suggest restructuring has become a recurring operating mode.",
-        "editor_verdict": "Restructuring has recurred, but the frontline signals are calm: no WARN filings, headcount down only 2.1%, and unchanged 10-K workforce themes. Leadership changes in the last 12 months were limited and pre-announced. That reads as a managed transition, with recurring plan updates as the risk to watch.",
-        "key_watch_metric": "Any further 8-K updating the FY2025 restructuring plan's charge estimate, or a new Item 2.05 filing, in the next 90 days.",
+        "bull_thesis": "Under Armour's 12-month profile is quieter: one Item 2.05 update, one officer exit, a pre-announced CFO handoff, zero WARN-affected workers and $22.4M in insider buys.",
+        "bear_thesis": "Four Item 2.05 filings in 36 months, including Nov 2025 and May 2026 updates to the FY2025 plan, show restructuring still being revised, atop a 948:1 CEO pay ratio.",
+        "editor_verdict": "The bear has the longer record: four Item 2.05 filings and a 2024 CEO exit. But the 12-month window shows one plan update, one officer exit, a pre-announced CFO handoff, no WARN-affected workers and insider buying. Managed Transition, at medium confidence because say-on-pay and ATS data are absent and the NLRB sample is empty.",
+        "key_watch_metric": "Any new Item 2.05 8-K updating the FY2025 restructuring plan, or a first WARN notice, in the next 90 days.",
         "model_id": "claude-sonnet-debate_v3_numeric_grounded",
-        "generated_at": "2026-11-30T05:46:54.228325+00:00",
+        "generated_at": "2026-11-30T06:09:16.399568+00:00",
         "bull_points": [
-          "Headcount moved from 14,400 to 14,100 (-2.1%); 0 WARN-affected workers and 0 clusters over 36 months.",
-          "CFO succession was pre-announced on Nov 6, 2025; Reza Taleghani joined effective Feb 11, 2026, as David Bergman stepped down.",
-          "Form 4 buys total $22,414,474 with $0 in 10b5-1 sales (filing cap hit; coverage since 2026-01-29)."
+          "CFO succession was sequenced: Taleghani's Feb 11, 2026 start was announced in Nov 2025, and Bergman stayed on as senior advisor for a transition period.",
+          "Zero WARN-affected workers in 36 months; headcount down only 2.1% (14,400 to 14,100) across the FY2025\u2013FY2026 10-Ks.",
+          "Form 4 records $22,414,474 in insider purchases and $0 in discretionary or 10b5-1 sales since Jan 29, 2026 (filing cap reached)."
         ],
         "bear_points": [
-          "4 Item 2.05 filings in 36m; the Nov 13, 2025 and May 12, 2026 filings both update the FY2025 restructuring plan.",
-          "5 officer or board exits in 36m, including CEO Stephanie Linnartz (2024) and Chief Product Officer Yassine Saidi (Feb 2, 2026).",
-          "CEO pay ratio is 948:1 against a median worker pay of $12,232."
+          "4 Item 2.05 filings in 36 months; the Nov 2025 and May 2026 filings each updated the previously disclosed FY2025 restructuring plan.",
+          "CEO pay ratio of 948 against a $12,232 median worker pay, the widest ratio in this batch.",
+          "5 officer/board exits in 36 months, incl. CEO Linnartz (2024), Chief People & Admin Officer Rocker (2024) and Chief Product Officer Saidi (Feb 2, 2026)."
         ],
         "is_stale": false
       },
@@ -8302,7 +8302,7 @@
           "confidence": "high",
           "skeptic_status": "verified_turbulence",
           "skeptic_note": "Entity-verified against official Washington ESD WARN dataset (strict corporate allowlist; 1 site filing, 128 workers).",
-          "created_at": "2026-11-30 05:13:18",
+          "created_at": "2026-11-30 06:09:55",
           "metadata": {
             "state": "WA",
             "agency": "Washington ESD",
@@ -9216,7 +9216,7 @@
           "confidence": "high",
           "skeptic_status": "verified_turbulence",
           "skeptic_note": "Entity-verified against official California EDD WARN dataset (strict corporate allowlist; 1 site filing, 263 workers).",
-          "created_at": "2026-11-30 05:13:18",
+          "created_at": "2026-11-30 06:09:55",
           "metadata": {
             "state": "CA",
             "agency": "California EDD",
@@ -10506,7 +10506,7 @@
           "confidence": "high",
           "skeptic_status": "verified_turbulence",
           "skeptic_note": "Entity-verified against official California EDD WARN dataset (strict corporate allowlist; 4 site filings, 390 workers).",
-          "created_at": "2026-11-30 05:13:18",
+          "created_at": "2026-11-30 06:09:55",
           "metadata": {
             "state": "CA",
             "agency": "California EDD",
@@ -10541,7 +10541,7 @@
           "confidence": "high",
           "skeptic_status": "verified_turbulence",
           "skeptic_note": "Entity-verified against official Washington ESD WARN dataset (strict corporate allowlist; 1 site filing, 93 workers).",
-          "created_at": "2026-11-30 05:13:18",
+          "created_at": "2026-11-30 06:09:55",
           "metadata": {
             "state": "WA",
             "agency": "Washington ESD",
@@ -10572,7 +10572,7 @@
           "confidence": "high",
           "skeptic_status": "verified_turbulence",
           "skeptic_note": "Entity-verified against official California EDD WARN dataset (strict corporate allowlist; 3 site filings, 41 workers).",
-          "created_at": "2026-11-30 05:13:18",
+          "created_at": "2026-11-30 06:09:55",
           "metadata": {
             "state": "CA",
             "agency": "California EDD",
@@ -10605,7 +10605,7 @@
           "confidence": "high",
           "skeptic_status": "verified_turbulence",
           "skeptic_note": "Entity-verified against official California EDD WARN dataset (strict corporate allowlist; 4 site filings, 32 workers).",
-          "created_at": "2026-11-30 05:13:18",
+          "created_at": "2026-11-30 06:09:55",
           "metadata": {
             "state": "CA",
             "agency": "California EDD",
@@ -12081,7 +12081,7 @@
           "confidence": "high",
           "skeptic_status": "verified_turbulence",
           "skeptic_note": "Entity-verified against official Texas TWC WARN dataset (strict corporate allowlist; 1 site filing, 125 workers).",
-          "created_at": "2026-11-30 05:13:18",
+          "created_at": "2026-11-30 06:09:55",
           "metadata": {
             "state": "TX",
             "agency": "Texas TWC",
@@ -12677,24 +12677,24 @@
       "contradictions": [],
       "analyst_debate": {
         "company_id": "vfc",
-        "input_hash": "a06374e56df8896c",
+        "input_hash": "65b45bc66d67e9b5",
         "suggested_taxonomy": "Managed Transition",
         "confidence": "high",
-        "bull_thesis": "VF's leadership changes look sequenced, not chaotic: named successors, advisory handoffs, zero Item 2.05 filings and a small 3.7% headcount dip.",
-        "bear_thesis": "The CFO seat has turned over twice since Feb 2024 and the top commercial and people roles have been reshuffled, with 7 officer/board exits in 36 months.",
-        "editor_verdict": "The Bear is right that finance and commercial leadership have churned repeatedly, but the filings show named successors, advisory handoffs and role transitions rather than abrupt exits. With no Item 2.05 filings, one 125-worker TX WARN cluster, a stable 10-K human-capital section (1,112 to 1,126 words) and 4.0% say-on-pay dissent, this reads as a managed transition, not acute strain.",
-        "key_watch_metric": "Through Feb 2027: any new Item 5.02 8-K (incl. a named Chief People Officer) or Item 2.05 filing, and any WARN notices beyond the single 125-worker TX cluster.",
+        "bull_thesis": "VF has run C-suite succession with no Item 2.05 filing in 36 months, WARN exposure limited to 125 workers in one Texas cluster, and 4.0% say-on-pay dissent.",
+        "bear_thesis": "Seven officer/board exits in 36 months, including two CFO changes since Feb 2024, plus a 3.7% headcount decline and a 564:1 pay ratio point to persistent leadership churn.",
+        "editor_verdict": "Leadership churn is real: seven exits in 36 months and two CFO changes. But the tracked filings show staged handoffs, advisory roles for departing executives, no Item 2.05 restructuring and a single 125-worker Texas WARN cluster. That reads as an orderly Managed Transition, not acute strain.",
+        "key_watch_metric": "Any 8-K or proxy disclosure naming a Chief People Officer after Hyder's Jan 2026 move to CCO, and any new WARN notice, in the next 90 days.",
         "model_id": "claude-sonnet-debate_v3_numeric_grounded",
-        "generated_at": "2026-11-30T05:48:53.804597+00:00",
+        "generated_at": "2026-11-30T06:09:16.400064+00:00",
         "bull_points": [
-          "0 Item 2.05 restructuring 8-Ks in both the 12m and 36m windows; WARN exposure is 125 affected workers in a single TX cluster.",
-          "CFO handoff was orderly: Dalmia (COO since Apr 3, 2025) became CFO effective Aug 1, 2026; Vogel moved to an advisory role for the transition.",
-          "Insider buys of $1,302,362 since 2025-12-30 vs. $142,241 in director discretionary sales; $0 officer discretionary sales."
+          "0 Item 2.05 restructuring 8-Ks in 36 months; WARN exposure is 125 affected workers in a single Texas cluster.",
+          "CFO change was staged: Abhishek Dalmia, EVP & COO since Apr 2025, became EVP & CFO effective Aug 1, 2026; Paul Vogel moved to an advisory capacity.",
+          "Say-on-pay dissent was 4.0% (July 22, 2025 vote); Form 4 shows $1,302,362 in insider purchases vs $142,241 in director discretionary sales since Dec 30, 2025."
         ],
         "bear_points": [
-          "CFO chain: Puckett departure (8-K Feb 2, 2024), Vogel effective Jul 8, 2024, then Dalmia effective Aug 1, 2026, three CFOs in roughly 2.5 years.",
-          "Jan 28, 2026: Hyder moved from Chief People Officer to Chief Commercial Officer; Scabbia Guerrini left the CCO role to become senior advisor to the CEO.",
-          "Headcount fell from 27,000 to 26,000 (-3.7%), and the CEO pay ratio is 564:1 against a $33,567 median worker pay."
+          "The CFO seat turned over twice: Puckett's departure (Feb 2024 8-K), Vogel effective July 8, 2024, then Dalmia effective Aug 1, 2026.",
+          "Headcount fell 3.7% (27,000 to 26,000) between the FY2025 and FY2026 10-Ks, with no Item 2.05 filing in tracked SEC filings.",
+          "Jan 28, 2026 reshuffle: Scabbia Guerrini left the CCO role to advise the CEO; Brent Hyder became CCO and no longer serves as Chief People Officer."
         ],
         "is_stale": false
       },
@@ -13156,7 +13156,7 @@
           "confidence": "high",
           "skeptic_status": "verified_turbulence",
           "skeptic_note": "Entity-verified against official California EDD WARN dataset (strict corporate allowlist; 3 site filings, 147 workers).",
-          "created_at": "2026-11-30 05:13:18",
+          "created_at": "2026-11-30 06:09:55",
           "metadata": {
             "state": "CA",
             "agency": "California EDD",
@@ -13189,7 +13189,7 @@
           "confidence": "high",
           "skeptic_status": "verified_turbulence",
           "skeptic_note": "Entity-verified against official California EDD WARN dataset (strict corporate allowlist; 1 site filing, 57 workers).",
-          "created_at": "2026-11-30 05:13:18",
+          "created_at": "2026-11-30 06:09:55",
           "metadata": {
             "state": "CA",
             "agency": "California EDD",
@@ -13220,7 +13220,7 @@
           "confidence": "high",
           "skeptic_status": "verified_turbulence",
           "skeptic_note": "Entity-verified against official Maryland DOL WARN dataset (strict corporate allowlist; 1 site filing, 78 workers).",
-          "created_at": "2026-11-30 05:13:18",
+          "created_at": "2026-11-30 06:09:55",
           "metadata": {
             "state": "MD",
             "agency": "Maryland DOL",
@@ -13891,7 +13891,7 @@
           "confidence": "high",
           "skeptic_status": "verified_turbulence",
           "skeptic_note": "Entity-verified against official California EDD WARN dataset (strict corporate allowlist; 8 site filings, 614 workers).",
-          "created_at": "2026-11-30 05:13:18",
+          "created_at": "2026-11-30 06:09:55",
           "metadata": {
             "state": "CA",
             "agency": "California EDD",
@@ -13922,7 +13922,7 @@
           "confidence": "high",
           "skeptic_status": "verified_turbulence",
           "skeptic_note": "Entity-verified against official California EDD WARN dataset (strict corporate allowlist; 1 site filing, 121 workers).",
-          "created_at": "2026-11-30 05:13:18",
+          "created_at": "2026-11-30 06:09:55",
           "metadata": {
             "state": "CA",
             "agency": "California EDD",
@@ -14180,24 +14180,24 @@
       ],
       "analyst_debate": {
         "company_id": "aapl",
-        "input_hash": "da7e887887e937ef",
+        "input_hash": "fd9f39a10006cde8",
         "suggested_taxonomy": "Managed Transition",
         "confidence": "high",
-        "bull_thesis": "Every C-suite change in 36 months was announced with a named successor, 10-K headcount rose 0.6% to 167,000, and zero Item 2.05 restructurings were filed.",
-        "bear_thesis": "CEO, CFO, COO, GC and PAO seats changed hands within 36 months, while 1,017 WARN-affected workers and 12 sampled NLRB ULP cases (12m) sit alongside zero Item 2.05 filings.",
-        "editor_verdict": "The Bull case holds on structure: each succession named a successor in advance, Cook's move is to Executive Chair rather than an exit, and headcount edged up with no Item 2.05 filings. The Bear's WARN figure (1,017 workers, 0.61% of headcount) and 12 sampled ULP cases are real but contained. The risk is concentration: a new CEO, CFO, COO and GC within 36 months.",
-        "key_watch_metric": "Next 90 days: an Item 5.02 8-K or officer-roster update on Kate Adams' scheduled late-2026 retirement and the government-affairs handoff to Newstead, plus any new CA/MD WARN clusters.",
+        "bull_thesis": "Apple's leadership succession is orderly: the CFO, COO, GC and CEO handoffs each name a successor, while headcount ticked up 0.6% to 167,000 with no Item 2.05 filing.",
+        "bear_thesis": "Frontline friction sits outside the C-suite story: 13 open NLRB cases in a 17-case sample, 12 ULP filings in 12 months, and 1,017 WARN-affected workers with no Item 2.05 8-K.",
+        "editor_verdict": "The bull holds on leadership: every tracked transition names a successor, and the CEO change keeps Cook as Executive Chair. The bear's frontline signals (12 ULP filings in 12 months, 1,017 WARN-affected workers) are real but small against 167,000 employees. Managed Transition.",
+        "key_watch_metric": "Whether Kate Adams' retirement, slated for late 2026, is confirmed by 8-K, and whether any new CA/MD WARN notice or NLRB ULP filing appears in the next 90 days.",
         "model_id": "claude-sonnet-debate_v3_numeric_grounded",
-        "generated_at": "2026-11-30T05:49:16.359613+00:00",
+        "generated_at": "2026-11-30T06:09:16.400531+00:00",
         "bull_points": [
-          "The CEO change is a role transition: Tim Cook moves to Executive Chair, and the Board appointed John Ternus CEO and director (board action Apr 17, 2026; 8-K filed Apr 20, 2026).",
-          "Each succession named its successor in advance: CFO Maestri\u2192Parekh effective Jan 1, 2025; COO Williams\u2192Khan effective Jul 25, 2025; GC Adams\u2192Newstead effective Mar 1, 2026.",
-          "Zero Item 2.05 filings in either 12m or 36m. Headcount rose from 166,000 to 167,000 (+0.6%), and 10-K theme counts held flat (DEI 1\u21921) as the section grew from 321 to 361 words."
+          "Each tracked exit names a successor: Parekh for Maestri (CFO, Jan 1, 2025), Khan for Williams (COO, July 25, 2025), Newstead for Adams (GC, Mar 1, 2026).",
+          "Tim Cook is moving from CEO to Executive Chair, not leaving; the Board appointed SVP of Hardware Engineering John Ternus as CEO (8-K filed Apr 20, 2026).",
+          "Headcount rose 0.6% (166,000 to 167,000) across the FY2025\u2013FY2026 10-Ks; say-on-pay dissent was 8.6% (Feb 24, 2026 vote)."
         ],
         "bear_points": [
-          "Officer and board exits total 5 in 36 months and 3 in the last 12, including the CEO seat. Kate Adams' late-2026 retirement from government affairs is still a scheduled, pending step.",
-          "WARN shows 1,017 affected workers across 5 notice clusters in CA and MD over 36 months (0.61% of global headcount), with no Item 2.05 restructuring 8-K.",
-          "In a capped NLRB sample, 13 of 17 cases since Dec 16, 2024 are open, 12 are ULP cases (12m) and 0 are RC petitions. The CEO pay ratio is 533:1 against $139,483 median pay."
+          "13 open NLRB cases in a 17-case sample since Dec 16, 2024; separately, 12 ULP and 0 RC cases filed in the last 12 months.",
+          "1,017 WARN-affected workers across 5 notice clusters in CA and MD over 36 months (0.61% of global headcount), with no Item 2.05 8-K in tracked SEC filings.",
+          "Form 4 shows $124,561,551 in 10b5-1 sales by all insiders and $118,506,376 in director discretionary sales since Feb 3, 2026 (filing cap reached)."
         ],
         "is_stale": false
       },
@@ -15689,24 +15689,24 @@
       ],
       "analyst_debate": {
         "company_id": "adbe",
-        "input_hash": "949411bad5376f3a",
-        "suggested_taxonomy": "Managed Transition",
+        "input_hash": "9767435410514325",
+        "suggested_taxonomy": "Acute Strain",
         "confidence": "medium",
-        "bull_thesis": "Adobe is running a named, board-set CEO succession with zero Item 2.05 restructurings, zero WARN-affected workers and headcount up 2.1% to 31,360.",
-        "bear_thesis": "Three officer/board exits in 12 months (CEO, CFO and a business-unit president) coincide with 49.3% say-on-pay dissent and $50.2M in discretionary officer sales.",
-        "editor_verdict": "The Bear rightly flags a thin top layer: the CEO, the CFO and a business-unit president all changed in 2026, the CFO role is still interim, and nearly half of say-on-pay votes dissented. But the Bull's structural evidence holds: a named CEO successor takes over Dec 1, 2026, with no Item 2.05 filings, no WARN-affected workers and 2.1% headcount growth. This reads as a managed leadership transition, not workforce strain.",
-        "key_watch_metric": "Over the next 90 days, watch for an Item 5.02 8-K naming a permanent CFO or a Creativity & Productivity successor, and confirm Chakravarthy takes over as CEO on Dec 1, 2026.",
+        "bull_thesis": "Adobe is growing, with headcount up 2.1% to 31,360 and no Item 2.05 or WARN filings, and its scheduled CEO handoff keeps Shantanu Narayen on as Executive Chair.",
+        "bear_thesis": "Adobe's top bench is in flux, with a CEO handoff pending, an interim CFO since June and a business president gone, amid 49.3% say-on-pay dissent and $50.2M in officer discretionary sales.",
+        "editor_verdict": "No restructuring or WARN filings and rising headcount keep this far from rot. But concurrent CEO, CFO and business-president changes, 49.3% say-on-pay dissent and $50.2M in officer discretionary sales mark active strain at the top. The 10-K DEI rate fell 89% per 1k words even after adjusting for a shorter section (973 to 614 words).",
+        "key_watch_metric": "Whether the Dec 1, 2026 CEO handoff to Anil Chakravarthy takes effect as filed, and whether an 8-K names a permanent CFO to replace interim CFO Steven Day.",
         "model_id": "claude-sonnet-debate_v3_numeric_grounded",
-        "generated_at": "2026-11-30T05:49:41.371463+00:00",
+        "generated_at": "2026-11-30T06:09:16.401004+00:00",
         "bull_points": [
-          "The board named Anil Chakravarthy, current President of Customer Experience Orchestration, as CEO and director effective Dec 1, 2026 (8-K filed Sep 8, 2026), a scheduled successor to the March 2026 transition.",
-          "No Item 2.05 restructuring 8-Ks in either the 12- or 36-month window, and 0 WARN-affected workers across 0 notice clusters, while 10-K headcount rose from 30,709 to 31,360 (+2.1%).",
-          "The CFO seat was covered: Steven Day was appointed interim CFO on Jun 11, 2026, effective on Daniel Durn's Jun 15 departure. Form 4 insider buys total $1,945,130 since Jan 27, 2026."
+          "0 Item 2.05 8-Ks and 0 WARN-affected workers in 36 months; headcount rose 2.1% (30,709 to 31,360) across the FY2024\u2013FY2025 10-Ks.",
+          "CEO succession is scheduled, not yet complete: Anil Chakravarthy becomes President & CEO effective Dec 1, 2026, when Narayen moves to Executive Chair.",
+          "266 open roles, with 8.3% of a 60-role sample AI-tagged; Form 4 shows $1,945,130 in insider purchases since Jan 27, 2026."
         ],
         "bear_points": [
-          "Turnover is concentrated at the top: Narayen's CEO transition (announced Mar 9, 2026), CFO Durn's resignation (eff. Jun 15) and President Wadhwani's step-down (eff. Sep 27). The dossier shows only an interim CFO.",
-          "Say-on-pay drew 49.3% dissent at the Apr 15, 2026 vote, with a 217:1 CEO pay ratio. 10-K DEI mentions fell 15\u21921 (\u221289% per 1k words; the section went from 973 to 614 words).",
-          "Since Jan 27, 2026 (filing cap hit), 3 sellers logged $50,237,342 in discretionary officer sales, against $0 in 10b5-1 plan sales across all insiders."
+          "Say-on-pay dissent reached 49.3% at the Apr 15, 2026 vote, with a 217:1 CEO pay ratio.",
+          "CFO Durn resigned effective June 15, 2026 and Steven Day serves as interim CFO; President, Creativity & Productivity David Wadhwani stepped down effective Sept 27, 2026.",
+          "Form 4: $50,237,342 in officer discretionary sales by 3 sellers and $0 under 10b5-1 plans since Jan 27, 2026 (filing cap reached)."
         ],
         "is_stale": false
       },
@@ -17007,21 +17007,21 @@
         "input_hash": "9318cd273bd6aa14",
         "suggested_taxonomy": "Managed Transition",
         "confidence": "medium",
-        "bull_thesis": "Headcount grew 16.7% to 42,000, there are no WARN or Item 2.05 filings, and the Board reinstated Jen-Hsun Huang as CEO 11 days after accepting his resignation.",
-        "bear_thesis": "The CEO resigned and was reinstated within 11 days, the field-operations EVP is retiring with no named successor, and directors sold $1.4B outside 10b5-1 plans.",
-        "editor_verdict": "The workforce base is growing and calm: +16.7% headcount, no WARN notices, no restructuring filings. The CEO's resignation and reinstatement within 11 days is a serious governance event, but it is resolved in the filings. The 10-K people section shrank from 797 to 167 words, so falling theme counts reflect a shorter section, not proof of cultural retreat. The open question is succession depth.",
-        "key_watch_metric": "Next 90 days: an Item 5.02 8-K naming Ajay Puri's Worldwide Field Operations successor, which sets his retirement date, and any 8-K expanding on the Nov 2026 CEO resignation and reinstatement.",
+        "bull_thesis": "NVIDIA grew headcount with no tracked restructuring or WARN activity, and its board reversed the CEO's resignation within 11 days by reinstating him.",
+        "bear_thesis": "Four officer/board exits in 12 months, a CEO resignation reversed after 11 days and a pending field-operations succession make leadership NVIDIA's live pressure point.",
+        "editor_verdict": "The Bull wins on the workforce: headcount grew 16.7% with no tracked Item 2.05 or WARN activity, and the drop in 10-K theme counts follows a section cut from 797 to 167 words, so it isn't evidence of cultural change. The Bear wins on leadership: four exits in 12 months plus a CEO resignation reversed within 11 days. With Huang back as CEO, this is a Managed Transition until Puri's successor is named.",
+        "key_watch_metric": "An 8-K naming the successor whose start triggers Ajay K. Puri's retirement, and any further Item 5.02 filing on the CEO or board after the Nov 22, 2026 reinstatement.",
         "model_id": "claude-sonnet-debate_v3_numeric_grounded",
-        "generated_at": "2026-11-30T05:50:24.742188+00:00",
+        "generated_at": "2026-11-30T06:06:54.030948+00:00",
         "bull_points": [
-          "Headcount rose from 36,000 (FY2025) to 42,000 (FY2026), +16.7%, with 0 WARN-affected workers and 0 Item 2.05 restructuring 8-Ks in 36 months.",
-          "The Nov 22, 2026 8-K (filed Nov 23) reinstated Huang as President, CEO and director effective immediately, so the CEO seat is no longer filled on an interim basis.",
-          "The CAO succession was documented: Robertson retired effective May 4, 2026, and Scott Gawel's appointment took effect when his employment began on May 4, 2026."
+          "10-K headcount rose from 36,000 (FY2025) to 42,000 (FY2026), +16.7%, with 0 Item 2.05 filings and 0 WARN-affected workers across 36 months of tracked filings.",
+          "Jen-Hsun Huang resigned Nov 11, 2026 and was reinstated as President, CEO and director on Nov 22, 2026 (filed Nov 23), replacing the interim CEO arrangement with Colette Kress.",
+          "The CAO succession was orderly: Donald Robertson's retirement took effect May 4, 2026, the same date Scott Gawel's appointment as VP and CAO became effective."
         ],
         "bear_points": [
-          "The Nov 11, 2026 8-K (filed Nov 12) accepted Huang's resignation and named CFO Colette Kress interim CEO; he was reinstated Nov 22. The filings give no reason for either step.",
-          "There were 4 officer/board exits in 12 months, including EVP Worldwide Field Operations Ajay Puri, whose retirement takes effect only when his successor starts; no successor 8-K is in the dossier.",
-          "Director discretionary Form 4 sales total $1,395,576,559 since 2026-03-11 (filing cap hit), alongside $96,136,990 in 10b5-1 sales across all insiders."
+          "Huang's Nov 11, 2026 resignation as President, CEO and director, effective immediately, led to an interim CEO appointment and a board search before his Nov 22 reinstatement.",
+          "EVP Worldwide Field Operations Ajay K. Puri gave notice of retirement June 28, 2026, effective when his successor starts. No successor appears in the tracked 8-Ks.",
+          "Since Mar 11, 2026 (filing cap hit), directors sold $1.40B in discretionary trades and all insiders sold $96.1M under 10b5-1 plans. Officer discretionary sales and buys were $0."
         ],
         "is_stale": false
       },
@@ -17459,7 +17459,7 @@
           "confidence": "high",
           "skeptic_status": "verified_turbulence",
           "skeptic_note": "Entity-verified against official California EDD WARN dataset (strict corporate allowlist; 6 site filings, 3,270 workers).",
-          "created_at": "2026-11-30 05:13:18",
+          "created_at": "2026-11-30 06:09:55",
           "metadata": {
             "state": "CA",
             "agency": "California EDD",
@@ -17494,7 +17494,7 @@
           "confidence": "high",
           "skeptic_status": "verified_turbulence",
           "skeptic_note": "Entity-verified against official Washington ESD WARN dataset (strict corporate allowlist; 1 site filing, 1,395 workers).",
-          "created_at": "2026-11-30 05:13:18",
+          "created_at": "2026-11-30 06:09:55",
           "metadata": {
             "state": "WA",
             "agency": "Washington ESD",
@@ -17601,7 +17601,7 @@
           "confidence": "high",
           "skeptic_status": "verified_turbulence",
           "skeptic_note": "Entity-verified against official Washington ESD WARN dataset (strict corporate allowlist; 1 site filing, 168 workers).",
-          "created_at": "2026-11-30 05:13:18",
+          "created_at": "2026-11-30 06:09:55",
           "metadata": {
             "state": "WA",
             "agency": "Washington ESD",
@@ -17632,7 +17632,7 @@
           "confidence": "high",
           "skeptic_status": "verified_turbulence",
           "skeptic_note": "Entity-verified against official California EDD WARN dataset (strict corporate allowlist; 2 site filings, 198 workers).",
-          "created_at": "2026-11-30 05:13:18",
+          "created_at": "2026-11-30 06:09:55",
           "metadata": {
             "state": "CA",
             "agency": "California EDD",
@@ -17664,7 +17664,7 @@
           "confidence": "high",
           "skeptic_status": "verified_turbulence",
           "skeptic_note": "Entity-verified against official California EDD WARN dataset (strict corporate allowlist; 6 site filings, 102 workers).",
-          "created_at": "2026-11-30 05:13:18",
+          "created_at": "2026-11-30 06:09:55",
           "metadata": {
             "state": "CA",
             "agency": "California EDD",
@@ -17699,7 +17699,7 @@
           "confidence": "high",
           "skeptic_status": "verified_turbulence",
           "skeptic_note": "Entity-verified against official Washington ESD WARN dataset (strict corporate allowlist; 1 site filing, 331 workers).",
-          "created_at": "2026-11-30 05:13:18",
+          "created_at": "2026-11-30 06:09:55",
           "metadata": {
             "state": "WA",
             "agency": "Washington ESD",
@@ -17730,7 +17730,7 @@
           "confidence": "high",
           "skeptic_status": "verified_turbulence",
           "skeptic_note": "Entity-verified against official California EDD WARN dataset (strict corporate allowlist; 2 site filings, 272 workers).",
-          "created_at": "2026-11-30 05:13:18",
+          "created_at": "2026-11-30 06:09:55",
           "metadata": {
             "state": "CA",
             "agency": "California EDD",
@@ -17878,7 +17878,7 @@
           "confidence": "high",
           "skeptic_status": "verified_turbulence",
           "skeptic_note": "Entity-verified against official Washington ESD WARN dataset (strict corporate allowlist; 1 site filing, 101 workers).",
-          "created_at": "2026-11-30 05:13:18",
+          "created_at": "2026-11-30 06:09:55",
           "metadata": {
             "state": "WA",
             "agency": "Washington ESD",
@@ -17909,7 +17909,7 @@
           "confidence": "high",
           "skeptic_status": "verified_turbulence",
           "skeptic_note": "Entity-verified against official California EDD WARN dataset (strict corporate allowlist; 5 site filings, 308 workers).",
-          "created_at": "2026-11-30 05:13:18",
+          "created_at": "2026-11-30 06:09:55",
           "metadata": {
             "state": "CA",
             "agency": "California EDD",
@@ -19529,7 +19529,7 @@
           "confidence": "high",
           "skeptic_status": "verified_turbulence",
           "skeptic_note": "Entity-verified against official California EDD WARN dataset (strict corporate allowlist; 1 site filing, 85 workers).",
-          "created_at": "2026-11-30 05:13:18",
+          "created_at": "2026-11-30 06:09:55",
           "metadata": {
             "state": "CA",
             "agency": "California EDD",
@@ -20031,24 +20031,24 @@
       ],
       "analyst_debate": {
         "company_id": "tgt",
-        "input_hash": "d9c30dcbdf89231a",
+        "input_hash": "ec55e0b8eb80baf2",
         "suggested_taxonomy": "Managed Transition",
-        "confidence": "medium",
-        "bull_thesis": "The CEO handover was announced six months ahead, Cornell stayed on as Executive Chair, and the only WARN activity is one CA cluster of 85 workers.",
-        "bear_thesis": "Headcount fell 25,000 (-5.7%), the C-suite changed repeatedly in 2025\u201326, and 6 insiders sold $33.3M with none of it under 10b5-1 plans.",
-        "editor_verdict": "The CEO succession was announced well ahead of time and is complete. The COO role was filled the same day the CCO left. A 25,000-person headcount drop with only 85 WARN-affected workers means the decline isn't explained by the layoff filings in this dossier. Combined with $33.3M in discretionary officer sales and repeated EVP turnover, this is a managed transition under real pressure.",
-        "key_watch_metric": "Further discretionary officer Form 4 sales beyond $33.3M, and any Item 5.02 8-K for additional EVP departures, in the next 90 days.",
+        "confidence": "high",
+        "bull_thesis": "Target's C-suite changes ran through dated 8-K handoffs, with no Item 2.05 restructurings and one 85-worker CA WARN cluster in 36 months.",
+        "bear_thesis": "Five officer/board exits in 36 months, a 25,000-person headcount drop and $33.3M in discretionary officer sales signal pressure that the restructuring record doesn't show.",
+        "editor_verdict": "Bull wins on governance: the CEO and COO handoffs were announced months ahead with fixed effective dates, and no Item 2.05 restructuring appears. Bear rightly flags the -5.7% headcount drop and $33.3M in unscheduled officer sales. Within tracked SEC/WARN filings, though, these don't reach Acute Strain.",
+        "key_watch_metric": "Through Feb 2027: any new Item 5.02 8-K for an EVP seat, and whether discretionary officer Form 4 sales extend past the $33.3M logged since Mar 11, 2026.",
         "model_id": "claude-sonnet-debate_v3_numeric_grounded",
-        "generated_at": "2026-11-30T05:50:24.743255+00:00",
+        "generated_at": "2026-11-30T06:09:55.407190+00:00",
         "bull_points": [
-          "An 8-K filed Aug 20, 2025 named then-EVP and COO Michael Fiddelke CEO effective Feb 1, 2026. Brian Cornell moved to Executive Chair, a role change and not an exit.",
-          "WARN filings cover just 85 affected workers in 1 CA cluster over 36 months, with 0 Item 2.05 restructuring 8-Ks.",
-          "Officer/board exits fell to 1 in the last 12 months (5 over 36). The vacated COO role was filled: Lisa Roath took it effective Feb 15, 2026."
+          "CEO succession was sequenced: in an 8-K filed Aug 20, 2025, Fiddelke was named CEO effective Feb 1, 2026. Cornell stayed on as Executive Chair, a role transition rather than an exit.",
+          "The COO seat was refilled in step. Lisa Roath became EVP & COO effective Feb 15, 2026 (8-K filed Feb 10, 2026), after Fiddelke had held the role since Feb 4, 2024.",
+          "Zero Item 2.05 8-Ks in 12 or 36 months. Tracked WARN filings show 85 affected workers in 1 CA cluster. 10-K pay_wellbeing (15->15) and labor_safety (5->5) mentions held flat."
         ],
         "bear_points": [
-          "Headcount fell from 440,000 (FY2025) to 415,000 (FY2026), -5.7%, despite only 85 WARN-affected workers in that window.",
-          "EVP exits: Hennington and Tu (May 2025), then Chief Commercial Officer Rick Gomez, effective Feb 15, 2026 (announced Feb 10, 2026).",
-          "Officers sold $33,288,509 in discretionary Form 4 sales across 6 sellers since 2026-03-11 (cap not hit), with $0 under 10b5-1. The CEO pay ratio is 794:1 against $27,506 median pay."
+          "Senior-bench exits cluster: EVPs Hennington and Tu stepped down in May 2025, and Chief Commercial Officer Gomez left effective Feb 15, 2026. That is 5 officer/board exits in 36 months, 1 in 12.",
+          "10-K headcount fell from 440,000 to 415,000 (-5.7%) while the section grew 646->666 words. DEI/belonging mentions dipped 2->1 and RTO appeared 0->1.",
+          "Since Mar 11, 2026, 6 sellers logged $33.3M in discretionary officer Form 4 sales, with $0 under 10b5-1 plans. The CEO pay ratio is 794:1 against a $27,506 median worker."
         ],
         "is_stale": false
       },
@@ -20666,7 +20666,7 @@
           "confidence": "high",
           "skeptic_status": "verified_transition",
           "skeptic_note": "Entity-verified against official California EDD WARN dataset (strict corporate allowlist; 1 site filing, 12 workers).",
-          "created_at": "2026-11-30 05:13:18",
+          "created_at": "2026-11-30 06:09:55",
           "metadata": {
             "state": "CA",
             "agency": "California EDD",
@@ -20697,7 +20697,7 @@
           "confidence": "high",
           "skeptic_status": "verified_turbulence",
           "skeptic_note": "Entity-verified against official California EDD WARN dataset (strict corporate allowlist; 3 site filings, 101 workers).",
-          "created_at": "2026-11-30 05:13:18",
+          "created_at": "2026-11-30 06:09:55",
           "metadata": {
             "state": "CA",
             "agency": "California EDD",
@@ -20732,7 +20732,7 @@
           "confidence": "high",
           "skeptic_status": "verified_turbulence",
           "skeptic_note": "Entity-verified against official California EDD WARN dataset (strict corporate allowlist; 2 site filings, 23 workers).",
-          "created_at": "2026-11-30 05:13:18",
+          "created_at": "2026-11-30 06:09:55",
           "metadata": {
             "state": "CA",
             "agency": "California EDD",
@@ -20763,7 +20763,7 @@
           "confidence": "high",
           "skeptic_status": "verified_turbulence",
           "skeptic_note": "Entity-verified against official California EDD WARN dataset (strict corporate allowlist; 4 site filings, 26 workers).",
-          "created_at": "2026-11-30 05:13:18",
+          "created_at": "2026-11-30 06:09:55",
           "metadata": {
             "state": "CA",
             "agency": "California EDD",
@@ -20798,7 +20798,7 @@
           "confidence": "high",
           "skeptic_status": "verified_turbulence",
           "skeptic_note": "Entity-verified against official California EDD WARN dataset (strict corporate allowlist; 2 site filings, 15 workers).",
-          "created_at": "2026-11-30 05:13:18",
+          "created_at": "2026-11-30 06:09:55",
           "metadata": {
             "state": "CA",
             "agency": "California EDD",
@@ -20830,7 +20830,7 @@
           "confidence": "high",
           "skeptic_status": "verified_turbulence",
           "skeptic_note": "Entity-verified against official California EDD WARN dataset (strict corporate allowlist; 10 site filings, 771 workers).",
-          "created_at": "2026-11-30 05:13:18",
+          "created_at": "2026-11-30 06:09:55",
           "metadata": {
             "state": "CA",
             "agency": "California EDD",
@@ -21043,7 +21043,7 @@
           "confidence": "high",
           "skeptic_status": "verified_turbulence",
           "skeptic_note": "Entity-verified against official California EDD WARN dataset (strict corporate allowlist; 5 site filings, 535 workers).",
-          "created_at": "2026-11-30 05:13:18",
+          "created_at": "2026-11-30 06:09:55",
           "metadata": {
             "state": "CA",
             "agency": "California EDD",
@@ -22081,7 +22081,7 @@
           "confidence": "high",
           "skeptic_status": "verified_transition",
           "skeptic_note": "Entity-verified against official Maryland DOL WARN dataset (strict corporate allowlist; 1 site filing, 19 workers).",
-          "created_at": "2026-11-30 05:13:18",
+          "created_at": "2026-11-30 06:09:55",
           "metadata": {
             "state": "MD",
             "agency": "Maryland DOL",
@@ -22368,7 +22368,7 @@
           "confidence": "high",
           "skeptic_status": "verified_turbulence",
           "skeptic_note": "Entity-verified against official California EDD WARN dataset (strict corporate allowlist; 9 site filings, 121 workers).",
-          "created_at": "2026-11-30 05:13:18",
+          "created_at": "2026-11-30 06:09:55",
           "metadata": {
             "state": "CA",
             "agency": "California EDD",
@@ -22401,7 +22401,7 @@
           "confidence": "high",
           "skeptic_status": "verified_turbulence",
           "skeptic_note": "Entity-verified against official California EDD WARN dataset (strict corporate allowlist; 11 site filings, 340 workers).",
-          "created_at": "2026-11-30 05:13:18",
+          "created_at": "2026-11-30 06:09:55",
           "metadata": {
             "state": "CA",
             "agency": "California EDD",
@@ -23120,7 +23120,7 @@
           "confidence": "high",
           "skeptic_status": "verified_turbulence",
           "skeptic_note": "Entity-verified against official California EDD WARN dataset (strict corporate allowlist; 2 site filings, 494 workers).",
-          "created_at": "2026-11-30 05:13:18",
+          "created_at": "2026-11-30 06:09:55",
           "metadata": {
             "state": "CA",
             "agency": "California EDD",
@@ -23152,7 +23152,7 @@
           "confidence": "high",
           "skeptic_status": "verified_turbulence",
           "skeptic_note": "Entity-verified against official California EDD WARN dataset (strict corporate allowlist; 1 site filing, 59 workers).",
-          "created_at": "2026-11-30 05:13:18",
+          "created_at": "2026-11-30 06:09:55",
           "metadata": {
             "state": "CA",
             "agency": "California EDD",
@@ -24468,7 +24468,7 @@
           "confidence": "high",
           "skeptic_status": "verified_turbulence",
           "skeptic_note": "Entity-verified against official Washington ESD WARN dataset (strict corporate allowlist; 1 site filing, 277 workers).",
-          "created_at": "2026-11-30 05:13:18",
+          "created_at": "2026-11-30 06:09:55",
           "metadata": {
             "state": "WA",
             "agency": "Washington ESD",
@@ -24499,7 +24499,7 @@
           "confidence": "high",
           "skeptic_status": "verified_turbulence",
           "skeptic_note": "Entity-verified against official Washington ESD WARN dataset (strict corporate allowlist; 1 site filing, 605 workers).",
-          "created_at": "2026-11-30 05:13:18",
+          "created_at": "2026-11-30 06:09:55",
           "metadata": {
             "state": "WA",
             "agency": "Washington ESD",
@@ -24590,7 +24590,7 @@
           "confidence": "high",
           "skeptic_status": "verified_turbulence",
           "skeptic_note": "Entity-verified against official California EDD WARN dataset (strict corporate allowlist; 5 site filings, 606 workers).",
-          "created_at": "2026-11-30 05:13:18",
+          "created_at": "2026-11-30 06:09:55",
           "metadata": {
             "state": "CA",
             "agency": "California EDD",
@@ -24745,7 +24745,7 @@
           "confidence": "high",
           "skeptic_status": "verified_transition",
           "skeptic_note": "Entity-verified against official Washington ESD WARN dataset (strict corporate allowlist; 1 site filing, 42 workers).",
-          "created_at": "2026-11-30 05:13:18",
+          "created_at": "2026-11-30 06:09:55",
           "metadata": {
             "state": "WA",
             "agency": "Washington ESD",
@@ -24776,7 +24776,7 @@
           "confidence": "high",
           "skeptic_status": "verified_transition",
           "skeptic_note": "Entity-verified against official Washington ESD WARN dataset (strict corporate allowlist; 1 site filing, 40 workers).",
-          "created_at": "2026-11-30 05:13:18",
+          "created_at": "2026-11-30 06:09:55",
           "metadata": {
             "state": "WA",
             "agency": "Washington ESD",
@@ -24807,7 +24807,7 @@
           "confidence": "high",
           "skeptic_status": "verified_turbulence",
           "skeptic_note": "Entity-verified against official Washington ESD WARN dataset (strict corporate allowlist; 1 site filing, 830 workers).",
-          "created_at": "2026-11-30 05:13:18",
+          "created_at": "2026-11-30 06:09:55",
           "metadata": {
             "state": "WA",
             "agency": "Washington ESD",
@@ -24838,7 +24838,7 @@
           "confidence": "high",
           "skeptic_status": "verified_turbulence",
           "skeptic_note": "Entity-verified against official California EDD WARN dataset (strict corporate allowlist; 1 site filing, 73 workers).",
-          "created_at": "2026-11-30 05:13:18",
+          "created_at": "2026-11-30 06:09:55",
           "metadata": {
             "state": "CA",
             "agency": "California EDD",
@@ -24891,7 +24891,7 @@
           "confidence": "high",
           "skeptic_status": "verified_turbulence",
           "skeptic_note": "Entity-verified against official Washington ESD WARN dataset (strict corporate allowlist; 1 site filing, 305 workers).",
-          "created_at": "2026-11-30 05:13:18",
+          "created_at": "2026-11-30 06:09:55",
           "metadata": {
             "state": "WA",
             "agency": "Washington ESD",
@@ -24922,7 +24922,7 @@
           "confidence": "high",
           "skeptic_status": "verified_turbulence",
           "skeptic_note": "Entity-verified against official California EDD WARN dataset (strict corporate allowlist; 2 site filings, 8 workers).",
-          "created_at": "2026-11-30 05:13:18",
+          "created_at": "2026-11-30 06:09:55",
           "metadata": {
             "state": "CA",
             "agency": "California EDD",
@@ -24954,7 +24954,7 @@
           "confidence": "high",
           "skeptic_status": "verified_turbulence",
           "skeptic_note": "Entity-verified against official California EDD WARN dataset (strict corporate allowlist; 7 site filings, 367 workers).",
-          "created_at": "2026-11-30 05:13:18",
+          "created_at": "2026-11-30 06:09:55",
           "metadata": {
             "state": "CA",
             "agency": "California EDD",
@@ -24990,7 +24990,7 @@
           "confidence": "high",
           "skeptic_status": "verified_turbulence",
           "skeptic_note": "Entity-verified against official Washington ESD WARN dataset (strict corporate allowlist; 1 site filing, 1,985 workers).",
-          "created_at": "2026-11-30 05:13:18",
+          "created_at": "2026-11-30 06:09:55",
           "metadata": {
             "state": "WA",
             "agency": "Washington ESD",
@@ -25059,7 +25059,7 @@
           "confidence": "high",
           "skeptic_status": "verified_turbulence",
           "skeptic_note": "Entity-verified against official California EDD WARN dataset (strict corporate allowlist; 3 site filings, 393 workers).",
-          "created_at": "2026-11-30 05:13:18",
+          "created_at": "2026-11-30 06:09:55",
           "metadata": {
             "state": "CA",
             "agency": "California EDD",
@@ -25091,7 +25091,7 @@
           "confidence": "high",
           "skeptic_status": "verified_turbulence",
           "skeptic_note": "Entity-verified against official California EDD WARN dataset (strict corporate allowlist; 4 site filings, 31 workers).",
-          "created_at": "2026-11-30 05:13:18",
+          "created_at": "2026-11-30 06:09:55",
           "metadata": {
             "state": "CA",
             "agency": "California EDD",
@@ -25123,7 +25123,7 @@
           "confidence": "high",
           "skeptic_status": "verified_turbulence",
           "skeptic_note": "Entity-verified against official California EDD WARN dataset (strict corporate allowlist; 6 site filings, 897 workers).",
-          "created_at": "2026-11-30 05:13:18",
+          "created_at": "2026-11-30 06:09:55",
           "metadata": {
             "state": "CA",
             "agency": "California EDD",
@@ -25157,7 +25157,7 @@
           "confidence": "high",
           "skeptic_status": "verified_turbulence",
           "skeptic_note": "Entity-verified against official California EDD WARN dataset (strict corporate allowlist; 4 site filings, 438 workers).",
-          "created_at": "2026-11-30 05:13:18",
+          "created_at": "2026-11-30 06:09:55",
           "metadata": {
             "state": "CA",
             "agency": "California EDD",
@@ -25610,21 +25610,21 @@
         "input_hash": "0a3e0761f1024402",
         "suggested_taxonomy": "Managed Transition",
         "confidence": "medium",
-        "bull_thesis": "No Item 2.05 restructurings in 36 months, a 2.2% headcount dip and 12-month exits limited to two directors point to an orderly, contained workforce adjustment.",
-        "bear_thesis": "6,897 WARN-affected workers across 15 notice clusters in CA and WA, with no Item 2.05 filing, make state labor filings the only primary-source trace of the reductions.",
-        "editor_verdict": "The Bull case holds on structure: no Item 2.05 filings, a 2.2% headcount decline, and 12-month 8-K exits confined to two directors. The Bear case holds on traceability: 6,897 WARN-affected workers in CA and WA, and Hogan's removal from the roster, appear in no 8-K. Net: an orderly, regionally concentrated adjustment, not acute strain.",
-        "key_watch_metric": "Whether Walmsley's pending board exit at the 2026 annual meeting proceeds as disclosed, and whether any new CA or WA WARN notice or Item 2.05/5.02 8-K is filed in the next 90 days.",
+        "bull_thesis": "Microsoft's profile is measured: no tracked Item 2.05 filings, a 2.2% headcount decline, a stable human-capital section and only director exits in the last 12 months.",
+        "bear_thesis": "Large WARN volume with no tracked Item 2.05 filing, ongoing NLRB filings and a 421:1 CEO pay ratio point to frontline friction beneath a calm executive layer.",
+        "editor_verdict": "The Bull holds at the executive and structural level: no tracked Item 2.05 filings, a 2.2% headcount dip and only director exits in the tracked 12 months. The Bear's WARN and NLRB evidence is real but regional, with affected workers equal to about 3.1% of headcount across CA and WA. On balance this is a Managed Transition, with the pace of WARN notices and Hogan's roster status as the open questions.",
+        "key_watch_metric": "New CA or WA WARN notices in the next 90 days, and any 8-K or proxy disclosure clarifying Kathleen T. Hogan's role after she dropped off the FY2026 10-K officer roster.",
         "model_id": "claude-sonnet-debate_v3_numeric_grounded",
-        "generated_at": "2026-11-30T05:51:51.206881+00:00",
+        "generated_at": "2026-11-30T06:06:54.031424+00:00",
         "bull_points": [
-          "Zero Item 2.05 restructuring 8-Ks in both the 12- and 36-month windows; reported headcount moved from 228,000 to 223,000 (-2.2%).",
-          "Both 12-month 8-K exits are directors not standing for re-election (Hoffman, reported 2026-06-02; Walmsley, reported 2026-11-04). The last officer resignation was EVP Christopher D. Young in Jan 2025.",
-          "Hiring continues: 2,148 open roles, 10% AI-tagged in a 50-role sample. The 10-K people section is about the same length (630\u2192635 words), with pay and wellbeing themes flat at 3."
+          "Both exits tracked in the last 12 months are directors choosing not to stand for re-election at the 2026 annual meeting: Reid Hoffman (June 2, 2026) and Emma N. Walmsley (Nov 4, 2026).",
+          "10-K headcount moved from 228,000 (FY2025) to 223,000 (FY2026), -2.2%, with a similar-length section (630 vs 635 words) and flat pay/wellbeing (3->3) and labor-safety (2->2) mentions.",
+          "Hiring continues: 2,148 open roles, with 10.0% of a 50-role sample AI-related. 10-K AI/automation mentions rose from 3 to 4."
         ],
         "bear_points": [
-          "Over 36 months, 6,897 workers were named in WARN notices (15 clusters, CA and WA), about 3.09% of global headcount, against 0 Item 2.05 restructuring 8-Ks.",
-          "Kathleen T. Hogan is no longer on the FY2026 10-K officer roster and no matching Item 5.02 filing exists. Whether she left the company is unconfirmed.",
-          "Since 2026-07-01 (filing cap hit), 2 officers sold $9.92M on a discretionary basis with $0 insider buys. Scheduled 10b5-1 sales by all insiders totaled $72.1M."
+          "WARN filings cover 6,897 affected workers in 15 notice clusters across CA and WA in 36 months (about 3.1% of latest headcount), while tracked Item 2.05 filings number 0.",
+          "9 open NLRB cases in a 28-case sample going back to Nov 26, 2008. Separately, 10 ULP and 1 RC case were filed in the last 12 months.",
+          "Kathleen T. Hogan is no longer on the FY2026 10-K officer roster, with no matching tracked Item 5.02. Officer discretionary sales total $9.92M since July 1, 2026 (filing cap hit)."
         ],
         "is_stale": false
       },
@@ -26126,7 +26126,7 @@
           "confidence": "high",
           "skeptic_status": "verified_turbulence",
           "skeptic_note": "Entity-verified against official California EDD WARN dataset (strict corporate allowlist; 1 site filing, 74 workers).",
-          "created_at": "2026-11-30 05:13:18",
+          "created_at": "2026-11-30 06:09:55",
           "metadata": {
             "state": "CA",
             "agency": "California EDD",
@@ -26157,7 +26157,7 @@
           "confidence": "high",
           "skeptic_status": "verified_turbulence",
           "skeptic_note": "Entity-verified against official Washington ESD WARN dataset (strict corporate allowlist; 1 site filing, 59 workers).",
-          "created_at": "2026-11-30 05:13:18",
+          "created_at": "2026-11-30 06:09:55",
           "metadata": {
             "state": "WA",
             "agency": "Washington ESD",
@@ -26188,7 +26188,7 @@
           "confidence": "high",
           "skeptic_status": "verified_turbulence",
           "skeptic_note": "Entity-verified against official California EDD WARN dataset (strict corporate allowlist; 1 site filing, 86 workers).",
-          "created_at": "2026-11-30 05:13:18",
+          "created_at": "2026-11-30 06:09:55",
           "metadata": {
             "state": "CA",
             "agency": "California EDD",
@@ -26335,7 +26335,7 @@
           "confidence": "high",
           "skeptic_status": "verified_turbulence",
           "skeptic_note": "Entity-verified against official California EDD WARN dataset (strict corporate allowlist; 1 site filing, 51 workers).",
-          "created_at": "2026-11-30 05:13:18",
+          "created_at": "2026-11-30 06:09:55",
           "metadata": {
             "state": "CA",
             "agency": "California EDD",
@@ -26388,7 +26388,7 @@
           "confidence": "high",
           "skeptic_status": "verified_turbulence",
           "skeptic_note": "Entity-verified against official California EDD WARN dataset (strict corporate allowlist; 1 site filing, 262 workers).",
-          "created_at": "2026-11-30 05:13:18",
+          "created_at": "2026-11-30 06:09:55",
           "metadata": {
             "state": "CA",
             "agency": "California EDD",
@@ -26419,7 +26419,7 @@
           "confidence": "high",
           "skeptic_status": "verified_turbulence",
           "skeptic_note": "Entity-verified against official Washington ESD WARN dataset (strict corporate allowlist; 1 site filing, 93 workers).",
-          "created_at": "2026-11-30 05:13:18",
+          "created_at": "2026-11-30 06:09:55",
           "metadata": {
             "state": "WA",
             "agency": "Washington ESD",
@@ -26685,7 +26685,7 @@
           "confidence": "high",
           "skeptic_status": "verified_turbulence",
           "skeptic_note": "Entity-verified against official California EDD WARN dataset (strict corporate allowlist; 1 site filing, 153 workers).",
-          "created_at": "2026-11-30 05:13:18",
+          "created_at": "2026-11-30 06:09:55",
           "metadata": {
             "state": "CA",
             "agency": "California EDD",
@@ -26738,7 +26738,7 @@
           "confidence": "high",
           "skeptic_status": "verified_turbulence",
           "skeptic_note": "Entity-verified against official Oregon HECC WARN dataset (strict corporate allowlist; 1 site filing, 150 workers).",
-          "created_at": "2026-11-30 05:13:18",
+          "created_at": "2026-11-30 06:09:55",
           "metadata": {
             "state": "OR",
             "agency": "Oregon HECC",
@@ -26837,7 +26837,7 @@
           "confidence": "high",
           "skeptic_status": "verified_turbulence",
           "skeptic_note": "Entity-verified against official California EDD WARN dataset (strict corporate allowlist; 1 site filing, 51 workers).",
-          "created_at": "2026-11-30 05:13:18",
+          "created_at": "2026-11-30 06:09:55",
           "metadata": {
             "state": "CA",
             "agency": "California EDD",
@@ -27231,24 +27231,24 @@
       ],
       "analyst_debate": {
         "company_id": "crm",
-        "input_hash": "61a83c9a9887d985",
+        "input_hash": "2babfef17f5ca423",
         "suggested_taxonomy": "Managed Transition",
         "confidence": "medium",
-        "bull_thesis": "Headcount grew 9.0% to 83,334 with zero Item 2.05 restructurings in 36 months, and the 2025 President/COO handoff came with a set effective date.",
-        "bear_thesis": "Three officer departures in 36 months, two of them President-titled, plus 979 WARN-affected workers across CA, OR and WA point to sustained churn at the top and in those states.",
-        "editor_verdict": "Bull has the scale story: +9.0% headcount and zero Item 2.05 filings argue against acute strain. Bear's strongest point is repeated President-level turnover (Weaver 2024, Millham 2025, Tallapragada 2026), and the latest role has no disclosed successor. 979 WARN-affected workers in 3 states, against 83,334 employees, fits Managed Transition rather than Acute Strain.",
-        "key_watch_metric": "By late Feb 2027: an 8-K naming a successor to Tallapragada's President/Chief Engineering and Customer Success role, and any new CA, OR or WA WARN filings.",
+        "bull_thesis": "Salesforce grew 10-K headcount 9.0% to 83,334 with zero Item 2.05 restructurings, and its President/CFO handoff completed on schedule on Mar 21, 2025.",
+        "bear_thesis": "979 WARN-affected workers across 9 clusters in 3 states, a President-level exit in Aug 2026 and 23.1% say-on-pay dissent point to churn beneath the headcount growth.",
+        "editor_verdict": "Bull has the scale argument: headcount grew 9.0%, no Item 2.05 restructuring was filed, and the 2025 finance handoff closed on its stated date. Bear rightly flags 979 WARN-affected workers across 3 states, repeated President-level changes and an unresolved roster gap. Net: orderly but active.",
+        "key_watch_metric": "Through Feb 2027: an Item 5.02 8-K naming a successor to Tallapragada's role or addressing David Schmaier's status, plus any new CA/OR/WA WARN notices.",
         "model_id": "claude-sonnet-debate_v3_numeric_grounded",
-        "generated_at": "2026-11-30T05:52:09.593985+00:00",
+        "generated_at": "2026-11-30T06:09:55.407808+00:00",
         "bull_points": [
-          "10-K headcount rose from 76,453 (FY2025) to 83,334 (FY2026), +9.0%, with 0 Item 2.05 restructuring 8-Ks in both the 12- and 36-month windows.",
-          "The Feb 5, 2025 8-K paired Brian Millham's COO step-down (employee advisor until May 1, 2025) with Robin Washington's appointment, effective Mar 21, 2025.",
-          "ATS shows 1,560 open roles. The NLRB sample shows 0 ULP or union RC cases in 12m. Insider buys total $999,451 since 2026-05-26 (filing cap hit)."
+          "10-K headcount rose from 76,453 to 83,334 (+9.0%). The ATS shows 1,560 open roles; 8.3% were AI-related in a 60-role sample.",
+          "Finance leadership handed off in order: Weaver stayed CFO until Washington became President & COFO on Mar 21, 2025. Guy Wanger joined as Chief Accounting Officer effective Jun 15, 2026.",
+          "No Item 2.05 8-Ks in 12 or 36 months. No ULP or RC NLRB cases were filed in the last 12 months. Form 4 purchases total $999,451 since May 26, 2026 (filing cap reached)."
         ],
         "bear_points": [
-          "Srini Tallapragada stepped down as President and Chief Engineering and Customer Success Officer effective Aug 6, 2026. No successor appointment appears in the dossier's 8-Ks.",
-          "979 WARN-affected workers in 9 notice clusters over 36m (CA, OR, WA), alongside 1,560 open roles; 8.3% of a 60-role sample are AI-tagged.",
-          "Say-on-pay drew 23.1% dissent (Jun 5, 2025). David Schmaier is off the 10-K officer roster with no matching 5.02. DEI mentions fell 3->2 in a shorter section (917->859 words)."
+          "Tracked WARN filings show 979 affected workers in 9 notice clusters across CA, OR and WA over 36 months, with zero Item 2.05 restructuring 8-Ks.",
+          "President-tier turnover recurs: Weaver (announced Aug 2024), Millham (Mar 2025) and Tallapragada (effective Aug 6, 2026). No successor appears in the tracked Item 5.02 excerpt.",
+          "David Schmaier is off the FY2026 10-K officer roster with no matching tracked Item 5.02. Say-on-pay drew 23.1% dissent at the Jun 5, 2025 vote."
         ],
         "is_stale": false
       },
@@ -29162,7 +29162,7 @@
           "confidence": "high",
           "skeptic_status": "verified_turbulence",
           "skeptic_note": "Entity-verified against official Maryland DOL WARN dataset (strict corporate allowlist; 1 site filing, 85 workers).",
-          "created_at": "2026-11-30 05:13:18",
+          "created_at": "2026-11-30 06:09:55",
           "metadata": {
             "state": "MD",
             "agency": "Maryland DOL",
@@ -29275,7 +29275,7 @@
           "confidence": "high",
           "skeptic_status": "verified_turbulence",
           "skeptic_note": "Entity-verified against official Maryland DOL WARN dataset (strict corporate allowlist; 2 site filings, 40 workers).",
-          "created_at": "2026-11-30 05:13:18",
+          "created_at": "2026-11-30 06:09:55",
           "metadata": {
             "state": "MD",
             "agency": "Maryland DOL",
@@ -30141,7 +30141,7 @@
           "confidence": "high",
           "skeptic_status": "verified_turbulence",
           "skeptic_note": "Entity-verified against official California EDD WARN dataset (strict corporate allowlist; 9 site filings, 394 workers).",
-          "created_at": "2026-11-30 05:13:18",
+          "created_at": "2026-11-30 06:09:55",
           "metadata": {
             "state": "CA",
             "agency": "California EDD",
@@ -30532,7 +30532,7 @@
           "confidence": "high",
           "skeptic_status": "verified_turbulence",
           "skeptic_note": "Entity-verified against official Washington ESD WARN dataset (strict corporate allowlist; 1 site filing, 253 workers).",
-          "created_at": "2026-11-30 05:13:18",
+          "created_at": "2026-11-30 06:09:55",
           "metadata": {
             "state": "WA",
             "agency": "Washington ESD",
@@ -30563,7 +30563,7 @@
           "confidence": "high",
           "skeptic_status": "verified_turbulence",
           "skeptic_note": "Entity-verified against official California EDD WARN dataset (strict corporate allowlist; 2 site filings, 193 workers).",
-          "created_at": "2026-11-30 05:13:18",
+          "created_at": "2026-11-30 06:09:55",
           "metadata": {
             "state": "CA",
             "agency": "California EDD",
@@ -30595,7 +30595,7 @@
           "confidence": "high",
           "skeptic_status": "verified_turbulence",
           "skeptic_note": "Entity-verified against official California EDD WARN dataset (strict corporate allowlist; 5 site filings, 487 workers).",
-          "created_at": "2026-11-30 05:13:18",
+          "created_at": "2026-11-30 06:09:55",
           "metadata": {
             "state": "CA",
             "agency": "California EDD",
@@ -30630,7 +30630,7 @@
           "confidence": "high",
           "skeptic_status": "verified_turbulence",
           "skeptic_note": "Entity-verified against official California EDD WARN dataset (strict corporate allowlist; 1 site filing, 79 workers).",
-          "created_at": "2026-11-30 05:13:18",
+          "created_at": "2026-11-30 06:09:55",
           "metadata": {
             "state": "CA",
             "agency": "California EDD",
@@ -30740,7 +30740,7 @@
           "confidence": "high",
           "skeptic_status": "verified_turbulence",
           "skeptic_note": "Entity-verified against official Texas TWC WARN dataset (strict corporate allowlist; 2 site filings, 1,472 workers).",
-          "created_at": "2026-11-30 05:13:18",
+          "created_at": "2026-11-30 06:09:55",
           "metadata": {
             "state": "TX",
             "agency": "Texas TWC",
@@ -30773,7 +30773,7 @@
           "confidence": "high",
           "skeptic_status": "verified_turbulence",
           "skeptic_note": "Entity-verified against official California EDD WARN dataset (strict corporate allowlist; 6 site filings, 348 workers).",
-          "created_at": "2026-11-30 05:13:18",
+          "created_at": "2026-11-30 06:09:55",
           "metadata": {
             "state": "CA",
             "agency": "California EDD",
@@ -30805,7 +30805,7 @@
           "confidence": "high",
           "skeptic_status": "verified_turbulence",
           "skeptic_note": "Entity-verified against official California EDD WARN dataset (strict corporate allowlist; 1 site filing, 169 workers).",
-          "created_at": "2026-11-30 05:13:18",
+          "created_at": "2026-11-30 06:09:55",
           "metadata": {
             "state": "CA",
             "agency": "California EDD",
@@ -30836,7 +30836,7 @@
           "confidence": "high",
           "skeptic_status": "verified_turbulence",
           "skeptic_note": "Entity-verified against official California EDD WARN dataset (strict corporate allowlist; 1 site filing, 79 workers).",
-          "created_at": "2026-11-30 05:13:18",
+          "created_at": "2026-11-30 06:09:55",
           "metadata": {
             "state": "CA",
             "agency": "California EDD",
@@ -30867,7 +30867,7 @@
           "confidence": "high",
           "skeptic_status": "verified_turbulence",
           "skeptic_note": "Entity-verified against official Maryland DOL WARN dataset (strict corporate allowlist; 1 site filing, 213 workers).",
-          "created_at": "2026-11-30 05:13:18",
+          "created_at": "2026-11-30 06:09:55",
           "metadata": {
             "state": "MD",
             "agency": "Maryland DOL",
@@ -30898,7 +30898,7 @@
           "confidence": "high",
           "skeptic_status": "verified_turbulence",
           "skeptic_note": "Entity-verified against official California EDD WARN dataset (strict corporate allowlist; 1 site filing, 233 workers).",
-          "created_at": "2026-11-30 05:13:18",
+          "created_at": "2026-11-30 06:09:55",
           "metadata": {
             "state": "CA",
             "agency": "California EDD",
@@ -30929,7 +30929,7 @@
           "confidence": "high",
           "skeptic_status": "verified_turbulence",
           "skeptic_note": "Entity-verified against official Washington ESD WARN dataset (strict corporate allowlist; 1 site filing, 62 workers).",
-          "created_at": "2026-11-30 05:13:18",
+          "created_at": "2026-11-30 06:09:55",
           "metadata": {
             "state": "WA",
             "agency": "Washington ESD",
@@ -30960,7 +30960,7 @@
           "confidence": "high",
           "skeptic_status": "verified_turbulence",
           "skeptic_note": "Entity-verified against official California EDD WARN dataset (strict corporate allowlist; 2 site filings, 357 workers).",
-          "created_at": "2026-11-30 05:13:18",
+          "created_at": "2026-11-30 06:09:55",
           "metadata": {
             "state": "CA",
             "agency": "California EDD",
@@ -31840,7 +31840,7 @@
           "confidence": "high",
           "skeptic_status": "verified_turbulence",
           "skeptic_note": "Entity-verified against official California EDD WARN dataset (strict corporate allowlist; 1 site filing, 94 workers).",
-          "created_at": "2026-11-30 05:13:18",
+          "created_at": "2026-11-30 06:09:55",
           "metadata": {
             "state": "CA",
             "agency": "California EDD",
@@ -31871,7 +31871,7 @@
           "confidence": "high",
           "skeptic_status": "verified_turbulence",
           "skeptic_note": "Entity-verified against official Washington ESD WARN dataset (strict corporate allowlist; 1 site filing, 95 workers).",
-          "created_at": "2026-11-30 05:13:18",
+          "created_at": "2026-11-30 06:09:55",
           "metadata": {
             "state": "WA",
             "agency": "Washington ESD",
@@ -31936,7 +31936,7 @@
           "confidence": "high",
           "skeptic_status": "verified_turbulence",
           "skeptic_note": "Entity-verified against official Washington ESD WARN dataset (strict corporate allowlist; 1 site filing, 121 workers).",
-          "created_at": "2026-11-30 05:13:18",
+          "created_at": "2026-11-30 06:09:55",
           "metadata": {
             "state": "WA",
             "agency": "Washington ESD",
@@ -31967,7 +31967,7 @@
           "confidence": "high",
           "skeptic_status": "verified_turbulence",
           "skeptic_note": "Entity-verified against official California EDD WARN dataset (strict corporate allowlist; 2 site filings, 148 workers).",
-          "created_at": "2026-11-30 05:13:18",
+          "created_at": "2026-11-30 06:09:55",
           "metadata": {
             "state": "CA",
             "agency": "California EDD",
@@ -32000,7 +32000,7 @@
           "confidence": "high",
           "skeptic_status": "verified_turbulence",
           "skeptic_note": "Entity-verified against official Washington ESD WARN dataset (strict corporate allowlist; 1 site filing, 57 workers).",
-          "created_at": "2026-11-30 05:13:18",
+          "created_at": "2026-11-30 06:09:55",
           "metadata": {
             "state": "WA",
             "agency": "Washington ESD",
@@ -32053,7 +32053,7 @@
           "confidence": "high",
           "skeptic_status": "verified_turbulence",
           "skeptic_note": "Entity-verified against official Washington ESD WARN dataset (strict corporate allowlist; 2 site filings, 2,599 workers).",
-          "created_at": "2026-11-30 05:13:18",
+          "created_at": "2026-11-30 06:09:55",
           "metadata": {
             "state": "WA",
             "agency": "Washington ESD",
@@ -32084,7 +32084,7 @@
           "confidence": "high",
           "skeptic_status": "verified_turbulence",
           "skeptic_note": "Entity-verified against official California EDD WARN dataset (strict corporate allowlist; 49 site filings, 4,880 workers).",
-          "created_at": "2026-11-30 05:13:18",
+          "created_at": "2026-11-30 06:09:55",
           "metadata": {
             "state": "CA",
             "agency": "California EDD",
@@ -32123,7 +32123,7 @@
           "confidence": "high",
           "skeptic_status": "verified_turbulence",
           "skeptic_note": "Entity-verified against official Maryland DOL WARN dataset (strict corporate allowlist; 5 site filings, 742 workers).",
-          "created_at": "2026-11-30 05:13:18",
+          "created_at": "2026-11-30 06:09:55",
           "metadata": {
             "state": "MD",
             "agency": "Maryland DOL",
@@ -32180,7 +32180,7 @@
           "confidence": "high",
           "skeptic_status": "verified_turbulence",
           "skeptic_note": "Entity-verified against official Washington ESD WARN dataset (strict corporate allowlist; 1 site filing, 84 workers).",
-          "created_at": "2026-11-30 05:13:18",
+          "created_at": "2026-11-30 06:09:55",
           "metadata": {
             "state": "WA",
             "agency": "Washington ESD",
@@ -32211,7 +32211,7 @@
           "confidence": "high",
           "skeptic_status": "verified_turbulence",
           "skeptic_note": "Entity-verified against official California EDD WARN dataset (strict corporate allowlist; 45 site filings, 2,095 workers).",
-          "created_at": "2026-11-30 05:13:18",
+          "created_at": "2026-11-30 06:09:55",
           "metadata": {
             "state": "CA",
             "agency": "California EDD",
@@ -32249,7 +32249,7 @@
           "confidence": "high",
           "skeptic_status": "verified_turbulence",
           "skeptic_note": "Entity-verified against official Washington ESD WARN dataset (strict corporate allowlist; 1 site filing, 2,303 workers).",
-          "created_at": "2026-11-30 05:13:18",
+          "created_at": "2026-11-30 06:09:55",
           "metadata": {
             "state": "WA",
             "agency": "Washington ESD",
@@ -32280,7 +32280,7 @@
           "confidence": "high",
           "skeptic_status": "verified_turbulence",
           "skeptic_note": "Entity-verified against official Washington ESD WARN dataset (strict corporate allowlist; 1 site filing, 125 workers).",
-          "created_at": "2026-11-30 05:13:18",
+          "created_at": "2026-11-30 06:09:55",
           "metadata": {
             "state": "WA",
             "agency": "Washington ESD",
@@ -32333,7 +32333,7 @@
           "confidence": "high",
           "skeptic_status": "verified_turbulence",
           "skeptic_note": "Entity-verified against official California EDD WARN dataset (strict corporate allowlist; 4 site filings, 52 workers).",
-          "created_at": "2026-11-30 05:13:18",
+          "created_at": "2026-11-30 06:09:55",
           "metadata": {
             "state": "CA",
             "agency": "California EDD",
@@ -32367,7 +32367,7 @@
           "confidence": "high",
           "skeptic_status": "verified_turbulence",
           "skeptic_note": "Entity-verified against official California EDD WARN dataset (strict corporate allowlist; 1 site filing, 76 workers).",
-          "created_at": "2026-11-30 05:13:18",
+          "created_at": "2026-11-30 06:09:55",
           "metadata": {
             "state": "CA",
             "agency": "California EDD",
@@ -32398,7 +32398,7 @@
           "confidence": "high",
           "skeptic_status": "verified_transition",
           "skeptic_note": "Entity-verified against official California EDD WARN dataset (strict corporate allowlist; 1 site filing, 10 workers).",
-          "created_at": "2026-11-30 05:13:18",
+          "created_at": "2026-11-30 06:09:55",
           "metadata": {
             "state": "CA",
             "agency": "California EDD",
@@ -32451,7 +32451,7 @@
           "confidence": "high",
           "skeptic_status": "verified_turbulence",
           "skeptic_note": "Entity-verified against official California EDD WARN dataset (strict corporate allowlist; 1 site filing, 57 workers).",
-          "created_at": "2026-11-30 05:13:18",
+          "created_at": "2026-11-30 06:09:55",
           "metadata": {
             "state": "CA",
             "agency": "California EDD",
@@ -32482,7 +32482,7 @@
           "confidence": "high",
           "skeptic_status": "verified_turbulence",
           "skeptic_note": "Entity-verified against official California EDD WARN dataset (strict corporate allowlist; 2 site filings, 321 workers).",
-          "created_at": "2026-11-30 05:13:18",
+          "created_at": "2026-11-30 06:09:55",
           "metadata": {
             "state": "CA",
             "agency": "California EDD",
@@ -32514,7 +32514,7 @@
           "confidence": "high",
           "skeptic_status": "verified_turbulence",
           "skeptic_note": "Entity-verified against official California EDD WARN dataset (strict corporate allowlist; 1 site filing, 54 workers).",
-          "created_at": "2026-11-30 05:13:18",
+          "created_at": "2026-11-30 06:09:55",
           "metadata": {
             "state": "CA",
             "agency": "California EDD",
@@ -32545,7 +32545,7 @@
           "confidence": "high",
           "skeptic_status": "verified_turbulence",
           "skeptic_note": "Entity-verified against official Washington ESD WARN dataset (strict corporate allowlist; 1 site filing, 172 workers).",
-          "created_at": "2026-11-30 05:13:18",
+          "created_at": "2026-11-30 06:09:55",
           "metadata": {
             "state": "WA",
             "agency": "Washington ESD",
@@ -32576,7 +32576,7 @@
           "confidence": "high",
           "skeptic_status": "verified_turbulence",
           "skeptic_note": "Entity-verified against official California EDD WARN dataset (strict corporate allowlist; 1 site filing, 390 workers).",
-          "created_at": "2026-11-30 05:13:18",
+          "created_at": "2026-11-30 06:09:55",
           "metadata": {
             "state": "CA",
             "agency": "California EDD",
@@ -32645,7 +32645,7 @@
           "confidence": "high",
           "skeptic_status": "verified_turbulence",
           "skeptic_note": "Entity-verified against official California EDD WARN dataset (strict corporate allowlist; 1 site filing, 85 workers).",
-          "created_at": "2026-11-30 05:13:18",
+          "created_at": "2026-11-30 06:09:55",
           "metadata": {
             "state": "CA",
             "agency": "California EDD",
@@ -32676,7 +32676,7 @@
           "confidence": "high",
           "skeptic_status": "verified_turbulence",
           "skeptic_note": "Entity-verified against official California EDD WARN dataset (strict corporate allowlist; 4 site filings, 331 workers).",
-          "created_at": "2026-11-30 05:13:18",
+          "created_at": "2026-11-30 06:09:55",
           "metadata": {
             "state": "CA",
             "agency": "California EDD",
@@ -33654,7 +33654,7 @@
           "confidence": "high",
           "skeptic_status": "verified_turbulence",
           "skeptic_note": "Entity-verified against official California EDD WARN dataset (strict corporate allowlist; 6 site filings, 601 workers).",
-          "created_at": "2026-11-30 05:13:18",
+          "created_at": "2026-11-30 06:09:55",
           "metadata": {
             "state": "CA",
             "agency": "California EDD",
@@ -33686,7 +33686,7 @@
           "confidence": "high",
           "skeptic_status": "verified_turbulence",
           "skeptic_note": "Entity-verified against official New York DOL WARN dataset (strict corporate allowlist; 3 site filings, 34 workers).",
-          "created_at": "2026-11-30 05:13:18",
+          "created_at": "2026-11-30 06:09:55",
           "metadata": {
             "state": "NY",
             "agency": "New York DOL",
@@ -33717,7 +33717,7 @@
           "confidence": "high",
           "skeptic_status": "verified_turbulence",
           "skeptic_note": "Entity-verified against official New York DOL WARN dataset (strict corporate allowlist; 2 site filings, 311 workers).",
-          "created_at": "2026-11-30 05:13:18",
+          "created_at": "2026-11-30 06:09:55",
           "metadata": {
             "state": "NY",
             "agency": "New York DOL",
@@ -33748,7 +33748,7 @@
           "confidence": "high",
           "skeptic_status": "verified_turbulence",
           "skeptic_note": "Entity-verified against official Texas TWC WARN dataset (strict corporate allowlist; 1 site filing, 2,688 workers).",
-          "created_at": "2026-11-30 05:13:18",
+          "created_at": "2026-11-30 06:09:55",
           "metadata": {
             "state": "TX",
             "agency": "Texas TWC",
@@ -33779,7 +33779,7 @@
           "confidence": "high",
           "skeptic_status": "verified_turbulence",
           "skeptic_note": "Entity-verified against official California EDD WARN dataset (strict corporate allowlist; 28 site filings, 3,332 workers).",
-          "created_at": "2026-11-30 05:13:18",
+          "created_at": "2026-11-30 06:09:55",
           "metadata": {
             "state": "CA",
             "agency": "California EDD",
@@ -34573,7 +34573,7 @@
           "confidence": "high",
           "skeptic_status": "verified_turbulence",
           "skeptic_note": "Entity-verified against official Washington ESD WARN dataset (strict corporate allowlist; 1 site filing, 52 workers).",
-          "created_at": "2026-11-30 05:13:18",
+          "created_at": "2026-11-30 06:09:55",
           "metadata": {
             "state": "WA",
             "agency": "Washington ESD",
@@ -34604,7 +34604,7 @@
           "confidence": "high",
           "skeptic_status": "verified_turbulence",
           "skeptic_note": "Entity-verified against official California EDD WARN dataset (strict corporate allowlist; 1 site filing, 58 workers).",
-          "created_at": "2026-11-30 05:13:18",
+          "created_at": "2026-11-30 06:09:55",
           "metadata": {
             "state": "CA",
             "agency": "California EDD",
@@ -34806,7 +34806,7 @@
           "confidence": "high",
           "skeptic_status": "verified_turbulence",
           "skeptic_note": "Entity-verified against official California EDD WARN dataset (strict corporate allowlist; 7 site filings, 77 workers).",
-          "created_at": "2026-11-30 05:13:18",
+          "created_at": "2026-11-30 06:09:55",
           "metadata": {
             "state": "CA",
             "agency": "California EDD",
@@ -34862,7 +34862,7 @@
           "confidence": "high",
           "skeptic_status": "verified_turbulence",
           "skeptic_note": "Entity-verified against official California EDD WARN dataset (strict corporate allowlist; 9 site filings, 50 workers).",
-          "created_at": "2026-11-30 05:13:18",
+          "created_at": "2026-11-30 06:09:55",
           "metadata": {
             "state": "CA",
             "agency": "California EDD",
@@ -34918,7 +34918,7 @@
           "confidence": "high",
           "skeptic_status": "verified_turbulence",
           "skeptic_note": "Entity-verified against official California EDD WARN dataset (strict corporate allowlist; 4 site filings, 53 workers).",
-          "created_at": "2026-11-30 05:13:18",
+          "created_at": "2026-11-30 06:09:55",
           "metadata": {
             "state": "CA",
             "agency": "California EDD",
@@ -34951,7 +34951,7 @@
           "confidence": "high",
           "skeptic_status": "verified_turbulence",
           "skeptic_note": "Entity-verified against official California EDD WARN dataset (strict corporate allowlist; 2 site filings, 52 workers).",
-          "created_at": "2026-11-30 05:13:18",
+          "created_at": "2026-11-30 06:09:55",
           "metadata": {
             "state": "CA",
             "agency": "California EDD",
@@ -35146,7 +35146,7 @@
           "confidence": "high",
           "skeptic_status": "verified_turbulence",
           "skeptic_note": "Entity-verified against official California EDD WARN dataset (strict corporate allowlist; 10 site filings, 107 workers).",
-          "created_at": "2026-11-30 05:13:18",
+          "created_at": "2026-11-30 06:09:55",
           "metadata": {
             "state": "CA",
             "agency": "California EDD",
@@ -35181,7 +35181,7 @@
           "confidence": "high",
           "skeptic_status": "verified_turbulence",
           "skeptic_note": "Entity-verified against official California EDD WARN dataset (strict corporate allowlist; 29 site filings, 701 workers).",
-          "created_at": "2026-11-30 05:13:18",
+          "created_at": "2026-11-30 06:09:55",
           "metadata": {
             "state": "CA",
             "agency": "California EDD",
@@ -35216,7 +35216,7 @@
           "confidence": "high",
           "skeptic_status": "verified_turbulence",
           "skeptic_note": "Entity-verified against official New York DOL WARN dataset (strict corporate allowlist; 1 site filing, 225 workers).",
-          "created_at": "2026-11-30 05:13:18",
+          "created_at": "2026-11-30 06:09:55",
           "metadata": {
             "state": "NY",
             "agency": "New York DOL",
@@ -35247,7 +35247,7 @@
           "confidence": "high",
           "skeptic_status": "verified_turbulence",
           "skeptic_note": "Entity-verified against official California EDD WARN dataset (strict corporate allowlist; 1 site filing, 73 workers).",
-          "created_at": "2026-11-30 05:13:18",
+          "created_at": "2026-11-30 06:09:55",
           "metadata": {
             "state": "CA",
             "agency": "California EDD",

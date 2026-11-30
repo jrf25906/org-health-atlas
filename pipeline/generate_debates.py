@@ -47,28 +47,32 @@ FORBIDDEN_UNGROUNDED_RE = re.compile(
     r"\b(?:glassdoor|blind\s+app|levels\.fyi|p/e\s+ratio|stock\s+price|market\s+cap|share\s+price|eps|ebitda|"
     r"below\s+sec\s+materiality|below\s+the\s+formal[- ]disclosure\s+line|unannounced\s+warn|internal\s+successor|"
     r"backfilled\s+from\s+inside|labor\s+friction\s+is\s+rising|rising\s+labor\s+friction|"
-    r"attrition\s+or\s+hiring\s+freezes|reads\s+as\s+a\s+skill\s+shift|quiet\s+shrink|cut[- ]and[- ]reload)\b",
+    r"attrition\s+or\s+hiring\s+freezes|reads\s+as\s+a\s+skill\s+shift|quiet\s+shrink|cut[- ]and[- ]reload|"
+    r"only\s+primary[- ]source\s+trace|unexplained)\b",
     flags=re.I,
 )
 
 # Catch unit confusions like "15,000 WARN notices" or "6,897 WARN notices" (workers != notices!)
 WARN_UNIT_CONFUSION_RE = re.compile(r"\b\d{1,3},\d{3}\s+warn\s+notices?\b", flags=re.I)
 
+# Catch impossible NLRB subset phrasing ("9 open NLRB cases..., including 10 ULP...")
+NLRB_SUBSET_CONFUSION_RE = re.compile(r"\bopen\s+nlrb\s+cases?\b[^.;]*\bincluding\b[^.;]*\b(?:ulp|rc|charges?)\b", flags=re.I)
+
 DEBATE_SYSTEM_PROMPT = """You are running an audit-grade People Analytics & Org-Health Editorial Desk (McKinsey / Gallup partner caliber).
 For EACH company in the input JSON array, produce a rival Bull vs. Bear debate plus a Chief EX Editor Verdict using EXCLUSIVELY the verified primary-source facts inside that company's input dossier.
 
 NON-NEGOTIABLE FACTUAL PRECISION RULES (AUDITED AGAINST RAW SEC & LABOR FILINGS):
 1. ZERO FABRICATION OR EXTERNAL CLAIMS: Cite ONLY numbers, dates, executive names, WARN worker counts, 10-K headcount/theme figures, Form 4 dollar totals, NLRB counts, and ATS metrics present in the input dossier. NEVER mention Glassdoor, Blind, stock prices, P/E, revenue, or unstated causes (no "attrition or hiring freezes", no "below SEC materiality", no "unannounced WARN").
-2. DISTINGUISH ANNOUNCEMENT, FILING, AND EFFECTIVE DATES: Check each 8-K's `report_date`, `filed_at`, and `excerpt` carefully. NEVER call `report_date` the "filing date" if `filed_at` is different! If an 8-K announces a future effective date (e.g., Dec 1, 2026 after the Nov 2026 snapshot), describe it as a "pending/scheduled transition", NEVER as completed turnover! If a later 8-K reinstates a CEO, do NOT treat the temporary interim CEO as still unresolved!
+2. DISTINGUISH ANNOUNCEMENT, FILING, AND EFFECTIVE DATES: Check each 8-K's `report_date`, `filed_at`, and `excerpt` carefully in chronological order! NEVER call `report_date` the "filing date" if `filed_at` is different! If an 8-K announces a future effective date (e.g., Dec 1, 2026 after the Nov 2026 snapshot), describe it as a "pending/scheduled transition", NEVER as completed turnover! Conversely, if a LATER 8-K already refers to the departing officer as "former" (e.g., a Sept 2026 Transition Agreement with the "former Chief Financial Officer"), the handoff has ALREADY occurred—do NOT treat it as still pending or watch for an Item 5.02 confirming it! If a later 8-K reinstates a CEO, do NOT treat the temporary interim CEO as still unresolved!
 3. DISTINGUISH UNITS & SCOPES EXACTLY:
    - `warn_workers_36m` is AFFECTED WORKERS; `warn_clusters_36m` is NOTICE CLUSTERS. NEVER call affected workers "WARN notices"!
    - `restructuring_8k_205_12m` is the 12-month count; `restructuring_8k_205_36m` is the 36-month count. NEVER conflate them!
    - Check EVERY officer departure in `source_linked_8ks` before calling a period "board-only exits" (if an EVP/officer departed in 2025, do not call 2025–26 "board-only"!).
    - When citing 10-K theme counts, check `ten_k_prior_word_count` vs `ten_k_latest_word_count` so a shorter section isn't misrepresented as a culture collapse.
    - `form4_all_insiders_10b5_1_usd` covers ALL insiders (officers + directors), NOT officers alone. When `form4_hit_filing_cap` is true, cite `form4_coverage_since`.
-   - `nlrb_open_cases` is from a capped sample (`nlrb_sampled_cases` since `nlrb_oldest_date`), NOT a trend. NEVER say "rising labor friction".
+   - `nlrb_open_cases` is from a capped sample (`nlrb_sampled_cases` since `nlrb_oldest_date`), NOT a trend. NEVER say "rising labor friction". NEVER write "X open NLRB cases..., including Y ULP/RC cases"—ALWAYS state open sample count and 12-month ULP/RC filing counts separately (e.g., "9 open NLRB cases in a 28-case sample; separately, 10 ULP and 1 RC case filed in the last 12 months").
    - `roster_removed_no_502` means no longer listed on the 10-K officer roster without a matching Item 5.02 filing—NEVER assert confirmed departure from the employer.
-4. NO INVENTED CLAIMS OR MATERIALITY INFERENCES: NEVER infer "below SEC materiality" or "below the formal-disclosure line" from 0 Item 2.05 filings. NEVER say "internal successor", "from inside", "same-day handoff" (unless dates match), "skill shift", "quiet shrink", or "cut-and-reload". NEVER invent numbers not in the dossier!
+4. NO INVENTED CLAIMS, UNIVERSAL ABSENCE CLAIMS, OR MATERIALITY INFERENCES: Scope any absence statement strictly to the Atlas dataset (e.g., "in the tracked Item 5.02 excerpt" or "within tracked SEC/WARN filings")—NEVER claim "the only primary-source trace" globally, NEVER call an event globally "unexplained", and NEVER claim "the filings gave no reason" when Exhibits/press releases/10-Qs are outside the excerpt! NEVER infer "below SEC materiality" or "below the formal-disclosure line". NEVER say "internal successor", "from inside", "same-day handoff" (unless dates match), "skill shift", "quiet shrink", or "cut-and-reload". NEVER describe a future-effective CEO change (e.g., Dec 1, 2026) as already completed before Dec 1! NEVER invent numbers not in the dossier!
 5. INTERNAL TRANSFERS: If an 8-K excerpt says an executive transitioned to another role at the same company (e.g., Chief Technologist, Executive Chair), describe it accurately as a role transition, NOT an exit from the company.
 6. CHIEF EX EDITOR TAXONOMY (choose ONE exact enum value):
    - "Healthy Reset": Disciplined modernization or structurally calm primary-source profile with low/contained churn.
@@ -137,6 +141,24 @@ def build_fact_dossier(comp: dict, contradictions: list[dict]) -> tuple[dict, st
         for e in selected_8ks
     ]
 
+    # Include deduplicated follow-up Item 5.02 transition/separation 8-Ks (not double-counted in turbulence metrics,
+    # but critical for confirming whether a previously announced handoff has already occurred or has a scheduled date)
+    followup_8ks = [
+        {
+            "event_id": e["id"],
+            "accession": e.get("external_id"),
+            "source_url": e.get("primary_source_url"),
+            "report_date": e["occurred_at"],
+            "filed_at": e.get("filed_at"),
+            "title": e["title"],
+            "excerpt": (e.get("raw_excerpt") or "")[:260],
+        }
+        for e in (comp.get("events") or [])
+        if e.get("source_type") == "sec_8k"
+        and e.get("skeptic_status") == "downgraded_routine"
+        and e.get("signal_category") == "exec_departure"
+    ]
+
     warn_evs = [
         e
         for e in (comp.get("events") or [])
@@ -202,6 +224,8 @@ def build_fact_dossier(comp: dict, contradictions: list[dict]) -> tuple[dict, st
             for x in contradictions
         ],
     }
+    if followup_8ks:
+        dossier["followup_transition_8ks"] = followup_8ks
     canonical = json.dumps(dossier, sort_keys=True, ensure_ascii=False)
     input_hash = hashlib.sha256(canonical.encode("utf-8")).hexdigest()[:16]
     return dossier, input_hash
@@ -225,9 +249,16 @@ def load_cached_debate(company_id: str, input_hash: str) -> dict | None:
 
 
 def _extract_dossier_numbers(dossier: dict) -> set[float]:
-    """Collect all legitimate primary & derived numbers from the company dossier for grounding checks."""
+    """Collect legitimate primary & derived numbers from dossier (excluding accession/URL/hash/severity IDs)."""
     nums: set[float] = {10.0, 12.0, 36.0, 50.0, 90.0, 100.0}
-    raw_str = json.dumps(dossier, ensure_ascii=False)
+    sanitized = dict(dossier)
+    for list_key in ("source_linked_8ks", "followup_transition_8ks"):
+        if isinstance(sanitized.get(list_key), list):
+            sanitized[list_key] = [
+                {k: v for k, v in item.items() if k not in ("event_id", "accession", "source_url", "sev")}
+                for item in sanitized[list_key]
+            ]
+    raw_str = json.dumps(sanitized, ensure_ascii=False)
     for tok in re.findall(r"(?<![A-Za-z0-9/])\d[\d,]*(?:\.\d+)?", raw_str):
         try:
             v = abs(float(tok.replace(",", "")))
@@ -255,7 +286,6 @@ def _extract_dossier_numbers(dossier: dict) -> set[float]:
     dissent = dossier.get("say_on_pay_dissent_pct")
     if dissent is not None:
         nums.add(round(100.0 - float(dissent), 1))
-    # Total insider sales sums (officer + director + 10b5-1)
     for combo in (
         (dossier.get("form4_officer_disc_usd") or 0) + (dossier.get("form4_all_insiders_10b5_1_usd") or 0),
         (dossier.get("form4_director_disc_usd") or 0) + (dossier.get("form4_all_insiders_10b5_1_usd") or 0),
@@ -270,20 +300,38 @@ def _extract_dossier_numbers(dossier: dict) -> set[float]:
 
 
 def check_numeric_grounding(text: str, dossier: dict, company_id: str) -> None:
-    """Reject large invented numbers (>= 32, excluding years/SEC form codes) absent from the dossier."""
+    """
+    Semantic + general numeric grounding check:
+      1. Explicitly verifies any '<N> restructuring(s)' count against dossier 2.05 counts (catches '999 restructurings'
+         even if an unrelated dollar amount like $999,451 exists in Form 4!).
+      2. Rejects any standalone large number (>= 32, excluding years/form codes/'per 1,000 words') absent from dossier.
+    """
+    # 1. Semantic count check for restructuring filings (Item 2.05)
+    allowed_r = {
+        int(dossier.get("restructuring_8k_205_36m") or 0),
+        int(dossier.get("restructuring_8k_205_12m") or 0),
+    }
+    for m_r in re.finditer(r"(?<![.\d])\b(\d[\d,]*)\s+(?:formal\s+|item\s+2\.05\s+)?restructuring(?:s|\s+filings?|\s+8-ks?)\b", text, flags=re.I):
+        cnt = int(m_r.group(1).replace(",", ""))
+        if cnt not in allowed_r:
+            raise ValueError(f"Ungrounded restructuring count '{m_r.group(0)}' (allowed {sorted(allowed_r)}) for {company_id}")
+
+    # 2. General numeric grounding check (stripped of accession/URL/severity noise)
     allowed = _extract_dossier_numbers(dossier)
-    # Strip SEC form / rule / date patterns before scanning standalone quantities
-    cleaned = re.sub(r"\b(?:10b5-1|5\.02|2\.05|2\.06|5\.07|8-K|10-K|14A|Form\s+4|FY\d{2,4}|20\d{2}-\d{2}-\d{2})\b", " ", text, flags=re.I)
+    cleaned = re.sub(
+        r"\b(?:10b5-1|5\.02|2\.05|2\.06|5\.07|8-K|10-K|10-Q|14A|Form\s+4|FY\d{2,4}|20\d{2}-\d{2}-\d{2}|per\s+1,000\s+words)\b",
+        " ",
+        text,
+        flags=re.I,
+    )
     for m in re.finditer(r"(\d[\d,]*(?:\.\d+)?)\s*(billion|million|thousand|B|M|K)?\b", cleaned):
         raw_num, unit = m.group(1), (m.group(2) or "").lower()
         try:
             val = float(raw_num.replace(",", ""))
         except ValueError:
             continue
-        # Skip small counts/dates (<= 31) and calendar years (1990..2035)
         if not unit and (val <= 31 or 1990 <= val <= 2035):
             continue
-        # Compare both raw magnitude and scaled magnitude (for $50M -> 50 or 50,000,000)
         candidates = [val]
         if unit in ("m", "million"):
             candidates.append(val * 1e6)
@@ -333,6 +381,9 @@ def validate_debate_entry(raw: dict, company_id: str, input_hash: str, dossier: 
     m_unit = WARN_UNIT_CONFUSION_RE.search(combined)
     if m_unit:
         raise ValueError(f"WARN unit confusion '{m_unit.group(0)}' (workers called notices) for {company_id}")
+    m_nlrb = NLRB_SUBSET_CONFUSION_RE.search(combined)
+    if m_nlrb:
+        raise ValueError(f"NLRB open-vs-12m subset confusion '{m_nlrb.group(0)}' for {company_id}")
     if dossier is not None:
         check_numeric_grounding(combined, dossier, company_id)
 
@@ -453,7 +504,7 @@ def run_debate_generation(batch_size: int = 5) -> None:
             missing.append((dossier, ihash))
 
     if missing:
-        print(f"Generating v2 source-linked Bull vs. Bear debates for {len(missing)} uncached companies (batches of {batch_size})...")
+        print(f"Generating v3 source-linked Bull vs. Bear debates for {len(missing)} uncached companies (batches of {batch_size})...")
         for i in range(0, len(missing), batch_size):
             chunk = missing[i : i + batch_size]
             bnum = (i // batch_size) + 1
@@ -470,7 +521,7 @@ def run_debate_generation(batch_size: int = 5) -> None:
                     except Exception as exc2:
                         print(f"  [ERR] Failed {single[0]['ticker']}: {exc2}")
     else:
-        print(f"Loaded all {len(resolved)} v2 Bull vs. Bear debates from permanent input-hash cache.")
+        print(f"Loaded all {len(resolved)} v3 Bull vs. Bear debates from permanent input-hash cache.")
 
     complete = persist_debates_safely(conn, resolved, expected_ids)
     conn.commit()
@@ -484,7 +535,7 @@ def run_debate_generation(batch_size: int = 5) -> None:
         print(f"\n[ERR] Incomplete debate refresh: missing {missing_ids}. Preserved existing SQLite rows.")
         sys.exit(1)
 
-    print(f"\n✓ Stored {len(resolved)}/{len(expected_ids)} grounded v2 Bull vs. Bear analyst debates in SQLite.")
+    print(f"\n✓ Stored {len(resolved)}/{len(expected_ids)} grounded v3 Bull vs. Bear analyst debates in SQLite.")
 
 
 if __name__ == "__main__":

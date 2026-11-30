@@ -691,8 +691,8 @@ export const App: React.FC = () => {
               <h3 className="event-title">4. Cross-Signal Contradictions &amp; Bull vs. Bear Desk</h3>
               <p className="event-summary">
                 • <strong>Contradictions:</strong> 100% deterministic rules comparing all 8 verified layers (e.g.,
-                Silent Shrink: ≥1,000 WARN workers with zero Item 2.05 filings; Insider Divergence: ≥$5M discretionary
-                officer Form 4 sales into active strain).<br />
+                WARN Without 2.05: ≥1,000 WARN workers with zero Item 2.05 filings; Officer Form 4 Sales: ≥$5M
+                discretionary officer sales during active strain).<br />
                 • <strong>Rival Analyst Debate:</strong> Permanently cached per company input-hash (
                 <span className="mono">data/cache_debates/</span>) and locked strictly to verified dossier facts (zero
                 Glassdoor/Blind/stock-price fabrication).<br />

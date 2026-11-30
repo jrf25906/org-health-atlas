@@ -391,11 +391,16 @@ class ParserRegressionTests(unittest.TestCase):
             p.write_text("", encoding="utf-8")
             with self.assertRaises(ValueError):
                 sync_editorial_notes(conn, notes_path=p)
-            # Malformed company entry inside valid JSON must ALSO raise ValueError instead of deleting note
-            p.write_text(json.dumps({"a": "not-an-object"}), encoding="utf-8")
+            # Unknown typo field ('headlien') MUST raise ValueError and preserve existing note
+            p.write_text(json.dumps({"a": {"headlien": "typo"}}), encoding="utf-8")
             with self.assertRaises(ValueError):
                 sync_editorial_notes(conn, notes_path=p)
-            self.assertEqual(conn.execute("SELECT COUNT(*) FROM editorial_notes").fetchone()[0], 1)
+            # Two-phase atomicity: a malformed second entry MUST NOT partially update the first entry in SQLite
+            p.write_text(json.dumps({"a": {"taxonomy": "Healthy Reset", "conviction": "high", "headline": "Partial", "note_body": "Should not commit"}, "b": "not-an-object"}), encoding="utf-8")
+            with self.assertRaises(ValueError):
+                sync_editorial_notes(conn, notes_path=p)
+            row_a = conn.execute("SELECT taxonomy, headline FROM editorial_notes WHERE company_id='a'").fetchone()
+            self.assertEqual(row_a, ("Acute Strain", "Test"))
         conn.close()
 
 
@@ -622,6 +627,9 @@ class LiveAtlasSnapshotInvariants(unittest.TestCase):
             self.assertIsNone(FORBIDDEN_UNGROUNDED_RE.search(blob), f"Ungrounded mention in {c['ticker']} debate")
             self.assertIsNone(WARN_UNIT_CONFUSION_RE.search(blob), f"WARN unit confusion in {c['ticker']} debate")
             check_numeric_grounding(blob, dossier, c["id"])
+            # Semantic numeric guard MUST reject invented '999 restructurings' on ALL 25 live dossiers (even CRM $999K buy)
+            with self.assertRaises(ValueError, msg=f"Numeric guard failed to reject 999 restructurings on {c['ticker']}"):
+                check_numeric_grounding("Company filed 999 restructurings in the window.", dossier, c["id"])
 
     def test_form4_tax_sales_and_director_split(self) -> None:
         self.assertEqual(self.by_id["nvda"]["form4_insider"]["discretionary_sale_usd"], 0)

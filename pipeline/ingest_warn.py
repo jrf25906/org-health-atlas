@@ -947,12 +947,9 @@ def rebuild_atlas_json(conn: sqlite3.Connection) -> None:
     if "editorial_notes" in tables:
         notes_file = ROOT / "data" / "editorial_notes.json"
         if notes_file.exists():
-            try:
-                from sync_editorial_notes import sync_editorial_notes
-                sync_editorial_notes(conn)
-                conn.commit()
-            except Exception:
-                pass
+            from sync_editorial_notes import sync_editorial_notes
+            sync_editorial_notes(conn)
+            conn.commit()
         for r in conn.execute("SELECT * FROM editorial_notes").fetchall():
             notes_rows[r["company_id"]] = dict(r)
 
@@ -1248,8 +1245,8 @@ def rebuild_atlas_json(conn: sqlite3.Connection) -> None:
         "sectors": sectors,
         "companies": enriched_companies,
     }
-    # Atomic write via temporary file + os.replace so concurrent readers never observe partial JSON
-    tmp_path = EXPORT_PATH.with_suffix(".json.tmp")
+    # Atomic PID-scoped write + os.replace so concurrent exporters never collide or expose partial JSON
+    tmp_path = EXPORT_PATH.parent / f".atlas.{os.getpid()}.json.tmp"
     tmp_path.write_text(json.dumps(payload, indent=2), encoding="utf-8")
     os.replace(tmp_path, EXPORT_PATH)
 

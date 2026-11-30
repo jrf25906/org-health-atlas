@@ -22,10 +22,16 @@ ALLOWED_TAXONOMIES = {"Healthy Reset", "Managed Transition", "Acute Strain", "St
 ALLOWED_CONVICTIONS = {"high", "medium", "watch"}
 
 
+ALLOWED_NOTE_KEYS = {"company_id", "taxonomy", "conviction", "headline", "note_body", "updated_at"}
+
+
 def sync_editorial_notes(conn: sqlite3.Connection, notes_path: Path = NOTES_PATH) -> int:
     """
-    Upsert `editorial_notes.json` into SQLite `editorial_notes` (deleting explicitly removed entries).
-    Raises ValueError on 0-byte, unreadable, or malformed JSON so corrupted files never wipe notes.
+    Two-phase atomic upsert of `editorial_notes.json` into SQLite `editorial_notes`:
+      Phase 1: Validate EVERY company ID, key name, taxonomy, and conviction in memory.
+      Phase 2: Only after 100% validation succeeds, mutate SQLite inside a transaction.
+    Raises ValueError on 0-byte, malformed JSON, unknown keys (e.g. typos like 'headlien'),
+    or invalid values so corrupted files never delete or partially update SQLite notes.
     """
     if not notes_path.exists():
         return 0
@@ -40,26 +46,37 @@ def sync_editorial_notes(conn: sqlite3.Connection, notes_path: Path = NOTES_PATH
         raise ValueError(f"Refusing to sync non-object editorial notes JSON in {notes_path}")
 
     valid_cids = {r[0] for r in conn.execute("SELECT id FROM companies").fetchall()}
-    keep_ids: set[str] = set()
     now_iso = datetime.now(timezone.utc).isoformat()
 
+    # Phase 1: Full in-memory validation (zero DB writes until every entry passes)
+    validated_rows: list[tuple[str, str | None, str, str, str, str]] = []
+    keep_ids: set[str] = set()
     for cid, note in raw.items():
         if cid not in valid_cids:
             raise ValueError(f"Unknown company_id '{cid}' in {notes_path}")
         if not isinstance(note, dict):
             raise ValueError(f"Malformed note entry for '{cid}' in {notes_path} (expected JSON object)")
+        unknown_keys = set(note.keys()) - ALLOWED_NOTE_KEYS
+        if unknown_keys:
+            raise ValueError(f"Unknown note field(s) {sorted(unknown_keys)} for '{cid}' in {notes_path}")
         tax = note.get("taxonomy")
         if tax is not None and tax not in ALLOWED_TAXONOMIES:
             raise ValueError(f"Invalid taxonomy '{tax}' for {cid}")
         conv = str(note.get("conviction") or "medium").lower()
         if conv not in ALLOWED_CONVICTIONS:
             raise ValueError(f"Invalid conviction '{conv}' for {cid}")
-        headline = str(note.get("headline") or "").strip()[:180]
-        body = str(note.get("note_body") or "").strip()[:4000]
+        headline = str(note.get("headline") or "").strip()
+        body = str(note.get("note_body") or "").strip()
+        if len(headline) > 180 or len(body) > 4000:
+            raise ValueError(f"Note length exceeded for '{cid}'")
         updated = str(note.get("updated_at") or now_iso)
         if not tax and not headline and not body:
             continue
         keep_ids.add(cid)
+        validated_rows.append((cid, tax, conv, headline, body, updated))
+
+    # Phase 2: All entries validated — apply mutations atomically
+    for row in validated_rows:
         conn.execute(
             """
             INSERT INTO editorial_notes (company_id, taxonomy, conviction, headline, note_body, updated_at)
@@ -71,7 +88,7 @@ def sync_editorial_notes(conn: sqlite3.Connection, notes_path: Path = NOTES_PATH
                 note_body=excluded.note_body,
                 updated_at=excluded.updated_at
             """,
-            (cid, tax, conv, headline, body, updated),
+            row,
         )
 
     existing = {r[0] for r in conn.execute("SELECT company_id FROM editorial_notes").fetchall()}
