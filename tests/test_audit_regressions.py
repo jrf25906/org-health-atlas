@@ -17,6 +17,8 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "pipeline"))
 
 from classify_8k_llm import ground_person_in_text
+from detect_contradictions import detect_company_contradictions
+from generate_debates import ALLOWED_TAXONOMIES, FORBIDDEN_UNGROUNDED_RE, build_fact_dossier, validate_debate_entry
 from ingest_ats import classify_mode
 from ingest_form4 import is_issuer_or_entity_owner, parse_form4_xml
 from ingest_human_capital import build_rhetoric_headline, count_themes
@@ -273,6 +275,47 @@ class ParserRegressionTests(unittest.TestCase):
         self.assertEqual(normalize_person_key("Brian Cornell"), ("b", "cornell"))
         self.assertEqual(normalize_person_key("Mr. Laxman Narasimhan"), ("l", "narasimhan"))
 
+    def test_stage2_contradictions_and_debate_validators(self) -> None:
+        # Clean calm company should emit zero contradictions
+        calm = {
+            "id": "calm",
+            "name": "CalmCo",
+            "metrics": {"restructuring_36m": 0, "departures_36m": 0, "turbulence_index": 5, "regime": "Structurally Calm", "warn_workers_36m": 0, "warn_events_36m": 0},
+            "events": [],
+        }
+        self.assertEqual(detect_company_contradictions(calm), [])
+
+        # Silent shrink + insider selling into strain
+        strained = {
+            "id": "str",
+            "name": "StrainCo",
+            "metrics": {"restructuring_36m": 0, "departures_36m": 3, "turbulence_index": 55, "regime": "Active Transition", "warn_workers_36m": 1500, "warn_events_36m": 2},
+            "events": [{"signal_category": "layoff_warn", "metadata": {"state": "CA"}}],
+            "human_capital_diff": {"latest_headcount": 20000, "headcount_delta_pct": -5.0, "themes": []},
+            "form4_insider": {"discretionary_sale_usd": 12_000_000, "discretionary_sellers_count": 2, "scheduled_10b5_1_usd": 0},
+        }
+        codes = {x["code"] for x in detect_company_contradictions(strained)}
+        self.assertIn("silent_shrink", codes)
+        self.assertIn("insider_divergence", codes)
+
+        # Debate validator MUST reject invalid taxonomy or ungrounded Glassdoor reference
+        bad_tax = {
+            "suggested_taxonomy": "Panic Mode",
+            "confidence": "high",
+            "bull_thesis": "Ok",
+            "bull_points": ["a", "b"],
+            "bear_thesis": "Bad",
+            "bear_points": ["c", "d"],
+            "editor_verdict": "Verdict",
+            "key_watch_metric": "Metric",
+        }
+        with self.assertRaises(ValueError):
+            validate_debate_entry(bad_tax, "x", "abc")
+
+        bad_ext = {**bad_tax, "suggested_taxonomy": "Acute Strain", "bear_thesis": "Glassdoor ratings plummeted sharply."}
+        with self.assertRaises(ValueError):
+            validate_debate_entry(bad_ext, "x", "abc")
+
 
 class LiveAtlasSnapshotInvariants(unittest.TestCase):
     @classmethod
@@ -445,6 +488,37 @@ class LiveAtlasSnapshotInvariants(unittest.TestCase):
                     self.assertFalse(title[:2].isdigit(), f"Stray age prefix in roster title for {c['ticker']}: {title}")
                     if c["id"] == "amzn":
                         self.assertNotIn("ironnet", title.lower(), "Outside director leaked into Amazon executive roster")
+
+    def test_stage2_live_contradictions_and_debates_integrity(self) -> None:
+        self.assertEqual(self.atlas["summary"]["debates_generated"], 25)
+        self.assertGreaterEqual(self.atlas["summary"]["contradictions_detected"], 30)
+
+        conn = sqlite3.connect(ROOT / "data" / "atlas.db")
+        db_contr_cnt = conn.execute("SELECT COUNT(*) FROM company_contradictions").fetchone()[0]
+        db_debate_cnt = conn.execute("SELECT COUNT(*) FROM company_debates").fetchone()[0]
+        conn.close()
+        self.assertEqual(db_contr_cnt, self.atlas["summary"]["contradictions_detected"])
+        self.assertEqual(db_debate_cnt, 25)
+
+        for c in self.atlas["companies"]:
+            # Deterministic contradictions must replay identically
+            replayed = detect_company_contradictions(c)
+            self.assertEqual(
+                [x["code"] for x in c.get("contradictions") or []],
+                [x["code"] for x in replayed],
+                f"Contradiction mismatch on {c['ticker']}",
+            )
+            # Every company must have a fresh, valid, grounded Bull vs. Bear debate
+            d = c.get("analyst_debate")
+            self.assertIsNotNone(d, f"Missing analyst_debate for {c['ticker']}")
+            self.assertFalse(d.get("is_stale"), f"Stale analyst_debate hash for {c['ticker']}")
+            _, expected_hash = build_fact_dossier(c, replayed)
+            self.assertEqual(d["input_hash"], expected_hash, f"Debate input_hash drift on {c['ticker']}")
+            self.assertIn(d["suggested_taxonomy"], ALLOWED_TAXONOMIES)
+            self.assertGreaterEqual(len(d["bull_points"]), 2)
+            self.assertGreaterEqual(len(d["bear_points"]), 2)
+            blob = " ".join([d["bull_thesis"], d["bear_thesis"], d["editor_verdict"], d["key_watch_metric"], *d["bull_points"], *d["bear_points"]])
+            self.assertIsNone(FORBIDDEN_UNGROUNDED_RE.search(blob), f"Ungrounded external mention in {c['ticker']} debate")
 
     def test_form4_tax_sales_and_director_split(self) -> None:
         self.assertEqual(self.by_id["nvda"]["form4_insider"]["discretionary_sale_usd"], 0)

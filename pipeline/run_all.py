@@ -22,6 +22,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+from detect_contradictions import run_contradiction_detection
+from generate_debates import run_debate_generation
 from ingest_ats import run_ats_ingestion
 from ingest_form4 import run_form4_ingestion
 from ingest_human_capital import run_human_capital_diff
@@ -59,8 +61,20 @@ def main() -> None:
     print("\n[7/8] Layer 2C · SEC Form 4 Discretionary vs. 10b5-1 Insider Selling")
     run_form4_ingestion()
 
-    print("\n[8/8] Layer 2D · Federal NLRB Frontline Labor & Union Petitions")
+    print("\n[8/10] Layer 2D · Federal NLRB Frontline Labor & Union Petitions")
     run_nlrb_ingestion()
+
+    # Rebuild snapshot first so contradictions & debates read freshly reconciled 8-layer data
+    conn = sqlite3.connect(DB_PATH)
+    conn.row_factory = sqlite3.Row
+    rebuild_atlas_json(conn)
+    conn.close()
+
+    print("\n[9/10] Stage 2A · Cross-Signal Contradiction Detector")
+    run_contradiction_detection()
+
+    print("\n[10/10] Stage 2B · Rival Bull vs. Bear Analyst Debate Synthesis (Cached)")
+    run_debate_generation()
 
     conn = sqlite3.connect(DB_PATH)
     conn.row_factory = sqlite3.Row

@@ -931,6 +931,30 @@ def rebuild_atlas_json(conn: sqlite3.Connection) -> None:
         d["recent_cases"] = json.loads(d.pop("recent_cases_json") or "[]")
         nlrb_rows[d["company_id"]] = d
 
+    # Stage 2: Rival Bull vs. Bear analyst debates per company (if table exists)
+    debate_rows: dict[str, dict] = {}
+    tables = {r[0] for r in conn.execute("SELECT name FROM sqlite_master WHERE type='table'").fetchall()}
+    if "company_debates" in tables:
+        for r in conn.execute("SELECT * FROM company_debates").fetchall():
+            d = dict(r)
+            d["bull_points"] = json.loads(d.pop("bull_points_json") or "[]")
+            d["bear_points"] = json.loads(d.pop("bear_points_json") or "[]")
+            debate_rows[d["company_id"]] = d
+
+    # Stage 2: James's EX Taxonomy & Executive Notes (sync data/editorial_notes.json -> SQLite)
+    notes_rows: dict[str, dict] = {}
+    if "editorial_notes" in tables:
+        notes_file = ROOT / "data" / "editorial_notes.json"
+        if notes_file.exists():
+            try:
+                from sync_editorial_notes import sync_editorial_notes
+                sync_editorial_notes(conn)
+                conn.commit()
+            except Exception:
+                pass
+        for r in conn.execute("SELECT * FROM editorial_notes").fetchall():
+            notes_rows[r["company_id"]] = dict(r)
+
     events_by_comp: dict[str, list[dict]] = defaultdict(list)
     for ev in all_events:
         ev["metadata"] = json.loads(ev.pop("metadata_json") or "{}")
@@ -1032,8 +1056,53 @@ def rebuild_atlas_json(conn: sqlite3.Connection) -> None:
             "form4_insider": form4_rows.get(comp["id"]),
             "nlrb_labor": nlrb_rows.get(comp["id"]),
         }
+        # Always compute deterministic cross-signal contradictions fresh from the exported entry
+        try:
+            from detect_contradictions import detect_company_contradictions
+            entry["contradictions"] = detect_company_contradictions(entry)
+        except Exception:
+            entry["contradictions"] = []
+
+        debate_obj = debate_rows.get(comp["id"])
+        if debate_obj:
+            try:
+                from generate_debates import build_fact_dossier
+                _, cur_hash = build_fact_dossier(entry, entry["contradictions"])
+                debate_obj = {**debate_obj, "is_stale": debate_obj.get("input_hash") != cur_hash}
+            except Exception:
+                pass
+        entry["analyst_debate"] = debate_obj
+        entry["editorial_note"] = notes_rows.get(comp["id"])
+
         enriched_companies.append(entry)
         sector_buckets[comp["sector"]].append(entry)
+
+    # Keep SQLite company_contradictions table synchronized with the exported snapshot
+    if "company_contradictions" in tables:
+        now_c_iso = datetime.now(timezone.utc).isoformat()
+        conn.execute("DELETE FROM company_contradictions")
+        for c in enriched_companies:
+            for item in c.get("contradictions") or []:
+                conn.execute(
+                    """
+                    INSERT INTO company_contradictions (
+                        id, company_id, code, title, severity,
+                        claim_side, reality_side, evidence_json, updated_at
+                    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+                    """,
+                    (
+                        item["id"],
+                        c["id"],
+                        item["code"],
+                        item["title"],
+                        item["severity"],
+                        item["claim_side"],
+                        item["reality_side"],
+                        json.dumps(item.get("evidence") or {}),
+                        now_c_iso,
+                    ),
+                )
+        conn.commit()
 
     enriched_companies.sort(key=lambda c: (-c["metrics"]["turbulence_index"], c["name"]))
 
@@ -1127,6 +1196,23 @@ def rebuild_atlas_json(conn: sqlite3.Connection) -> None:
     )
     nlrb_open_total = sum(c["nlrb_labor"]["open_cases_count"] for c in enriched_companies if c.get("nlrb_labor"))
     nlrb_rc_total = sum(c["nlrb_labor"]["union_rc_12m"] for c in enriched_companies if c.get("nlrb_labor"))
+    contradictions_total = sum(len(c.get("contradictions") or []) for c in enriched_companies)
+    high_contradictions_total = sum(
+        sum(1 for x in (c.get("contradictions") or []) if x.get("severity") == "high")
+        for c in enriched_companies
+    )
+    debates_total = sum(1 for c in enriched_companies if c.get("analyst_debate"))
+    editorial_notes_total = sum(1 for c in enriched_companies if c.get("editorial_note"))
+    taxonomy_counts: dict[str, int] = {
+        "Healthy Reset": 0,
+        "Managed Transition": 0,
+        "Acute Strain": 0,
+        "Structural Rot": 0,
+    }
+    for c in enriched_companies:
+        eff_tax = (c.get("editorial_note") or {}).get("taxonomy") or (c.get("analyst_debate") or {}).get("suggested_taxonomy")
+        if eff_tax in taxonomy_counts:
+            taxonomy_counts[eff_tax] += 1
 
     payload = {
         "generated_at": datetime.now(timezone.utc).isoformat(),
@@ -1158,6 +1244,11 @@ def rebuild_atlas_json(conn: sqlite3.Connection) -> None:
             "form4_10b5_1_filtered_usd": form4_sched_usd_total,
             "nlrb_open_cases_sampled": nlrb_open_total,
             "nlrb_union_petitions_12m": nlrb_rc_total,
+            "contradictions_detected": contradictions_total,
+            "high_contradictions_detected": high_contradictions_total,
+            "debates_generated": debates_total,
+            "editorial_notes_saved": editorial_notes_total,
+            "taxonomy_counts": taxonomy_counts,
         },
         "sectors": sectors,
         "companies": enriched_companies,

@@ -218,6 +218,48 @@ export interface NlrbSummary {
   recent_cases: NlrbCase[];
 }
 
+export type ExTaxonomy =
+  | 'Healthy Reset'
+  | 'Managed Transition'
+  | 'Acute Strain'
+  | 'Structural Rot';
+
+export interface ContradictionItem {
+  id: string;
+  company_id: string;
+  code: string;
+  title: string;
+  severity: 'high' | 'medium';
+  claim_side: string;
+  reality_side: string;
+  evidence: Record<string, unknown>;
+}
+
+export interface AnalystDebate {
+  company_id: string;
+  input_hash: string;
+  suggested_taxonomy: ExTaxonomy;
+  confidence: 'high' | 'medium';
+  bull_thesis: string;
+  bull_points: string[];
+  bear_thesis: string;
+  bear_points: string[];
+  editor_verdict: string;
+  key_watch_metric: string;
+  model_id: string;
+  generated_at: string;
+  is_stale?: boolean;
+}
+
+export interface EditorialNote {
+  company_id: string;
+  taxonomy: ExTaxonomy | null;
+  conviction: 'high' | 'medium' | 'watch';
+  headline: string;
+  note_body: string;
+  updated_at: string;
+}
+
 export interface CompanyRecord {
   id: string;
   ticker: string;
@@ -238,6 +280,9 @@ export interface CompanyRecord {
   leadership_roster?: LeadershipRoster | null;
   form4_insider?: Form4Summary | null;
   nlrb_labor?: NlrbSummary | null;
+  contradictions?: ContradictionItem[];
+  analyst_debate?: AnalystDebate | null;
+  editorial_note?: EditorialNote | null;
 }
 
 export interface SectorSummary {
@@ -289,6 +334,11 @@ export interface AtlasBundle {
     form4_10b5_1_filtered_usd?: number;
     nlrb_open_cases_sampled?: number;
     nlrb_union_petitions_12m?: number;
+    contradictions_detected?: number;
+    high_contradictions_detected?: number;
+    debates_generated?: number;
+    editorial_notes_saved?: number;
+    taxonomy_counts?: Record<ExTaxonomy, number>;
   };
   sectors: SectorSummary[];
   companies: CompanyRecord[];

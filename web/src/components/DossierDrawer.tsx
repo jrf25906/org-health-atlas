@@ -1,15 +1,24 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { ExternalLink, ShieldCheck, X } from 'lucide-react';
-import { CompanyRecord, SignalEvent } from '../types';
+import { CompanyRecord, EditorialNote, ExTaxonomy, SignalEvent } from '../types';
 import { Seismograph } from './Seismograph';
+import { effectiveTaxonomy, taxonomyTone } from './BriefingView';
 
-export type LedgerTab = 'verified' | 'say_vs_do' | 'all' | 'anchors';
+export type LedgerTab = 'debate' | 'verified' | 'say_vs_do' | 'all' | 'anchors';
+
+const TAXONOMY_OPTIONS: ExTaxonomy[] = [
+  'Healthy Reset',
+  'Managed Transition',
+  'Acute Strain',
+  'Structural Rot',
+];
 
 interface DossierDrawerProps {
   company: CompanyRecord;
   showNoise: boolean;
   initialTab?: LedgerTab;
   onClose: () => void;
+  onNoteSaved?: (companyId: string, note: EditorialNote | null) => void;
 }
 
 function categoryBadge(ev: SignalEvent): { label: string; tone: 'vermilion' | 'ochre' | 'teal' | 'stone' } {
@@ -37,16 +46,68 @@ function categoryBadge(ev: SignalEvent): { label: string; tone: 'vermilion' | 'o
 export const DossierDrawer: React.FC<DossierDrawerProps> = ({
   company,
   showNoise,
-  initialTab = 'verified',
+  initialTab = 'debate',
   onClose,
+  onNoteSaved,
 }) => {
   const [tab, setTab] = useState<LedgerTab>(initialTab);
   const [selectedMonth, setSelectedMonth] = useState<string | null>(null);
+  const [draftTax, setDraftTax] = useState<ExTaxonomy | null>(company.editorial_note?.taxonomy ?? null);
+  const [draftConviction, setDraftConviction] = useState<'high' | 'medium' | 'watch'>(
+    company.editorial_note?.conviction ?? 'medium',
+  );
+  const [draftHeadline, setDraftHeadline] = useState<string>(company.editorial_note?.headline ?? '');
+  const [draftBody, setDraftBody] = useState<string>(company.editorial_note?.note_body ?? '');
+  const [saveState, setSaveState] = useState<'idle' | 'saving' | 'saved' | 'error'>('idle');
+  const [saveErr, setSaveErr] = useState<string>('');
 
   useEffect(() => {
     setTab(initialTab);
     setSelectedMonth(null);
-  }, [company.id, initialTab]);
+    setDraftTax(company.editorial_note?.taxonomy ?? null);
+    setDraftConviction(company.editorial_note?.conviction ?? 'medium');
+    setDraftHeadline(company.editorial_note?.headline ?? '');
+    setDraftBody(company.editorial_note?.note_body ?? '');
+    setSaveState('idle');
+    setSaveErr('');
+  }, [company.id, initialTab, company.editorial_note]);
+
+  const handleSaveNote = async (clearAll = false) => {
+    setSaveState('saving');
+    setSaveErr('');
+    const payload = clearAll
+      ? { company_id: company.id, taxonomy: null, conviction: 'medium', headline: '', note_body: '' }
+      : {
+          company_id: company.id,
+          taxonomy: draftTax,
+          conviction: draftConviction,
+          headline: draftHeadline,
+          note_body: draftBody,
+        };
+    try {
+      const res = await fetch('/api/editorial-note', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      });
+      if (!res.ok) {
+        const txt = await res.text();
+        throw new Error(txt || `Save failed (${res.status})`);
+      }
+      const data = (await res.json()) as { ok: boolean; note: EditorialNote | null };
+      if (clearAll) {
+        setDraftTax(null);
+        setDraftConviction('medium');
+        setDraftHeadline('');
+        setDraftBody('');
+      }
+      onNoteSaved?.(company.id, data.note ?? null);
+      setSaveState('saved');
+    } catch (err) {
+      setSaveState('error');
+      setSaveErr(err instanceof Error ? err.message : 'Local edit API unavailable in static mode');
+    }
+  };
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -85,15 +146,18 @@ export const DossierDrawer: React.FC<DossierDrawerProps> = ({
   }, [company.events, tab, selectedMonth]);
 
   const scoreTone =
-    company.metrics.turbulence_index >= 62
+    company.metrics.turbulence_index >= 68
       ? 'high'
-      : company.metrics.turbulence_index >= 35
+      : company.metrics.turbulence_index >= 40
       ? 'active'
       : 'calm';
 
   const hc = company.human_capital_diff;
   const proxy = company.proxy_governance;
   const roster = company.leadership_roster;
+  const debate = company.analyst_debate;
+  const contradictions = company.contradictions ?? [];
+  const effTax = effectiveTaxonomy(company);
 
   return (
     <div
@@ -276,7 +340,7 @@ export const DossierDrawer: React.FC<DossierDrawerProps> = ({
           showNoise={showNoise || tab === 'all'}
           height={118}
           onSelectMonth={(m) => {
-            if (tab === 'say_vs_do') setTab('verified');
+            if (tab === 'say_vs_do' || tab === 'debate') setTab('verified');
             setSelectedMonth((prev) => (prev === m ? null : m));
           }}
         />
@@ -302,7 +366,7 @@ export const DossierDrawer: React.FC<DossierDrawerProps> = ({
                 ({company.metrics.departures_12m} in 12m)
               </span>
             </span>
-            <span className="mini-lbl">Verified Exec Exits</span>
+            <span className="mini-lbl">Officer &amp; Board Exits</span>
           </div>
           <div className="mini-metric">
             <span className="mini-val" style={{ color: 'var(--ink-secondary)' }}>
@@ -327,6 +391,12 @@ export const DossierDrawer: React.FC<DossierDrawerProps> = ({
         {/* Signal Ledger Tabs */}
         <div className="ledger-tabs">
           <button
+            className={`pill ${tab === 'debate' ? 'active' : ''}`}
+            onClick={() => setTab('debate')}
+          >
+            Bull vs. Bear &amp; EX Notes{contradictions.length > 0 ? ` (${contradictions.length})` : ''}
+          </button>
+          <button
             className={`pill ${tab === 'verified' ? 'active' : ''}`}
             onClick={() => setTab('verified')}
           >
@@ -349,8 +419,182 @@ export const DossierDrawer: React.FC<DossierDrawerProps> = ({
           </button>
         </div>
 
-        {/* Say vs. Do 10-K Diff View */}
-        {tab === 'say_vs_do' ? (
+        {/* Stage 2: Rival Bull vs. Bear Debate, Cross-Signal Contradictions & James's EX Notes */}
+        {tab === 'debate' ? (
+          <div className="hc-diff-panel">
+            {/* 1. James's EX Taxonomy & Executive Notes Editor */}
+            <div className="ex-notes-panel">
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 8 }}>
+                <div className="exec-read-label" style={{ margin: 0 }}>
+                  Chief EX Editor Taxonomy &amp; Thesis Note
+                </div>
+                {effTax.label && (
+                  <span className={`tax-badge tone-${taxonomyTone(effTax.label)}`}>
+                    {effTax.source === 'editor' ? '★ Editor: ' : 'AI Draft: '}
+                    {effTax.label}
+                  </span>
+                )}
+              </div>
+
+              <div className="ex-tax-picker" role="group" aria-label="EX Taxonomy classification">
+                {TAXONOMY_OPTIONS.map((opt) => {
+                  const selected = draftTax === opt;
+                  return (
+                    <button
+                      key={opt}
+                      type="button"
+                      className={`pill ${selected ? 'active' : ''}`}
+                      onClick={() => {
+                        setDraftTax(selected ? null : opt);
+                        setSaveState('idle');
+                      }}
+                    >
+                      {opt}
+                    </button>
+                  );
+                })}
+                <select
+                  className="sort-select"
+                  value={draftConviction}
+                  onChange={(e) => {
+                    setDraftConviction(e.target.value as 'high' | 'medium' | 'watch');
+                    setSaveState('idle');
+                  }}
+                  aria-label="Conviction level"
+                >
+                  <option value="high">Conviction: High</option>
+                  <option value="medium">Conviction: Medium</option>
+                  <option value="watch">Conviction: Watch</option>
+                </select>
+              </div>
+
+              <input
+                type="text"
+                className="ex-input"
+                value={draftHeadline}
+                onChange={(e) => {
+                  setDraftHeadline(e.target.value);
+                  setSaveState('idle');
+                }}
+                placeholder="One-line executive thesis headline (e.g., 'Turnaround strain masking retail store culture drag')…"
+                aria-label="Executive note headline"
+              />
+
+              <textarea
+                className="ex-textarea"
+                value={draftBody}
+                onChange={(e) => {
+                  setDraftBody(e.target.value);
+                  setSaveState('idle');
+                }}
+                placeholder="Your seasoned EX judgment, pattern-recognition notes, or board-level takeaway (saved locally to SQLite & data/editorial_notes.json)…"
+                aria-label="Executive note body"
+              />
+
+              <div className="ex-notes-actions">
+                <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
+                  <button
+                    type="button"
+                    className="pill active"
+                    disabled={saveState === 'saving'}
+                    onClick={() => handleSaveNote(false)}
+                  >
+                    {saveState === 'saving' ? 'Saving…' : 'Save EX Note'}
+                  </button>
+                  {(company.editorial_note || draftTax || draftHeadline || draftBody) && (
+                    <button
+                      type="button"
+                      className="pill"
+                      disabled={saveState === 'saving'}
+                      onClick={() => handleSaveNote(true)}
+                    >
+                      Clear Override
+                    </button>
+                  )}
+                </div>
+                <span className="mono" style={{ fontSize: 11, color: saveState === 'error' ? 'var(--vermilion)' : 'var(--teal)' }}>
+                  {saveState === 'saved' && '✓ Saved to SQLite & editorial_notes.json'}
+                  {saveState === 'error' && `⚠ ${saveErr}`}
+                  {saveState === 'idle' && company.editorial_note?.updated_at && `Last saved ${new Date(company.editorial_note.updated_at).toLocaleDateString()}`}
+                </span>
+              </div>
+            </div>
+
+            {/* 2. Deterministic Cross-Signal Contradictions */}
+            {contradictions.length > 0 && (
+              <div>
+                <div className="kicker-title" style={{ marginBottom: 8 }}>
+                  Verified Cross-Signal Contradictions ({contradictions.length})
+                </div>
+                <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+                  {contradictions.map((item) => (
+                    <div key={item.id} className={`contradiction-card sev-${item.severity}`} style={{ cursor: 'default' }}>
+                      <div className="contradiction-title">{item.title}</div>
+                      <div className="contradiction-split">
+                        <div className="contradiction-col">
+                          <span className="contradiction-lbl">Surface / Filing Claim</span>
+                          <p>{item.claim_side}</p>
+                        </div>
+                        <div className="contradiction-col reality">
+                          <span className="contradiction-lbl">Contradicting Primary Reality</span>
+                          <p>{item.reality_side}</p>
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {/* 3. Rival Bull vs. Bear Analyst Debate */}
+            {debate ? (
+              <>
+                <div className="debate-columns">
+                  <div className="debate-box bull">
+                    <span className="debate-tag bull">BULL ANALYST · DISCIPLINE &amp; RENEWAL</span>
+                    <p className="debate-thesis">{debate.bull_thesis}</p>
+                    <ul className="debate-points">
+                      {debate.bull_points.map((pt, idx) => (
+                        <li key={idx}>{pt}</li>
+                      ))}
+                    </ul>
+                  </div>
+                  <div className="debate-box bear">
+                    <span className="debate-tag bear">BEAR ANALYST · ORG-HEALTH SKEPTIC</span>
+                    <p className="debate-thesis">{debate.bear_thesis}</p>
+                    <ul className="debate-points">
+                      {debate.bear_points.map((pt, idx) => (
+                        <li key={idx}>{pt}</li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+
+                <div className="editor-verdict-box">
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8, flexWrap: 'wrap', marginBottom: 6 }}>
+                    <span className="exec-read-label" style={{ margin: 0 }}>
+                      Chief EX Editor Synthesis ({debate.confidence} confidence · grounded in {debate.input_hash})
+                    </span>
+                    <span className={`tax-badge tone-${taxonomyTone(debate.suggested_taxonomy)}`}>
+                      AI Draft: {debate.suggested_taxonomy}
+                    </span>
+                  </div>
+                  <p className="serif" style={{ fontSize: 16, lineHeight: 1.5, margin: 0, color: 'var(--ink)' }}>
+                    {debate.editor_verdict}
+                  </p>
+                  <div className="watch-metric-strip">
+                    <span className="mono" style={{ fontSize: 10.5, textTransform: 'uppercase', letterSpacing: '0.06em', color: 'var(--ink-muted)', marginRight: 8 }}>
+                      90-Day Watch Metric:
+                    </span>
+                    <strong>{debate.key_watch_metric}</strong>
+                  </div>
+                </div>
+              </>
+            ) : (
+              <p className="clause-empty">Rival Bull vs. Bear debate has not yet been generated for this company.</p>
+            )}
+          </div>
+        ) : tab === 'say_vs_do' ? (
           hc ? (
             <div className="hc-diff-panel">
               <div className="hc-header-bar">

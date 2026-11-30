@@ -1317,3 +1317,323 @@ a:hover {
 .rto-seg.untagged {
   background: #d5cfc3;
 }
+
+/* Stage 2: EX Taxonomy, Cross-Signal Contradictions, Rival Bull vs. Bear Debate & Executive Notes */
+.taxonomy-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.taxonomy-card {
+  text-align: left;
+  background: var(--paper-elevated);
+  border: 1px solid var(--rule);
+  border-top: 3px solid var(--stone);
+  padding: 12px 14px;
+  cursor: pointer;
+  transition: border-color 120ms ease, background-color 120ms ease;
+}
+
+.taxonomy-card.tone-rot {
+  border-top-color: #8f1d14;
+}
+.taxonomy-card.tone-strain {
+  border-top-color: var(--vermilion);
+}
+.taxonomy-card.tone-transition {
+  border-top-color: var(--ochre);
+}
+.taxonomy-card.tone-reset {
+  border-top-color: var(--teal);
+}
+.taxonomy-card.active {
+  background: #f5f0e6;
+  border-color: var(--ink);
+}
+
+.taxonomy-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.taxonomy-card-desc {
+  font-size: 11.5px;
+  line-height: 1.4;
+  color: var(--ink-muted);
+}
+
+.tax-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 2px 7px;
+  border: 1px solid transparent;
+}
+
+.tax-badge.tone-rot {
+  background: rgba(143, 29, 20, 0.14);
+  color: #7a140d;
+  border-color: rgba(143, 29, 20, 0.35);
+}
+.tax-badge.tone-strain {
+  background: var(--vermilion-soft);
+  color: var(--vermilion);
+  border-color: rgba(191, 54, 38, 0.3);
+}
+.tax-badge.tone-transition {
+  background: rgba(180, 83, 9, 0.11);
+  color: var(--ochre);
+  border-color: rgba(180, 83, 9, 0.3);
+}
+.tax-badge.tone-reset {
+  background: var(--teal-soft);
+  color: var(--teal);
+  border-color: rgba(31, 101, 82, 0.3);
+}
+.tax-badge.tone-neutral {
+  background: var(--paper-inset);
+  color: var(--ink-muted);
+  border-color: var(--rule);
+}
+
+.debate-mini-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.debate-mini-line {
+  font-size: 12px;
+  line-height: 1.42;
+  color: var(--ink-secondary);
+}
+
+.debate-tag {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  padding: 1px 5px;
+  margin-right: 5px;
+}
+
+.debate-tag.bull {
+  background: var(--teal-soft);
+  color: var(--teal);
+}
+
+.debate-tag.bear {
+  background: var(--vermilion-soft);
+  color: var(--vermilion);
+}
+
+.contradiction-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.contradiction-card {
+  background: var(--paper-elevated);
+  border: 1px solid var(--rule);
+  border-left: 3px solid var(--ochre);
+  padding: 13px 15px;
+  cursor: pointer;
+  transition: border-color 120ms ease, background-color 120ms ease;
+}
+
+.contradiction-card.sev-high {
+  border-left-color: var(--vermilion);
+}
+
+.contradiction-card:hover {
+  background: #f5f0e6;
+}
+
+.contradiction-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.contradiction-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 8px;
+}
+
+.contradiction-split {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.contradiction-col {
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  padding: 8px 10px;
+}
+
+.contradiction-col.reality {
+  background: rgba(191, 54, 38, 0.04);
+  border-color: rgba(191, 54, 38, 0.22);
+}
+
+.contradiction-lbl {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-muted);
+  margin-bottom: 3px;
+}
+
+.contradiction-col p {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--ink-secondary);
+}
+
+/* Dossier Rival Debate & EX Notes Editor */
+.debate-columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.debate-box {
+  background: var(--paper-elevated);
+  border: 1px solid var(--rule);
+  border-top: 3px solid var(--stone);
+  padding: 14px 16px;
+}
+
+.debate-box.bull {
+  border-top-color: var(--teal);
+}
+
+.debate-box.bear {
+  border-top-color: var(--vermilion);
+}
+
+.debate-thesis {
+  font-family: var(--font-serif);
+  font-size: 15.5px;
+  line-height: 1.45;
+  color: var(--ink);
+  margin: 6px 0 10px;
+}
+
+.debate-points {
+  margin: 0;
+  padding-left: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 12.5px;
+  line-height: 1.48;
+  color: var(--ink-secondary);
+}
+
+.editor-verdict-box {
+  background: #f5f0e6;
+  border: 1px solid var(--rule-strong);
+  border-left: 3px solid var(--ink);
+  padding: 14px 16px;
+}
+
+.watch-metric-strip {
+  margin-top: 10px;
+  padding-top: 9px;
+  border-top: 1px dashed var(--rule-strong);
+  font-size: 12px;
+  color: var(--ink);
+}
+
+.ex-notes-panel {
+  background: var(--paper-elevated);
+  border: 1px solid var(--rule-strong);
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ex-tax-picker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.ex-input,
+.ex-textarea {
+  width: 100%;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  background: var(--paper);
+  border: 1px solid var(--rule-strong);
+  color: var(--ink);
+  padding: 8px 10px;
+}
+
+.ex-textarea {
+  min-height: 76px;
+  resize: vertical;
+  line-height: 1.48;
+}
+
+.ex-input:focus,
+.ex-textarea:focus {
+  outline: none;
+  border-color: var(--ink);
+}
+
+.ex-notes-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.card-ex-strip {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+
+@media (max-width: 900px) {
+  .taxonomy-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .contradiction-grid,
+  .debate-columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 560px) {
+  .taxonomy-strip,
+  .contradiction-split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

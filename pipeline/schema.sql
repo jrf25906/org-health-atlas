@@ -198,6 +198,46 @@ CREATE TABLE IF NOT EXISTS nlrb_cases (
     captured_at TEXT NOT NULL DEFAULT (datetime('now'))
 );
 
+-- Stage 2: Cross-Signal Contradictions, Rival Bull vs. Bear Debates, and Executive EX Notes
+CREATE TABLE IF NOT EXISTS company_contradictions (
+    id TEXT PRIMARY KEY,
+    company_id TEXT NOT NULL REFERENCES companies(id),
+    code TEXT NOT NULL,
+    title TEXT NOT NULL,
+    severity TEXT NOT NULL,         -- high | medium
+    claim_side TEXT NOT NULL,
+    reality_side TEXT NOT NULL,
+    evidence_json TEXT NOT NULL DEFAULT '{}',
+    updated_at TEXT NOT NULL DEFAULT (datetime('now'))
+);
+
+CREATE INDEX IF NOT EXISTS idx_contradictions_company
+    ON company_contradictions(company_id);
+
+CREATE TABLE IF NOT EXISTS company_debates (
+    company_id TEXT PRIMARY KEY REFERENCES companies(id),
+    input_hash TEXT NOT NULL,
+    suggested_taxonomy TEXT NOT NULL,   -- Healthy Reset | Managed Transition | Acute Strain | Structural Rot
+    confidence TEXT NOT NULL,           -- high | medium
+    bull_thesis TEXT NOT NULL,
+    bull_points_json TEXT NOT NULL,
+    bear_thesis TEXT NOT NULL,
+    bear_points_json TEXT NOT NULL,
+    editor_verdict TEXT NOT NULL,
+    key_watch_metric TEXT NOT NULL,
+    model_id TEXT NOT NULL,
+    generated_at TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS editorial_notes (
+    company_id TEXT PRIMARY KEY REFERENCES companies(id),
+    taxonomy TEXT,                      -- Healthy Reset | Managed Transition | Acute Strain | Structural Rot | NULL
+    conviction TEXT NOT NULL DEFAULT 'medium', -- high | medium | watch
+    headline TEXT NOT NULL DEFAULT '',
+    note_body TEXT NOT NULL DEFAULT '',
+    updated_at TEXT NOT NULL DEFAULT (datetime('now'))
+);
+
 
 
 

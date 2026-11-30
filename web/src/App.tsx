@@ -1,14 +1,15 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { ArrowUpRight } from 'lucide-react';
-import { AtlasBundle, CompanyRecord } from './types';
+import { AtlasBundle, CompanyRecord, EditorialNote, ExTaxonomy } from './types';
 import { Seismograph } from './components/Seismograph';
 import { DossierDrawer, LedgerTab } from './components/DossierDrawer';
 import { SayVsDoMatrix } from './components/SayVsDoMatrix';
 import { HiringWeather } from './components/HiringWeather';
 import { GovernanceMoat } from './components/GovernanceMoat';
+import { BriefingView, effectiveTaxonomy, taxonomyTone } from './components/BriefingView';
 
 type SortKey = 'turbulence' | 'rhetoric' | 'restructurings' | 'recent' | 'name';
-type ViewMode = 'seismograph' | 'say_vs_do' | 'governance' | 'weather';
+type ViewMode = 'seismograph' | 'briefing' | 'say_vs_do' | 'governance' | 'weather';
 
 function regimeTone(score: number): 'high' | 'active' | 'calm' {
   if (score >= 68) return 'high';
@@ -20,12 +21,13 @@ export const App: React.FC = () => {
   const [atlas, setAtlas] = useState<AtlasBundle | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [selectedSector, setSelectedSector] = useState<string>('ALL');
+  const [selectedTaxonomy, setSelectedTaxonomy] = useState<ExTaxonomy | 'ALL'>('ALL');
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [sortBy, setSortBy] = useState<SortKey>('turbulence');
   const [viewMode, setViewMode] = useState<ViewMode>('seismograph');
   const [showNoise, setShowNoise] = useState<boolean>(true);
-  const [activeCompany, setActiveCompany] = useState<CompanyRecord | null>(null);
-  const [drawerInitialTab, setDrawerInitialTab] = useState<LedgerTab>('verified');
+  const [activeCompanyId, setActiveCompanyId] = useState<string | null>(null);
+  const [drawerInitialTab, setDrawerInitialTab] = useState<LedgerTab>('debate');
   const [showMethodology, setShowMethodology] = useState<boolean>(false);
 
   useEffect(() => {
@@ -34,15 +36,48 @@ export const App: React.FC = () => {
         if (!res.ok) throw new Error(`Failed to load atlas snapshot (${res.status})`);
         return res.json();
       })
-      .then((data: AtlasBundle) => setAtlas(data))
+      .then(async (data: AtlasBundle) => {
+        // In local dev, overlay live editorial_notes.json if available so unsynced saves never lag
+        try {
+          const notesRes = await fetch('/api/editorial-notes');
+          if (notesRes.ok) {
+            const notesMap = (await notesRes.json()) as Record<string, EditorialNote>;
+            data = {
+              ...data,
+              companies: data.companies.map((c) =>
+                notesMap[c.id] !== undefined ? { ...c, editorial_note: notesMap[c.id] } : c,
+              ),
+            };
+          }
+        } catch {
+          // Static production mode — use published notes inside atlas.json
+        }
+        setAtlas(data);
+      })
       .catch((err: Error) => setError(err.message));
   }, []);
+
+  const handleNoteSaved = (companyId: string, note: EditorialNote | null) => {
+    setAtlas((prev) => {
+      if (!prev) return prev;
+      return {
+        ...prev,
+        companies: prev.companies.map((c) => (c.id === companyId ? { ...c, editorial_note: note } : c)),
+      };
+    });
+  };
+
+  const activeCompany = useMemo(
+    () => (atlas && activeCompanyId ? atlas.companies.find((c) => c.id === activeCompanyId) ?? null : null),
+    [atlas, activeCompanyId],
+  );
 
   const visibleCompanies = useMemo(() => {
     if (!atlas) return [];
     const q = searchQuery.trim().toLowerCase();
     const list = atlas.companies.filter((c) => {
       if (selectedSector !== 'ALL' && c.sector !== selectedSector) return false;
+      if (selectedTaxonomy !== 'ALL' && effectiveTaxonomy(c).label !== selectedTaxonomy) return false;
       if (q) {
         return (
           c.name.toLowerCase().includes(q) ||
@@ -76,7 +111,7 @@ export const App: React.FC = () => {
       }
     });
     return list;
-  }, [atlas, selectedSector, searchQuery, sortBy]);
+  }, [atlas, selectedSector, selectedTaxonomy, searchQuery, sortBy]);
 
   if (error) {
     return (
@@ -110,9 +145,9 @@ export const App: React.FC = () => {
   const aiPrior = atlas.summary.ai_mentions_prior ?? 0;
   const aiLatest = atlas.summary.ai_mentions_latest ?? 0;
 
-  const openDossier = (comp: CompanyRecord, tab: LedgerTab = 'verified') => {
+  const openDossier = (comp: CompanyRecord, tab: LedgerTab = 'debate') => {
     setDrawerInitialTab(tab);
-    setActiveCompany(comp);
+    setActiveCompanyId(comp.id);
   };
 
   return (
@@ -265,6 +300,13 @@ export const App: React.FC = () => {
             Seismograph Wall
           </button>
           <button
+            className={`pill ${viewMode === 'briefing' ? 'active' : ''}`}
+            onClick={() => setViewMode('briefing')}
+          >
+            Briefing &amp; Contradictions
+            {atlas.summary.contradictions_detected ? ` (${atlas.summary.contradictions_detected})` : ''}
+          </button>
+          <button
             className={`pill ${viewMode === 'say_vs_do' ? 'active' : ''}`}
             onClick={() => setViewMode('say_vs_do')}
           >
@@ -325,6 +367,19 @@ export const App: React.FC = () => {
 
               <select
                 className="sort-select"
+                value={selectedTaxonomy}
+                onChange={(e) => setSelectedTaxonomy(e.target.value as ExTaxonomy | 'ALL')}
+                aria-label="Filter by EX Taxonomy"
+              >
+                <option value="ALL">EX Taxonomy: All</option>
+                <option value="Structural Rot">Structural Rot</option>
+                <option value="Acute Strain">Acute Strain</option>
+                <option value="Managed Transition">Managed Transition</option>
+                <option value="Healthy Reset">Healthy Reset</option>
+              </select>
+
+              <select
+                className="sort-select"
                 value={sortBy}
                 onChange={(e) => setSortBy(e.target.value as SortKey)}
                 aria-label="Sort companies"
@@ -340,7 +395,12 @@ export const App: React.FC = () => {
         </div>
       </div>
 
-      {viewMode === 'say_vs_do' ? (
+      {viewMode === 'briefing' ? (
+        <BriefingView
+          companies={visibleCompanies}
+          onOpenDebate={(comp) => openDossier(comp, 'debate')}
+        />
+      ) : viewMode === 'say_vs_do' ? (
         <SayVsDoMatrix
           companies={visibleCompanies}
           onOpenDossier={(comp) => openDossier(comp, 'say_vs_do')}
@@ -383,16 +443,18 @@ export const App: React.FC = () => {
             {visibleCompanies.map((comp) => {
               const tone = regimeTone(comp.metrics.turbulence_index);
               const hc = comp.human_capital_diff;
+              const effTax = effectiveTaxonomy(comp);
+              const contrCount = (comp.contradictions ?? []).length;
               return (
                 <article
                   key={comp.id}
                   className="specimen-card"
-                  onClick={() => openDossier(comp, 'verified')}
+                  onClick={() => openDossier(comp, 'debate')}
                   tabIndex={0}
                   onKeyDown={(e) => {
                     if (e.key === 'Enter' || e.key === ' ') {
                       e.preventDefault();
-                      openDossier(comp, 'verified');
+                      openDossier(comp, 'debate');
                     }
                   }}
                 >
@@ -412,6 +474,24 @@ export const App: React.FC = () => {
                       <span className={`regime-tag ${tone}`}>{comp.metrics.regime}</span>
                     </div>
                   </div>
+
+                  {(effTax.label || contrCount > 0) && (
+                    <div className="card-ex-strip">
+                      {effTax.label ? (
+                        <span className={`tax-badge tone-${taxonomyTone(effTax.label)}`}>
+                          {effTax.source === 'editor' ? '★ ' : ''}
+                          {effTax.label}
+                        </span>
+                      ) : (
+                        <span />
+                      )}
+                      {contrCount > 0 && (
+                        <span className="mono" style={{ fontSize: 10.5, color: 'var(--vermilion)', fontWeight: 600 }}>
+                          {contrCount} contradiction{contrCount === 1 ? '' : 's'}
+                        </span>
+                      )}
+                    </div>
+                  )}
 
                   <Seismograph data={comp.monthly_waveform} showNoise={showNoise} height={82} />
 
@@ -600,6 +680,20 @@ export const App: React.FC = () => {
                 than assumed on-site).
               </p>
             </div>
+            <div className="event-card">
+              <h3 className="event-title">4. Cross-Signal Contradictions &amp; Bull vs. Bear Desk</h3>
+              <p className="event-summary">
+                • <strong>Contradictions:</strong> 100% deterministic rules comparing all 8 verified layers (e.g.,
+                Silent Shrink: ≥1,000 WARN workers with zero Item 2.05 filings; Insider Divergence: ≥$5M discretionary
+                officer Form 4 sales into active strain).<br />
+                • <strong>Rival Analyst Debate:</strong> Permanently cached per company input-hash (
+                <span className="mono">data/cache_debates/</span>) and locked strictly to verified dossier facts (zero
+                Glassdoor/Blind/stock-price fabrication).<br />
+                • <strong>EX Taxonomy:</strong> Badges distinguish <span className="mono">AI Draft</span> suggestions
+                from <span className="mono">★ Editor Locked</span> overrides persisted in SQLite and{' '}
+                <span className="mono">data/editorial_notes.json</span>.
+              </p>
+            </div>
           </div>
         </div>
       )}
@@ -609,7 +703,8 @@ export const App: React.FC = () => {
           company={activeCompany}
           showNoise={showNoise}
           initialTab={drawerInitialTab}
-          onClose={() => setActiveCompany(null)}
+          onClose={() => setActiveCompanyId(null)}
+          onNoteSaved={handleNoteSaved}
         />
       )}
     </div>
