@@ -507,6 +507,27 @@ def rebuild_atlas_json(conn: sqlite3.Connection) -> None:
         d["sample_titles"] = json.loads(d.pop("sample_titles_json") or "[]")
         ats_rows[d["company_id"]] = d
 
+    # Proxy governance audit per company (if any)
+    proxy_rows: dict[str, dict] = {}
+    for r in conn.execute("SELECT * FROM proxy_governance").fetchall():
+        proxy_rows[r["company_id"]] = dict(r)
+
+    # Latest leadership roster snapshot per company (if any)
+    lead_rows: dict[str, dict] = {}
+    for r in conn.execute(
+        """
+        SELECT l.* FROM leadership_snapshots l
+        INNER JOIN (
+            SELECT company_id, MAX(id) AS max_id FROM leadership_snapshots GROUP BY company_id
+        ) latest ON l.id = latest.max_id
+        """
+    ).fetchall():
+        d = dict(r)
+        d["roster"] = json.loads(d.pop("roster_json") or "[]")
+        d["added"] = json.loads(d.pop("added_json") or "[]")
+        d["removed"] = json.loads(d.pop("removed_json") or "[]")
+        lead_rows[d["company_id"]] = d
+
     events_by_comp: dict[str, list[dict]] = defaultdict(list)
     for ev in all_events:
         ev["metadata"] = json.loads(ev.pop("metadata_json") or "{}")
@@ -574,6 +595,8 @@ def rebuild_atlas_json(conn: sqlite3.Connection) -> None:
             "events": evs,
             "human_capital_diff": hc_diff,
             "ats_pulse": ats_rows.get(comp["id"]),
+            "proxy_governance": proxy_rows.get(comp["id"]),
+            "leadership_roster": lead_rows.get(comp["id"]),
         }
         enriched_companies.append(entry)
         sector_buckets[comp["sector"]].append(entry)
@@ -634,6 +657,28 @@ def rebuild_atlas_json(conn: sqlite3.Connection) -> None:
     total_open_roles = sum(
         c["ats_pulse"]["total_open_roles"] for c in enriched_companies if c.get("ats_pulse") and c["ats_pulse"]["status"] == "live"
     )
+    proxy_ratios = [
+        c["proxy_governance"]["ceo_pay_ratio_latest"]
+        for c in enriched_companies
+        if c.get("proxy_governance") and c["proxy_governance"].get("ceo_pay_ratio_latest")
+    ]
+    median_pay_ratio = sorted(proxy_ratios)[len(proxy_ratios) // 2] if proxy_ratios else None
+    bonus_mods_removed = sum(
+        1
+        for c in enriched_companies
+        if c.get("proxy_governance") and c["proxy_governance"].get("bonus_modifier_shift") == "removed"
+    )
+    high_dissent_count = sum(
+        1
+        for c in enriched_companies
+        if c.get("proxy_governance")
+        and c["proxy_governance"].get("say_on_pay_dissent_pct") is not None
+        and c["proxy_governance"]["say_on_pay_dissent_pct"] >= 15.0
+    )
+    leadership_rosters_tracked = sum(1 for c in enriched_companies if c.get("leadership_roster"))
+    silent_exits_detected = sum(
+        len(c["leadership_roster"]["removed"]) for c in enriched_companies if c.get("leadership_roster")
+    )
 
     payload = {
         "generated_at": datetime.now(timezone.utc).isoformat(),
@@ -655,6 +700,12 @@ def rebuild_atlas_json(conn: sqlite3.Connection) -> None:
             "warn_workers_affected": warn_workers_total,
             "ats_live_feeds": live_ats_count,
             "ats_total_open_roles": total_open_roles,
+            "proxy_ratios_tracked": len(proxy_ratios),
+            "median_ceo_pay_ratio": median_pay_ratio,
+            "bonus_modifiers_removed": bonus_mods_removed,
+            "high_say_on_pay_dissent": high_dissent_count,
+            "leadership_rosters_tracked": leadership_rosters_tracked,
+            "silent_exec_exits_detected": silent_exits_detected,
         },
         "sectors": sectors,
         "companies": enriched_companies,

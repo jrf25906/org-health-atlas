@@ -117,6 +117,48 @@ export interface HumanCapitalDiff {
   dropped_clauses: RhetoricClause[];
 }
 
+export interface ProxyGovernance {
+  company_id: string;
+  prior_proxy_fy: string | null;
+  latest_proxy_fy: string | null;
+  prior_proxy_url: string | null;
+  latest_proxy_url: string | null;
+  ceo_pay_ratio_prior: number | null;
+  ceo_pay_ratio_latest: number | null;
+  median_worker_pay_prior: number | null;
+  median_worker_pay_latest: number | null;
+  ceo_total_comp_prior: number | null;
+  ceo_total_comp_latest: number | null;
+  bonus_modifier_prior: string | null;
+  bonus_modifier_latest: string | null;
+  bonus_modifier_shift: 'removed' | 'added' | 'retained' | 'none' | null;
+  bonus_modifier_excerpt: string | null;
+  pay_ratio_excerpt: string | null;
+  say_on_pay_date: string | null;
+  say_on_pay_approval_pct: number | null;
+  say_on_pay_dissent_pct: number | null;
+  say_on_pay_url: string | null;
+}
+
+export interface ExecOfficer {
+  name: string;
+  age: number | null;
+  title: string;
+}
+
+export interface LeadershipRoster {
+  company_id: string;
+  captured_at: string;
+  source_type: string;
+  source_url: string;
+  prior_fy: string | null;
+  latest_fy: string | null;
+  roster_count: number;
+  roster: ExecOfficer[];
+  added: ExecOfficer[];
+  removed: ExecOfficer[];
+}
+
 export interface CompanyRecord {
   id: string;
   ticker: string;
@@ -133,6 +175,8 @@ export interface CompanyRecord {
   events: SignalEvent[];
   human_capital_diff?: HumanCapitalDiff | null;
   ats_pulse?: AtsPulse | null;
+  proxy_governance?: ProxyGovernance | null;
+  leadership_roster?: LeadershipRoster | null;
 }
 
 export interface SectorSummary {
@@ -174,6 +218,12 @@ export interface AtlasBundle {
     warn_workers_affected?: number;
     ats_live_feeds?: number;
     ats_total_open_roles?: number;
+    proxy_ratios_tracked?: number;
+    median_ceo_pay_ratio?: number | null;
+    bonus_modifiers_removed?: number;
+    high_say_on_pay_dissent?: number;
+    leadership_rosters_tracked?: number;
+    silent_exec_exits_detected?: number;
   };
   sectors: SectorSummary[];
   companies: CompanyRecord[];

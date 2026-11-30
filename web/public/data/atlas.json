@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-30T03:30:00.277952+00:00",
+  "generated_at": "2026-11-30T03:42:15.252190+00:00",
   "window_months": 36,
   "summary": {
     "companies_tracked": 25,
@@ -10,14 +10,20 @@
     "exec_departures": 106,
     "noise_filtered_by_skeptic": 96,
     "ten_k_diffs_analyzed": 25,
-    "dei_mentions_prior": 194,
-    "dei_mentions_latest": 96,
+    "dei_mentions_prior": 196,
+    "dei_mentions_latest": 99,
     "ai_mentions_prior": 4,
     "ai_mentions_latest": 13,
     "warn_events_matched": 15,
     "warn_workers_affected": 7336,
     "ats_live_feeds": 14,
-    "ats_total_open_roles": 44103
+    "ats_total_open_roles": 44103,
+    "proxy_ratios_tracked": 22,
+    "median_ceo_pay_ratio": 421,
+    "bonus_modifiers_removed": 1,
+    "high_say_on_pay_dissent": 3,
+    "leadership_rosters_tracked": 10,
+    "silent_exec_exits_detected": 10
   },
   "sectors": [
     {
@@ -1270,9 +1276,9 @@
         "latest_filed_at": "2026-02-24",
         "prior_url": "https://www.sec.gov/Archives/edgar/data/1811210/000162828025007725/lcid-20241231.htm",
         "latest_url": "https://www.sec.gov/Archives/edgar/data/1811210/000162828026011053/lcid-20251231.htm",
-        "prior_word_count": 887,
-        "latest_word_count": 874,
-        "word_delta_pct": -1,
+        "prior_word_count": 878,
+        "latest_word_count": 864,
+        "word_delta_pct": -2,
         "prior_headcount": 6800,
         "latest_headcount": 9000,
         "headcount_delta_pct": 32.4,
@@ -1414,7 +1420,31 @@
             "mode": "onsite"
           }
         ]
-      }
+      },
+      "proxy_governance": {
+        "company_id": "lcid",
+        "prior_proxy_fy": "FY2025",
+        "latest_proxy_fy": "FY2026",
+        "prior_proxy_url": "https://www.sec.gov/Archives/edgar/data/1811210/000110465925071213/tm2520956-5_def14a.htm",
+        "latest_proxy_url": "https://www.sec.gov/Archives/edgar/data/1811210/000162828026026842/lcid-20260423.htm",
+        "ceo_pay_ratio_prior": null,
+        "ceo_pay_ratio_latest": 66,
+        "median_worker_pay_prior": null,
+        "median_worker_pay_latest": 147069,
+        "ceo_total_comp_prior": null,
+        "ceo_total_comp_latest": 9768725,
+        "bonus_modifier_prior": "none",
+        "bonus_modifier_latest": "none",
+        "bonus_modifier_shift": "none",
+        "bonus_modifier_excerpt": null,
+        "pay_ratio_excerpt": "Winterhoff, our interim CEO, was $9,768,725; \u25a0the Annual Total Compensation of our median employee was $147,069; and \u25a0the ratio of these two amounts was 66 to 1.",
+        "say_on_pay_date": "2026-06-04",
+        "say_on_pay_approval_pct": 97.9,
+        "say_on_pay_dissent_pct": 2.1,
+        "say_on_pay_url": "https://www.sec.gov/Archives/edgar/data/1811210/000162828026041205/lcid-20260604.htm",
+        "updated_at": "2026-11-30T03:42:14.217384+00:00"
+      },
+      "leadership_roster": null
     },
     {
       "id": "sbux",
@@ -2415,9 +2445,9 @@
         "latest_filed_at": "2026-11-12",
         "prior_url": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm",
         "latest_url": "https://www.sec.gov/Archives/edgar/data/829224/000082922426000162/sbux-20260927.htm",
-        "prior_word_count": 1316,
-        "latest_word_count": 1218,
-        "word_delta_pct": -7,
+        "prior_word_count": 1311,
+        "latest_word_count": 1212,
+        "word_delta_pct": -8,
         "prior_headcount": 381000,
         "latest_headcount": 306000,
         "headcount_delta_pct": -19.7,
@@ -2578,6 +2608,74 @@
             "title": "store manager, Keswick, ON",
             "location": "Keswick, Ontario, Canada",
             "mode": "onsite"
+          }
+        ]
+      },
+      "proxy_governance": {
+        "company_id": "sbux",
+        "prior_proxy_fy": "FY2025",
+        "latest_proxy_fy": "FY2026",
+        "prior_proxy_url": "https://www.sec.gov/Archives/edgar/data/829224/000121390025006516/ea0224926-02.htm",
+        "latest_proxy_url": "https://www.sec.gov/Archives/edgar/data/829224/000121390026007780/ea0270973-01.htm",
+        "ceo_pay_ratio_prior": 6666,
+        "ceo_pay_ratio_latest": 1794,
+        "median_worker_pay_prior": null,
+        "median_worker_pay_latest": null,
+        "ceo_total_comp_prior": null,
+        "ceo_total_comp_latest": null,
+        "bonus_modifier_prior": "active",
+        "bonus_modifier_latest": "active",
+        "bonus_modifier_shift": "retained",
+        "bonus_modifier_excerpt": "The Compensation Committee assessed individual performance against key components of our \"Back to Starbucks\" strategy and promotion of a culture of belonging, joy, and sustainability (\"Values Initiatives\").",
+        "pay_ratio_excerpt": "The ratio of our ceo's annual total compensation to our median employee's annual total compensation for fiscal year 2025 is 1,794 to 1.",
+        "say_on_pay_date": "2026-03-25",
+        "say_on_pay_approval_pct": 88.6,
+        "say_on_pay_dissent_pct": 11.4,
+        "say_on_pay_url": "https://www.sec.gov/Archives/edgar/data/829224/000082922426000058/sbux-20260325.htm",
+        "updated_at": "2026-11-30T03:42:14.746720+00:00"
+      },
+      "leadership_roster": {
+        "id": 8,
+        "company_id": "sbux",
+        "captured_at": "2026-11-30T03:40:15.562663+00:00",
+        "source_type": "sec_10k_officers",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/829224/000082922426000162/sbux-20260927.htm",
+        "prior_fy": "FY2025",
+        "latest_fy": "FY2026",
+        "roster_count": 5,
+        "roster": [
+          {
+            "name": "Brian Niccol",
+            "age": null,
+            "title": "52 chairman and chief executive officer"
+          },
+          {
+            "name": "Cathy R. Smith",
+            "age": 63,
+            "title": "executive vice president, chief financial officer"
+          },
+          {
+            "name": "Mike Grams",
+            "age": null,
+            "title": "56 executive vice president, chief operating officer"
+          },
+          {
+            "name": "Brady Brewer",
+            "age": null,
+            "title": "53 chief executive officer, Starbucks International"
+          },
+          {
+            "name": "Sara Kelly",
+            "age": null,
+            "title": "47 executive vice president, chief partner officer"
+          }
+        ],
+        "added": [],
+        "removed": [
+          {
+            "name": "Pilar Ramos",
+            "age": null,
+            "title": "53 executive vice president, chief legal officer"
           }
         ]
       }
@@ -3637,8 +3735,8 @@
         "latest_filed_at": "2026-07-15",
         "prior_url": "https://www.sec.gov/Archives/edgar/data/320187/000032018725000047/nke-20250531.htm",
         "latest_url": "https://www.sec.gov/Archives/edgar/data/320187/000032018726000088/nke-20260531.htm",
-        "prior_word_count": 1193,
-        "latest_word_count": 1136,
+        "prior_word_count": 1181,
+        "latest_word_count": 1125,
         "word_delta_pct": -5,
         "prior_headcount": 77800,
         "latest_headcount": 73000,
@@ -3697,7 +3795,7 @@
         ],
         "added_clauses": [
           {
-            "text": "\u2022 We provide a hybrid work approach for the majority of corporate employees.",
+            "text": "\u2022We provide a hybrid work approach for the majority of corporate employees.",
             "themes": [
               "RTO & Workplace Mode"
             ],
@@ -3711,14 +3809,14 @@
             "relevance": 9
           },
           {
-            "text": "\u2022 We provide military leave benefits for eligible employees.",
+            "text": "\u2022We provide military leave benefits for eligible employees.",
             "themes": [
               "Pay & Wellbeing"
             ],
             "relevance": 7
           },
           {
-            "text": "\u2022 We offer free access to our sport centers at the Philip H.",
+            "text": "\u2022We offer free access to our sport centers at the Philip H.",
             "themes": [],
             "relevance": 0
           }
@@ -3733,21 +3831,21 @@
             "relevance": 16
           },
           {
-            "text": "\u2022 We provide a hybrid work approach for the majority of employees, as well as a Four Week Flex program, which provides employees an opportunity to work remotely for up to four weeks per year.",
+            "text": "\u2022We provide a hybrid work approach for the majority of employees, as well as a Four Week Flex program, which provides employees an opportunity to work remotely for up to four weeks per year.",
             "themes": [
               "RTO & Workplace Mode"
             ],
             "relevance": 15
           },
           {
-            "text": "\u2022 We offer a Well-Being Week where we close our corporate offices for a full week in the summer and Well-Being Days for our teammates in our retail stores and distribution centers, and encourage our teammates to focus on their well-being.",
+            "text": "\u2022We offer a Well-Being Week where we close our corporate offices for a full week in the summer and Well-Being Days for our teammates in our retail stores and distribution centers, and encourage our teammates to focus on their well-being.",
             "themes": [
               "Pay & Wellbeing"
             ],
             "relevance": 6
           },
           {
-            "text": "\u2022 Our Military Leave benefit provides up to 12 weeks of paid time off every 12 months.",
+            "text": "\u2022Our Military Leave benefit provides up to 12 weeks of paid time off every 12 months.",
             "themes": [],
             "relevance": 2
           }
@@ -3798,7 +3896,31 @@
             "mode": "hybrid"
           }
         ]
-      }
+      },
+      "proxy_governance": {
+        "company_id": "nke",
+        "prior_proxy_fy": "FY2025",
+        "latest_proxy_fy": "FY2026",
+        "prior_proxy_url": "https://www.sec.gov/Archives/edgar/data/320187/000032018725000048/nke-20250717.htm",
+        "latest_proxy_url": "https://www.sec.gov/Archives/edgar/data/320187/000032018726000089/nke-20260715.htm",
+        "ceo_pay_ratio_prior": 545,
+        "ceo_pay_ratio_latest": 746,
+        "median_worker_pay_prior": 48723,
+        "median_worker_pay_latest": 48695,
+        "ceo_total_comp_prior": 26554035,
+        "ceo_total_comp_latest": 36326470,
+        "bonus_modifier_prior": "none",
+        "bonus_modifier_latest": "none",
+        "bonus_modifier_shift": "none",
+        "bonus_modifier_excerpt": null,
+        "pay_ratio_excerpt": "Hill, was $36,340,876; and \u2022Based on this information, the estimated ratio of the annual total compensation of our CEO to the median annual total compensation of all other NIKE employees was 746 to 1.",
+        "say_on_pay_date": "2026-09-08",
+        "say_on_pay_approval_pct": 67.8,
+        "say_on_pay_dissent_pct": 32.2,
+        "say_on_pay_url": "https://www.sec.gov/Archives/edgar/data/320187/000032018726000143/nke-20260908.htm",
+        "updated_at": "2026-11-30T03:42:14.542008+00:00"
+      },
+      "leadership_roster": null
     },
     {
       "id": "tgt",
@@ -4837,7 +4959,31 @@
             "mode": "onsite"
           }
         ]
-      }
+      },
+      "proxy_governance": {
+        "company_id": "tgt",
+        "prior_proxy_fy": "FY2025",
+        "latest_proxy_fy": "FY2026",
+        "prior_proxy_url": "https://www.sec.gov/Archives/edgar/data/27419/000162828025020275/tgt-20250428.htm",
+        "latest_proxy_url": "https://www.sec.gov/Archives/edgar/data/27419/000162828026027508/tgt-20260426.htm",
+        "ceo_pay_ratio_prior": 753,
+        "ceo_pay_ratio_latest": 794,
+        "median_worker_pay_prior": 27090,
+        "median_worker_pay_latest": 27506,
+        "ceo_total_comp_prior": 20407603,
+        "ceo_total_comp_latest": 21830088,
+        "bonus_modifier_prior": "none",
+        "bonus_modifier_latest": "none",
+        "bonus_modifier_shift": "none",
+        "bonus_modifier_excerpt": null,
+        "pay_ratio_excerpt": "The resulting ratio of our CEO's total annual compensation to that of the median Team Member for Fiscal 2025 is 794 to 1.",
+        "say_on_pay_date": null,
+        "say_on_pay_approval_pct": null,
+        "say_on_pay_dissent_pct": null,
+        "say_on_pay_url": null,
+        "updated_at": "2026-11-30T03:42:14.840400+00:00"
+      },
+      "leadership_roster": null
     },
     {
       "id": "uaa",
@@ -5770,12 +5916,12 @@
         "latest_filed_at": "2026-05-19",
         "prior_url": "https://www.sec.gov/Archives/edgar/data/1336917/000133691725000078/ua-20250331.htm",
         "latest_url": "https://www.sec.gov/Archives/edgar/data/1336917/000133691726000073/ua-20260331.htm",
-        "prior_word_count": 921,
-        "latest_word_count": 909,
+        "prior_word_count": 919,
+        "latest_word_count": 907,
         "word_delta_pct": -1,
-        "prior_headcount": null,
-        "latest_headcount": null,
-        "headcount_delta_pct": null,
+        "prior_headcount": 14400,
+        "latest_headcount": 14100,
+        "headcount_delta_pct": -2.1,
         "rhetoric_shift_score": 4,
         "headline": "Human Capital framing remained largely steady year-over-year.",
         "themes": [
@@ -5845,7 +5991,96 @@
           }
         ]
       },
-      "ats_pulse": null
+      "ats_pulse": null,
+      "proxy_governance": {
+        "company_id": "uaa",
+        "prior_proxy_fy": "FY2025",
+        "latest_proxy_fy": "FY2026",
+        "prior_proxy_url": "https://www.sec.gov/Archives/edgar/data/1336917/000133691725000112/ua-20250626.htm",
+        "latest_proxy_url": "https://www.sec.gov/Archives/edgar/data/1336917/000133691726000102/ua-20260715.htm",
+        "ceo_pay_ratio_prior": 874,
+        "ceo_pay_ratio_latest": 948,
+        "median_worker_pay_prior": null,
+        "median_worker_pay_latest": null,
+        "ceo_total_comp_prior": null,
+        "ceo_total_comp_latest": null,
+        "bonus_modifier_prior": "none",
+        "bonus_modifier_latest": "none",
+        "bonus_modifier_shift": "none",
+        "bonus_modifier_excerpt": null,
+        "pay_ratio_excerpt": "Plank to our estimated median employee was approximately 948 to 1.",
+        "say_on_pay_date": null,
+        "say_on_pay_approval_pct": null,
+        "say_on_pay_dissent_pct": null,
+        "say_on_pay_url": null,
+        "updated_at": "2026-11-30T03:42:15.049535+00:00"
+      },
+      "leadership_roster": {
+        "id": 9,
+        "company_id": "uaa",
+        "captured_at": "2026-11-30T03:40:15.562663+00:00",
+        "source_type": "sec_10k_officers",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/1336917/000133691726000073/ua-20260331.htm",
+        "prior_fy": "FY2025",
+        "latest_fy": "FY2026",
+        "roster_count": 6,
+        "roster": [
+          {
+            "name": "Kevin Plank",
+            "age": 53,
+            "title": "President and Chief Executive Officer"
+          },
+          {
+            "name": "Reza Taleghani",
+            "age": 53,
+            "title": "Chief Financial Officer"
+          },
+          {
+            "name": "Eric Liedtke",
+            "age": 59,
+            "title": "Chief Marketing Officer and Executive Vice President, Strategy"
+          },
+          {
+            "name": "Adam Peake",
+            "age": 57,
+            "title": "President of the Americas"
+          },
+          {
+            "name": "Mehri Shadman",
+            "age": 44,
+            "title": "Chief Legal Officer and Corporate Secretary"
+          },
+          {
+            "name": "Kara Trent",
+            "age": 46,
+            "title": "Chief Merchandising Officer"
+          }
+        ],
+        "added": [
+          {
+            "name": "Reza Taleghani",
+            "age": 53,
+            "title": "Chief Financial Officer"
+          },
+          {
+            "name": "Adam Peake",
+            "age": 57,
+            "title": "President of the Americas"
+          }
+        ],
+        "removed": [
+          {
+            "name": "David Bergman",
+            "age": 52,
+            "title": "Chief Financial Officer"
+          },
+          {
+            "name": "Yassine Saidi",
+            "age": 47,
+            "title": "Chief Product Officer"
+          }
+        ]
+      }
     },
     {
       "id": "crm",
@@ -6844,6 +7079,100 @@
             "mode": "onsite"
           }
         ]
+      },
+      "proxy_governance": {
+        "company_id": "crm",
+        "prior_proxy_fy": "FY2025",
+        "latest_proxy_fy": "FY2026",
+        "prior_proxy_url": "https://www.sec.gov/Archives/edgar/data/1108524/000110852425000009/crm-20250424.htm",
+        "latest_proxy_url": "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000085/crm-20260416.htm",
+        "ceo_pay_ratio_prior": null,
+        "ceo_pay_ratio_latest": null,
+        "median_worker_pay_prior": null,
+        "median_worker_pay_latest": null,
+        "ceo_total_comp_prior": null,
+        "ceo_total_comp_latest": null,
+        "bonus_modifier_prior": "none",
+        "bonus_modifier_latest": "none",
+        "bonus_modifier_shift": "none",
+        "bonus_modifier_excerpt": null,
+        "pay_ratio_excerpt": null,
+        "say_on_pay_date": "2025-06-05",
+        "say_on_pay_approval_pct": 76.9,
+        "say_on_pay_dissent_pct": 23.1,
+        "say_on_pay_url": "https://www.sec.gov/Archives/edgar/data/1108524/000110852425000033/crm-20250605.htm",
+        "updated_at": "2026-11-30T03:42:14.665389+00:00"
+      },
+      "leadership_roster": {
+        "id": 7,
+        "company_id": "crm",
+        "captured_at": "2026-11-30T03:40:15.562663+00:00",
+        "source_type": "sec_10k_officers",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000060/crm-20260131.htm",
+        "prior_fy": "FY2025",
+        "latest_fy": "FY2026",
+        "roster_count": 7,
+        "roster": [
+          {
+            "name": "Marc Benioff",
+            "age": 61,
+            "title": "Chair of the Board, CEO and co-Founder"
+          },
+          {
+            "name": "Parker Harris",
+            "age": 59,
+            "title": "Director, Chief Technology Officer, Slack and co-Founder"
+          },
+          {
+            "name": "Miguel Milano",
+            "age": 57,
+            "title": "President and Chief Revenue Officer"
+          },
+          {
+            "name": "Sabastian Niles",
+            "age": 46,
+            "title": "President and Chief Legal Officer"
+          },
+          {
+            "name": "Sundeep Reddy",
+            "age": 53,
+            "title": "Executive Vice President and Chief Accounting Officer"
+          },
+          {
+            "name": "Srinivas Tallapragada",
+            "age": 56,
+            "title": "President and Chief Engineering Officer and Customer Success Officer"
+          },
+          {
+            "name": "Robin Washington",
+            "age": 63,
+            "title": "Director, President and Chief Operating and Financial Officer"
+          }
+        ],
+        "added": [
+          {
+            "name": "Robin Washington",
+            "age": 63,
+            "title": "Director, President and Chief Operating and Financial Officer"
+          }
+        ],
+        "removed": [
+          {
+            "name": "Brian Millham",
+            "age": 55,
+            "title": "President and Chief Operating Officer"
+          },
+          {
+            "name": "David Schmaier",
+            "age": 61,
+            "title": "President and Chief Product and Impact Officer"
+          },
+          {
+            "name": "Amy Weaver",
+            "age": 57,
+            "title": "President and Chief Financial Officer"
+          }
+        ]
       }
     },
     {
@@ -7666,8 +7995,8 @@
         "latest_filed_at": "2026-02-13",
         "prior_url": "https://www.sec.gov/Archives/edgar/data/1543151/000154315125000008/uber-20241231.htm",
         "latest_url": "https://www.sec.gov/Archives/edgar/data/1543151/000154315126000015/uber-20251231.htm",
-        "prior_word_count": 1415,
-        "latest_word_count": 1506,
+        "prior_word_count": 1400,
+        "latest_word_count": 1489,
         "word_delta_pct": 6,
         "prior_headcount": 31100,
         "latest_headcount": 34000,
@@ -7733,42 +8062,42 @@
             "relevance": 12
           },
           {
-            "text": "\u25e6 Spain: In 2024, Uber Eats and the UGT (Uni\u00f3n General de Trabajadores) signed a memorandum of understanding aimed at improving working conditions for platform workers across the entire delivery sector, focusing on safety, training, and collective representation.",
+            "text": "\u25e6Spain: In 2024, Uber Eats and the UGT (Uni\u00f3n General de Trabajadores) signed a memorandum of understanding aimed at improving working conditions for platform workers across the entire delivery sector, focusing on safety, training, and collective representation.",
             "themes": [
               "Safety, Retention & Labor"
             ],
             "relevance": 9
           },
           {
-            "text": "\u25e6 Global: We renewed our agreement with the ITF (International Transport Workers' Federation), a democratic, affiliate-led federation of over 700 transport workers' unions from 150 countries, representing 16.5 million workers.",
+            "text": "\u25e6Global: We renewed our agreement with the ITF (International Transport Workers' Federation), a democratic, affiliate-led federation of over 700 transport workers' unions from 150 countries, representing 16.5 million workers.",
             "themes": [
               "Safety, Retention & Labor"
             ],
             "relevance": 9
           },
           {
-            "text": "\u25aa In Canada, the provinces of British Columbia and Ontario introduced laws guaranteeing minimum earnings, transparency, and deactivation notices for platform drivers and couriers, while preserving their independent contractor status.",
+            "text": "\u25aaIn Canada, the provinces of British Columbia and Ontario introduced laws guaranteeing minimum earnings, transparency, and deactivation notices for platform drivers and couriers, while preserving their independent contractor status.",
             "themes": [],
             "relevance": 2
           }
         ],
         "dropped_clauses": [
           {
-            "text": "\u25e6 In Washington State, we partnered with industry and labor to support a bill regulating rideshare, including minimum earnings, sick leave, paid family and medical leave, and workers' compensation coverage for drivers.",
+            "text": "\u25e6In Washington State, we partnered with industry and labor to support a bill regulating rideshare, including minimum earnings, sick leave, paid family and medical leave, and workers' compensation coverage for drivers.",
             "themes": [
               "Pay & Wellbeing"
             ],
             "relevance": 6
           },
           {
-            "text": "\u25e6 In New York and Massachusetts, we reached agreements with the Attorneys General that introduce new protections for rideshare drivers in these states, including minimum earnings and various benefits.",
+            "text": "\u25e6In New York and Massachusetts, we reached agreements with the Attorneys General that introduce new protections for rideshare drivers in these states, including minimum earnings and various benefits.",
             "themes": [
               "Pay & Wellbeing"
             ],
             "relevance": 6
           },
           {
-            "text": "\u25e6 In France, we reached a number of sectoral bargaining agreements with elected workers' representatives to implement new standards related to minimum guaranteed revenues for couriers, minimum fare per trip for drivers, and deactivation transparency and appeals process for both.",
+            "text": "\u25e6In France, we reached a number of sectoral bargaining agreements with elected workers' representatives to implement new standards related to minimum guaranteed revenues for couriers, minimum fare per trip for drivers, and deactivation transparency and appeals process for both.",
             "themes": [],
             "relevance": 2
           },
@@ -7779,7 +8108,31 @@
           }
         ]
       },
-      "ats_pulse": null
+      "ats_pulse": null,
+      "proxy_governance": {
+        "company_id": "uber",
+        "prior_proxy_fy": "FY2025",
+        "latest_proxy_fy": "FY2026",
+        "prior_proxy_url": "https://www.sec.gov/Archives/edgar/data/1543151/000130817925000210/uber013353-def14a.htm",
+        "latest_proxy_url": "https://www.sec.gov/Archives/edgar/data/1543151/000130817926000125/uber014597-def14a.htm",
+        "ceo_pay_ratio_prior": 424,
+        "ceo_pay_ratio_latest": 360,
+        "median_worker_pay_prior": 92958,
+        "median_worker_pay_latest": 98826,
+        "ceo_total_comp_prior": 39408629,
+        "ceo_total_comp_latest": 35595826,
+        "bonus_modifier_prior": "active",
+        "bonus_modifier_latest": "active",
+        "bonus_modifier_shift": "retained",
+        "bonus_modifier_excerpt": "The Compensation Committee believes the inclusion of the Individual Modifier in our Annual Cash Bonus Plan provides a structure",
+        "pay_ratio_excerpt": "Based on this information, for fiscal year 2025, we estimate that the ratio of the annual total compensation of our CEO to the annual total compensation of the median employee was 360 to 1.",
+        "say_on_pay_date": null,
+        "say_on_pay_approval_pct": null,
+        "say_on_pay_dissent_pct": null,
+        "say_on_pay_url": null,
+        "updated_at": "2026-11-30T03:42:15.010409+00:00"
+      },
+      "leadership_roster": null
     },
     {
       "id": "rivn",
@@ -8539,8 +8892,8 @@
         "latest_filed_at": "2026-02-12",
         "prior_url": "https://www.sec.gov/Archives/edgar/data/1874178/000187417825000007/rivn-20241231.htm",
         "latest_url": "https://www.sec.gov/Archives/edgar/data/1874178/000187417826000008/rivn-20251231.htm",
-        "prior_word_count": 1009,
-        "latest_word_count": 396,
+        "prior_word_count": 1000,
+        "latest_word_count": 391,
         "word_delta_pct": -61,
         "prior_headcount": 14861,
         "latest_headcount": 15232,
@@ -8693,7 +9046,31 @@
             "mode": "onsite"
           }
         ]
-      }
+      },
+      "proxy_governance": {
+        "company_id": "rivn",
+        "prior_proxy_fy": "FY2025",
+        "latest_proxy_fy": "FY2026",
+        "prior_proxy_url": "https://www.sec.gov/Archives/edgar/data/1874178/000187417825000019/rivn-20250429.htm",
+        "latest_proxy_url": "https://www.sec.gov/Archives/edgar/data/1874178/000187417826000023/rivn-20260427.htm",
+        "ceo_pay_ratio_prior": 102,
+        "ceo_pay_ratio_latest": 4458,
+        "median_worker_pay_prior": 145582,
+        "median_worker_pay_latest": 90316,
+        "ceo_total_comp_prior": 145582,
+        "ceo_total_comp_latest": 402628728,
+        "bonus_modifier_prior": "none",
+        "bonus_modifier_latest": "none",
+        "bonus_modifier_shift": "none",
+        "bonus_modifier_excerpt": null,
+        "pay_ratio_excerpt": "\u2022Based on the foregoing, the ratio of the annual total compensation of our CEO and the median of the annual total compensation of our employees was 4,458.1 to 1.",
+        "say_on_pay_date": null,
+        "say_on_pay_approval_pct": null,
+        "say_on_pay_dissent_pct": null,
+        "say_on_pay_url": null,
+        "updated_at": "2026-11-30T03:42:14.575903+00:00"
+      },
+      "leadership_roster": null
     },
     {
       "id": "lulu",
@@ -9523,8 +9900,8 @@
         "latest_filed_at": "2026-03-17",
         "prior_url": "https://www.sec.gov/Archives/edgar/data/1397187/000139718725000013/lulu-20250202.htm",
         "latest_url": "https://www.sec.gov/Archives/edgar/data/1397187/000139718726000020/lulu-20260201.htm",
-        "prior_word_count": 882,
-        "latest_word_count": 471,
+        "prior_word_count": 870,
+        "latest_word_count": 462,
         "word_delta_pct": -47,
         "prior_headcount": 39000,
         "latest_headcount": 39000,
@@ -9599,7 +9976,7 @@
             "relevance": 13
           },
           {
-            "text": "We have achieved gender pay equity globally and full pay equity in the United States and have continued to maintain it based on periodic analysis. (1)",
+            "text": "We have achieved gender pay equity globally and full pay equity in the United States and have continued to maintain it based on periodic analysis.(1)",
             "themes": [
               "DEI & Belonging"
             ],
@@ -9644,7 +10021,31 @@
           }
         ]
       },
-      "ats_pulse": null
+      "ats_pulse": null,
+      "proxy_governance": {
+        "company_id": "lulu",
+        "prior_proxy_fy": "FY2024",
+        "latest_proxy_fy": "FY2025",
+        "prior_proxy_url": "https://www.sec.gov/Archives/edgar/data/1397187/000139718724000013/lulu-20240424.htm",
+        "latest_proxy_url": "https://www.sec.gov/Archives/edgar/data/1397187/000139718725000017/lulu-20250429.htm",
+        "ceo_pay_ratio_prior": null,
+        "ceo_pay_ratio_latest": 709,
+        "median_worker_pay_prior": null,
+        "median_worker_pay_latest": 20536,
+        "ceo_total_comp_prior": null,
+        "ceo_total_comp_latest": 14551916,
+        "bonus_modifier_prior": "active",
+        "bonus_modifier_latest": "none",
+        "bonus_modifier_shift": "removed",
+        "bonus_modifier_excerpt": "The median employee earned an average hourly rate of approximately $22.79, inclusive of salary and non-equity incentive plan compensation.",
+        "pay_ratio_excerpt": "Based on this information, for 2024 the ratio of the annual total compensation of our CEO to the annual total compensation of the median employee was 709 to 1.",
+        "say_on_pay_date": null,
+        "say_on_pay_approval_pct": null,
+        "say_on_pay_dissent_pct": null,
+        "say_on_pay_url": null,
+        "updated_at": "2026-11-30T03:42:14.251836+00:00"
+      },
+      "leadership_roster": null
     },
     {
       "id": "adbe",
@@ -10554,7 +10955,7 @@
         "latest_filed_at": "2026-01-15",
         "prior_url": "https://www.sec.gov/Archives/edgar/data/796343/000079634325000004/adbe-20241129.htm",
         "latest_url": "https://www.sec.gov/Archives/edgar/data/796343/000079634326000003/adbe-20251128.htm",
-        "prior_word_count": 979,
+        "prior_word_count": 973,
         "latest_word_count": 614,
         "word_delta_pct": -37,
         "prior_headcount": 30709,
@@ -10648,7 +11049,7 @@
             "relevance": 18
           },
           {
-            "text": "\u2022 Ecosystem : Our employees, our customers and the communities we serve care deeply about diversity, equity, and inclusion.",
+            "text": "\u2022Ecosystem: Our employees, our customers and the communities we serve care deeply about diversity, equity, and inclusion.",
             "themes": [
               "DEI & Belonging"
             ],
@@ -10699,6 +11100,95 @@
             "title": "Solutions Consulting Manager",
             "location": "3 Locations",
             "mode": "onsite"
+          }
+        ]
+      },
+      "proxy_governance": {
+        "company_id": "adbe",
+        "prior_proxy_fy": "FY2025",
+        "latest_proxy_fy": "FY2026",
+        "prior_proxy_url": "https://www.sec.gov/Archives/edgar/data/796343/000079634325000048/adbe-20250227.htm",
+        "latest_proxy_url": "https://www.sec.gov/Archives/edgar/data/796343/000079634326000043/adbe-20260227.htm",
+        "ceo_pay_ratio_prior": 250,
+        "ceo_pay_ratio_latest": 217,
+        "median_worker_pay_prior": 209583,
+        "median_worker_pay_latest": 235989,
+        "ceo_total_comp_prior": 52390182,
+        "ceo_total_comp_latest": 51173935,
+        "bonus_modifier_prior": "none",
+        "bonus_modifier_latest": "none",
+        "bonus_modifier_shift": "none",
+        "bonus_modifier_excerpt": null,
+        "pay_ratio_excerpt": "To identify the median employee, we took into account target annual base salary, target annual cash incentive bonus and grant date accounting value of RSU and performance share awards granted to our employees, excluding Mr.",
+        "say_on_pay_date": "2026-04-15",
+        "say_on_pay_approval_pct": 50.7,
+        "say_on_pay_dissent_pct": 49.3,
+        "say_on_pay_url": "https://www.sec.gov/Archives/edgar/data/796343/000079634326000101/adbe-20260415.htm",
+        "updated_at": "2026-11-30T03:42:13.701443+00:00"
+      },
+      "leadership_roster": {
+        "id": 1,
+        "company_id": "adbe",
+        "captured_at": "2026-11-30T03:40:15.562663+00:00",
+        "source_type": "sec_10k_officers",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/796343/000079634326000003/adbe-20251128.htm",
+        "prior_fy": "FY2024",
+        "latest_fy": "FY2025",
+        "roster_count": 8,
+        "roster": [
+          {
+            "name": "Shantanu Narayen",
+            "age": 62,
+            "title": "Chair of the Board of Directors and Chief Executive Officer"
+          },
+          {
+            "name": "Daniel Durn",
+            "age": 59,
+            "title": "Chief Financial Officer and Executive Vice President, Finance, Technology, Security and Operations"
+          },
+          {
+            "name": "Anil Chakravarthy",
+            "age": 58,
+            "title": "President, Customer Experience Orchestration Business"
+          },
+          {
+            "name": "David Wadhwani",
+            "age": 54,
+            "title": "President, Creativity and Productivity Business"
+          },
+          {
+            "name": "Lara Balazs",
+            "age": null,
+            "title": "56 Chief Marketing Officer and Executive Vice President, Global Marketing"
+          },
+          {
+            "name": "Gloria Chen",
+            "age": 61,
+            "title": "Chief People Officer and Executive Vice President, Employee Experience"
+          },
+          {
+            "name": "Louise Pentland",
+            "age": null,
+            "title": "53 Chief Legal Officer and Executive Vice President, Legal and Government Relations"
+          },
+          {
+            "name": "Jillian Forusz",
+            "age": null,
+            "title": "51 Senior Vice President, Chief Accounting Officer and Corporate Controller"
+          }
+        ],
+        "added": [
+          {
+            "name": "Louise Pentland",
+            "age": null,
+            "title": "53 Chief Legal Officer and Executive Vice President, Legal and Government Relations"
+          }
+        ],
+        "removed": [
+          {
+            "name": "Scott Belsky",
+            "age": 44,
+            "title": "Chief Strategy Officer and Executive Vice President, Design & Emerging Products"
           }
         ]
       }
@@ -11457,8 +11947,8 @@
         "latest_filed_at": "2026-01-23",
         "prior_url": "https://www.sec.gov/Archives/edgar/data/1065280/000106528025000044/nflx-20241231.htm",
         "latest_url": "https://www.sec.gov/Archives/edgar/data/1065280/000106528026000034/nflx-20251231.htm",
-        "prior_word_count": 870,
-        "latest_word_count": 697,
+        "prior_word_count": 868,
+        "latest_word_count": 695,
         "word_delta_pct": -20,
         "prior_headcount": 14000,
         "latest_headcount": 16000,
@@ -11615,7 +12105,31 @@
             "mode": "onsite"
           }
         ]
-      }
+      },
+      "proxy_governance": {
+        "company_id": "nflx",
+        "prior_proxy_fy": "FY2025",
+        "latest_proxy_fy": "FY2026",
+        "prior_proxy_url": "https://www.sec.gov/Archives/edgar/data/1065280/000119312525084425/d867701ddef14a.htm",
+        "latest_proxy_url": "https://www.sec.gov/Archives/edgar/data/1065280/000119312526159286/d20613ddef14a.htm",
+        "ceo_pay_ratio_prior": 287,
+        "ceo_pay_ratio_latest": 255,
+        "median_worker_pay_prior": 215503,
+        "median_worker_pay_latest": 211201,
+        "ceo_total_comp_prior": 61849361,
+        "ceo_total_comp_latest": 53856255,
+        "bonus_modifier_prior": "none",
+        "bonus_modifier_latest": "none",
+        "bonus_modifier_shift": "none",
+        "bonus_modifier_excerpt": null,
+        "pay_ratio_excerpt": "Based on the foregoing, our estimate of the ratio of our co-CEOs' annual total compensation to our median employee's annual total compensation for fiscal year 2025 is 255 to 1, in the case of Mr.",
+        "say_on_pay_date": null,
+        "say_on_pay_approval_pct": null,
+        "say_on_pay_dissent_pct": null,
+        "say_on_pay_url": null,
+        "updated_at": "2026-11-30T03:42:14.494670+00:00"
+      },
+      "leadership_roster": null
     },
     {
       "id": "wmt",
@@ -12510,12 +13024,12 @@
         "latest_filed_at": "2026-03-13",
         "prior_url": "https://www.sec.gov/Archives/edgar/data/104169/000010416925000021/wmt-20250131.htm",
         "latest_url": "https://www.sec.gov/Archives/edgar/data/104169/000010416926000055/wmt-20260131.htm",
-        "prior_word_count": 1138,
-        "latest_word_count": 1011,
+        "prior_word_count": 1137,
+        "latest_word_count": 1010,
         "word_delta_pct": -11,
-        "prior_headcount": 1600000,
-        "latest_headcount": null,
-        "headcount_delta_pct": null,
+        "prior_headcount": 2100000,
+        "latest_headcount": 2100000,
+        "headcount_delta_pct": 0.0,
         "rhetoric_shift_score": 55,
         "headline": "DEI & Belonging mentions dropped 71% (7\u21922); AI & Automation references jumped (0\u21923).",
         "themes": [
@@ -12634,7 +13148,60 @@
           }
         ]
       },
-      "ats_pulse": null
+      "ats_pulse": null,
+      "proxy_governance": {
+        "company_id": "wmt",
+        "prior_proxy_fy": "FY2025",
+        "latest_proxy_fy": "FY2026",
+        "prior_proxy_url": "https://www.sec.gov/Archives/edgar/data/104169/000010416925000055/wmt-20250424.htm",
+        "latest_proxy_url": "https://www.sec.gov/Archives/edgar/data/104169/000119312526173673/wmt-20260423.htm",
+        "ceo_pay_ratio_prior": 930,
+        "ceo_pay_ratio_latest": 958,
+        "median_worker_pay_prior": 29469,
+        "median_worker_pay_latest": 30520,
+        "ceo_total_comp_prior": 27408854,
+        "ceo_total_comp_latest": 29240930,
+        "bonus_modifier_prior": "none",
+        "bonus_modifier_latest": "none",
+        "bonus_modifier_shift": "none",
+        "bonus_modifier_excerpt": null,
+        "pay_ratio_excerpt": "Based upon the estimates, assumptions, and methodology described above, the fiscal 2026 annual total compensation of our CEO was $29,240,930, the fiscal 2026 annual total compensation of our median associate was $30,520, and the ratio of these amounts was 958:1.",
+        "say_on_pay_date": "2026-06-04",
+        "say_on_pay_approval_pct": 96.1,
+        "say_on_pay_dissent_pct": 3.9,
+        "say_on_pay_url": "https://www.sec.gov/Archives/edgar/data/104169/000010416926000111/wmt-20260604.htm",
+        "updated_at": "2026-11-30T03:42:15.199860+00:00"
+      },
+      "leadership_roster": {
+        "id": 10,
+        "company_id": "wmt",
+        "captured_at": "2026-11-30T03:40:15.562663+00:00",
+        "source_type": "sec_10k_officers",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/104169/000010416926000055/wmt-20260131.htm",
+        "prior_fy": "FY2025",
+        "latest_fy": "FY2026",
+        "roster_count": 2,
+        "roster": [
+          {
+            "name": "John Furner",
+            "age": null,
+            "title": "President and Chief Executive Officer"
+          },
+          {
+            "name": "John David Rainey",
+            "age": null,
+            "title": "Executive Vice President and Chief Financial Officer"
+          }
+        ],
+        "added": [
+          {
+            "name": "John Furner",
+            "age": null,
+            "title": "President and Chief Executive Officer"
+          }
+        ],
+        "removed": []
+      }
     },
     {
       "id": "aapl",
@@ -13434,7 +14001,31 @@
         ],
         "dropped_clauses": []
       },
-      "ats_pulse": null
+      "ats_pulse": null,
+      "proxy_governance": {
+        "company_id": "aapl",
+        "prior_proxy_fy": "FY2025",
+        "latest_proxy_fy": "FY2026",
+        "prior_proxy_url": "https://www.sec.gov/Archives/edgar/data/320193/000130817925000008/aapl4359751-def14a.htm",
+        "latest_proxy_url": "https://www.sec.gov/Archives/edgar/data/320193/000130817926000008/aapl014016-def14a.htm",
+        "ceo_pay_ratio_prior": 650,
+        "ceo_pay_ratio_latest": 533,
+        "median_worker_pay_prior": 114738,
+        "median_worker_pay_latest": 139483,
+        "ceo_total_comp_prior": 74609802,
+        "ceo_total_comp_latest": 74294811,
+        "bonus_modifier_prior": "none",
+        "bonus_modifier_latest": "none",
+        "bonus_modifier_shift": "none",
+        "bonus_modifier_excerpt": null,
+        "pay_ratio_excerpt": "We determined our median compensated employee by using base salary, bonuses, commissions, and grant date fair value of equity awards granted to employees in 2025 as our consistently applied compensation measure.",
+        "say_on_pay_date": "2026-02-24",
+        "say_on_pay_approval_pct": 91.4,
+        "say_on_pay_dissent_pct": 8.6,
+        "say_on_pay_url": "https://www.sec.gov/Archives/edgar/data/320193/000114036126006577/ef20060722_8k.htm",
+        "updated_at": "2026-11-30T03:42:13.870324+00:00"
+      },
+      "leadership_roster": null
     },
     {
       "id": "nvda",
@@ -14254,7 +14845,7 @@
         "latest_filed_at": "2026-02-25",
         "prior_url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581025000023/nvda-20250126.htm",
         "latest_url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm",
-        "prior_word_count": 805,
+        "prior_word_count": 797,
         "latest_word_count": 167,
         "word_delta_pct": -79,
         "prior_headcount": 36000,
@@ -14366,7 +14957,7 @@
             "relevance": 16
           },
           {
-            "text": "\u2022 Track equity and parity in retention, promotions, pay, and employee engagement scores; and",
+            "text": "\u2022Track equity and parity in retention, promotions, pay, and employee engagement scores; and",
             "themes": [
               "DEI & Belonging",
               "Safety, Retention & Labor"
@@ -14420,6 +15011,68 @@
             "mode": "onsite"
           }
         ]
+      },
+      "proxy_governance": {
+        "company_id": "nvda",
+        "prior_proxy_fy": "FY2025",
+        "latest_proxy_fy": "FY2026",
+        "prior_proxy_url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581025000095/nvda-20250512.htm",
+        "latest_proxy_url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000036/nvda-20260512.htm",
+        "ceo_pay_ratio_prior": 166,
+        "ceo_pay_ratio_latest": 129,
+        "median_worker_pay_prior": 301233,
+        "median_worker_pay_latest": 282050,
+        "ceo_total_comp_prior": 49866251,
+        "ceo_total_comp_latest": 36343830,
+        "bonus_modifier_prior": "none",
+        "bonus_modifier_latest": "none",
+        "bonus_modifier_shift": "none",
+        "bonus_modifier_excerpt": null,
+        "pay_ratio_excerpt": "Therefore, our Fiscal 2026 CEO to median employee pay ratio was 129:1.",
+        "say_on_pay_date": null,
+        "say_on_pay_approval_pct": null,
+        "say_on_pay_dissent_pct": null,
+        "say_on_pay_url": null,
+        "updated_at": "2026-11-30T03:42:14.421629+00:00"
+      },
+      "leadership_roster": {
+        "id": 6,
+        "company_id": "nvda",
+        "captured_at": "2026-11-30T03:40:15.562663+00:00",
+        "source_type": "sec_10k_officers",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm",
+        "prior_fy": "FY2025",
+        "latest_fy": "FY2026",
+        "roster_count": 5,
+        "roster": [
+          {
+            "name": "Jen-Hsun Huang",
+            "age": 63,
+            "title": "President and Chief Executive Officer"
+          },
+          {
+            "name": "Colette M. Kress",
+            "age": 58,
+            "title": "Executive Vice President and Chief Financial Officer"
+          },
+          {
+            "name": "Ajay K. Puri",
+            "age": 71,
+            "title": "Executive Vice President, Worldwide Field Operations"
+          },
+          {
+            "name": "Debora Shoquist",
+            "age": 71,
+            "title": "Executive Vice President, Operations"
+          },
+          {
+            "name": "Timothy S. Teter",
+            "age": 59,
+            "title": "Executive Vice President and General Counsel"
+          }
+        ],
+        "added": [],
+        "removed": []
       }
     },
     {
@@ -15152,6 +15805,108 @@
             "mode": "onsite"
           }
         ]
+      },
+      "proxy_governance": {
+        "company_id": "amzn",
+        "prior_proxy_fy": "FY2025",
+        "latest_proxy_fy": "FY2026",
+        "prior_proxy_url": "https://www.sec.gov/Archives/edgar/data/1018724/000110465925033442/tm252295-1_def14a.htm",
+        "latest_proxy_url": "https://www.sec.gov/Archives/edgar/data/1018724/000110465926041026/tm261382-1_def14a.htm",
+        "ceo_pay_ratio_prior": null,
+        "ceo_pay_ratio_latest": null,
+        "median_worker_pay_prior": null,
+        "median_worker_pay_latest": null,
+        "ceo_total_comp_prior": null,
+        "ceo_total_comp_latest": null,
+        "bonus_modifier_prior": "none",
+        "bonus_modifier_latest": "none",
+        "bonus_modifier_shift": "none",
+        "bonus_modifier_excerpt": null,
+        "pay_ratio_excerpt": "She was also granted a restricted stock unit award with respect to 1,275 shares, vesting over 3.9 years.",
+        "say_on_pay_date": null,
+        "say_on_pay_approval_pct": null,
+        "say_on_pay_dissent_pct": null,
+        "say_on_pay_url": null,
+        "updated_at": "2026-11-30T03:42:13.821541+00:00"
+      },
+      "leadership_roster": {
+        "id": 2,
+        "company_id": "amzn",
+        "captured_at": "2026-11-30T03:40:15.562663+00:00",
+        "source_type": "sec_10k_officers",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000004/amzn-20251231.htm",
+        "prior_fy": "FY2024",
+        "latest_fy": "FY2025",
+        "roster_count": 13,
+        "roster": [
+          {
+            "name": "Andrew R. Jassy",
+            "age": 58,
+            "title": "President and Chief Executive Officer"
+          },
+          {
+            "name": "Matthew S. Garman",
+            "age": 49,
+            "title": "CEO Amazon Web Services"
+          },
+          {
+            "name": "Douglas J. Herrington",
+            "age": 59,
+            "title": "CEO Worldwide Amazon Stores"
+          },
+          {
+            "name": "Brian T. Olsavsky",
+            "age": 62,
+            "title": "Senior Vice President and Chief Financial Officer"
+          },
+          {
+            "name": "Shelley L. Reynolds",
+            "age": 61,
+            "title": "Vice President, Worldwide Controller, and Principal Accounting Officer"
+          },
+          {
+            "name": "David A. Zapolsky",
+            "age": 62,
+            "title": "Senior Vice President, Chief Global Affairs & Legal Officer"
+          },
+          {
+            "name": "Keith B. Alexander",
+            "age": 74,
+            "title": "Former Chair and CEO of IronNet, Inc."
+          },
+          {
+            "name": "Edith W. Cooper",
+            "age": 64,
+            "title": "Former Executive Vice President, Goldman Sachs Group, Inc."
+          },
+          {
+            "name": "Indra K. Nooyi",
+            "age": 70,
+            "title": "Former Chair and CEO, PepsiCo, Inc."
+          },
+          {
+            "name": "Jonathan J. Rubinstein",
+            "age": 69,
+            "title": "Former co-CEO, Bridgewater Associates, LP"
+          },
+          {
+            "name": "Brad D. Smith",
+            "age": 61,
+            "title": "President, Marshall University"
+          },
+          {
+            "name": "Patricia Q. Stonesifer",
+            "age": 69,
+            "title": "Former President and Chief Executive Officer, Martha's Table"
+          },
+          {
+            "name": "Wendell P. Weeks",
+            "age": 66,
+            "title": "Chairman, CEO, and President, Corning Incorporated"
+          }
+        ],
+        "added": [],
+        "removed": []
       }
     },
     {
@@ -15994,14 +16749,14 @@
         "latest_filed_at": "2026-05-20",
         "prior_url": "https://www.sec.gov/Archives/edgar/data/103379/000010337925000023/vfc-20250329.htm",
         "latest_url": "https://www.sec.gov/Archives/edgar/data/103379/000010337926000030/vfc-20260328.htm",
-        "prior_word_count": 1122,
-        "latest_word_count": 1136,
+        "prior_word_count": 1112,
+        "latest_word_count": 1126,
         "word_delta_pct": 1,
-        "prior_headcount": null,
-        "latest_headcount": null,
-        "headcount_delta_pct": null,
-        "rhetoric_shift_score": 13,
-        "headline": "In-person / RTO emphasis increased (2\u21923).",
+        "prior_headcount": 27000,
+        "latest_headcount": 26000,
+        "headcount_delta_pct": -3.7,
+        "rhetoric_shift_score": 22,
+        "headline": "In-person / RTO emphasis increased (2\u21923); reported headcount contracted 3.7% YoY.",
         "themes": [
           {
             "key": "dei_belonging",
@@ -16054,7 +16809,7 @@
         ],
         "added_clauses": [
           {
-            "text": "Of VF's total employees, approximat ely 56% w ere full-time",
+            "text": "Of VF's total employees, approximately 56% were full-time",
             "themes": [],
             "relevance": 3
           },
@@ -16124,7 +16879,31 @@
             "mode": "onsite"
           }
         ]
-      }
+      },
+      "proxy_governance": {
+        "company_id": "vfc",
+        "prior_proxy_fy": "FY2025",
+        "latest_proxy_fy": "FY2026",
+        "prior_proxy_url": "https://www.sec.gov/Archives/edgar/data/103379/000119312525137388/d845853ddef14a.htm",
+        "latest_proxy_url": "https://www.sec.gov/Archives/edgar/data/103379/000119312526270610/d60482ddef14a.htm",
+        "ceo_pay_ratio_prior": 334,
+        "ceo_pay_ratio_latest": 564,
+        "median_worker_pay_prior": 32142,
+        "median_worker_pay_latest": 33567,
+        "ceo_total_comp_prior": 10735428,
+        "ceo_total_comp_latest": 18931788,
+        "bonus_modifier_prior": "active",
+        "bonus_modifier_latest": "active",
+        "bonus_modifier_shift": "retained",
+        "bonus_modifier_excerpt": "\u2022\u2002approving an annual compensation committee report for inclusion in the proxy statement;",
+        "pay_ratio_excerpt": "However, the median employee we used for our fiscal 2025 calculation no longer works in the same capacity.",
+        "say_on_pay_date": "2025-07-22",
+        "say_on_pay_approval_pct": 96.0,
+        "say_on_pay_dissent_pct": 4.0,
+        "say_on_pay_url": "https://www.sec.gov/Archives/edgar/data/103379/000119312525163756/d936773d8k.htm",
+        "updated_at": "2026-11-30T03:42:15.111198+00:00"
+      },
+      "leadership_roster": null
     },
     {
       "id": "f",
@@ -17046,7 +17825,7 @@
         "prior_url": "https://www.sec.gov/Archives/edgar/data/37996/000003799625000013/f-20241231.htm",
         "latest_url": "https://www.sec.gov/Archives/edgar/data/37996/000003799626000015/f-20251231.htm",
         "prior_word_count": 1274,
-        "latest_word_count": 1280,
+        "latest_word_count": 1278,
         "word_delta_pct": 0,
         "prior_headcount": 171000,
         "latest_headcount": 169000,
@@ -17149,6 +17928,105 @@
             "title": "Diagnostic Procedure Engineer",
             "location": "Chennai, Tamil Nadu, India",
             "mode": "onsite"
+          }
+        ]
+      },
+      "proxy_governance": {
+        "company_id": "f",
+        "prior_proxy_fy": "FY2025",
+        "latest_proxy_fy": "FY2026",
+        "prior_proxy_url": "https://www.sec.gov/Archives/edgar/data/37996/000110465925029100/tm2416981-6_def14a.htm",
+        "latest_proxy_url": "https://www.sec.gov/Archives/edgar/data/37996/000155278126000164/e26003_f-def14a.htm",
+        "ceo_pay_ratio_prior": 253,
+        "ceo_pay_ratio_latest": 295,
+        "median_worker_pay_prior": 98273,
+        "median_worker_pay_latest": 93397,
+        "ceo_total_comp_prior": 24863069,
+        "ceo_total_comp_latest": 27552115,
+        "bonus_modifier_prior": "none",
+        "bonus_modifier_latest": "none",
+        "bonus_modifier_shift": "none",
+        "bonus_modifier_excerpt": null,
+        "pay_ratio_excerpt": "Farley, was $27,519,557; and \u2022 based on this information, the ratio of the annual total compensation of our Chief Executive Officer to the median of the annual total compensation of all employees is 295 to 1.",
+        "say_on_pay_date": "2026-05-14",
+        "say_on_pay_approval_pct": 96.3,
+        "say_on_pay_dissent_pct": 3.7,
+        "say_on_pay_url": "https://www.sec.gov/Archives/edgar/data/37996/000003799626000090/f-20260514.htm",
+        "updated_at": "2026-11-30T03:42:13.977002+00:00"
+      },
+      "leadership_roster": {
+        "id": 4,
+        "company_id": "f",
+        "captured_at": "2026-11-30T03:40:15.562663+00:00",
+        "source_type": "sec_10k_officers",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/37996/000003799626000015/f-20251231.htm",
+        "prior_fy": "FY2024",
+        "latest_fy": "FY2025",
+        "roster_count": 6,
+        "roster": [
+          {
+            "name": "Sherry House",
+            "age": null,
+            "title": "Chief Financial Officer February 2025 54"
+          },
+          {
+            "name": "Michael Aragon",
+            "age": null,
+            "title": "President, Ford Integrated Services March 2025 52"
+          },
+          {
+            "name": "Steven P. Croley",
+            "age": null,
+            "title": "Chief Policy Officer and General Counsel July 2021 60"
+          },
+          {
+            "name": "Alicia Boler Davis",
+            "age": null,
+            "title": "President, Ford Pro September 2025 56"
+          },
+          {
+            "name": "Andrew Frick",
+            "age": null,
+            "title": "President, Ford Blue and Model e February 2025 52"
+          },
+          {
+            "name": "Kyle Crockett",
+            "age": null,
+            "title": "Chief Accounting Officer July 2025 52"
+          }
+        ],
+        "added": [
+          {
+            "name": "Sherry House",
+            "age": null,
+            "title": "Chief Financial Officer February 2025 54"
+          },
+          {
+            "name": "Michael Aragon",
+            "age": null,
+            "title": "President, Ford Integrated Services March 2025 52"
+          },
+          {
+            "name": "Alicia Boler Davis",
+            "age": null,
+            "title": "President, Ford Pro September 2025 56"
+          },
+          {
+            "name": "Kyle Crockett",
+            "age": null,
+            "title": "Chief Accounting Officer July 2025 52"
+          }
+        ],
+        "removed": [
+          {
+            "name": "Marin Gjaja",
+            "age": null,
+            "title": "Chief Operating Officer, Ford Model e September 2023 55"
+          },
+          {
+            "name": "Mark Kosman",
+            "age": null,
+            "title": "Chief Accounting Officer February 2024 59"
           }
         ]
       }
@@ -17877,22 +18755,22 @@
         "latest_filed_at": "2026-02-05",
         "prior_url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204425000014/goog-20241231.htm",
         "latest_url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/goog-20251231.htm",
-        "prior_word_count": 0,
-        "latest_word_count": 0,
-        "word_delta_pct": 0,
-        "prior_headcount": null,
-        "latest_headcount": null,
-        "headcount_delta_pct": null,
-        "rhetoric_shift_score": 0,
-        "headline": "Human Capital framing remained largely steady year-over-year.",
+        "prior_word_count": 300,
+        "latest_word_count": 243,
+        "word_delta_pct": -19,
+        "prior_headcount": 183323,
+        "latest_headcount": 190820,
+        "headcount_delta_pct": 4.1,
+        "rhetoric_shift_score": 6,
+        "headline": "Reported headcount expanded 4.1% YoY.",
         "themes": [
           {
             "key": "dei_belonging",
             "label": "DEI & Belonging",
-            "prior": 0,
-            "latest": 0,
+            "prior": 1,
+            "latest": 1,
             "delta": 0,
-            "delta_pct": null
+            "delta_pct": 0
           },
           {
             "key": "ai_automation",
@@ -17921,24 +18799,64 @@
           {
             "key": "pay_wellbeing",
             "label": "Pay & Wellbeing",
-            "prior": 0,
-            "latest": 0,
+            "prior": 3,
+            "latest": 3,
             "delta": 0,
-            "delta_pct": null
+            "delta_pct": 0
           },
           {
             "key": "labor_safety",
             "label": "Safety, Retention & Labor",
-            "prior": 0,
-            "latest": 0,
+            "prior": 1,
+            "latest": 1,
             "delta": 0,
-            "delta_pct": null
+            "delta_pct": 0
           }
         ],
         "added_clauses": [],
-        "dropped_clauses": []
+        "dropped_clauses": [
+          {
+            "text": "Supporting healthy and open dialogue is central to how we work, and we communicate information about the company through multiple internal channels to our employees.",
+            "themes": [],
+            "relevance": 5
+          },
+          {
+            "text": "We embrace collaboration and creativity, and encourage the iteration of ideas to address complex challenges in technology and society.",
+            "themes": [],
+            "relevance": 2
+          },
+          {
+            "text": "We are a company of curious, talented, and passionate people.",
+            "themes": [],
+            "relevance": 0
+          }
+        ]
       },
-      "ats_pulse": null
+      "ats_pulse": null,
+      "proxy_governance": {
+        "company_id": "googl",
+        "prior_proxy_fy": "FY2025",
+        "latest_proxy_fy": "FY2026",
+        "prior_proxy_url": "https://www.sec.gov/Archives/edgar/data/1652044/000130817925000511/goog012701-def14a.htm",
+        "latest_proxy_url": "https://www.sec.gov/Archives/edgar/data/1652044/000130817926000342/goog-20260424.htm",
+        "ceo_pay_ratio_prior": 32,
+        "ceo_pay_ratio_latest": 35,
+        "median_worker_pay_prior": 331894,
+        "median_worker_pay_latest": 310826,
+        "ceo_total_comp_prior": 10725043,
+        "ceo_total_comp_latest": 10906079,
+        "bonus_modifier_prior": "active",
+        "bonus_modifier_latest": "active",
+        "bonus_modifier_shift": "retained",
+        "bonus_modifier_excerpt": "LDICC \u2013 Leadership Development, Inclusion and Compensation Committee",
+        "pay_ratio_excerpt": "The resulting ratio of Chief Executive Officer to Median Employee total compensation is 35 to 1.",
+        "say_on_pay_date": null,
+        "say_on_pay_approval_pct": null,
+        "say_on_pay_dissent_pct": null,
+        "say_on_pay_url": null,
+        "updated_at": "2026-11-30T03:42:13.763765+00:00"
+      },
+      "leadership_roster": null
     },
     {
       "id": "gm",
@@ -18863,7 +19781,31 @@
             "mode": "onsite"
           }
         ]
-      }
+      },
+      "proxy_governance": {
+        "company_id": "gm",
+        "prior_proxy_fy": "FY2025",
+        "latest_proxy_fy": "FY2026",
+        "prior_proxy_url": "https://www.sec.gov/Archives/edgar/data/1467858/000146785825000084/gm-20250422.htm",
+        "latest_proxy_url": "https://www.sec.gov/Archives/edgar/data/1467858/000146785826000022/gm-20260420.htm",
+        "ceo_pay_ratio_prior": 310,
+        "ceo_pay_ratio_latest": 333,
+        "median_worker_pay_prior": 95111,
+        "median_worker_pay_latest": 89785,
+        "ceo_total_comp_prior": 29484410,
+        "ceo_total_comp_latest": 29898405,
+        "bonus_modifier_prior": "none",
+        "bonus_modifier_latest": "none",
+        "bonus_modifier_shift": "none",
+        "bonus_modifier_excerpt": null,
+        "pay_ratio_excerpt": "The ratio of our CEO's compensation to that of our median employee is estimated to be 333:1.",
+        "say_on_pay_date": "2026-06-02",
+        "say_on_pay_approval_pct": 93.5,
+        "say_on_pay_dissent_pct": 6.5,
+        "say_on_pay_url": "https://www.sec.gov/Archives/edgar/data/1467858/000146785826000044/gm-20260602.htm",
+        "updated_at": "2026-11-30T03:42:14.118966+00:00"
+      },
+      "leadership_roster": null
     },
     {
       "id": "cost",
@@ -19760,7 +20702,49 @@
           }
         ]
       },
-      "ats_pulse": null
+      "ats_pulse": null,
+      "proxy_governance": {
+        "company_id": "cost",
+        "prior_proxy_fy": "FY2024",
+        "latest_proxy_fy": "FY2025",
+        "prior_proxy_url": "https://www.sec.gov/Archives/edgar/data/909832/000090983224000072/cost-20241209.htm",
+        "latest_proxy_url": "https://www.sec.gov/Archives/edgar/data/909832/000090983225000159/cost-20251204.htm",
+        "ceo_pay_ratio_prior": 262,
+        "ceo_pay_ratio_latest": 283,
+        "median_worker_pay_prior": 47092,
+        "median_worker_pay_latest": 49186,
+        "ceo_total_comp_prior": 12338104,
+        "ceo_total_comp_latest": 13932597,
+        "bonus_modifier_prior": "active",
+        "bonus_modifier_latest": "active",
+        "bonus_modifier_shift": "retained",
+        "bonus_modifier_excerpt": "The Compensation Committee of the Company's Board of Directors has submitted the following report for inclusion in this Proxy Statement:",
+        "pay_ratio_excerpt": "Based upon the estimates, assumptions, and methodology described above, the pay ratio is 283:1.",
+        "say_on_pay_date": "2026-01-15",
+        "say_on_pay_approval_pct": 88.0,
+        "say_on_pay_dissent_pct": 12.0,
+        "say_on_pay_url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000016/cost-20260115.htm",
+        "updated_at": "2026-11-30T03:42:13.889665+00:00"
+      },
+      "leadership_roster": {
+        "id": 3,
+        "company_id": "cost",
+        "captured_at": "2026-11-30T03:40:15.562663+00:00",
+        "source_type": "sec_10k_officers",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000093/cost-20260830.htm",
+        "prior_fy": "FY2025",
+        "latest_fy": "FY2026",
+        "roster_count": 1,
+        "roster": [
+          {
+            "name": "Ron M. Vachris",
+            "age": null,
+            "title": "President and Chief Executive Officer"
+          }
+        ],
+        "added": [],
+        "removed": []
+      }
     },
     {
       "id": "gap",
@@ -20560,7 +21544,31 @@
           }
         ]
       },
-      "ats_pulse": null
+      "ats_pulse": null,
+      "proxy_governance": {
+        "company_id": "gap",
+        "prior_proxy_fy": "FY2025",
+        "latest_proxy_fy": "FY2026",
+        "prior_proxy_url": "https://www.sec.gov/Archives/edgar/data/39911/000003991125000063/gps-20250408.htm",
+        "latest_proxy_url": "https://www.sec.gov/Archives/edgar/data/39911/000162828026021740/gps-20260325.htm",
+        "ceo_pay_ratio_prior": 2105,
+        "ceo_pay_ratio_latest": 1690,
+        "median_worker_pay_prior": 9229,
+        "median_worker_pay_latest": 10170,
+        "ceo_total_comp_prior": 19426846,
+        "ceo_total_comp_latest": 17185636,
+        "bonus_modifier_prior": "none",
+        "bonus_modifier_latest": "none",
+        "bonus_modifier_shift": "none",
+        "bonus_modifier_excerpt": null,
+        "pay_ratio_excerpt": "Accordingly, the ratio of the median employee pay to our CEO pay for 2025 is 1 to 1,690, which was calculated in compliance with the requirements set forth in Item 402(u) of Regulation S-K.",
+        "say_on_pay_date": null,
+        "say_on_pay_approval_pct": null,
+        "say_on_pay_dissent_pct": null,
+        "say_on_pay_url": null,
+        "updated_at": "2026-11-30T03:42:14.022231+00:00"
+      },
+      "leadership_roster": null
     },
     {
       "id": "hd",
@@ -21205,22 +22213,22 @@
         "latest_filed_at": "2026-03-18",
         "prior_url": "https://www.sec.gov/Archives/edgar/data/354950/000035495025000085/hd-20250202.htm",
         "latest_url": "https://www.sec.gov/Archives/edgar/data/354950/000162828026019436/hd-20260201.htm",
-        "prior_word_count": 0,
-        "latest_word_count": 0,
-        "word_delta_pct": 0,
-        "prior_headcount": null,
-        "latest_headcount": null,
-        "headcount_delta_pct": null,
-        "rhetoric_shift_score": 0,
+        "prior_word_count": 1451,
+        "latest_word_count": 1427,
+        "word_delta_pct": -2,
+        "prior_headcount": 470100,
+        "latest_headcount": 472400,
+        "headcount_delta_pct": 0.5,
+        "rhetoric_shift_score": 15,
         "headline": "Human Capital framing remained largely steady year-over-year.",
         "themes": [
           {
             "key": "dei_belonging",
             "label": "DEI & Belonging",
-            "prior": 0,
-            "latest": 0,
-            "delta": 0,
-            "delta_pct": null
+            "prior": 1,
+            "latest": 2,
+            "delta": 1,
+            "delta_pct": 100
           },
           {
             "key": "ai_automation",
@@ -21249,24 +22257,92 @@
           {
             "key": "pay_wellbeing",
             "label": "Pay & Wellbeing",
-            "prior": 0,
-            "latest": 0,
+            "prior": 10,
+            "latest": 10,
             "delta": 0,
-            "delta_pct": null
+            "delta_pct": 0
           },
           {
             "key": "labor_safety",
             "label": "Safety, Retention & Labor",
-            "prior": 0,
-            "latest": 0,
+            "prior": 7,
+            "latest": 7,
             "delta": 0,
-            "delta_pct": null
+            "delta_pct": 0
           }
         ],
-        "added_clauses": [],
-        "dropped_clauses": []
+        "added_clauses": [
+          {
+            "text": "For instance, in Fiscal 2025, we made a significant investment in our people by increasing equity awards to our field leadership, including store managers and assistant store managers.",
+            "themes": [
+              "DEI & Belonging"
+            ],
+            "relevance": 9
+          },
+          {
+            "text": "Additional information regarding our workforce, including the demographic data for our U.S. associates, can be found in our Fiscal 2024 Living Our Values Report, available on our investor relations website at https://ir.homedepot.com/sustainability.",
+            "themes": [],
+            "relevance": 5
+          },
+          {
+            "text": "Throughout the year, we provide several pulse check surveys to our associates that help us understand how emotionally connected those associates feel to our customers, the Company, their jobs, fellow associates, and leaders.",
+            "themes": [],
+            "relevance": 2
+          },
+          {
+            "text": "The Company and The Home Depot Foundation partner with industry leaders through our Path to Pro programs on training programs to develop the next generation of skilled tradespeople and help them find careers in the home improvement industry, which includes a Home Depot-powered career networking site to connect jobseekers with Pros looking to hire skilled tradespeople.",
+            "themes": [],
+            "relevance": 0
+          }
+        ],
+        "dropped_clauses": [
+          {
+            "text": "We provide several pulse check surveys to associates throughout the year that help us determine how emotionally connected those associates are to our customers, the Company, their jobs, fellow associates, and leaders.",
+            "themes": [],
+            "relevance": 2
+          },
+          {
+            "text": "Our careers website personalizes the user's experience based on jobseeker location and searching behavior.",
+            "themes": [],
+            "relevance": 2
+          },
+          {
+            "text": "The Company and The Home Depot Foundation are partnering with industry leaders on training programs to train the next generation of skilled tradespeople and help them find careers in the home improvement industry through our Path to Pro programs, which include a career networking site to connect skilled tradespeople to industry Pros.",
+            "themes": [],
+            "relevance": 0
+          },
+          {
+            "text": "Below is the demographic data for our U.S. associates as of the end of fiscal 2024:",
+            "themes": [],
+            "relevance": 0
+          }
+        ]
       },
-      "ats_pulse": null
+      "ats_pulse": null,
+      "proxy_governance": {
+        "company_id": "hd",
+        "prior_proxy_fy": "FY2025",
+        "latest_proxy_fy": "FY2026",
+        "prior_proxy_url": "https://www.sec.gov/Archives/edgar/data/354950/000035495025000123/hd-20250407.htm",
+        "latest_proxy_url": "https://www.sec.gov/Archives/edgar/data/354950/000035495026000090/hd-20260406.htm",
+        "ceo_pay_ratio_prior": null,
+        "ceo_pay_ratio_latest": null,
+        "median_worker_pay_prior": null,
+        "median_worker_pay_latest": null,
+        "ceo_total_comp_prior": null,
+        "ceo_total_comp_latest": null,
+        "bonus_modifier_prior": "none",
+        "bonus_modifier_latest": "none",
+        "bonus_modifier_shift": "none",
+        "bonus_modifier_excerpt": null,
+        "pay_ratio_excerpt": null,
+        "say_on_pay_date": "2026-05-21",
+        "say_on_pay_approval_pct": 93.8,
+        "say_on_pay_dissent_pct": 6.2,
+        "say_on_pay_url": "https://www.sec.gov/Archives/edgar/data/354950/000035495026000105/hd-20260521.htm",
+        "updated_at": "2026-11-30T03:42:14.173001+00:00"
+      },
+      "leadership_roster": null
     },
     {
       "id": "tsla",
@@ -21949,9 +23025,9 @@
         "latest_filed_at": "2026-01-29",
         "prior_url": "https://www.sec.gov/Archives/edgar/data/1318605/000162828025003063/tsla-20241231.htm",
         "latest_url": "https://www.sec.gov/Archives/edgar/data/1318605/000162828026003952/tsla-20251231.htm",
-        "prior_word_count": 1453,
+        "prior_word_count": 1442,
         "latest_word_count": 542,
-        "word_delta_pct": -63,
+        "word_delta_pct": -62,
         "prior_headcount": 125665,
         "latest_headcount": 134785,
         "headcount_delta_pct": 7.3,
@@ -22058,7 +23134,7 @@
             "relevance": 10
           },
           {
-            "text": "\u2022 Education Assistance Program - Tesla's Education Assistance Program offers employees access to tuition-free and partially funded learning opportunities, including degrees for in-demand careers, short-form certificates and programs for high-school completion or English-language learning.",
+            "text": "\u2022Education Assistance Program - Tesla's Education Assistance Program offers employees access to tuition-free and partially funded learning opportunities, including degrees for in-demand careers, short-form certificates and programs for high-school completion or English-language learning.",
             "themes": [
               "Pay & Wellbeing"
             ],
@@ -22066,7 +23142,31 @@
           }
         ]
       },
-      "ats_pulse": null
+      "ats_pulse": null,
+      "proxy_governance": {
+        "company_id": "tsla",
+        "prior_proxy_fy": "FY2025",
+        "latest_proxy_fy": "FY2026",
+        "prior_proxy_url": "https://www.sec.gov/Archives/edgar/data/1318605/000110465925090866/tm252289-12_def14a.htm",
+        "latest_proxy_url": "https://www.sec.gov/Archives/edgar/data/1318605/000110465926116700/tm267596-1_def14a.htm",
+        "ceo_pay_ratio_prior": null,
+        "ceo_pay_ratio_latest": 203,
+        "median_worker_pay_prior": null,
+        "median_worker_pay_latest": null,
+        "ceo_total_comp_prior": null,
+        "ceo_total_comp_latest": null,
+        "bonus_modifier_prior": "none",
+        "bonus_modifier_latest": "none",
+        "bonus_modifier_shift": "none",
+        "bonus_modifier_excerpt": null,
+        "pay_ratio_excerpt": "Consequently, the applicable ratio of such amounts for 2025 was 2,522,203:1.",
+        "say_on_pay_date": null,
+        "say_on_pay_approval_pct": null,
+        "say_on_pay_dissent_pct": null,
+        "say_on_pay_url": null,
+        "updated_at": "2026-11-30T03:42:14.954919+00:00"
+      },
+      "leadership_roster": null
     },
     {
       "id": "meta",
@@ -22900,7 +24000,31 @@
           }
         ]
       },
-      "ats_pulse": null
+      "ats_pulse": null,
+      "proxy_governance": {
+        "company_id": "meta",
+        "prior_proxy_fy": "FY2025",
+        "latest_proxy_fy": "FY2026",
+        "prior_proxy_url": "https://www.sec.gov/Archives/edgar/data/1326801/000132680125000040/meta-20250417.htm",
+        "latest_proxy_url": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026025532/meta-20260416.htm",
+        "ceo_pay_ratio_prior": 65,
+        "ceo_pay_ratio_latest": 65,
+        "median_worker_pay_prior": 417400,
+        "median_worker_pay_latest": 388200,
+        "ceo_total_comp_prior": 27219874,
+        "ceo_total_comp_latest": 25125904,
+        "bonus_modifier_prior": "none",
+        "bonus_modifier_latest": "none",
+        "bonus_modifier_shift": "none",
+        "bonus_modifier_excerpt": null,
+        "pay_ratio_excerpt": "Based on this information, for 2025, the ratio of the annual total compensation of our CEO to the median of the annual total compensation of all other employees was 65:1.",
+        "say_on_pay_date": null,
+        "say_on_pay_approval_pct": null,
+        "say_on_pay_dissent_pct": null,
+        "say_on_pay_url": null,
+        "updated_at": "2026-11-30T03:42:14.302265+00:00"
+      },
+      "leadership_roster": null
     },
     {
       "id": "msft",
@@ -23668,6 +24792,79 @@
             "title": "Software Engineer II",
             "location": "India, Karnataka, Bangalore",
             "mode": "onsite"
+          }
+        ]
+      },
+      "proxy_governance": {
+        "company_id": "msft",
+        "prior_proxy_fy": "FY2025",
+        "latest_proxy_fy": "FY2026",
+        "prior_proxy_url": "https://www.sec.gov/Archives/edgar/data/789019/000119312525245150/d908201ddef14a.htm",
+        "latest_proxy_url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526427849/d61756ddef14a.htm",
+        "ceo_pay_ratio_prior": 480,
+        "ceo_pay_ratio_latest": 421,
+        "median_worker_pay_prior": 200972,
+        "median_worker_pay_latest": 215057,
+        "ceo_total_comp_prior": 96496790,
+        "ceo_total_comp_latest": 90628977,
+        "bonus_modifier_prior": "none",
+        "bonus_modifier_latest": "none",
+        "bonus_modifier_shift": "none",
+        "bonus_modifier_excerpt": null,
+        "pay_ratio_excerpt": "Based on this information, for fiscal year 2026 the ratio of the annual total compensation of our CEO to the annual total compensation of the median employee was 421 to 1.",
+        "say_on_pay_date": null,
+        "say_on_pay_approval_pct": null,
+        "say_on_pay_dissent_pct": null,
+        "say_on_pay_url": null,
+        "updated_at": "2026-11-30T03:42:14.380012+00:00"
+      },
+      "leadership_roster": {
+        "id": 5,
+        "company_id": "msft",
+        "captured_at": "2026-11-30T03:40:15.562663+00:00",
+        "source_type": "sec_10k_officers",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/msft-20260630.htm",
+        "prior_fy": "FY2025",
+        "latest_fy": "FY2026",
+        "roster_count": 6,
+        "roster": [
+          {
+            "name": "Satya Nadella",
+            "age": 58,
+            "title": "Chairman and Chief Executive Officer"
+          },
+          {
+            "name": "Judson B. Althoff",
+            "age": 53,
+            "title": "Chief Executive Officer, Microsoft Commercial Business"
+          },
+          {
+            "name": "Amy L. Coleman",
+            "age": 54,
+            "title": "Executive Vice President and Chief Human Resources Officer"
+          },
+          {
+            "name": "Amy E. Hood",
+            "age": 54,
+            "title": "Executive Vice President and Chief Financial Officer"
+          },
+          {
+            "name": "Takeshi Numoto",
+            "age": 55,
+            "title": "Executive Vice President and Chief Marketing Officer"
+          },
+          {
+            "name": "Bradford L. Smith",
+            "age": 67,
+            "title": "Vice Chair and President"
+          }
+        ],
+        "added": [],
+        "removed": [
+          {
+            "name": "Kathleen T. Hogan",
+            "age": 59,
+            "title": "Executive Vice President, Office of Strategy and Transformation"
           }
         ]
       }

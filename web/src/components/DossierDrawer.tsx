@@ -92,6 +92,8 @@ export const DossierDrawer: React.FC<DossierDrawerProps> = ({
       : 'calm';
 
   const hc = company.human_capital_diff;
+  const proxy = company.proxy_governance;
+  const roster = company.leadership_roster;
 
   return (
     <div
@@ -174,6 +176,82 @@ export const DossierDrawer: React.FC<DossierDrawerProps> = ({
               {company.ats_pulse.onsite_pct.toFixed(0)}% on-site · {company.ats_pulse.hybrid_pct.toFixed(0)}% hybrid ·{' '}
               {company.ats_pulse.remote_pct.toFixed(0)}% remote (n={company.ats_pulse.sampled_roles} sampled)
             </div>
+          </div>
+        )}
+
+        {/* Proxy Governance & Silent Roster Strip (Layers 1C & 1D) */}
+        {(proxy?.ceo_pay_ratio_latest || proxy?.say_on_pay_dissent_pct !== null || (roster && roster.removed.length > 0)) && (
+          <div className="dossier-ats-box" style={{ borderLeft: '3px solid var(--cobalt)' }}>
+            <div className="dossier-ats-top">
+              <span className="mono" style={{ fontSize: 10, letterSpacing: '0.08em', color: 'var(--ink-muted)' }}>
+                LAYERS 1C &amp; 1D · PROXY PAY REALITY &amp; EXECUTIVE ROSTER
+              </span>
+              <div style={{ display: 'flex', gap: 10 }}>
+                {proxy?.latest_proxy_url && (
+                  <a href={proxy.latest_proxy_url} target="_blank" rel="noreferrer" className="sec-link">
+                    DEF 14A <ExternalLink size={11} />
+                  </a>
+                )}
+                {proxy?.say_on_pay_url && (
+                  <a href={proxy.say_on_pay_url} target="_blank" rel="noreferrer" className="sec-link">
+                    5.07 Vote <ExternalLink size={11} />
+                  </a>
+                )}
+              </div>
+            </div>
+            <div className="dossier-proxy-grid">
+              <div>
+                <div className="mini-lbl">CEO Pay Ratio</div>
+                <div className="mono" style={{ fontSize: 15, fontWeight: 600 }}>
+                  {proxy?.ceo_pay_ratio_latest ? `${proxy.ceo_pay_ratio_latest.toLocaleString('en-US')}:1` : '—'}
+                </div>
+              </div>
+              <div>
+                <div className="mini-lbl">Median Worker Pay</div>
+                <div className="mono" style={{ fontSize: 15, fontWeight: 600 }}>
+                  {proxy?.median_worker_pay_latest ? `$${proxy.median_worker_pay_latest.toLocaleString('en-US')}` : '—'}
+                </div>
+              </div>
+              <div>
+                <div className="mini-lbl">Say-on-Pay Dissent</div>
+                <div
+                  className="mono"
+                  style={{
+                    fontSize: 15,
+                    fontWeight: 600,
+                    color:
+                      (proxy?.say_on_pay_dissent_pct ?? 0) >= 15
+                        ? 'var(--vermilion)'
+                        : proxy?.say_on_pay_dissent_pct !== null && proxy?.say_on_pay_dissent_pct !== undefined
+                        ? 'var(--teal)'
+                        : undefined,
+                  }}
+                >
+                  {proxy?.say_on_pay_dissent_pct !== null && proxy?.say_on_pay_dissent_pct !== undefined
+                    ? `${proxy.say_on_pay_dissent_pct.toFixed(1)}%`
+                    : '—'}
+                </div>
+              </div>
+            </div>
+            {proxy?.bonus_modifier_shift === 'removed' && (
+              <div style={{ marginTop: 8, fontSize: 12, color: 'var(--vermilion)', fontWeight: 600 }}>
+                ⚠ Executive DEI / Culture bonus modifier removed year-over-year in DEF 14A.
+              </div>
+            )}
+            {roster && roster.removed.length > 0 && (
+              <div style={{ marginTop: 8 }}>
+                <div className="mini-lbl" style={{ marginBottom: 4 }}>
+                  Departed from {roster.prior_fy}→{roster.latest_fy} Executive Officer Roster:
+                </div>
+                <div className="officer-pill-list">
+                  {roster.removed.map((o) => (
+                    <span key={o.name} className="officer-chip removed" title={o.title}>
+                      − {o.name} ({o.title})
+                    </span>
+                  ))}
+                </div>
+              </div>
+            )}
           </div>
         )}
 

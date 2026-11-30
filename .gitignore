@@ -5,6 +5,7 @@ web/dist/
 # Raw downloaded filing caches & local SQLite DB (rebuilt by pipeline/run_all.py)
 data/cache_8k/
 data/cache_10k/
+data/cache_proxy/
 data/cache_warn/
 data/atlas.db
 

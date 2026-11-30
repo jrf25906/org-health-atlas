@@ -99,6 +99,9 @@ def html_to_lines(raw_html: str) -> list[str]:
     cleaned = re.sub(r'(?is)<div[^>]*display\s*:\s*none[^>]*>.*?</div>', " ", cleaned)
     cleaned = re.sub(r"(?is)<br\s*/?>", "\n", cleaned)
     cleaned = re.sub(r"(?is)</(p|div|tr|li|h[1-6]|section)>", "\n", cleaned)
+    cleaned = re.sub(r"(?is)<(td|th)\b[^>]*>", " ", cleaned)
+    # Strip inline spans/iXBRL tags without injecting stray mid-word spaces (e.g. "emplo<span>yees</span>")
+    cleaned = re.sub(r"(?is)</?(?:span|font|b|i|strong|em|u|a|sup|sub|ix:[^>\s]+)[^>]*>", "", cleaned)
     cleaned = re.sub(r"(?is)<[^>]+>", " ", cleaned)
     cleaned = html.unescape(cleaned)
     cleaned = cleaned.replace("\xa0", " ").replace("\u200b", "").replace("\u2019", "'").replace("\u201c", '"').replace("\u201d", '"')
@@ -117,6 +120,8 @@ def extract_human_capital_section(lines: list[str]) -> str:
     """
     heading_re = re.compile(
         r"^(?:human\s+capital(?:\s+resources|\s+management|\s+and\s+culture|\s+overview)?|"
+        r"sustainability\s+and\s+human\s+capital(?:\s+management)?|"
+        r"culture\s+and\s+workforce|focus\s+on\s+our\s+people|"
         r"our\s+people|our\s+partners|our\s+team|team\s+members|"
         r"employees(?:\s+and\s+human\s+capital(?:\s+resources)?)?|"
         r"workforce|people\s+and\s+culture)$",
@@ -228,9 +233,9 @@ def fetch_xbrl_headcounts(cik: str) -> dict[str, int]:
 
 def extract_headcount_from_prose(text: str) -> int | None:
     """Extract global employee headcount from Human Capital prose."""
-    # Check million pattern explicitly (e.g., Amazon 1.56 million)
+    # Check million pattern explicitly (e.g., Amazon 1.56 million, Walmart 2.1 million associates)
     m_mil = re.search(
-        r"(?:approximately|about|over)?\s*(\d+(?:\.\d+)?)\s+million\s+(?:[a-z,\-]+\s+){0,5}(?:employees|team\s+members|partners|people)",
+        r"(?:approximately|about|over)?\s*(\d+(?:\.\d+)?)\s+million\s+(?:[a-z,\-]+\s+){0,5}(?:employees|team\s+members|associates|teammates|partners|people)",
         text,
         flags=re.I,
     )
@@ -261,9 +266,9 @@ def extract_headcount_from_prose(text: str) -> int | None:
 
     patterns = [
         r"(?:global\s+workforce|employee\s+headcount|workforce)(?:\s+worldwide)?\s+(?:of|was|totaled)\s+(?:approximately\s+|about\s+)?([\d,]{4,9})",
-        r"(?:employed|had)\s+(?:approximately\s+|about\s+|nearly\s+|over\s+)?([\d,]{4,9})\s+(?:[a-z,\-]+\s+){0,6}(?:employees|team\s+members|partners|people|full-time\s+equivalent)",
-        r"(?:approximately|about|nearly|over|total\s+of)\s+([\d,]{4,9})\s+(?:[a-z,\-]+\s+){0,5}(?:employees|team\s+members|partners|people|full-time\s+equivalent)",
-        r"([\d,]{4,9})\s+(?:full-time\s+equivalent|full-time\s+and\s+part-time|global|total|worldwide)\s+(?:employees|team\s+members|partners|people)",
+        r"(?:employed|had)\s+(?:approximately\s+|about\s+|nearly\s+|over\s+)?([\d,]{4,9})\s+(?:[a-z,\-]+\s+){0,6}(?:employees|team\s+members|associates|teammates|partners|people|full-time\s+equivalent)",
+        r"(?:approximately|about|nearly|over|total\s+of)\s+([\d,]{4,9})\s+(?:[a-z,\-]+\s+){0,5}(?:employees|team\s+members|associates|teammates|partners|people|full-time\s+equivalent)",
+        r"([\d,]{4,9})\s+(?:full-time\s+equivalent|full-time\s+and\s+part-time|global|total|worldwide)\s+(?:employees|team\s+members|associates|teammates|partners|people)",
     ]
 
     candidates = []

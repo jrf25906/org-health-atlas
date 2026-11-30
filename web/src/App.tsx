@@ -5,9 +5,10 @@ import { Seismograph } from './components/Seismograph';
 import { DossierDrawer, LedgerTab } from './components/DossierDrawer';
 import { SayVsDoMatrix } from './components/SayVsDoMatrix';
 import { HiringWeather } from './components/HiringWeather';
+import { GovernanceMoat } from './components/GovernanceMoat';
 
 type SortKey = 'turbulence' | 'rhetoric' | 'restructurings' | 'recent' | 'name';
-type ViewMode = 'seismograph' | 'say_vs_do' | 'weather';
+type ViewMode = 'seismograph' | 'say_vs_do' | 'governance' | 'weather';
 
 function regimeTone(score: number): 'high' | 'active' | 'calm' {
   if (score >= 62) return 'high';
@@ -183,12 +184,18 @@ export const App: React.FC = () => {
                   {atlas.summary.ats_live_feeds ?? 0} live ({(atlas.summary.ats_total_open_roles ?? 0).toLocaleString('en-US')}+ open)
                 </strong>
               </span>
+              {atlas.summary.median_ceo_pay_ratio ? (
+                <span>
+                  Median CEO pay ratio:{' '}
+                  <strong>{atlas.summary.median_ceo_pay_ratio}:1</strong>
+                </span>
+              ) : null}
             </div>
             <button
               className="ticker-cta"
-              onClick={() => setViewMode(viewMode === 'weather' ? 'seismograph' : 'weather')}
+              onClick={() => setViewMode(viewMode === 'governance' ? 'seismograph' : 'governance')}
             >
-              {viewMode === 'weather' ? 'Back to Seismograph Wall' : 'Hiring & WARN Layer 2 →'}
+              {viewMode === 'governance' ? 'Back to Seismograph Wall' : 'Proxy & Leadership Moat →'}
             </button>
           </div>
         ) : null}
@@ -251,13 +258,19 @@ export const App: React.FC = () => {
             className={`pill ${viewMode === 'say_vs_do' ? 'active' : ''}`}
             onClick={() => setViewMode('say_vs_do')}
           >
-            Say vs. Do · 10-K Matrix
+            Say vs. Do · 10-K
+          </button>
+          <button
+            className={`pill ${viewMode === 'governance' ? 'active' : ''}`}
+            onClick={() => setViewMode('governance')}
+          >
+            Proxy &amp; Leadership
           </button>
           <button
             className={`pill ${viewMode === 'weather' ? 'active' : ''}`}
             onClick={() => setViewMode('weather')}
           >
-            Hiring, RTO &amp; WARN · Layer 2
+            Hiring, RTO &amp; WARN
           </button>
 
           <span className="toolbar-divider" aria-hidden="true" />
@@ -321,6 +334,11 @@ export const App: React.FC = () => {
         <SayVsDoMatrix
           companies={visibleCompanies}
           onOpenDossier={(comp) => openDossier(comp, 'say_vs_do')}
+        />
+      ) : viewMode === 'governance' ? (
+        <GovernanceMoat
+          companies={visibleCompanies}
+          onOpenDossier={(comp) => openDossier(comp, 'verified')}
         />
       ) : viewMode === 'weather' ? (
         <HiringWeather

@@ -95,4 +95,46 @@ CREATE TABLE IF NOT EXISTS ats_snapshots (
 CREATE INDEX IF NOT EXISTS idx_ats_company_date
     ON ats_snapshots(company_id, captured_at DESC);
 
+CREATE TABLE IF NOT EXISTS proxy_governance (
+    company_id TEXT PRIMARY KEY REFERENCES companies(id),
+    prior_proxy_fy TEXT,
+    latest_proxy_fy TEXT,
+    prior_proxy_url TEXT,
+    latest_proxy_url TEXT,
+    ceo_pay_ratio_prior INTEGER,
+    ceo_pay_ratio_latest INTEGER,
+    median_worker_pay_prior INTEGER,
+    median_worker_pay_latest INTEGER,
+    ceo_total_comp_prior INTEGER,
+    ceo_total_comp_latest INTEGER,
+    bonus_modifier_prior TEXT,
+    bonus_modifier_latest TEXT,
+    bonus_modifier_shift TEXT,
+    bonus_modifier_excerpt TEXT,
+    pay_ratio_excerpt TEXT,
+    say_on_pay_date TEXT,
+    say_on_pay_approval_pct REAL,
+    say_on_pay_dissent_pct REAL,
+    say_on_pay_url TEXT,
+    updated_at TEXT NOT NULL DEFAULT (datetime('now'))
+);
+
+CREATE TABLE IF NOT EXISTS leadership_snapshots (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    company_id TEXT NOT NULL REFERENCES companies(id),
+    captured_at TEXT NOT NULL,
+    source_type TEXT NOT NULL,      -- sec_10k_officers | web_leadership
+    source_url TEXT NOT NULL,
+    prior_fy TEXT,
+    latest_fy TEXT,
+    roster_count INTEGER NOT NULL,
+    roster_json TEXT NOT NULL,
+    added_json TEXT NOT NULL DEFAULT '[]',
+    removed_json TEXT NOT NULL DEFAULT '[]'
+);
+
+CREATE INDEX IF NOT EXISTS idx_leadership_company_date
+    ON leadership_snapshots(company_id, captured_at DESC);
+
+
 

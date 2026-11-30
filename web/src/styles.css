@@ -1280,3 +1280,36 @@ a:hover {
   outline: none;
   border-color: var(--ink);
 }
+
+/* Layers 1C & 1D: Proxy Governance & Silent Leadership Rosters */
+.dossier-proxy-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.officer-pill-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.officer-chip {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  padding: 2px 7px;
+  border: 1px solid transparent;
+}
+
+.officer-chip.removed {
+  background: var(--vermilion-soft);
+  color: var(--vermilion);
+  border-color: rgba(191, 54, 38, 0.25);
+}
+
+.officer-chip.added {
+  background: var(--teal-soft);
+  color: var(--teal);
+  border-color: rgba(31, 101, 82, 0.25);
+}

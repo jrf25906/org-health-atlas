@@ -1,0 +1,306 @@
+import React from 'react';
+import { ArrowUpRight, ExternalLink } from 'lucide-react';
+import { CompanyRecord } from '../types';
+
+interface GovernanceMoatProps {
+  companies: CompanyRecord[];
+  onOpenDossier: (company: CompanyRecord) => void;
+}
+
+function fmtUsd(v: number | null | undefined): string {
+  if (v === null || v === undefined) return '—';
+  return `$${v.toLocaleString('en-US')}`;
+}
+
+export const GovernanceMoat: React.FC<GovernanceMoatProps> = ({ companies, onOpenDossier }) => {
+  // Sort Proxy table by Say-on-Pay dissent (highest first), then CEO pay ratio descending
+  const proxySorted = [...companies].sort((a, b) => {
+    const ad = a.proxy_governance?.say_on_pay_dissent_pct ?? -1;
+    const bd = b.proxy_governance?.say_on_pay_dissent_pct ?? -1;
+    if (ad >= 15 || bd >= 15) return bd - ad;
+    return (b.proxy_governance?.ceo_pay_ratio_latest ?? -1) - (a.proxy_governance?.ceo_pay_ratio_latest ?? -1);
+  });
+
+  const rosterCompanies = companies
+    .filter((c) => c.leadership_roster && c.leadership_roster.roster_count > 0)
+    .sort((a, b) => (b.leadership_roster?.removed.length ?? 0) - (a.leadership_roster?.removed.length ?? 0));
+
+  const totalSilentExits = rosterCompanies.reduce(
+    (sum, c) => sum + (c.leadership_roster?.removed.length ?? 0),
+    0,
+  );
+
+  return (
+    <div className="weather-stack">
+      {/* Table A: Proxy Skin-in-the-Game Audit */}
+      <section className="matrix-wrap" aria-label="Proxy Skin in the Game Audit">
+        <div className="weather-head">
+          <div>
+            <div className="kicker-title">
+              Layer 1C · Proxy &ldquo;Skin in the Game&rdquo; Audit (DEF 14A + 8-K Item 5.07)
+            </div>
+            <p className="matrix-sub">
+              Contrasts CEO-to-median-worker pay ratios, median employee pay, executive bonus DEI/culture
+              modifiers, and exact Say-on-Pay shareholder dissent votes directly from SEC filings.
+            </p>
+          </div>
+          <div className="rto-legend">
+            <span className="event-badge vermilion">High Dissent ≥ 15%</span>
+            <span className="event-badge vermilion">Modifier Removed</span>
+            <span className="event-badge teal">Modifier Retained</span>
+          </div>
+        </div>
+
+        <div className="matrix-scroll">
+          <table className="matrix-table">
+            <thead>
+              <tr>
+                <th>Company</th>
+                <th className="num">CEO Pay Ratio</th>
+                <th className="num">Median Worker Pay</th>
+                <th className="num">Say-on-Pay Dissent</th>
+                <th>DEI / Culture Bonus Mod.</th>
+                <th>Primary SEC Filings</th>
+                <th />
+              </tr>
+            </thead>
+            <tbody>
+              {proxySorted.map((comp) => {
+                const p = comp.proxy_governance;
+                const dissent = p?.say_on_pay_dissent_pct ?? null;
+                const dissentTone =
+                  dissent !== null && dissent >= 15
+                    ? 'vermilion'
+                    : dissent !== null && dissent >= 10
+                    ? 'ochre'
+                    : 'teal';
+                const mod = p?.bonus_modifier_shift ?? 'none';
+
+                return (
+                  <tr key={comp.id} className="matrix-row" onClick={() => onOpenDossier(comp)}>
+                    <td>
+                      <div className="matrix-comp">
+                        <span className="serif" style={{ fontSize: 16, fontWeight: 500 }}>
+                          {comp.name}
+                        </span>
+                        <span className="specimen-ticker">{comp.ticker}</span>
+                      </div>
+                      <div style={{ fontSize: 11, color: 'var(--ink-muted)' }}>{comp.sector}</div>
+                    </td>
+
+                    <td className="num mono" style={{ whiteSpace: 'nowrap' }}>
+                      {p?.ceo_pay_ratio_latest ? (
+                        <>
+                          <span
+                            style={{
+                              fontSize: 14,
+                              fontWeight: 600,
+                              color: p.ceo_pay_ratio_latest >= 700 ? 'var(--vermilion)' : 'var(--ink)',
+                            }}
+                          >
+                            {p.ceo_pay_ratio_latest.toLocaleString('en-US')}:1
+                          </span>
+                          {p.ceo_pay_ratio_prior ? (
+                            <span className="delta-chip muted">
+                              prior {p.ceo_pay_ratio_prior.toLocaleString('en-US')}:1
+                            </span>
+                          ) : null}
+                        </>
+                      ) : (
+                        <span style={{ color: 'var(--ink-muted)' }}>—</span>
+                      )}
+                    </td>
+
+                    <td className="num mono" style={{ whiteSpace: 'nowrap' }}>
+                      <span style={{ fontSize: 13.5, fontWeight: 600 }}>
+                        {fmtUsd(p?.median_worker_pay_latest)}
+                      </span>
+                      {p?.median_worker_pay_prior ? (
+                        <span className="delta-chip muted">prior {fmtUsd(p.median_worker_pay_prior)}</span>
+                      ) : null}
+                    </td>
+
+                    <td className="num mono" style={{ whiteSpace: 'nowrap' }}>
+                      {dissent !== null ? (
+                        <>
+                          <span
+                            style={{
+                              fontSize: 14,
+                              fontWeight: 600,
+                              color:
+                                dissentTone === 'vermilion'
+                                  ? 'var(--vermilion)'
+                                  : dissentTone === 'ochre'
+                                  ? 'var(--ochre)'
+                                  : 'var(--teal)',
+                            }}
+                          >
+                            {dissent.toFixed(1)}%
+                          </span>
+                          <span className="delta-chip muted">
+                            {p?.say_on_pay_approval_pct?.toFixed(1)}% for
+                          </span>
+                        </>
+                      ) : (
+                        <span style={{ color: 'var(--ink-muted)' }}>—</span>
+                      )}
+                    </td>
+
+                    <td>
+                      {mod === 'removed' ? (
+                        <span className="event-badge vermilion">Removed YoY</span>
+                      ) : mod === 'retained' ? (
+                        <span className="event-badge teal">Retained</span>
+                      ) : mod === 'added' ? (
+                        <span className="event-badge teal">Added</span>
+                      ) : (
+                        <span style={{ fontSize: 12, color: 'var(--ink-muted)' }}>None cited</span>
+                      )}
+                    </td>
+
+                    <td style={{ whiteSpace: 'nowrap' }}>
+                      <div style={{ display: 'flex', gap: 10 }}>
+                        {p?.latest_proxy_url && (
+                          <a
+                            href={p.latest_proxy_url}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="sec-link"
+                            onClick={(e) => e.stopPropagation()}
+                          >
+                            DEF 14A <ExternalLink size={11} />
+                          </a>
+                        )}
+                        {p?.say_on_pay_url && (
+                          <a
+                            href={p.say_on_pay_url}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="sec-link"
+                            onClick={(e) => e.stopPropagation()}
+                          >
+                            5.07 Vote <ExternalLink size={11} />
+                          </a>
+                        )}
+                      </div>
+                    </td>
+
+                    <td style={{ textAlign: 'right' }}>
+                      <span className="open-link">
+                        Dossier <ArrowUpRight size={13} />
+                      </span>
+                    </td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      {/* Table B: Silent Leadership Roster Diffs (Below SEC 8-K Threshold) */}
+      <section className="matrix-wrap" aria-label="Silent Executive Officer Roster Diffs">
+        <div className="weather-head">
+          <div>
+            <div className="kicker-title">
+              Layer 1D · Executive Officer Roster Diffs (Catching Exits Below the 8-K Threshold)
+            </div>
+            <p className="matrix-sub">
+              Diffs official Executive Officer rosters across consecutive filings to catch EVP, SVP, and Chief
+              People Officer departures that never triggered an SEC Form 8-K Item 5.02 filing.
+            </p>
+          </div>
+          <div className="weather-stat-box">
+            <span className="mono" style={{ fontSize: 22, fontWeight: 600, color: 'var(--ochre)' }}>
+              {totalSilentExits}
+            </span>
+            <span className="mini-lbl">YoY Departures ({rosterCompanies.length} rosters)</span>
+          </div>
+        </div>
+
+        <div className="matrix-scroll">
+          <table className="matrix-table">
+            <thead>
+              <tr>
+                <th>Company</th>
+                <th>Window</th>
+                <th className="num">Roster Size</th>
+                <th>Departed Officers (YoY Diff)</th>
+                <th>Newly Added Officers</th>
+                <th />
+              </tr>
+            </thead>
+            <tbody>
+              {rosterCompanies.map((comp) => {
+                const lr = comp.leadership_roster!;
+                return (
+                  <tr key={comp.id} className="matrix-row" onClick={() => onOpenDossier(comp)}>
+                    <td>
+                      <div className="matrix-comp">
+                        <span className="serif" style={{ fontSize: 16, fontWeight: 500 }}>
+                          {comp.name}
+                        </span>
+                        <span className="specimen-ticker">{comp.ticker}</span>
+                      </div>
+                      <div style={{ fontSize: 11, color: 'var(--ink-muted)' }}>
+                        8-K Exits: {comp.metrics.departures_36m}
+                      </div>
+                    </td>
+
+                    <td className="mono" style={{ fontSize: 11.5, color: 'var(--ink-secondary)', whiteSpace: 'nowrap' }}>
+                      {lr.prior_fy}→{lr.latest_fy}
+                    </td>
+
+                    <td className="num mono" style={{ fontWeight: 600 }}>
+                      {lr.roster_count}
+                    </td>
+
+                    <td style={{ maxWidth: 320 }}>
+                      {lr.removed.length > 0 ? (
+                        <div className="officer-pill-list">
+                          {lr.removed.map((o) => (
+                            <span key={o.name} className="officer-chip removed" title={o.title}>
+                              − {o.name}
+                            </span>
+                          ))}
+                        </div>
+                      ) : (
+                        <span style={{ fontSize: 12, color: 'var(--ink-muted)' }}>No departures in window</span>
+                      )}
+                    </td>
+
+                    <td style={{ maxWidth: 280 }}>
+                      {lr.added.length > 0 ? (
+                        <div className="officer-pill-list">
+                          {lr.added.map((o) => (
+                            <span key={o.name} className="officer-chip added" title={o.title}>
+                              + {o.name}
+                            </span>
+                          ))}
+                        </div>
+                      ) : (
+                        <span style={{ fontSize: 12, color: 'var(--ink-muted)' }}>—</span>
+                      )}
+                    </td>
+
+                    <td style={{ textAlign: 'right', whiteSpace: 'nowrap' }}>
+                      <a
+                        href={lr.source_url}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="sec-link"
+                        onClick={(e) => e.stopPropagation()}
+                      >
+                        10-K Roster <ExternalLink size={11} />
+                      </a>
+                    </td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  );
+};
