@@ -385,7 +385,7 @@ def events_from_llm_502(company_name: str, items: list[str], llm_obj: dict) -> l
         if llm_obj.get("is_routine_comp_only") is False and not llm_obj.get("departures") and not llm_obj.get("appointments"):
             out.append(
                 {
-                    "signal_category": "comp_governance",
+                    "signal_category": "unclassified_502",
                     "event_key_suffix": "review",
                     "title": "Item 5.02 Filing — Flagged for Review",
                     "summary": f"{company_name} filed Item 5.02 marked non-routine with zero grounded events extracted—flagged for manual verification.",
@@ -806,6 +806,7 @@ def compute_company_metrics(
     monthly: list[dict],
     headcount_delta_pct: float | None = None,
     latest_headcount: int | None = None,
+    as_of: date | None = None,
 ) -> dict:
     """
     Compute transparent, auditable, headcount-normalized org-health metrics strictly inside
@@ -813,7 +814,7 @@ def compute_company_metrics(
     & verified executive departures from scale-normalized State WARN layoffs so 2M-employee
     retailers closing regional sites do not saturate above companies in formal restructuring.
     """
-    today = date.today()
+    today = as_of or date.today()
     today_iso = today.isoformat()
     d_12m = (today - timedelta(days=365)).isoformat()
     window_start = f"{monthly[0]['month']}-01" if monthly else (today - timedelta(days=365 * 3)).isoformat()

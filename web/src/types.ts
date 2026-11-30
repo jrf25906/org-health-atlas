@@ -2,6 +2,7 @@ export type SkepticStatus =
   | 'verified_turbulence'
   | 'verified_transition'
   | 'downgraded_routine'
+  | 'needs_review'
   | 'baseline_filing';
 
 export type SignalCategory =
@@ -11,6 +12,7 @@ export type SignalCategory =
   | 'exec_departure'
   | 'exec_appointment'
   | 'comp_governance'
+  | 'unclassified_502'
   | 'human_capital_filing';
 
 export interface SignalEvent {

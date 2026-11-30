@@ -632,7 +632,7 @@ def parse_md_warn() -> list[dict]:
 
 
 def parse_ny_warn() -> list[dict]:
-    """Parse New York DOL WARN index (2023–current) and fetch detail PDFs ONLY for matched roster companies."""
+    """Parse New York DOL WARN legacy archive (2023–Mar 2025) and fetch detail PDFs ONLY for matched roster companies."""
     pages = [
         ("https://dol.ny.gov/warn-notices", "ny_current.html", 86400),
         ("https://dol.ny.gov/2024-warn-notices", "ny_2024.html", 86400 * 7),
@@ -689,12 +689,16 @@ def parse_ny_warn() -> list[dict]:
                     m_reason = re.search(r"Reason\s+For\s+Layoff\s*:\s*([^\n]+)", pdf_txt, flags=re.I)
                     if m_reason:
                         ltype = f"WARN ({m_reason.group(1).strip()[:40]})"
-                    m_start = re.search(r"Layoff\s+Start\s+Date\s*:\s*([A-Za-z]+\s+\d{1,2},?\s+\d{4}|\d{1,2}/\d{1,2}/\d{2,4})", pdf_txt, flags=re.I)
+                    m_start = re.search(
+                        r"Layoff\s+Start\s+Date\s*:[\s\S]{0,160}?\b((?:January|February|March|April|May|June|July|August|September|October|November|December|Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\.?\s+\d{1,2},?\s+\d{4}|\d{1,2}/\d{1,2}/\d{2,4})",
+                        pdf_txt,
+                        flags=re.I,
+                    )
                     if m_start:
-                        raw_eff = m_start.group(1).strip()
+                        raw_eff = re.sub(r"\s+", " ", m_start.group(1)).replace(".", "").strip()
                         parsed_eff = excel_date_to_iso(raw_eff)
                         if not parsed_eff:
-                            for fmt in ("%B %d, %Y", "%B %d %Y", "%b %d, %Y"):
+                            for fmt in ("%B %d, %Y", "%B %d %Y", "%b %d, %Y", "%b %d %Y"):
                                 try:
                                     parsed_eff = datetime.strptime(raw_eff, fmt).date().isoformat()
                                     break
@@ -735,7 +739,7 @@ def dedupe_raw_notices(raw_notices: list[dict]) -> list[dict]:
             re.sub(r"[^a-z0-9]", "", n["employer"].lower())[:28],
             n["employees"],
             re.sub(r"[^a-z0-9]", "", n["location"].lower())[:20],
-            re.sub(r"[^a-z0-9]", "", (n.get("address") or "").lower())[:36],
+            re.sub(r"[^a-z0-9]", "", (n.get("address") or "").lower()),
         )
         if key in seen:
             continue
@@ -817,7 +821,7 @@ def run_warn_ingestion() -> None:
     conn.row_factory = sqlite3.Row
     conn.executescript(SCHEMA_PATH.read_text(encoding="utf-8"))
 
-    print("Pulling live official State WARN datasets (CA 2023-26, WA ESD, TX 2024-26, NY 2023-26, MD 2023-26, OR)...")
+    print("Pulling live official State WARN datasets (CA 2023-26, WA ESD, TX 2024-26, NY 2023-Mar 2025, MD 2023-26, OR 2023-26)...")
     ca_notices = parse_ca_warn()
     wa_notices = parse_wa_warn()
     tx_notices = parse_tx_warn()

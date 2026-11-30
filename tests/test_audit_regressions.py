@@ -6,6 +6,7 @@ adversarial reviews—both unit parser guards and live exported `atlas.json` inv
 
 from __future__ import annotations
 
+from datetime import date
 import json
 import sqlite3
 import sys
@@ -226,10 +227,11 @@ class ParserRegressionTests(unittest.TestCase):
         self.assertTrue(ground_person_in_text("Maria Nunez", "The Board appointed Maria Nu\u00f1ez as SVP."))
 
     def test_events_from_llm_502_guards(self) -> None:
-        # Non-routine filing with empty extraction must be flagged needs_review, never downgraded to comp_governance
+        # Non-routine filing with empty extraction must be flagged needs_review & unclassified_502, never comp_governance
         empty_non_routine = {"departures": [], "appointments": [], "is_routine_comp_only": False, "rationale": "Executive separation"}
         evs = events_from_llm_502("Nike", ["5.02"], empty_non_routine)
         self.assertEqual(evs[0]["skeptic_status"], "needs_review")
+        self.assertEqual(evs[0]["signal_category"], "unclassified_502")
 
         # Interim handoff must be excluded
         interim = {
@@ -411,7 +413,16 @@ class LiveAtlasSnapshotInvariants(unittest.TestCase):
         # Netflix Nov 4, 2026 discretionary officer sales ($981K) must NOT be suppressed by unrelated code-F footnotes
         self.assertGreater(self.by_id["nflx"]["form4_insider"]["discretionary_sale_usd"], 900_000)
 
+        # NY Google 2024-01-22 WARN must preserve April 1, 2024 Layoff Start Date in effective excerpt
+        googl_ny = [
+            e for e in self.by_id["googl"]["events"]
+            if e["signal_category"] == "layoff_warn" and e["metadata"].get("state") == "NY"
+        ]
+        self.assertEqual(len(googl_ny), 1)
+        self.assertIn("2024-04-01", googl_ny[0]["raw_excerpt"])
+
     def test_export_replay_scores_and_clean_roster_titles(self) -> None:
+        as_of_dt = date.fromisoformat(self.atlas["generated_at"][:10])
         for c in self.atlas["companies"]:
             hc = c.get("human_capital_diff") or {}
             recomputed = compute_company_metrics(
@@ -419,6 +430,7 @@ class LiveAtlasSnapshotInvariants(unittest.TestCase):
                 c["monthly_waveform"],
                 headcount_delta_pct=hc.get("headcount_delta_pct"),
                 latest_headcount=hc.get("latest_headcount"),
+                as_of=as_of_dt,
             )
             self.assertEqual(
                 c["metrics"]["turbulence_index"],
