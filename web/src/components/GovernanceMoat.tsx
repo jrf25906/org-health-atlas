@@ -30,6 +30,17 @@ export const GovernanceMoat: React.FC<GovernanceMoatProps> = ({ companies, onOpe
     0,
   );
 
+  const form4Sorted = [...companies]
+    .filter((c) => c.form4_insider)
+    .sort((a, b) => (b.form4_insider?.discretionary_sale_usd ?? 0) - (a.form4_insider?.discretionary_sale_usd ?? 0));
+
+  const totalDiscM =
+    form4Sorted.reduce((s, c) => s + (c.form4_insider?.discretionary_sale_usd ?? 0), 0) / 1e6;
+  const totalSchedM =
+    form4Sorted.reduce((s, c) => s + (c.form4_insider?.scheduled_10b5_1_usd ?? 0), 0) / 1e6;
+
+  const fmtM = (usd: number) => (usd >= 100_000 ? `$${(usd / 1e6).toFixed(1)}M` : usd > 0 ? `$${Math.round(usd / 1000)}k` : '—');
+
   return (
     <div className="weather-stack">
       {/* Table A: Proxy Skin-in-the-Game Audit */}
@@ -293,6 +304,116 @@ export const GovernanceMoat: React.FC<GovernanceMoatProps> = ({ companies, onOpe
                       >
                         10-K Roster <ExternalLink size={11} />
                       </a>
+                    </td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      {/* Table C: SEC Form 4 Discretionary C-Suite Selling vs. 10b5-1 Filter */}
+      <section className="matrix-wrap" aria-label="SEC Form 4 Discretionary Insider Selling">
+        <div className="weather-head">
+          <div>
+            <div className="kicker-title">
+              Layer 2C · SEC Form 4 Discretionary Selling vs. Scheduled 10b5-1 Filter (12m Sample)
+            </div>
+            <p className="matrix-sub">
+              Uses the SEC&apos;s <span className="mono">&lt;aff10b5One&gt;</span> XML flag to strip out routine
+              pre-scheduled 10b5-1 sales and isolate discretionary non-10b5-1 open-market officer sales.
+            </p>
+          </div>
+          <div className="weather-stat-box">
+            <span className="mono" style={{ fontSize: 20, fontWeight: 600, color: 'var(--vermilion)' }}>
+              ${totalDiscM.toFixed(1)}M
+            </span>
+            <span className="mini-lbl">Discretionary · ${totalSchedM.toFixed(1)}M 10b5-1 filtered</span>
+          </div>
+        </div>
+
+        <div className="matrix-scroll">
+          <table className="matrix-table">
+            <thead>
+              <tr>
+                <th>Company</th>
+                <th className="num">Discretionary Sales</th>
+                <th className="num">10b5-1 Filtered</th>
+                <th className="num">Open-Market Buys</th>
+                <th>Largest Discretionary Filing</th>
+                <th />
+              </tr>
+            </thead>
+            <tbody>
+              {form4Sorted.map((comp) => {
+                const f4 = comp.form4_insider!;
+                const top = f4.top_discretionary[0];
+                return (
+                  <tr key={comp.id} className="matrix-row" onClick={() => onOpenDossier(comp)}>
+                    <td>
+                      <div className="matrix-comp">
+                        <span className="serif" style={{ fontSize: 16, fontWeight: 500 }}>
+                          {comp.name}
+                        </span>
+                        <span className="specimen-ticker">{comp.ticker}</span>
+                      </div>
+                      <div style={{ fontSize: 11, color: 'var(--ink-muted)' }}>
+                        {f4.filings_inspected} recent Form 4 XMLs
+                      </div>
+                    </td>
+
+                    <td className="num mono" style={{ whiteSpace: 'nowrap' }}>
+                      <span
+                        style={{
+                          fontSize: 14,
+                          fontWeight: 600,
+                          color: f4.discretionary_sale_usd >= 10_000_000 ? 'var(--vermilion)' : 'var(--ink)',
+                        }}
+                      >
+                        {fmtM(f4.discretionary_sale_usd)}
+                      </span>
+                      {f4.discretionary_sellers_count > 0 && (
+                        <span className="delta-chip muted">
+                          {f4.discretionary_sellers_count} insider{f4.discretionary_sellers_count > 1 ? 's' : ''}
+                        </span>
+                      )}
+                    </td>
+
+                    <td className="num mono" style={{ color: 'var(--ink-muted)' }}>
+                      {fmtM(f4.scheduled_10b5_1_usd)}
+                    </td>
+
+                    <td className="num mono" style={{ color: f4.open_market_buy_usd > 0 ? 'var(--teal)' : 'var(--ink-muted)', fontWeight: f4.open_market_buy_usd > 0 ? 600 : 400 }}>
+                      {fmtM(f4.open_market_buy_usd)}
+                    </td>
+
+                    <td style={{ fontSize: 12, color: 'var(--ink-secondary)', maxWidth: 320 }}>
+                      {top ? (
+                        <>
+                          <strong>{top.owner}</strong> ({top.title}) · {top.date} · {fmtM(top.usd)}
+                        </>
+                      ) : (
+                        <span style={{ color: 'var(--ink-muted)' }}>No discretionary open-market sales in sample</span>
+                      )}
+                    </td>
+
+                    <td style={{ textAlign: 'right', whiteSpace: 'nowrap' }}>
+                      {top ? (
+                        <a
+                          href={top.url}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="sec-link"
+                          onClick={(e) => e.stopPropagation()}
+                        >
+                          Form 4 XML <ExternalLink size={11} />
+                        </a>
+                      ) : (
+                        <span className="open-link">
+                          Dossier <ArrowUpRight size={13} />
+                        </span>
+                      )}
                     </td>
                   </tr>
                 );

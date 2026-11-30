@@ -159,6 +159,54 @@ export interface LeadershipRoster {
   removed: ExecOfficer[];
 }
 
+export interface Form4Tx {
+  owner: string;
+  title: string;
+  is_officer: boolean;
+  code: string;
+  is_10b5_1: boolean;
+  date: string;
+  shares: number;
+  price: number;
+  usd: number;
+  url: string;
+}
+
+export interface Form4Summary {
+  company_id: string;
+  window_months: number;
+  filings_inspected: number;
+  discretionary_sale_count: number;
+  discretionary_sale_usd: number;
+  discretionary_sellers_count: number;
+  scheduled_10b5_1_count: number;
+  scheduled_10b5_1_usd: number;
+  open_market_buy_count: number;
+  open_market_buy_usd: number;
+  top_discretionary: Form4Tx[];
+}
+
+export interface NlrbCase {
+  case_number: string;
+  case_type: string;
+  employer: string;
+  date_filed: string | null;
+  status: string;
+  location: string;
+  url: string;
+}
+
+export interface NlrbSummary {
+  company_id: string;
+  matched_cases_sampled: number;
+  open_cases_count: number;
+  ulp_ca_12m: number;
+  union_rc_12m: number;
+  latest_case_date: string | null;
+  search_url: string;
+  recent_cases: NlrbCase[];
+}
+
 export interface CompanyRecord {
   id: string;
   ticker: string;
@@ -177,6 +225,8 @@ export interface CompanyRecord {
   ats_pulse?: AtsPulse | null;
   proxy_governance?: ProxyGovernance | null;
   leadership_roster?: LeadershipRoster | null;
+  form4_insider?: Form4Summary | null;
+  nlrb_labor?: NlrbSummary | null;
 }
 
 export interface SectorSummary {
@@ -224,6 +274,10 @@ export interface AtlasBundle {
     high_say_on_pay_dissent?: number;
     leadership_rosters_tracked?: number;
     silent_exec_exits_detected?: number;
+    form4_discretionary_sale_usd?: number;
+    form4_10b5_1_filtered_usd?: number;
+    nlrb_open_cases_sampled?: number;
+    nlrb_union_petitions_12m?: number;
   };
   sectors: SectorSummary[];
   companies: CompanyRecord[];

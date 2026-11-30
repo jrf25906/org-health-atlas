@@ -34,6 +34,16 @@ export const HiringWeather: React.FC<HiringWeatherProps> = ({ companies, onOpenD
 
   const liveCount = companies.filter((c) => c.ats_pulse?.status === 'live').length;
 
+  const nlrbActive = [...companies]
+    .filter((c) => c.nlrb_labor && c.nlrb_labor.matched_cases_sampled > 0)
+    .sort(
+      (a, b) =>
+        (b.nlrb_labor?.open_cases_count ?? 0) - (a.nlrb_labor?.open_cases_count ?? 0) ||
+        (b.nlrb_labor?.ulp_ca_12m ?? 0) - (a.nlrb_labor?.ulp_ca_12m ?? 0),
+    );
+  const totalNlrbOpen = nlrbActive.reduce((s, c) => s + (c.nlrb_labor?.open_cases_count ?? 0), 0);
+  const totalNlrbRc = nlrbActive.reduce((s, c) => s + (c.nlrb_labor?.union_rc_12m ?? 0), 0);
+
   return (
     <div className="weather-stack">
       {/* Section 1: State WARN Act Layoff Ledger */}
@@ -120,7 +130,116 @@ export const HiringWeather: React.FC<HiringWeatherProps> = ({ companies, onOpenD
         )}
       </section>
 
-      {/* Section 2: Live ATS Hiring & RTO Mix */}
+      {/* Section 2: Federal NLRB Frontline Labor & Union Activity */}
+      <section className="matrix-wrap" aria-label="Federal NLRB Frontline Labor Activity">
+        <div className="weather-head">
+          <div>
+            <div className="kicker-title">
+              Layer 2D · Federal NLRB Frontline Labor &amp; Union Activity (Top-50 Recent Case Sample / Co.)
+            </div>
+            <p className="matrix-sub">
+              Live federal National Labor Relations Board filings—separating Unfair Labor Practice charges (
+              <span className="mono">CA</span>) and Union Representation Election petitions (
+              <span className="mono">RC</span>) verified via strict corporate entity matching.
+            </p>
+          </div>
+          <div className="weather-stat-box">
+            <span className="mono" style={{ fontSize: 22, fontWeight: 600, color: 'var(--ochre)' }}>
+              {totalNlrbOpen}
+            </span>
+            <span className="mini-lbl">Open Cases · {totalNlrbRc} Union Petitions (12m)</span>
+          </div>
+        </div>
+
+        {nlrbActive.length === 0 ? (
+          <p className="clause-empty">No matched NLRB labor filings in this sector filter.</p>
+        ) : (
+          <div className="matrix-scroll">
+            <table className="matrix-table">
+              <thead>
+                <tr>
+                  <th>Company</th>
+                  <th className="num">Open Cases</th>
+                  <th className="num">12m ULPs (CA)</th>
+                  <th className="num">12m Union (RC)</th>
+                  <th>Latest Verified Case</th>
+                  <th />
+                </tr>
+              </thead>
+              <tbody>
+                {nlrbActive.map((comp) => {
+                  const nl = comp.nlrb_labor!;
+                  const latest = nl.recent_cases[0];
+                  return (
+                    <tr key={comp.id} className="matrix-row" onClick={() => onOpenDossier(comp)}>
+                      <td>
+                        <div className="matrix-comp">
+                          <span className="serif" style={{ fontSize: 16, fontWeight: 500 }}>
+                            {comp.name}
+                          </span>
+                          <span className="specimen-ticker">{comp.ticker}</span>
+                        </div>
+                        <div style={{ fontSize: 11, color: 'var(--ink-muted)' }}>{comp.sector}</div>
+                      </td>
+
+                      <td className="num mono" style={{ fontWeight: 600, fontSize: 14, color: nl.open_cases_count >= 10 ? 'var(--vermilion)' : 'var(--ink)' }}>
+                        {nl.open_cases_count}
+                      </td>
+
+                      <td className="num mono" style={{ fontWeight: 600, color: nl.ulp_ca_12m >= 10 ? 'var(--ochre)' : 'var(--ink-secondary)' }}>
+                        {nl.ulp_ca_12m}
+                      </td>
+
+                      <td className="num mono" style={{ fontWeight: 600, color: nl.union_rc_12m > 0 ? 'var(--cobalt)' : 'var(--ink-muted)' }}>
+                        {nl.union_rc_12m}
+                      </td>
+
+                      <td style={{ fontSize: 12, color: 'var(--ink-secondary)', maxWidth: 340 }}>
+                        {latest ? (
+                          <>
+                            <span className="mono" style={{ fontWeight: 600, color: 'var(--ink)' }}>
+                              {latest.case_number}
+                            </span>{' '}
+                            · {latest.date_filed || '—'} · {latest.location} ({latest.status})
+                          </>
+                        ) : (
+                          '—'
+                        )}
+                      </td>
+
+                      <td style={{ textAlign: 'right', whiteSpace: 'nowrap' }}>
+                        {latest ? (
+                          <a
+                            href={latest.url}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="sec-link"
+                            onClick={(e) => e.stopPropagation()}
+                          >
+                            NLRB Case <ExternalLink size={11} />
+                          </a>
+                        ) : (
+                          <a
+                            href={nl.search_url}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="sec-link"
+                            onClick={(e) => e.stopPropagation()}
+                          >
+                            NLRB Search <ExternalLink size={11} />
+                          </a>
+                        )}
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+        )}
+      </section>
+
+      {/* Section 3: Live ATS Hiring & RTO Mix */}
       <section className="matrix-wrap" aria-label="Live ATS Hiring and RTO Weather">
         <div className="weather-head">
           <div>

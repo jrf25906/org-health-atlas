@@ -136,5 +136,33 @@ CREATE TABLE IF NOT EXISTS leadership_snapshots (
 CREATE INDEX IF NOT EXISTS idx_leadership_company_date
     ON leadership_snapshots(company_id, captured_at DESC);
 
+CREATE TABLE IF NOT EXISTS form4_insider_summary (
+    company_id TEXT PRIMARY KEY REFERENCES companies(id),
+    window_months INTEGER NOT NULL DEFAULT 12,
+    filings_inspected INTEGER NOT NULL DEFAULT 0,
+    discretionary_sale_count INTEGER NOT NULL DEFAULT 0,
+    discretionary_sale_usd REAL NOT NULL DEFAULT 0,
+    discretionary_sellers_count INTEGER NOT NULL DEFAULT 0,
+    scheduled_10b5_1_count INTEGER NOT NULL DEFAULT 0,
+    scheduled_10b5_1_usd REAL NOT NULL DEFAULT 0,
+    open_market_buy_count INTEGER NOT NULL DEFAULT 0,
+    open_market_buy_usd REAL NOT NULL DEFAULT 0,
+    top_discretionary_json TEXT NOT NULL DEFAULT '[]',
+    updated_at TEXT NOT NULL DEFAULT (datetime('now'))
+);
+
+CREATE TABLE IF NOT EXISTS nlrb_labor_summary (
+    company_id TEXT PRIMARY KEY REFERENCES companies(id),
+    matched_cases_sampled INTEGER NOT NULL DEFAULT 0,
+    open_cases_count INTEGER NOT NULL DEFAULT 0,
+    ulp_ca_12m INTEGER NOT NULL DEFAULT 0,
+    union_rc_12m INTEGER NOT NULL DEFAULT 0,
+    latest_case_date TEXT,
+    search_url TEXT NOT NULL,
+    recent_cases_json TEXT NOT NULL DEFAULT '[]',
+    updated_at TEXT NOT NULL DEFAULT (datetime('now'))
+);
+
+
 
 

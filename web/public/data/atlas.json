@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-30T03:42:15.252190+00:00",
+  "generated_at": "2026-11-30T03:53:47.871363+00:00",
   "window_months": 36,
   "summary": {
     "companies_tracked": 25,
@@ -23,7 +23,11 @@
     "bonus_modifiers_removed": 1,
     "high_say_on_pay_dissent": 3,
     "leadership_rosters_tracked": 10,
-    "silent_exec_exits_detected": 10
+    "silent_exec_exits_detected": 10,
+    "form4_discretionary_sale_usd": 1323892311.44,
+    "form4_10b5_1_filtered_usd": 437851118.79,
+    "nlrb_open_cases_sampled": 98,
+    "nlrb_union_petitions_12m": 6
   },
   "sectors": [
     {
@@ -1444,7 +1448,87 @@
         "say_on_pay_url": "https://www.sec.gov/Archives/edgar/data/1811210/000162828026041205/lcid-20260604.htm",
         "updated_at": "2026-11-30T03:42:14.217384+00:00"
       },
-      "leadership_roster": null
+      "leadership_roster": null,
+      "form4_insider": {
+        "company_id": "lcid",
+        "window_months": 12,
+        "filings_inspected": 24,
+        "discretionary_sale_count": 0,
+        "discretionary_sale_usd": 0.0,
+        "discretionary_sellers_count": 0,
+        "scheduled_10b5_1_count": 0,
+        "scheduled_10b5_1_usd": 0.0,
+        "open_market_buy_count": 0,
+        "open_market_buy_usd": 0.0,
+        "updated_at": "2026-11-30T03:49:51.410738+00:00",
+        "top_discretionary": []
+      },
+      "nlrb_labor": {
+        "company_id": "lcid",
+        "matched_cases_sampled": 7,
+        "open_cases_count": 0,
+        "ulp_ca_12m": 0,
+        "union_rc_12m": 0,
+        "latest_case_date": "2023-12-06",
+        "search_url": "https://www.nlrb.gov/search/case/Lucid?items_per_page=50",
+        "updated_at": "2026-11-30T03:52:20.220092+00:00",
+        "recent_cases": [
+          {
+            "case_number": "28-CA-332322",
+            "case_type": "CA",
+            "employer": "Lucid USA, Inc.",
+            "date_filed": "2023-12-06",
+            "status": "Closed",
+            "location": "Casa Grande, AZ",
+            "url": "https://www.nlrb.gov/case/28-CA-332322"
+          },
+          {
+            "case_number": "28-CA-324330",
+            "case_type": "CA",
+            "employer": "Lucid USA, Inc.",
+            "date_filed": "2023-08-16",
+            "status": "Closed",
+            "location": "Casa Grande, AZ",
+            "url": "https://www.nlrb.gov/case/28-CA-324330"
+          },
+          {
+            "case_number": "32-CA-323645",
+            "case_type": "CA",
+            "employer": "Lucid Group Inc",
+            "date_filed": "2023-08-09",
+            "status": "Closed",
+            "location": "Newark, CA",
+            "url": "https://www.nlrb.gov/case/32-CA-323645"
+          },
+          {
+            "case_number": "28-CA-322749",
+            "case_type": "CA",
+            "employer": "Lucid USA, Inc.",
+            "date_filed": "2023-07-21",
+            "status": "Closed",
+            "location": "Casa Grande, AZ",
+            "url": "https://www.nlrb.gov/case/28-CA-322749"
+          },
+          {
+            "case_number": "28-CA-317656",
+            "case_type": "CA",
+            "employer": "Lucid Motors",
+            "date_filed": "2023-05-01",
+            "status": "Closed",
+            "location": "Casa Grande, AZ",
+            "url": "https://www.nlrb.gov/case/28-CA-317656"
+          },
+          {
+            "case_number": "28-CA-313086",
+            "case_type": "CA",
+            "employer": "Lucid USA, Inc.",
+            "date_filed": "2023-02-21",
+            "status": "Closed",
+            "location": "Casa Grande, AZ",
+            "url": "https://www.nlrb.gov/case/28-CA-313086"
+          }
+        ]
+      }
     },
     {
       "id": "sbux",
@@ -2676,6 +2760,86 @@
             "name": "Pilar Ramos",
             "age": null,
             "title": "53 executive vice president, chief legal officer"
+          }
+        ]
+      },
+      "form4_insider": {
+        "company_id": "sbux",
+        "window_months": 12,
+        "filings_inspected": 24,
+        "discretionary_sale_count": 0,
+        "discretionary_sale_usd": 0.0,
+        "discretionary_sellers_count": 0,
+        "scheduled_10b5_1_count": 6,
+        "scheduled_10b5_1_usd": 1162941.27,
+        "open_market_buy_count": 0,
+        "open_market_buy_usd": 0.0,
+        "updated_at": "2026-11-30T03:49:51.410738+00:00",
+        "top_discretionary": []
+      },
+      "nlrb_labor": {
+        "company_id": "sbux",
+        "matched_cases_sampled": 10,
+        "open_cases_count": 10,
+        "ulp_ca_12m": 6,
+        "union_rc_12m": 3,
+        "latest_case_date": "2026-11-24",
+        "search_url": "https://www.nlrb.gov/search/case/Starbucks?items_per_page=50",
+        "updated_at": "2026-11-30T03:52:20.220092+00:00",
+        "recent_cases": [
+          {
+            "case_number": "29-CA-399997",
+            "case_type": "CA",
+            "employer": "Starbucks Corporation",
+            "date_filed": "2026-11-24",
+            "status": "Open",
+            "location": "Queens, NY",
+            "url": "https://www.nlrb.gov/case/29-CA-399997"
+          },
+          {
+            "case_number": "13-RC-399739",
+            "case_type": "RC",
+            "employer": "Starbucks Corporation",
+            "date_filed": "2026-11-20",
+            "status": "Open",
+            "location": "Chicago, IL",
+            "url": "https://www.nlrb.gov/case/13-RC-399739"
+          },
+          {
+            "case_number": "15-CA-399579",
+            "case_type": "CA",
+            "employer": "Starbucks Corporation",
+            "date_filed": "2026-11-18",
+            "status": "Open",
+            "location": "",
+            "url": "https://www.nlrb.gov/case/15-CA-399579"
+          },
+          {
+            "case_number": "10-RC-399457",
+            "case_type": "RC",
+            "employer": "Starbucks Corporation",
+            "date_filed": "2026-11-17",
+            "status": "Open",
+            "location": "Fort Oglethorpe, GA",
+            "url": "https://www.nlrb.gov/case/10-RC-399457"
+          },
+          {
+            "case_number": "21-CA-399398",
+            "case_type": "CA",
+            "employer": "Starbucks Corporation",
+            "date_filed": "2026-11-16",
+            "status": "Open",
+            "location": "",
+            "url": "https://www.nlrb.gov/case/21-CA-399398"
+          },
+          {
+            "case_number": "19-CA-399316",
+            "case_type": "CA",
+            "employer": "Starbucks Corporation",
+            "date_filed": "2026-11-16",
+            "status": "Open",
+            "location": "Seattle, WA",
+            "url": "https://www.nlrb.gov/case/19-CA-399316"
           }
         ]
       }
@@ -3920,7 +4084,78 @@
         "say_on_pay_url": "https://www.sec.gov/Archives/edgar/data/320187/000032018726000143/nke-20260908.htm",
         "updated_at": "2026-11-30T03:42:14.542008+00:00"
       },
-      "leadership_roster": null
+      "leadership_roster": null,
+      "form4_insider": {
+        "company_id": "nke",
+        "window_months": 12,
+        "filings_inspected": 24,
+        "discretionary_sale_count": 0,
+        "discretionary_sale_usd": 0.0,
+        "discretionary_sellers_count": 0,
+        "scheduled_10b5_1_count": 3,
+        "scheduled_10b5_1_usd": 371238.84,
+        "open_market_buy_count": 0,
+        "open_market_buy_usd": 0.0,
+        "updated_at": "2026-11-30T03:49:51.410738+00:00",
+        "top_discretionary": []
+      },
+      "nlrb_labor": {
+        "company_id": "nke",
+        "matched_cases_sampled": 5,
+        "open_cases_count": 2,
+        "ulp_ca_12m": 0,
+        "union_rc_12m": 0,
+        "latest_case_date": "2024-02-27",
+        "search_url": "https://www.nlrb.gov/search/case/Nike?items_per_page=50",
+        "updated_at": "2026-11-30T03:52:20.220092+00:00",
+        "recent_cases": [
+          {
+            "case_number": "31-CA-336777",
+            "case_type": "CA",
+            "employer": "Nike Global Brand Imaging",
+            "date_filed": "2024-02-27",
+            "status": "Open",
+            "location": "Culver City, CA",
+            "url": "https://www.nlrb.gov/case/31-CA-336777"
+          },
+          {
+            "case_number": "31-CA-325493",
+            "case_type": "CA",
+            "employer": "Nike Icon Studio",
+            "date_filed": "2023-09-07",
+            "status": "Closed",
+            "location": "Culver City, CA",
+            "url": "https://www.nlrb.gov/case/31-CA-325493"
+          },
+          {
+            "case_number": "31-CA-322592",
+            "case_type": "CA",
+            "employer": "Nike/Global Brand Imaging",
+            "date_filed": "2023-07-27",
+            "status": "Open",
+            "location": "Los Angeles, CA",
+            "url": "https://www.nlrb.gov/case/31-CA-322592"
+          },
+          {
+            "case_number": "19-CA-251553",
+            "case_type": "CA",
+            "employer": "Nike and Manpower Group, as a joint and/or single employer",
+            "date_filed": "2019-11-12",
+            "status": "Closed",
+            "location": "",
+            "url": "https://www.nlrb.gov/case/19-CA-251553"
+          },
+          {
+            "case_number": "19-CA-249606",
+            "case_type": "CA",
+            "employer": "Nike and Manpower Group, as a joint and/or single employer",
+            "date_filed": "2019-10-08",
+            "status": "Closed",
+            "location": "",
+            "url": "https://www.nlrb.gov/case/19-CA-249606"
+          }
+        ]
+      }
     },
     {
       "id": "tgt",
@@ -4983,7 +5218,148 @@
         "say_on_pay_url": null,
         "updated_at": "2026-11-30T03:42:14.840400+00:00"
       },
-      "leadership_roster": null
+      "leadership_roster": null,
+      "form4_insider": {
+        "company_id": "tgt",
+        "window_months": 12,
+        "filings_inspected": 24,
+        "discretionary_sale_count": 9,
+        "discretionary_sale_usd": 27200483.95,
+        "discretionary_sellers_count": 6,
+        "scheduled_10b5_1_count": 0,
+        "scheduled_10b5_1_usd": 0.0,
+        "open_market_buy_count": 0,
+        "open_market_buy_usd": 0.0,
+        "updated_at": "2026-11-30T03:49:51.410738+00:00",
+        "top_discretionary": [
+          {
+            "owner": "Cornell Brian C",
+            "title": "Executive Officer",
+            "is_officer": true,
+            "code": "S",
+            "is_10b5_1": false,
+            "date": "2026-08-25",
+            "shares": 50000,
+            "price": 163.56,
+            "usd": 8177780.0,
+            "url": "https://www.sec.gov/Archives/edgar/data/27419/000128870926000013/wk-form4_1787866415.xml"
+          },
+          {
+            "owner": "Cornell Brian C",
+            "title": "Executive Officer",
+            "is_officer": true,
+            "code": "S",
+            "is_10b5_1": false,
+            "date": "2026-05-27",
+            "shares": 50000,
+            "price": 129.84,
+            "usd": 6492622.6,
+            "url": "https://www.sec.gov/Archives/edgar/data/27419/000128870926000010/wk-form4_1780002107.xml"
+          },
+          {
+            "owner": "Cornell Brian C",
+            "title": "Executive Officer",
+            "is_officer": true,
+            "code": "S",
+            "is_10b5_1": false,
+            "date": "2026-11-24",
+            "shares": 25000,
+            "price": 175.51,
+            "usd": 4387735.0,
+            "url": "https://www.sec.gov/Archives/edgar/data/27419/000128870926000016/wk-form4_1795641717.xml"
+          },
+          {
+            "owner": "Lee James",
+            "title": "Executive Officer",
+            "is_officer": true,
+            "code": "S",
+            "is_10b5_1": false,
+            "date": "2026-11-19",
+            "shares": 17401,
+            "price": 166.12,
+            "usd": 2890629.76,
+            "url": "https://www.sec.gov/Archives/edgar/data/27419/000194181626000007/wk-form4_1795209388.xml"
+          },
+          {
+            "owner": "Kremer Melissa K",
+            "title": "Executive Officer",
+            "is_officer": true,
+            "code": "S",
+            "is_10b5_1": false,
+            "date": "2026-08-24",
+            "shares": 15500,
+            "price": 169.96,
+            "usd": 2634318.0,
+            "url": "https://www.sec.gov/Archives/edgar/data/27419/000176484326000007/wk-form4_1787778507.xml"
+          }
+        ]
+      },
+      "nlrb_labor": {
+        "company_id": "tgt",
+        "matched_cases_sampled": 10,
+        "open_cases_count": 2,
+        "ulp_ca_12m": 2,
+        "union_rc_12m": 0,
+        "latest_case_date": "2026-11-09",
+        "search_url": "https://www.nlrb.gov/search/case/Target%20Corporation?items_per_page=50",
+        "updated_at": "2026-11-30T03:52:20.220092+00:00",
+        "recent_cases": [
+          {
+            "case_number": "10-CA-398930",
+            "case_type": "CA",
+            "employer": "Target Corporation-Hampton Supply Chain Facility (T3868)",
+            "date_filed": "2026-11-09",
+            "status": "Open",
+            "location": "Covington, GA",
+            "url": "https://www.nlrb.gov/case/10-CA-398930"
+          },
+          {
+            "case_number": "04-CA-397088",
+            "case_type": "CA",
+            "employer": "Target Corporation (Store #3263)",
+            "date_filed": "2026-10-15",
+            "status": "Open",
+            "location": "Philadelphia, PA",
+            "url": "https://www.nlrb.gov/case/04-CA-397088"
+          },
+          {
+            "case_number": "13-CA-360404",
+            "case_type": "CA",
+            "employer": "Target Corporation",
+            "date_filed": "2025-02-18",
+            "status": "Closed",
+            "location": "Chicago, IL",
+            "url": "https://www.nlrb.gov/case/13-CA-360404"
+          },
+          {
+            "case_number": "05-CA-353800",
+            "case_type": "CA",
+            "employer": "Target Corporation",
+            "date_filed": "2024-10-22",
+            "status": "Closed",
+            "location": "Upper Marlboro, MD",
+            "url": "https://www.nlrb.gov/case/05-CA-353800"
+          },
+          {
+            "case_number": "21-CA-300653",
+            "case_type": "CA",
+            "employer": "Target Corporation",
+            "date_filed": "2022-08-02",
+            "status": "Closed",
+            "location": "Long Beach, CA",
+            "url": "https://www.nlrb.gov/case/21-CA-300653"
+          },
+          {
+            "case_number": "10-CA-296661",
+            "case_type": "CA",
+            "employer": "Target Corporation",
+            "date_filed": "2022-05-31",
+            "status": "Closed",
+            "location": "Christiansburg, VA",
+            "url": "https://www.nlrb.gov/case/10-CA-296661"
+          }
+        ]
+      }
     },
     {
       "id": "uaa",
@@ -6080,6 +6456,31 @@
             "title": "Chief Product Officer"
           }
         ]
+      },
+      "form4_insider": {
+        "company_id": "uaa",
+        "window_months": 12,
+        "filings_inspected": 24,
+        "discretionary_sale_count": 0,
+        "discretionary_sale_usd": 0.0,
+        "discretionary_sellers_count": 0,
+        "scheduled_10b5_1_count": 0,
+        "scheduled_10b5_1_usd": 0.0,
+        "open_market_buy_count": 1,
+        "open_market_buy_usd": 100180.85,
+        "updated_at": "2026-11-30T03:49:51.410738+00:00",
+        "top_discretionary": []
+      },
+      "nlrb_labor": {
+        "company_id": "uaa",
+        "matched_cases_sampled": 0,
+        "open_cases_count": 0,
+        "ulp_ca_12m": 0,
+        "union_rc_12m": 0,
+        "latest_case_date": null,
+        "search_url": "https://www.nlrb.gov/search/case/Under%20Armour?items_per_page=50",
+        "updated_at": "2026-11-30T03:52:20.220092+00:00",
+        "recent_cases": []
       }
     },
     {
@@ -7173,6 +7574,72 @@
             "title": "President and Chief Financial Officer"
           }
         ]
+      },
+      "form4_insider": {
+        "company_id": "crm",
+        "window_months": 12,
+        "filings_inspected": 24,
+        "discretionary_sale_count": 1,
+        "discretionary_sale_usd": 1172746.1,
+        "discretionary_sellers_count": 1,
+        "scheduled_10b5_1_count": 0,
+        "scheduled_10b5_1_usd": 0.0,
+        "open_market_buy_count": 1,
+        "open_market_buy_usd": 999450.85,
+        "updated_at": "2026-11-30T03:49:51.410738+00:00",
+        "top_discretionary": [
+          {
+            "owner": "Conway Craig",
+            "title": "Board Director",
+            "is_officer": false,
+            "code": "S",
+            "is_10b5_1": false,
+            "date": "2026-09-04",
+            "shares": 4500,
+            "price": 260.5,
+            "usd": 1172746.1,
+            "url": "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000199/form4.xml"
+          }
+        ]
+      },
+      "nlrb_labor": {
+        "company_id": "crm",
+        "matched_cases_sampled": 3,
+        "open_cases_count": 2,
+        "ulp_ca_12m": 0,
+        "union_rc_12m": 0,
+        "latest_case_date": "2023-05-08",
+        "search_url": "https://www.nlrb.gov/search/case/Salesforce?items_per_page=50",
+        "updated_at": "2026-11-30T03:52:20.220092+00:00",
+        "recent_cases": [
+          {
+            "case_number": "20-CA-317663",
+            "case_type": "CA",
+            "employer": "Salesforce",
+            "date_filed": "2023-05-08",
+            "status": "Closed",
+            "location": "Newark, DE",
+            "url": "https://www.nlrb.gov/case/20-CA-317663"
+          },
+          {
+            "case_number": "20-CB-317704",
+            "case_type": "CB",
+            "employer": "Salesforce's Labor Organization (including Talent Alliance & Trail head) (LTI Mindtree)",
+            "date_filed": "2023-05-08",
+            "status": "Open",
+            "location": "Warren, NJ",
+            "url": "https://www.nlrb.gov/case/20-CB-317704"
+          },
+          {
+            "case_number": "20-CB-317710",
+            "case_type": "CB",
+            "employer": "Salesforce's Labor Organization (including Talent Alliance & Trail head) (Tavant)",
+            "date_filed": "2023-05-08",
+            "status": "Open",
+            "location": "Santa Clara, CA",
+            "url": "https://www.nlrb.gov/case/20-CB-317710"
+          }
+        ]
       }
     },
     {
@@ -8132,7 +8599,124 @@
         "say_on_pay_url": null,
         "updated_at": "2026-11-30T03:42:15.010409+00:00"
       },
-      "leadership_roster": null
+      "leadership_roster": null,
+      "form4_insider": {
+        "company_id": "uber",
+        "window_months": 12,
+        "filings_inspected": 24,
+        "discretionary_sale_count": 3,
+        "discretionary_sale_usd": 186729557.35,
+        "discretionary_sellers_count": 3,
+        "scheduled_10b5_1_count": 0,
+        "scheduled_10b5_1_usd": 0.0,
+        "open_market_buy_count": 3,
+        "open_market_buy_usd": 15314015.89,
+        "updated_at": "2026-11-30T03:49:51.410738+00:00",
+        "top_discretionary": [
+          {
+            "owner": "Uber Technologies, Inc",
+            "title": "Insider",
+            "is_officer": false,
+            "code": "S",
+            "is_10b5_1": false,
+            "date": "2026-09-15",
+            "shares": 29369611,
+            "price": 6.21,
+            "usd": 182238436.25,
+            "url": "https://www.sec.gov/Archives/edgar/data/1543151/000155278126000495/ownership.xml"
+          },
+          {
+            "owner": "West Tony",
+            "title": "See Remarks",
+            "is_officer": true,
+            "code": "S",
+            "is_10b5_1": false,
+            "date": "2026-11-12",
+            "shares": 35800,
+            "price": 69.33,
+            "usd": 2482447.98,
+            "url": "https://www.sec.gov/Archives/edgar/data/1543151/000162620126000024/primarydocument.xml"
+          },
+          {
+            "owner": "Hazelbaker Jill",
+            "title": "See Remarks",
+            "is_officer": true,
+            "code": "S",
+            "is_10b5_1": false,
+            "date": "2026-09-11",
+            "shares": 28170,
+            "price": 71.31,
+            "usd": 2008673.12,
+            "url": "https://www.sec.gov/Archives/edgar/data/1543151/000177529726000012/primarydocument.xml"
+          }
+        ]
+      },
+      "nlrb_labor": {
+        "company_id": "uber",
+        "matched_cases_sampled": 9,
+        "open_cases_count": 0,
+        "ulp_ca_12m": 0,
+        "union_rc_12m": 0,
+        "latest_case_date": "2025-05-06",
+        "search_url": "https://www.nlrb.gov/search/case/Uber%20Technologies?items_per_page=50",
+        "updated_at": "2026-11-30T03:52:20.220092+00:00",
+        "recent_cases": [
+          {
+            "case_number": "10-CA-365123",
+            "case_type": "CA",
+            "employer": "Uber Technologies, Inc.",
+            "date_filed": "2025-05-06",
+            "status": "Closed",
+            "location": "Nashville, TN",
+            "url": "https://www.nlrb.gov/case/10-CA-365123"
+          },
+          {
+            "case_number": "31-CA-364639",
+            "case_type": "CA",
+            "employer": "Uber Technologies, Inc.",
+            "date_filed": "2025-04-28",
+            "status": "Closed",
+            "location": "Burbank, CA",
+            "url": "https://www.nlrb.gov/case/31-CA-364639"
+          },
+          {
+            "case_number": "10-CA-351980",
+            "case_type": "CA",
+            "employer": "Uber Technologies",
+            "date_filed": "2024-10-04",
+            "status": "Closed",
+            "location": "Atlanta, GA",
+            "url": "https://www.nlrb.gov/case/10-CA-351980"
+          },
+          {
+            "case_number": "05-CA-345126",
+            "case_type": "CA",
+            "employer": "Uber Technologies, Inc",
+            "date_filed": "2024-06-20",
+            "status": "Closed",
+            "location": "Fredericksburg, VA",
+            "url": "https://www.nlrb.gov/case/05-CA-345126"
+          },
+          {
+            "case_number": "12-CA-340396",
+            "case_type": "CA",
+            "employer": "Uber Technologies, Inc.",
+            "date_filed": "2024-04-18",
+            "status": "Closed",
+            "location": "Miami, FL",
+            "url": "https://www.nlrb.gov/case/12-CA-340396"
+          },
+          {
+            "case_number": "07-CA-293449",
+            "case_type": "CA",
+            "employer": "Uber Technologies, Inc.",
+            "date_filed": "2022-03-31",
+            "status": "Closed",
+            "location": "Saginaw, MI",
+            "url": "https://www.nlrb.gov/case/07-CA-293449"
+          }
+        ]
+      }
     },
     {
       "id": "rivn",
@@ -9070,7 +9654,32 @@
         "say_on_pay_url": null,
         "updated_at": "2026-11-30T03:42:14.575903+00:00"
       },
-      "leadership_roster": null
+      "leadership_roster": null,
+      "form4_insider": {
+        "company_id": "rivn",
+        "window_months": 12,
+        "filings_inspected": 24,
+        "discretionary_sale_count": 0,
+        "discretionary_sale_usd": 0.0,
+        "discretionary_sellers_count": 0,
+        "scheduled_10b5_1_count": 5,
+        "scheduled_10b5_1_usd": 1188408.28,
+        "open_market_buy_count": 0,
+        "open_market_buy_usd": 0.0,
+        "updated_at": "2026-11-30T03:49:51.410738+00:00",
+        "top_discretionary": []
+      },
+      "nlrb_labor": {
+        "company_id": "rivn",
+        "matched_cases_sampled": 0,
+        "open_cases_count": 0,
+        "ulp_ca_12m": 0,
+        "union_rc_12m": 0,
+        "latest_case_date": null,
+        "search_url": "https://www.nlrb.gov/search/case/Rivian?items_per_page=50",
+        "updated_at": "2026-11-30T03:52:20.220092+00:00",
+        "recent_cases": []
+      }
     },
     {
       "id": "lulu",
@@ -10045,7 +10654,64 @@
         "say_on_pay_url": null,
         "updated_at": "2026-11-30T03:42:14.251836+00:00"
       },
-      "leadership_roster": null
+      "leadership_roster": null,
+      "form4_insider": {
+        "company_id": "lulu",
+        "window_months": 12,
+        "filings_inspected": 24,
+        "discretionary_sale_count": 1,
+        "discretionary_sale_usd": 100142.0,
+        "discretionary_sellers_count": 1,
+        "scheduled_10b5_1_count": 0,
+        "scheduled_10b5_1_usd": 0.0,
+        "open_market_buy_count": 2,
+        "open_market_buy_usd": 994974.12,
+        "updated_at": "2026-11-30T03:49:51.410738+00:00",
+        "top_discretionary": [
+          {
+            "owner": "NEUBURGER NICOLE",
+            "title": "Chief Brand Officer",
+            "is_officer": true,
+            "code": "S",
+            "is_10b5_1": false,
+            "date": "2026-04-08",
+            "shares": 622,
+            "price": 161.0,
+            "usd": 100142.0,
+            "url": "https://www.sec.gov/Archives/edgar/data/1397187/000139718726000067/form4.xml"
+          }
+        ]
+      },
+      "nlrb_labor": {
+        "company_id": "lulu",
+        "matched_cases_sampled": 2,
+        "open_cases_count": 0,
+        "ulp_ca_12m": 0,
+        "union_rc_12m": 0,
+        "latest_case_date": "2025-09-16",
+        "search_url": "https://www.nlrb.gov/search/case/Lululemon?items_per_page=50",
+        "updated_at": "2026-11-30T03:52:20.220092+00:00",
+        "recent_cases": [
+          {
+            "case_number": "10-CA-373417",
+            "case_type": "CA",
+            "employer": "Lululemon",
+            "date_filed": "2025-09-16",
+            "status": "Closed",
+            "location": "Myrtle Beach, SC",
+            "url": "https://www.nlrb.gov/case/10-CA-373417"
+          },
+          {
+            "case_number": "05-RC-299788",
+            "case_type": "RC",
+            "employer": "lululemon usa inc.",
+            "date_filed": "2022-07-20",
+            "status": "Closed",
+            "location": "Washington, DC",
+            "url": "https://www.nlrb.gov/case/05-RC-299788"
+          }
+        ]
+      }
     },
     {
       "id": "adbe",
@@ -11191,6 +11857,68 @@
             "title": "Chief Strategy Officer and Executive Vice President, Design & Emerging Products"
           }
         ]
+      },
+      "form4_insider": {
+        "company_id": "adbe",
+        "window_months": 12,
+        "filings_inspected": 24,
+        "discretionary_sale_count": 3,
+        "discretionary_sale_usd": 31454837.5,
+        "discretionary_sellers_count": 2,
+        "scheduled_10b5_1_count": 0,
+        "scheduled_10b5_1_usd": 0.0,
+        "open_market_buy_count": 1,
+        "open_market_buy_usd": 1945130.0,
+        "updated_at": "2026-11-30T03:49:51.410738+00:00",
+        "top_discretionary": [
+          {
+            "owner": "NARAYEN SHANTANU",
+            "title": "Chair and CEO",
+            "is_officer": true,
+            "code": "S",
+            "is_10b5_1": false,
+            "date": "2026-09-16",
+            "shares": 74500,
+            "price": 250.22,
+            "usd": 18741557.29,
+            "url": "https://www.sec.gov/Archives/edgar/data/796343/000122415426000003/wk-form4_1789769889.xml"
+          },
+          {
+            "owner": "NARAYEN SHANTANU",
+            "title": "Chair and CEO",
+            "is_officer": true,
+            "code": "S",
+            "is_10b5_1": false,
+            "date": "2026-09-17",
+            "shares": 50500,
+            "price": 246.09,
+            "usd": 12603318.93,
+            "url": "https://www.sec.gov/Archives/edgar/data/796343/000122415426000003/wk-form4_1789769889.xml"
+          },
+          {
+            "owner": "Forusz Jillian",
+            "title": "SVP & CAO",
+            "is_officer": true,
+            "code": "S",
+            "is_10b5_1": false,
+            "date": "2026-07-29",
+            "shares": 416,
+            "price": 264.33,
+            "usd": 109961.28,
+            "url": "https://www.sec.gov/Archives/edgar/data/796343/000079634326000137/wk-form4_1785531148.xml"
+          }
+        ]
+      },
+      "nlrb_labor": {
+        "company_id": "adbe",
+        "matched_cases_sampled": 0,
+        "open_cases_count": 0,
+        "ulp_ca_12m": 0,
+        "union_rc_12m": 0,
+        "latest_case_date": null,
+        "search_url": "https://www.nlrb.gov/search/case/Adobe?items_per_page=50",
+        "updated_at": "2026-11-30T03:52:20.220092+00:00",
+        "recent_cases": []
       }
     },
     {
@@ -12129,7 +12857,136 @@
         "say_on_pay_url": null,
         "updated_at": "2026-11-30T03:42:14.494670+00:00"
       },
-      "leadership_roster": null
+      "leadership_roster": null,
+      "form4_insider": {
+        "company_id": "nflx",
+        "window_months": 12,
+        "filings_inspected": 24,
+        "discretionary_sale_count": 4,
+        "discretionary_sale_usd": 4527387.07,
+        "discretionary_sellers_count": 4,
+        "scheduled_10b5_1_count": 3,
+        "scheduled_10b5_1_usd": 1151192.94,
+        "open_market_buy_count": 0,
+        "open_market_buy_usd": 0.0,
+        "updated_at": "2026-11-30T03:49:51.410738+00:00",
+        "top_discretionary": [
+          {
+            "owner": "SARANDOS THEODORE A",
+            "title": "Co-CEO",
+            "is_officer": true,
+            "code": "S",
+            "is_10b5_1": false,
+            "date": "2026-11-04",
+            "shares": 27312,
+            "price": 66.2,
+            "usd": 1808048.94,
+            "url": "https://www.sec.gov/Archives/edgar/data/1065280/000106528026000322/wk-form4_1793928269.xml"
+          },
+          {
+            "owner": "Peters Gregory K",
+            "title": "Co-CEO",
+            "is_officer": true,
+            "code": "S",
+            "is_10b5_1": false,
+            "date": "2026-11-09",
+            "shares": 27312,
+            "price": 63.62,
+            "usd": 1737551.2,
+            "url": "https://www.sec.gov/Archives/edgar/data/1065280/000158310926000006/wk-form4_1794355937.xml"
+          },
+          {
+            "owner": "Neumann Spencer Adam",
+            "title": "Chief Financial Officer",
+            "is_officer": true,
+            "code": "S",
+            "is_10b5_1": false,
+            "date": "2026-11-04",
+            "shares": 9253,
+            "price": 66.15,
+            "usd": 612109.08,
+            "url": "https://www.sec.gov/Archives/edgar/data/1065280/000106528026000318/wk-form4_1793928218.xml"
+          },
+          {
+            "owner": "HYMAN DAVID A",
+            "title": "Chief Legal Officer",
+            "is_officer": true,
+            "code": "S",
+            "is_10b5_1": false,
+            "date": "2026-11-04",
+            "shares": 5727,
+            "price": 64.55,
+            "usd": 369677.85,
+            "url": "https://www.sec.gov/Archives/edgar/data/1065280/000106528026000312/wk-form4_1793835249.xml"
+          }
+        ]
+      },
+      "nlrb_labor": {
+        "company_id": "nflx",
+        "matched_cases_sampled": 10,
+        "open_cases_count": 3,
+        "ulp_ca_12m": 0,
+        "union_rc_12m": 0,
+        "latest_case_date": "2026-04-07",
+        "search_url": "https://www.nlrb.gov/search/case/Netflix?items_per_page=50",
+        "updated_at": "2026-11-30T03:52:20.220092+00:00",
+        "recent_cases": [
+          {
+            "case_number": "31-CB-384880",
+            "case_type": "CB",
+            "employer": "Teamsters Local 399 (Netflix)",
+            "date_filed": "2026-04-07",
+            "status": "Open",
+            "location": "Los Angeles, CA",
+            "url": "https://www.nlrb.gov/case/31-CB-384880"
+          },
+          {
+            "case_number": "31-RC-374064",
+            "case_type": "RC",
+            "employer": "Netflix Animation, LLC",
+            "date_filed": "2025-09-25",
+            "status": "Closed",
+            "location": "Los Angeles, CA",
+            "url": "https://www.nlrb.gov/case/31-RC-374064"
+          },
+          {
+            "case_number": "16-CA-373999",
+            "case_type": "CA",
+            "employer": "Netflix",
+            "date_filed": "2025-09-23",
+            "status": "Open",
+            "location": "Dallas, TX",
+            "url": "https://www.nlrb.gov/case/16-CA-373999"
+          },
+          {
+            "case_number": "04-RC-356555",
+            "case_type": "RC",
+            "employer": "Netflix Productions, LLC",
+            "date_filed": "2024-12-12",
+            "status": "Closed",
+            "location": "West Chester, PA",
+            "url": "https://www.nlrb.gov/case/04-RC-356555"
+          },
+          {
+            "case_number": "04-RC-356041",
+            "case_type": "RC",
+            "employer": "Netflix Productions LLC",
+            "date_filed": "2024-12-05",
+            "status": "Closed",
+            "location": "West Chester, PA",
+            "url": "https://www.nlrb.gov/case/04-RC-356041"
+          },
+          {
+            "case_number": "31-CA-349364",
+            "case_type": "CA",
+            "employer": "Netflix, Inc.",
+            "date_filed": "2024-08-28",
+            "status": "Closed",
+            "location": "Los Angeles, CA",
+            "url": "https://www.nlrb.gov/case/31-CA-349364"
+          }
+        ]
+      }
     },
     {
       "id": "wmt",
@@ -13201,6 +14058,123 @@
           }
         ],
         "removed": []
+      },
+      "form4_insider": {
+        "company_id": "wmt",
+        "window_months": 12,
+        "filings_inspected": 24,
+        "discretionary_sale_count": 3,
+        "discretionary_sale_usd": 3406700.76,
+        "discretionary_sellers_count": 2,
+        "scheduled_10b5_1_count": 12,
+        "scheduled_10b5_1_usd": 25461611.68,
+        "open_market_buy_count": 0,
+        "open_market_buy_usd": 0.0,
+        "updated_at": "2026-11-30T03:49:51.410738+00:00",
+        "top_discretionary": [
+          {
+            "owner": "Bartlett Daniel J",
+            "title": "Executive Vice President",
+            "is_officer": true,
+            "code": "S",
+            "is_10b5_1": false,
+            "date": "2026-11-19",
+            "shares": 18900,
+            "price": 127.36,
+            "usd": 2407104.0,
+            "url": "https://www.sec.gov/Archives/edgar/data/104169/000157929926000030/wk-form4_1795469027.xml"
+          },
+          {
+            "owner": "Milum Dwayne M",
+            "title": "SVP & Controller",
+            "is_officer": true,
+            "code": "S",
+            "is_10b5_1": false,
+            "date": "2026-11-23",
+            "shares": 5808,
+            "price": 129.26,
+            "usd": 750771.12,
+            "url": "https://www.sec.gov/Archives/edgar/data/104169/000211064326000023/wk-form4_1795641814.xml"
+          },
+          {
+            "owner": "Milum Dwayne M",
+            "title": "SVP & Controller",
+            "is_officer": true,
+            "code": "S",
+            "is_10b5_1": false,
+            "date": "2026-11-24",
+            "shares": 1886,
+            "price": 131.93,
+            "usd": 248825.64,
+            "url": "https://www.sec.gov/Archives/edgar/data/104169/000211064326000023/wk-form4_1795641814.xml"
+          }
+        ]
+      },
+      "nlrb_labor": {
+        "company_id": "wmt",
+        "matched_cases_sampled": 10,
+        "open_cases_count": 9,
+        "ulp_ca_12m": 10,
+        "union_rc_12m": 0,
+        "latest_case_date": "2026-11-19",
+        "search_url": "https://www.nlrb.gov/search/case/Walmart?items_per_page=50",
+        "updated_at": "2026-11-30T03:52:20.220092+00:00",
+        "recent_cases": [
+          {
+            "case_number": "27-CA-399772",
+            "case_type": "CA",
+            "employer": "Walmart Transportation",
+            "date_filed": "2026-11-19",
+            "status": "Open",
+            "location": "Cheyenne, WY",
+            "url": "https://www.nlrb.gov/case/27-CA-399772"
+          },
+          {
+            "case_number": "09-CA-399601",
+            "case_type": "CA",
+            "employer": "WALMART INC., STORE #1505",
+            "date_filed": "2026-11-16",
+            "status": "Open",
+            "location": "Pikeville, KY",
+            "url": "https://www.nlrb.gov/case/09-CA-399601"
+          },
+          {
+            "case_number": "19-CA-397300",
+            "case_type": "CA",
+            "employer": "Walmart Inc.",
+            "date_filed": "2026-10-16",
+            "status": "Open",
+            "location": "Butte, MT",
+            "url": "https://www.nlrb.gov/case/19-CA-397300"
+          },
+          {
+            "case_number": "12-CA-395766",
+            "case_type": "CA",
+            "employer": "Walmart Inc.",
+            "date_filed": "2026-09-28",
+            "status": "Open",
+            "location": "Arcadia, FL",
+            "url": "https://www.nlrb.gov/case/12-CA-395766"
+          },
+          {
+            "case_number": "14-CA-393765",
+            "case_type": "CA",
+            "employer": "Walmart Inc.",
+            "date_filed": "2026-08-28",
+            "status": "Open",
+            "location": "Kansas City, MO",
+            "url": "https://www.nlrb.gov/case/14-CA-393765"
+          },
+          {
+            "case_number": "10-CA-392243",
+            "case_type": "CA",
+            "employer": "Walmart #03750",
+            "date_filed": "2026-08-05",
+            "status": "Open",
+            "location": "",
+            "url": "https://www.nlrb.gov/case/10-CA-392243"
+          }
+        ]
       }
     },
     {
@@ -14025,7 +14999,100 @@
         "say_on_pay_url": "https://www.sec.gov/Archives/edgar/data/320193/000114036126006577/ef20060722_8k.htm",
         "updated_at": "2026-11-30T03:42:13.870324+00:00"
       },
-      "leadership_roster": null
+      "leadership_roster": null,
+      "form4_insider": {
+        "company_id": "aapl",
+        "window_months": 12,
+        "filings_inspected": 24,
+        "discretionary_sale_count": 1,
+        "discretionary_sale_usd": 31765653.36,
+        "discretionary_sellers_count": 1,
+        "scheduled_10b5_1_count": 28,
+        "scheduled_10b5_1_usd": 97317790.05,
+        "open_market_buy_count": 0,
+        "open_market_buy_usd": 0.0,
+        "updated_at": "2026-11-30T03:49:51.410738+00:00",
+        "top_discretionary": [
+          {
+            "owner": "LEVINSON ARTHUR D",
+            "title": "Board Director",
+            "is_officer": false,
+            "code": "S",
+            "is_10b5_1": false,
+            "date": "2026-11-16",
+            "shares": 90000,
+            "price": 352.26,
+            "usd": 31765653.36,
+            "url": "https://www.sec.gov/Archives/edgar/data/320193/000114036126044773/form4.xml"
+          }
+        ]
+      },
+      "nlrb_labor": {
+        "company_id": "aapl",
+        "matched_cases_sampled": 6,
+        "open_cases_count": 6,
+        "ulp_ca_12m": 6,
+        "union_rc_12m": 0,
+        "latest_case_date": "2026-06-02",
+        "search_url": "https://www.nlrb.gov/search/case/Apple%20Inc?items_per_page=50",
+        "updated_at": "2026-11-30T03:52:20.220092+00:00",
+        "recent_cases": [
+          {
+            "case_number": "14-CA-388071",
+            "case_type": "CA",
+            "employer": "Conduent Commercial Solutions, LLC & Apple Inc.",
+            "date_filed": "2026-06-02",
+            "status": "Open",
+            "location": "Edmond, OK",
+            "url": "https://www.nlrb.gov/case/14-CA-388071"
+          },
+          {
+            "case_number": "32-CA-384470",
+            "case_type": "CA",
+            "employer": "Apple Inc",
+            "date_filed": "2026-04-06",
+            "status": "Open",
+            "location": "San Jose, CA",
+            "url": "https://www.nlrb.gov/case/32-CA-384470"
+          },
+          {
+            "case_number": "32-CA-384065",
+            "case_type": "CA",
+            "employer": "Apple Inc.",
+            "date_filed": "2026-03-31",
+            "status": "Open",
+            "location": "San Jose, CA",
+            "url": "https://www.nlrb.gov/case/32-CA-384065"
+          },
+          {
+            "case_number": "32-CA-383738",
+            "case_type": "CA",
+            "employer": "Apple Inc.",
+            "date_filed": "2026-03-26",
+            "status": "Open",
+            "location": "San Jose, CA",
+            "url": "https://www.nlrb.gov/case/32-CA-383738"
+          },
+          {
+            "case_number": "32-CA-382742",
+            "case_type": "CA",
+            "employer": "Apple Inc.",
+            "date_filed": "2026-03-12",
+            "status": "Open",
+            "location": "San Jose, CA",
+            "url": "https://www.nlrb.gov/case/32-CA-382742"
+          },
+          {
+            "case_number": "32-CA-382501",
+            "case_type": "CA",
+            "employer": "Apple Inc",
+            "date_filed": "2026-03-09",
+            "status": "Open",
+            "location": "San Jose, CA",
+            "url": "https://www.nlrb.gov/case/32-CA-382501"
+          }
+        ]
+      }
     },
     {
       "id": "nvda",
@@ -15073,6 +16140,92 @@
         ],
         "added": [],
         "removed": []
+      },
+      "form4_insider": {
+        "company_id": "nvda",
+        "window_months": 12,
+        "filings_inspected": 24,
+        "discretionary_sale_count": 6,
+        "discretionary_sale_usd": 946627633.48,
+        "discretionary_sellers_count": 1,
+        "scheduled_10b5_1_count": 21,
+        "scheduled_10b5_1_usd": 25514461.47,
+        "open_market_buy_count": 0,
+        "open_market_buy_usd": 0.0,
+        "updated_at": "2026-11-30T03:49:51.410738+00:00",
+        "top_discretionary": [
+          {
+            "owner": "STEVENS MARK A",
+            "title": "Board Director",
+            "is_officer": false,
+            "code": "S",
+            "is_10b5_1": false,
+            "date": "2026-09-18",
+            "shares": 1366000,
+            "price": 219.72,
+            "usd": 300147095.4,
+            "url": "https://www.sec.gov/Archives/edgar/data/1045810/000119903926000016/wk-form4_1790110579.xml"
+          },
+          {
+            "owner": "STEVENS MARK A",
+            "title": "Board Director",
+            "is_officer": false,
+            "code": "S",
+            "is_10b5_1": false,
+            "date": "2026-09-02",
+            "shares": 1200000,
+            "price": 220.08,
+            "usd": 268001520.0,
+            "url": "https://www.sec.gov/Archives/edgar/data/1045810/000119903926000012/wk-form4_1788387031.xml"
+          },
+          {
+            "owner": "STEVENS MARK A",
+            "title": "Board Director",
+            "is_officer": false,
+            "code": "S",
+            "is_10b5_1": false,
+            "date": "2026-09-04",
+            "shares": 622239,
+            "price": 230.4,
+            "usd": 144122944.06,
+            "url": "https://www.sec.gov/Archives/edgar/data/1045810/000119903926000014/wk-form4_1788901755.xml"
+          },
+          {
+            "owner": "STEVENS MARK A",
+            "title": "Board Director",
+            "is_officer": false,
+            "code": "S",
+            "is_10b5_1": false,
+            "date": "2026-08-31",
+            "shares": 585000,
+            "price": 220.1,
+            "usd": 128868190.46,
+            "url": "https://www.sec.gov/Archives/edgar/data/1045810/000119903926000012/wk-form4_1788387031.xml"
+          },
+          {
+            "owner": "STEVENS MARK A",
+            "title": "Board Director",
+            "is_officer": false,
+            "code": "S",
+            "is_10b5_1": false,
+            "date": "2026-09-03",
+            "shares": 400000,
+            "price": 227.7,
+            "usd": 91513923.35,
+            "url": "https://www.sec.gov/Archives/edgar/data/1045810/000119903926000014/wk-form4_1788901755.xml"
+          }
+        ]
+      },
+      "nlrb_labor": {
+        "company_id": "nvda",
+        "matched_cases_sampled": 0,
+        "open_cases_count": 0,
+        "ulp_ca_12m": 0,
+        "union_rc_12m": 0,
+        "latest_case_date": null,
+        "search_url": "https://www.nlrb.gov/search/case/NVIDIA?items_per_page=50",
+        "updated_at": "2026-11-30T03:52:20.220092+00:00",
+        "recent_cases": []
       }
     },
     {
@@ -15907,6 +17060,86 @@
         ],
         "added": [],
         "removed": []
+      },
+      "form4_insider": {
+        "company_id": "amzn",
+        "window_months": 12,
+        "filings_inspected": 24,
+        "discretionary_sale_count": 0,
+        "discretionary_sale_usd": 0.0,
+        "discretionary_sellers_count": 0,
+        "scheduled_10b5_1_count": 59,
+        "scheduled_10b5_1_usd": 29014834.87,
+        "open_market_buy_count": 0,
+        "open_market_buy_usd": 0.0,
+        "updated_at": "2026-11-30T03:49:51.410738+00:00",
+        "top_discretionary": []
+      },
+      "nlrb_labor": {
+        "company_id": "amzn",
+        "matched_cases_sampled": 7,
+        "open_cases_count": 7,
+        "ulp_ca_12m": 7,
+        "union_rc_12m": 0,
+        "latest_case_date": "2026-11-23",
+        "search_url": "https://www.nlrb.gov/search/case/Amazon?items_per_page=50",
+        "updated_at": "2026-11-30T03:52:20.220092+00:00",
+        "recent_cases": [
+          {
+            "case_number": "19-CA-399925",
+            "case_type": "CA",
+            "employer": "Amazon.com Services LLC",
+            "date_filed": "2026-11-23",
+            "status": "Open",
+            "location": "",
+            "url": "https://www.nlrb.gov/case/19-CA-399925"
+          },
+          {
+            "case_number": "31-CA-399810",
+            "case_type": "CA",
+            "employer": "Amazon.com Services, LLC and its agent Amazon Logistics, Inc. (collectively \"Amazon\"), as a single and/or joint employer with its delivery service partner Dynamik XP, LLC",
+            "date_filed": "2026-11-19",
+            "status": "Open",
+            "location": "Torrance, CA",
+            "url": "https://www.nlrb.gov/case/31-CA-399810"
+          },
+          {
+            "case_number": "29-CA-399531",
+            "case_type": "CA",
+            "employer": "Amazon Logistics, Inc. and Amazon.com Services LLC, and Excell Logistics Corp., as a single employer and/or as joint employers",
+            "date_filed": "2026-11-18",
+            "status": "Open",
+            "location": "Woodside, NY",
+            "url": "https://www.nlrb.gov/case/29-CA-399531"
+          },
+          {
+            "case_number": "13-CA-399380",
+            "case_type": "CA",
+            "employer": "Amazon.com Services, LLC",
+            "date_filed": "2026-11-16",
+            "status": "Open",
+            "location": "Merrillville, IN",
+            "url": "https://www.nlrb.gov/case/13-CA-399380"
+          },
+          {
+            "case_number": "19-CA-399275",
+            "case_type": "CA",
+            "employer": "Amazon",
+            "date_filed": "2026-11-16",
+            "status": "Open",
+            "location": "Kent, WA",
+            "url": "https://www.nlrb.gov/case/19-CA-399275"
+          },
+          {
+            "case_number": "19-CA-399201",
+            "case_type": "CA",
+            "employer": "Amazon Web Services",
+            "date_filed": "2026-11-13",
+            "status": "Open",
+            "location": "",
+            "url": "https://www.nlrb.gov/case/19-CA-399201"
+          }
+        ]
       }
     },
     {
@@ -16903,7 +18136,32 @@
         "say_on_pay_url": "https://www.sec.gov/Archives/edgar/data/103379/000119312525163756/d936773d8k.htm",
         "updated_at": "2026-11-30T03:42:15.111198+00:00"
       },
-      "leadership_roster": null
+      "leadership_roster": null,
+      "form4_insider": {
+        "company_id": "vfc",
+        "window_months": 12,
+        "filings_inspected": 24,
+        "discretionary_sale_count": 0,
+        "discretionary_sale_usd": 0.0,
+        "discretionary_sellers_count": 0,
+        "scheduled_10b5_1_count": 0,
+        "scheduled_10b5_1_usd": 0.0,
+        "open_market_buy_count": 3,
+        "open_market_buy_usd": 1302362.12,
+        "updated_at": "2026-11-30T03:49:51.410738+00:00",
+        "top_discretionary": []
+      },
+      "nlrb_labor": {
+        "company_id": "vfc",
+        "matched_cases_sampled": 0,
+        "open_cases_count": 0,
+        "ulp_ca_12m": 0,
+        "union_rc_12m": 0,
+        "latest_case_date": null,
+        "search_url": "https://www.nlrb.gov/search/case/VF%20Corporation?items_per_page=50",
+        "updated_at": "2026-11-30T03:52:20.220092+00:00",
+        "recent_cases": []
+      }
     },
     {
       "id": "f",
@@ -18029,6 +19287,86 @@
             "title": "Chief Accounting Officer February 2024 59"
           }
         ]
+      },
+      "form4_insider": {
+        "company_id": "f",
+        "window_months": 12,
+        "filings_inspected": 24,
+        "discretionary_sale_count": 0,
+        "discretionary_sale_usd": 0.0,
+        "discretionary_sellers_count": 0,
+        "scheduled_10b5_1_count": 0,
+        "scheduled_10b5_1_usd": 0.0,
+        "open_market_buy_count": 1,
+        "open_market_buy_usd": 148880.18,
+        "updated_at": "2026-11-30T03:49:51.410738+00:00",
+        "top_discretionary": []
+      },
+      "nlrb_labor": {
+        "company_id": "f",
+        "matched_cases_sampled": 10,
+        "open_cases_count": 10,
+        "ulp_ca_12m": 4,
+        "union_rc_12m": 0,
+        "latest_case_date": "2026-11-16",
+        "search_url": "https://www.nlrb.gov/search/case/Ford%20Motor?items_per_page=50",
+        "updated_at": "2026-11-30T03:52:20.220092+00:00",
+        "recent_cases": [
+          {
+            "case_number": "08-CB-399373",
+            "case_type": "CB",
+            "employer": "UAW Local 1219 (Ford Motor Company)",
+            "date_filed": "2026-11-16",
+            "status": "Open",
+            "location": "Lima, OH",
+            "url": "https://www.nlrb.gov/case/08-CB-399373"
+          },
+          {
+            "case_number": "07-CA-398899",
+            "case_type": "CA",
+            "employer": "Ford Motor Company Dearborn Truck Plant",
+            "date_filed": "2026-11-09",
+            "status": "Open",
+            "location": "Dearborn, MI",
+            "url": "https://www.nlrb.gov/case/07-CA-398899"
+          },
+          {
+            "case_number": "08-CB-398300",
+            "case_type": "CB",
+            "employer": "International Union, United Automobile, Aerospace and Agricultural Implement Workers of America, Local 1250 (Ford Motor Company)",
+            "date_filed": "2026-11-02",
+            "status": "Open",
+            "location": "Brook Park, OH",
+            "url": "https://www.nlrb.gov/case/08-CB-398300"
+          },
+          {
+            "case_number": "07-CA-398248",
+            "case_type": "CA",
+            "employer": "Ford Motor Company",
+            "date_filed": "2026-10-29",
+            "status": "Open",
+            "location": "Dearborn, MI",
+            "url": "https://www.nlrb.gov/case/07-CA-398248"
+          },
+          {
+            "case_number": "07-CA-398066",
+            "case_type": "CA",
+            "employer": "Ford Motor Company",
+            "date_filed": "2026-10-28",
+            "status": "Open",
+            "location": "Dearborn, MI",
+            "url": "https://www.nlrb.gov/case/07-CA-398066"
+          },
+          {
+            "case_number": "14-CB-397763",
+            "case_type": "CB",
+            "employer": "UAW Local 249 (Ford Motor Company)",
+            "date_filed": "2026-10-26",
+            "status": "Open",
+            "location": "Claycomo, MO",
+            "url": "https://www.nlrb.gov/case/14-CB-397763"
+          }
+        ]
       }
     },
     {
@@ -18856,7 +20194,87 @@
         "say_on_pay_url": null,
         "updated_at": "2026-11-30T03:42:13.763765+00:00"
       },
-      "leadership_roster": null
+      "leadership_roster": null,
+      "form4_insider": {
+        "company_id": "googl",
+        "window_months": 12,
+        "filings_inspected": 24,
+        "discretionary_sale_count": 0,
+        "discretionary_sale_usd": 0.0,
+        "discretionary_sellers_count": 0,
+        "scheduled_10b5_1_count": 2,
+        "scheduled_10b5_1_usd": 118257.35,
+        "open_market_buy_count": 0,
+        "open_market_buy_usd": 0.0,
+        "updated_at": "2026-11-30T03:49:51.410738+00:00",
+        "top_discretionary": []
+      },
+      "nlrb_labor": {
+        "company_id": "googl",
+        "matched_cases_sampled": 10,
+        "open_cases_count": 5,
+        "ulp_ca_12m": 2,
+        "union_rc_12m": 0,
+        "latest_case_date": "2026-10-07",
+        "search_url": "https://www.nlrb.gov/search/case/Google?items_per_page=50",
+        "updated_at": "2026-11-30T03:52:20.220092+00:00",
+        "recent_cases": [
+          {
+            "case_number": "19-CA-396621",
+            "case_type": "CA",
+            "employer": "Google LLC",
+            "date_filed": "2026-10-07",
+            "status": "Open",
+            "location": "Seattle, WA",
+            "url": "https://www.nlrb.gov/case/19-CA-396621"
+          },
+          {
+            "case_number": "16-CA-388009",
+            "case_type": "CA",
+            "employer": "Garda World and Google LLC, as a Joint Employer",
+            "date_filed": "2026-05-27",
+            "status": "Open",
+            "location": "Austin, TX",
+            "url": "https://www.nlrb.gov/case/16-CA-388009"
+          },
+          {
+            "case_number": "13-CA-356875",
+            "case_type": "CA",
+            "employer": "Google",
+            "date_filed": "2024-12-17",
+            "status": "Closed",
+            "location": "Chicago, IL",
+            "url": "https://www.nlrb.gov/case/13-CA-356875"
+          },
+          {
+            "case_number": "31-CA-353782",
+            "case_type": "CA",
+            "employer": "Guckenheimer Enterprises, Inc., operating at Google Venice and Google Irvine",
+            "date_filed": "2024-10-29",
+            "status": "Open",
+            "location": "Venice, CA",
+            "url": "https://www.nlrb.gov/case/31-CA-353782"
+          },
+          {
+            "case_number": "20-CA-353557",
+            "case_type": "CA",
+            "employer": "Accenture d/b/a Accenture Flex, and Google, LLC/Alphabet Inc., as joint employers",
+            "date_filed": "2024-10-25",
+            "status": "Open",
+            "location": "San Francisco, CA",
+            "url": "https://www.nlrb.gov/case/20-CA-353557"
+          },
+          {
+            "case_number": "20-CA-353556",
+            "case_type": "CA",
+            "employer": "Accenture d/b/a Accenture Flex and Google, LLC/Alphabet, Inc., as joint employers",
+            "date_filed": "2024-10-25",
+            "status": "Open",
+            "location": "San Francisco, CA",
+            "url": "https://www.nlrb.gov/case/20-CA-353556"
+          }
+        ]
+      }
     },
     {
       "id": "gm",
@@ -19805,7 +21223,87 @@
         "say_on_pay_url": "https://www.sec.gov/Archives/edgar/data/1467858/000146785826000044/gm-20260602.htm",
         "updated_at": "2026-11-30T03:42:14.118966+00:00"
       },
-      "leadership_roster": null
+      "leadership_roster": null,
+      "form4_insider": {
+        "company_id": "gm",
+        "window_months": 12,
+        "filings_inspected": 24,
+        "discretionary_sale_count": 0,
+        "discretionary_sale_usd": 0.0,
+        "discretionary_sellers_count": 0,
+        "scheduled_10b5_1_count": 34,
+        "scheduled_10b5_1_usd": 151334569.97,
+        "open_market_buy_count": 0,
+        "open_market_buy_usd": 0.0,
+        "updated_at": "2026-11-30T03:49:51.410738+00:00",
+        "top_discretionary": []
+      },
+      "nlrb_labor": {
+        "company_id": "gm",
+        "matched_cases_sampled": 10,
+        "open_cases_count": 10,
+        "ulp_ca_12m": 6,
+        "union_rc_12m": 0,
+        "latest_case_date": "2026-11-23",
+        "search_url": "https://www.nlrb.gov/search/case/General%20Motors?items_per_page=50",
+        "updated_at": "2026-11-30T03:52:20.220092+00:00",
+        "recent_cases": [
+          {
+            "case_number": "07-CB-399947",
+            "case_type": "CB",
+            "employer": "Local 602, International Union, United Automobile, Aerospace and Agricultural Implement Workers of America (UAW), AFL-CIO (General Motors LDT)",
+            "date_filed": "2026-11-23",
+            "status": "Open",
+            "location": "Lansing, MI",
+            "url": "https://www.nlrb.gov/case/07-CB-399947"
+          },
+          {
+            "case_number": "18-CB-399146",
+            "case_type": "CB",
+            "employer": "United Auto Workers (UAW) (General Motors)",
+            "date_filed": "2026-11-12",
+            "status": "Open",
+            "location": "Hudson, WI",
+            "url": "https://www.nlrb.gov/case/18-CB-399146"
+          },
+          {
+            "case_number": "07-CB-399220",
+            "case_type": "CB",
+            "employer": "UAW Local 2250 (General Motors)",
+            "date_filed": "2026-11-12",
+            "status": "Open",
+            "location": "Wentzville, MO",
+            "url": "https://www.nlrb.gov/case/07-CB-399220"
+          },
+          {
+            "case_number": "07-CA-398671",
+            "case_type": "CA",
+            "employer": "General Motors - Romulus Propulsion Systems",
+            "date_filed": "2026-11-05",
+            "status": "Open",
+            "location": "",
+            "url": "https://www.nlrb.gov/case/07-CA-398671"
+          },
+          {
+            "case_number": "07-CA-398480",
+            "case_type": "CA",
+            "employer": "General Motors",
+            "date_filed": "2026-11-03",
+            "status": "Open",
+            "location": "Van Buren, MI",
+            "url": "https://www.nlrb.gov/case/07-CA-398480"
+          },
+          {
+            "case_number": "07-CA-398299",
+            "case_type": "CA",
+            "employer": "General Motors Global Tech Center",
+            "date_filed": "2026-11-02",
+            "status": "Open",
+            "location": "Warren, MI",
+            "url": "https://www.nlrb.gov/case/07-CA-398299"
+          }
+        ]
+      }
     },
     {
       "id": "cost",
@@ -20744,6 +22242,147 @@
         ],
         "added": [],
         "removed": []
+      },
+      "form4_insider": {
+        "company_id": "cost",
+        "window_months": 12,
+        "filings_inspected": 24,
+        "discretionary_sale_count": 5,
+        "discretionary_sale_usd": 5607022.27,
+        "discretionary_sellers_count": 5,
+        "scheduled_10b5_1_count": 0,
+        "scheduled_10b5_1_usd": 0.0,
+        "open_market_buy_count": 0,
+        "open_market_buy_usd": 0.0,
+        "updated_at": "2026-11-30T03:49:51.410738+00:00",
+        "top_discretionary": [
+          {
+            "owner": "Adamo Claudine",
+            "title": "Executive Vice President",
+            "is_officer": true,
+            "code": "S",
+            "is_10b5_1": false,
+            "date": "2026-09-29",
+            "shares": 2200,
+            "price": 915.93,
+            "usd": 2015046.0,
+            "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000088/form4.xml"
+          },
+          {
+            "owner": "Wilcox William Richard",
+            "title": "Executive Vice President",
+            "is_officer": true,
+            "code": "S",
+            "is_10b5_1": false,
+            "date": "2026-10-13",
+            "shares": 1100,
+            "price": 958.21,
+            "usd": 1054025.5,
+            "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000098/form4.xml"
+          },
+          {
+            "owner": "Jones Teresa A.",
+            "title": "Executive Vice President",
+            "is_officer": true,
+            "code": "S",
+            "is_10b5_1": false,
+            "date": "2026-11-11",
+            "shares": 900,
+            "price": 1083.95,
+            "usd": 975557.7,
+            "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000136/form4.xml"
+          },
+          {
+            "owner": "George Sarah Catherine",
+            "title": "Executive Vice President",
+            "is_officer": true,
+            "code": "S",
+            "is_10b5_1": false,
+            "date": "2026-11-12",
+            "shares": 756,
+            "price": 1096.01,
+            "usd": 829064.71,
+            "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000138/form4.xml"
+          },
+          {
+            "owner": "Frates Caton",
+            "title": "Sr. Executive Vice President",
+            "is_officer": true,
+            "code": "S",
+            "is_10b5_1": false,
+            "date": "2026-09-29",
+            "shares": 801,
+            "price": 915.93,
+            "usd": 733328.36,
+            "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000090/form4.xml"
+          }
+        ]
+      },
+      "nlrb_labor": {
+        "company_id": "cost",
+        "matched_cases_sampled": 10,
+        "open_cases_count": 9,
+        "ulp_ca_12m": 7,
+        "union_rc_12m": 2,
+        "latest_case_date": "2026-11-19",
+        "search_url": "https://www.nlrb.gov/search/case/Costco?items_per_page=50",
+        "updated_at": "2026-11-30T03:52:20.220092+00:00",
+        "recent_cases": [
+          {
+            "case_number": "21-RC-399663",
+            "case_type": "RC",
+            "employer": "Costco",
+            "date_filed": "2026-11-19",
+            "status": "Open",
+            "location": "San Diego, CA",
+            "url": "https://www.nlrb.gov/case/21-RC-399663"
+          },
+          {
+            "case_number": "09-CA-398906",
+            "case_type": "CA",
+            "employer": "COSTCO WHOLESALE",
+            "date_filed": "2026-11-06",
+            "status": "Open",
+            "location": "Florence, KY",
+            "url": "https://www.nlrb.gov/case/09-CA-398906"
+          },
+          {
+            "case_number": "07-CA-395431",
+            "case_type": "CA",
+            "employer": "Costco",
+            "date_filed": "2026-09-17",
+            "status": "Open",
+            "location": "",
+            "url": "https://www.nlrb.gov/case/07-CA-395431"
+          },
+          {
+            "case_number": "22-CA-395227",
+            "case_type": "CA",
+            "employer": "Costco Wholesale",
+            "date_filed": "2026-09-11",
+            "status": "Open",
+            "location": "North Brunswick, NJ",
+            "url": "https://www.nlrb.gov/case/22-CA-395227"
+          },
+          {
+            "case_number": "07-CA-394217",
+            "case_type": "CA",
+            "employer": "Costco",
+            "date_filed": "2026-09-02",
+            "status": "Open",
+            "location": "East Lansing, MI",
+            "url": "https://www.nlrb.gov/case/07-CA-394217"
+          },
+          {
+            "case_number": "27-CA-393751",
+            "case_type": "CA",
+            "employer": "Costco",
+            "date_filed": "2026-08-25",
+            "status": "Open",
+            "location": "West Valley City, UT",
+            "url": "https://www.nlrb.gov/case/27-CA-393751"
+          }
+        ]
       }
     },
     {
@@ -21568,7 +23207,124 @@
         "say_on_pay_url": null,
         "updated_at": "2026-11-30T03:42:14.022231+00:00"
       },
-      "leadership_roster": null
+      "leadership_roster": null,
+      "form4_insider": {
+        "company_id": "gap",
+        "window_months": 12,
+        "filings_inspected": 24,
+        "discretionary_sale_count": 3,
+        "discretionary_sale_usd": 23600760.24,
+        "discretionary_sellers_count": 1,
+        "scheduled_10b5_1_count": 1,
+        "scheduled_10b5_1_usd": 648679.62,
+        "open_market_buy_count": 0,
+        "open_market_buy_usd": 0.0,
+        "updated_at": "2026-11-30T03:49:51.410738+00:00",
+        "top_discretionary": [
+          {
+            "owner": "FISHER WILLIAM SYDNEY",
+            "title": "Board Director",
+            "is_officer": false,
+            "code": "S",
+            "is_10b5_1": false,
+            "date": "2026-10-06",
+            "shares": 500000,
+            "price": 23.89,
+            "usd": 11945000.0,
+            "url": "https://www.sec.gov/Archives/edgar/data/39911/000121708126000015/form4-10072026_081018.xml"
+          },
+          {
+            "owner": "FISHER WILLIAM SYDNEY",
+            "title": "Board Director",
+            "is_officer": false,
+            "code": "S",
+            "is_10b5_1": false,
+            "date": "2026-10-05",
+            "shares": 433656,
+            "price": 23.35,
+            "usd": 10125867.6,
+            "url": "https://www.sec.gov/Archives/edgar/data/39911/000121708126000015/form4-10072026_081018.xml"
+          },
+          {
+            "owner": "FISHER WILLIAM SYDNEY",
+            "title": "Board Director",
+            "is_officer": false,
+            "code": "S",
+            "is_10b5_1": false,
+            "date": "2026-09-30",
+            "shares": 66344,
+            "price": 23.06,
+            "usd": 1529892.64,
+            "url": "https://www.sec.gov/Archives/edgar/data/39911/000121708126000009/form4-10012026_091055.xml"
+          }
+        ]
+      },
+      "nlrb_labor": {
+        "company_id": "gap",
+        "matched_cases_sampled": 6,
+        "open_cases_count": 0,
+        "ulp_ca_12m": 0,
+        "union_rc_12m": 0,
+        "latest_case_date": "2024-10-21",
+        "search_url": "https://www.nlrb.gov/search/case/Gap%20Inc?items_per_page=50",
+        "updated_at": "2026-11-30T03:52:20.220092+00:00",
+        "recent_cases": [
+          {
+            "case_number": "27-CA-353137",
+            "case_type": "CA",
+            "employer": "Old Navy by Gap, Inc.",
+            "date_filed": "2024-10-21",
+            "status": "Closed",
+            "location": "Durango, CO",
+            "url": "https://www.nlrb.gov/case/27-CA-353137"
+          },
+          {
+            "case_number": "14-RC-352792",
+            "case_type": "RC",
+            "employer": "The GAP, Inc",
+            "date_filed": "2024-10-16",
+            "status": "Closed",
+            "location": "",
+            "url": "https://www.nlrb.gov/case/14-RC-352792"
+          },
+          {
+            "case_number": "08-CA-264773",
+            "case_type": "CA",
+            "employer": "Gap, Inc. dba Old Navy",
+            "date_filed": "2020-08-18",
+            "status": "Closed",
+            "location": "Stow, OH",
+            "url": "https://www.nlrb.gov/case/08-CA-264773"
+          },
+          {
+            "case_number": "12-CA-204089",
+            "case_type": "CA",
+            "employer": "The Gap Stores, Inc.",
+            "date_filed": "2017-08-03",
+            "status": "Closed",
+            "location": "San Bruno, CA",
+            "url": "https://www.nlrb.gov/case/12-CA-204089"
+          },
+          {
+            "case_number": "03-CA-162573",
+            "case_type": "CA",
+            "employer": "The Gap, Inc.",
+            "date_filed": "2015-10-23",
+            "status": "Closed",
+            "location": "Fishkill, NY",
+            "url": "https://www.nlrb.gov/case/03-CA-162573"
+          },
+          {
+            "case_number": "01-CA-153809",
+            "case_type": "CA",
+            "employer": "Gap Inc./Banana Republic LLC",
+            "date_filed": "2015-06-08",
+            "status": "Closed",
+            "location": "BOSTON, MA",
+            "url": "https://www.nlrb.gov/case/01-CA-153809"
+          }
+        ]
+      }
     },
     {
       "id": "hd",
@@ -22342,7 +24098,148 @@
         "say_on_pay_url": "https://www.sec.gov/Archives/edgar/data/354950/000035495026000105/hd-20260521.htm",
         "updated_at": "2026-11-30T03:42:14.173001+00:00"
       },
-      "leadership_roster": null
+      "leadership_roster": null,
+      "form4_insider": {
+        "company_id": "hd",
+        "window_months": 12,
+        "filings_inspected": 24,
+        "discretionary_sale_count": 8,
+        "discretionary_sale_usd": 15242309.38,
+        "discretionary_sellers_count": 6,
+        "scheduled_10b5_1_count": 0,
+        "scheduled_10b5_1_usd": 0.0,
+        "open_market_buy_count": 0,
+        "open_market_buy_usd": 0.0,
+        "updated_at": "2026-11-30T03:49:51.410738+00:00",
+        "top_discretionary": [
+          {
+            "owner": "Decker Edward P.",
+            "title": "Chair",
+            "is_officer": true,
+            "code": "S",
+            "is_10b5_1": false,
+            "date": "2026-11-18",
+            "shares": 19350,
+            "price": 338.53,
+            "usd": 6550555.5,
+            "url": "https://www.sec.gov/Archives/edgar/data/354950/000035495026000188/wk-form4_1795213546.xml"
+          },
+          {
+            "owner": "Campbell Ann Marie",
+            "title": "President & COO",
+            "is_officer": true,
+            "code": "S",
+            "is_10b5_1": false,
+            "date": "2026-11-23",
+            "shares": 12338,
+            "price": 346.7,
+            "usd": 4277584.6,
+            "url": "https://www.sec.gov/Archives/edgar/data/354950/000035495026000192/wk-form4_1795641486.xml"
+          },
+          {
+            "owner": "McPhail Richard V",
+            "title": "EVP & CFO",
+            "is_officer": true,
+            "code": "S",
+            "is_10b5_1": false,
+            "date": "2026-08-19",
+            "shares": 5989,
+            "price": 348.4,
+            "usd": 2086567.6,
+            "url": "https://www.sec.gov/Archives/edgar/data/354950/000035495026000152/wk-form4_1787344336.xml"
+          },
+          {
+            "owner": "Roseborough Teresa Wynn",
+            "title": "EVP, Gen. Counsel & Corp. Sec.",
+            "is_officer": true,
+            "code": "S",
+            "is_10b5_1": false,
+            "date": "2026-11-23",
+            "shares": 3000,
+            "price": 346.68,
+            "usd": 1040040.0,
+            "url": "https://www.sec.gov/Archives/edgar/data/354950/000035495026000191/wk-form4_1795641444.xml"
+          },
+          {
+            "owner": "Roseborough Teresa Wynn",
+            "title": "EVP, Gen. Counsel & Corp. Sec.",
+            "is_officer": true,
+            "code": "S",
+            "is_10b5_1": false,
+            "date": "2026-08-28",
+            "shares": 2455,
+            "price": 328.77,
+            "usd": 807130.35,
+            "url": "https://www.sec.gov/Archives/edgar/data/354950/000035495026000158/wk-form4_1788207292.xml"
+          }
+        ]
+      },
+      "nlrb_labor": {
+        "company_id": "hd",
+        "matched_cases_sampled": 10,
+        "open_cases_count": 9,
+        "ulp_ca_12m": 9,
+        "union_rc_12m": 0,
+        "latest_case_date": "2026-10-29",
+        "search_url": "https://www.nlrb.gov/search/case/Home%20Depot?items_per_page=50",
+        "updated_at": "2026-11-30T03:52:20.220092+00:00",
+        "recent_cases": [
+          {
+            "case_number": "10-CA-399113",
+            "case_type": "CA",
+            "employer": "Estes Express Lines and The Home Depot, as Joint Employers",
+            "date_filed": "2026-10-29",
+            "status": "Open",
+            "location": "Covington, GA",
+            "url": "https://www.nlrb.gov/case/10-CA-399113"
+          },
+          {
+            "case_number": "16-CA-398420",
+            "case_type": "CA",
+            "employer": "The Home Depot USA",
+            "date_filed": "2026-10-29",
+            "status": "Open",
+            "location": "Allen, TX",
+            "url": "https://www.nlrb.gov/case/16-CA-398420"
+          },
+          {
+            "case_number": "10-CA-398176",
+            "case_type": "CA",
+            "employer": "Estes Express Lines and The Home Depot, as Joint Employers",
+            "date_filed": "2026-10-29",
+            "status": "Open",
+            "location": "Stonecrest, GA",
+            "url": "https://www.nlrb.gov/case/10-CA-398176"
+          },
+          {
+            "case_number": "12-CA-397600",
+            "case_type": "CA",
+            "employer": "The Home Depot",
+            "date_filed": "2026-10-22",
+            "status": "Open",
+            "location": "Tampa, FL",
+            "url": "https://www.nlrb.gov/case/12-CA-397600"
+          },
+          {
+            "case_number": "04-CA-393740",
+            "case_type": "CA",
+            "employer": "The Home Depot, inc.",
+            "date_filed": "2026-08-27",
+            "status": "Open",
+            "location": "Lawnside, NJ",
+            "url": "https://www.nlrb.gov/case/04-CA-393740"
+          },
+          {
+            "case_number": "12-CA-389701",
+            "case_type": "CA",
+            "employer": "Home Depot",
+            "date_filed": "2026-06-29",
+            "status": "Open",
+            "location": "Largo, FL",
+            "url": "https://www.nlrb.gov/case/12-CA-389701"
+          }
+        ]
+      }
     },
     {
       "id": "tsla",
@@ -23166,7 +25063,148 @@
         "say_on_pay_url": null,
         "updated_at": "2026-11-30T03:42:14.954919+00:00"
       },
-      "leadership_roster": null
+      "leadership_roster": null,
+      "form4_insider": {
+        "company_id": "tsla",
+        "window_months": 12,
+        "filings_inspected": 15,
+        "discretionary_sale_count": 5,
+        "discretionary_sale_usd": 29662556.85,
+        "discretionary_sellers_count": 2,
+        "scheduled_10b5_1_count": 61,
+        "scheduled_10b5_1_usd": 58025873.26,
+        "open_market_buy_count": 0,
+        "open_market_buy_usd": 0.0,
+        "updated_at": "2026-11-30T03:49:51.410738+00:00",
+        "top_discretionary": [
+          {
+            "owner": "Musk Kimbal",
+            "title": "Board Director",
+            "is_officer": false,
+            "code": "S",
+            "is_10b5_1": false,
+            "date": "2025-12-09",
+            "shares": 56820,
+            "price": 450.66,
+            "usd": 25606501.2,
+            "url": "https://www.sec.gov/Archives/edgar/data/1318605/000110465925120387/tm2533052-2_4seq1.xml"
+          },
+          {
+            "owner": "Taneja Vaibhav",
+            "title": "Chief Financial Officer",
+            "is_officer": true,
+            "code": "S",
+            "is_10b5_1": false,
+            "date": "2025-12-08",
+            "shares": 2637,
+            "price": 443.93,
+            "usd": 1170635.5,
+            "url": "https://www.sec.gov/Archives/edgar/data/1318605/000110465925119764/tm2533052-1_4seq1.xml"
+          },
+          {
+            "owner": "Taneja Vaibhav",
+            "title": "Chief Financial Officer",
+            "is_officer": true,
+            "code": "S",
+            "is_10b5_1": false,
+            "date": "2026-06-08",
+            "shares": 2606,
+            "price": 402.2,
+            "usd": 1047924.28,
+            "url": "https://www.sec.gov/Archives/edgar/data/1318605/000110465926071970/tm2617365-1_4seq1.xml"
+          },
+          {
+            "owner": "Taneja Vaibhav",
+            "title": "Chief Financial Officer",
+            "is_officer": true,
+            "code": "S",
+            "is_10b5_1": false,
+            "date": "2026-09-08",
+            "shares": 2606,
+            "price": 360.13,
+            "usd": 938419.17,
+            "url": "https://www.sec.gov/Archives/edgar/data/1318605/000110465926106432/tm2625055d1_4seq1.xml"
+          },
+          {
+            "owner": "Taneja Vaibhav",
+            "title": "Chief Financial Officer",
+            "is_officer": true,
+            "code": "S",
+            "is_10b5_1": false,
+            "date": "2026-03-06",
+            "shares": 2264,
+            "price": 397.03,
+            "usd": 899076.7,
+            "url": "https://www.sec.gov/Archives/edgar/data/1318605/000110465926025379/tm268346-1_4seq1.xml"
+          }
+        ]
+      },
+      "nlrb_labor": {
+        "company_id": "tsla",
+        "matched_cases_sampled": 10,
+        "open_cases_count": 5,
+        "ulp_ca_12m": 4,
+        "union_rc_12m": 0,
+        "latest_case_date": "2026-10-16",
+        "search_url": "https://www.nlrb.gov/search/case/Tesla?items_per_page=50",
+        "updated_at": "2026-11-30T03:52:20.220092+00:00",
+        "recent_cases": [
+          {
+            "case_number": "28-CA-397511",
+            "case_type": "CA",
+            "employer": "Tesla",
+            "date_filed": "2026-10-16",
+            "status": "Open",
+            "location": "Henderson, NV",
+            "url": "https://www.nlrb.gov/case/28-CA-397511"
+          },
+          {
+            "case_number": "05-UC-396195",
+            "case_type": "UC",
+            "employer": "Akima Facility Operations, LLC and Tesla Laboratories, Inc. (Letterkenny Army Depot)",
+            "date_filed": "2026-10-01",
+            "status": "Open",
+            "location": "Chambersburg, PA",
+            "url": "https://www.nlrb.gov/case/05-UC-396195"
+          },
+          {
+            "case_number": "03-CA-395083",
+            "case_type": "CA",
+            "employer": "Tesla Motors",
+            "date_filed": "2026-09-16",
+            "status": "Open",
+            "location": "Buffalo, NY",
+            "url": "https://www.nlrb.gov/case/03-CA-395083"
+          },
+          {
+            "case_number": "32-CA-394766",
+            "case_type": "CA",
+            "employer": "Tesla Inc.",
+            "date_filed": "2026-09-11",
+            "status": "Open",
+            "location": "Palo Alto, CA",
+            "url": "https://www.nlrb.gov/case/32-CA-394766"
+          },
+          {
+            "case_number": "16-CA-388523",
+            "case_type": "CA",
+            "employer": "Tesla, Inc",
+            "date_filed": "2026-06-04",
+            "status": "Open",
+            "location": "Hornsby Bend, TX",
+            "url": "https://www.nlrb.gov/case/16-CA-388523"
+          },
+          {
+            "case_number": "32-CA-371615",
+            "case_type": "CA",
+            "employer": "Tesla Motors",
+            "date_filed": "2025-08-18",
+            "status": "Closed",
+            "location": "Sparks, NV",
+            "url": "https://www.nlrb.gov/case/32-CA-371615"
+          }
+        ]
+      }
     },
     {
       "id": "meta",
@@ -24024,7 +26062,112 @@
         "say_on_pay_url": null,
         "updated_at": "2026-11-30T03:42:14.302265+00:00"
       },
-      "leadership_roster": null
+      "leadership_roster": null,
+      "form4_insider": {
+        "company_id": "meta",
+        "window_months": 12,
+        "filings_inspected": 24,
+        "discretionary_sale_count": 2,
+        "discretionary_sale_usd": 14139521.13,
+        "discretionary_sellers_count": 2,
+        "scheduled_10b5_1_count": 40,
+        "scheduled_10b5_1_usd": 17815478.29,
+        "open_market_buy_count": 0,
+        "open_market_buy_usd": 0.0,
+        "updated_at": "2026-11-30T03:49:51.410738+00:00",
+        "top_discretionary": [
+          {
+            "owner": "Andreessen Marc L",
+            "title": "Board Director",
+            "is_officer": false,
+            "code": "S",
+            "is_10b5_1": false,
+            "date": "2026-11-02",
+            "shares": 20951,
+            "price": 606.85,
+            "usd": 12774646.5,
+            "url": "https://www.sec.gov/Archives/edgar/data/1326801/000116007726000013/form4-11042026_091132.xml"
+          },
+          {
+            "owner": "LI SUSAN J",
+            "title": "Chief Financial Officer",
+            "is_officer": true,
+            "code": "S",
+            "is_10b5_1": false,
+            "date": "2026-11-15",
+            "shares": 2127,
+            "price": 641.69,
+            "usd": 1364874.63,
+            "url": "https://www.sec.gov/Archives/edgar/data/1326801/000095010326017701/ownership.xml"
+          }
+        ]
+      },
+      "nlrb_labor": {
+        "company_id": "meta",
+        "matched_cases_sampled": 8,
+        "open_cases_count": 4,
+        "ulp_ca_12m": 2,
+        "union_rc_12m": 0,
+        "latest_case_date": "2026-05-18",
+        "search_url": "https://www.nlrb.gov/search/case/Meta%20Platforms?items_per_page=50",
+        "updated_at": "2026-11-30T03:52:20.220092+00:00",
+        "recent_cases": [
+          {
+            "case_number": "19-CA-387151",
+            "case_type": "CA",
+            "employer": "Meta Platforms",
+            "date_filed": "2026-05-18",
+            "status": "Open",
+            "location": "Bellevue, WA",
+            "url": "https://www.nlrb.gov/case/19-CA-387151"
+          },
+          {
+            "case_number": "19-CA-382038",
+            "case_type": "CA",
+            "employer": "Meta Platforms",
+            "date_filed": "2026-02-27",
+            "status": "Open",
+            "location": "Bellevue, WA",
+            "url": "https://www.nlrb.gov/case/19-CA-382038"
+          },
+          {
+            "case_number": "19-CA-368752",
+            "case_type": "CA",
+            "employer": "Meta Platforms, Inc.",
+            "date_filed": "2025-07-07",
+            "status": "Closed",
+            "location": "Kirkland, WA",
+            "url": "https://www.nlrb.gov/case/19-CA-368752"
+          },
+          {
+            "case_number": "19-CA-360657",
+            "case_type": "CA",
+            "employer": "Meta Platforms",
+            "date_filed": "2025-02-20",
+            "status": "Closed",
+            "location": "Seattle, WA",
+            "url": "https://www.nlrb.gov/case/19-CA-360657"
+          },
+          {
+            "case_number": "19-CA-355464",
+            "case_type": "CA",
+            "employer": "Meta Platforms, Inc.",
+            "date_filed": "2024-11-25",
+            "status": "Open",
+            "location": "Bellevue, WA",
+            "url": "https://www.nlrb.gov/case/19-CA-355464"
+          },
+          {
+            "case_number": "02-CA-346823",
+            "case_type": "CA",
+            "employer": "Meta Platforms Inc.",
+            "date_filed": "2024-07-18",
+            "status": "Closed",
+            "location": "Manhattan, NY",
+            "url": "https://www.nlrb.gov/case/02-CA-346823"
+          }
+        ]
+      }
     },
     {
       "id": "msft",
@@ -24865,6 +27008,99 @@
             "name": "Kathleen T. Hogan",
             "age": 59,
             "title": "Executive Vice President, Office of Strategy and Transformation"
+          }
+        ]
+      },
+      "form4_insider": {
+        "company_id": "msft",
+        "window_months": 12,
+        "filings_inspected": 24,
+        "discretionary_sale_count": 1,
+        "discretionary_sale_usd": 2655000.0,
+        "discretionary_sellers_count": 1,
+        "scheduled_10b5_1_count": 11,
+        "scheduled_10b5_1_usd": 28725780.9,
+        "open_market_buy_count": 0,
+        "open_market_buy_usd": 0.0,
+        "updated_at": "2026-11-30T03:49:51.410738+00:00",
+        "top_discretionary": [
+          {
+            "owner": "Numoto Takeshi",
+            "title": "EVP, Chief Marketing Officer",
+            "is_officer": true,
+            "code": "S",
+            "is_10b5_1": false,
+            "date": "2026-11-10",
+            "shares": 5000,
+            "price": 531.0,
+            "usd": 2655000.0,
+            "url": "https://www.sec.gov/Archives/edgar/data/789019/000078901926000234/form4.xml"
+          }
+        ]
+      },
+      "nlrb_labor": {
+        "company_id": "msft",
+        "matched_cases_sampled": 10,
+        "open_cases_count": 5,
+        "ulp_ca_12m": 9,
+        "union_rc_12m": 1,
+        "latest_case_date": "2026-10-28",
+        "search_url": "https://www.nlrb.gov/search/case/Microsoft?items_per_page=50",
+        "updated_at": "2026-11-30T03:52:20.220092+00:00",
+        "recent_cases": [
+          {
+            "case_number": "16-CA-398121",
+            "case_type": "CA",
+            "employer": "Microsoft; Xbox; Activision Publishing, Inc.; and Blizzard Entertainment, as joint and single employers and in their individual capacities as employers",
+            "date_filed": "2026-10-28",
+            "status": "Open",
+            "location": "Austin, TX",
+            "url": "https://www.nlrb.gov/case/16-CA-398121"
+          },
+          {
+            "case_number": "16-CA-398086",
+            "case_type": "CA",
+            "employer": "Microsoft, Xbox, ZeniMax Media, Inc., id Software, Bethesda Game Studios, ZeniMax Online  Studios, ZeniMax Customer Service/User Research, and  ZeniMax Content Technology and Operations, as joint and single employers and in their  individual capacities as employers",
+            "date_filed": "2026-10-23",
+            "status": "Open",
+            "location": "",
+            "url": "https://www.nlrb.gov/case/16-CA-398086"
+          },
+          {
+            "case_number": "19-CA-396402",
+            "case_type": "CA",
+            "employer": "Microsoft",
+            "date_filed": "2026-10-05",
+            "status": "Open",
+            "location": "Seattle, WA",
+            "url": "https://www.nlrb.gov/case/19-CA-396402"
+          },
+          {
+            "case_number": "16-CA-394533",
+            "case_type": "CA",
+            "employer": "Microsoft, Xbox, ZeniMax Media, Inc., id Software, Bethesda Game Studios, ZeniMax Online Studios, ZeniMax Quality Assurance, ZeniMax Customer Service/User Research, and ZeniMax Content Technology and Operations, as joint and single employers and in their individual capacities as employers.",
+            "date_filed": "2026-09-04",
+            "status": "Closed",
+            "location": "",
+            "url": "https://www.nlrb.gov/case/16-CA-394533"
+          },
+          {
+            "case_number": "18-CA-394809",
+            "case_type": "CA",
+            "employer": "Raven Software/Microsoft",
+            "date_filed": "2026-08-28",
+            "status": "Open",
+            "location": "Middleton, WI",
+            "url": "https://www.nlrb.gov/case/18-CA-394809"
+          },
+          {
+            "case_number": "16-CA-394137",
+            "case_type": "CA",
+            "employer": "Microsoft, Xbox, ZeniMax Media, Inc., id Software, Bethesda Game Studios, ZeniMax Online Studios, ZeniMax Quality Assurance, ZeniMax Customer Service/User Research, and ZeniMax Content Technology and Operations, as joint and single employers and in their individual capacities as employers.",
+            "date_filed": "2026-08-27",
+            "status": "Closed",
+            "location": "",
+            "url": "https://www.nlrb.gov/case/16-CA-394137"
           }
         ]
       }

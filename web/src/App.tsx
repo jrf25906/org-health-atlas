@@ -264,13 +264,13 @@ export const App: React.FC = () => {
             className={`pill ${viewMode === 'governance' ? 'active' : ''}`}
             onClick={() => setViewMode('governance')}
           >
-            Proxy &amp; Leadership
+            Proxy, Roster &amp; Form 4
           </button>
           <button
             className={`pill ${viewMode === 'weather' ? 'active' : ''}`}
             onClick={() => setViewMode('weather')}
           >
-            Hiring, RTO &amp; WARN
+            WARN, NLRB &amp; Hiring
           </button>
 
           <span className="toolbar-divider" aria-hidden="true" />

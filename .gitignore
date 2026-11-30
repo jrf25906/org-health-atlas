@@ -6,6 +6,8 @@ web/dist/
 data/cache_8k/
 data/cache_10k/
 data/cache_proxy/
+data/cache_form4/
+data/cache_nlrb/
 data/cache_warn/
 data/atlas.db
 

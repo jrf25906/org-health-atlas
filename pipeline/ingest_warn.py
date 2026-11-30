@@ -528,6 +528,20 @@ def rebuild_atlas_json(conn: sqlite3.Connection) -> None:
         d["removed"] = json.loads(d.pop("removed_json") or "[]")
         lead_rows[d["company_id"]] = d
 
+    # SEC Form 4 Insider Selling vs 10b5-1 summary per company
+    form4_rows: dict[str, dict] = {}
+    for r in conn.execute("SELECT * FROM form4_insider_summary").fetchall():
+        d = dict(r)
+        d["top_discretionary"] = json.loads(d.pop("top_discretionary_json") or "[]")
+        form4_rows[d["company_id"]] = d
+
+    # Federal NLRB Frontline Labor summary per company
+    nlrb_rows: dict[str, dict] = {}
+    for r in conn.execute("SELECT * FROM nlrb_labor_summary").fetchall():
+        d = dict(r)
+        d["recent_cases"] = json.loads(d.pop("recent_cases_json") or "[]")
+        nlrb_rows[d["company_id"]] = d
+
     events_by_comp: dict[str, list[dict]] = defaultdict(list)
     for ev in all_events:
         ev["metadata"] = json.loads(ev.pop("metadata_json") or "{}")
@@ -597,6 +611,8 @@ def rebuild_atlas_json(conn: sqlite3.Connection) -> None:
             "ats_pulse": ats_rows.get(comp["id"]),
             "proxy_governance": proxy_rows.get(comp["id"]),
             "leadership_roster": lead_rows.get(comp["id"]),
+            "form4_insider": form4_rows.get(comp["id"]),
+            "nlrb_labor": nlrb_rows.get(comp["id"]),
         }
         enriched_companies.append(entry)
         sector_buckets[comp["sector"]].append(entry)
@@ -679,6 +695,16 @@ def rebuild_atlas_json(conn: sqlite3.Connection) -> None:
     silent_exits_detected = sum(
         len(c["leadership_roster"]["removed"]) for c in enriched_companies if c.get("leadership_roster")
     )
+    form4_disc_usd_total = round(
+        sum(c["form4_insider"]["discretionary_sale_usd"] for c in enriched_companies if c.get("form4_insider")),
+        2,
+    )
+    form4_sched_usd_total = round(
+        sum(c["form4_insider"]["scheduled_10b5_1_usd"] for c in enriched_companies if c.get("form4_insider")),
+        2,
+    )
+    nlrb_open_total = sum(c["nlrb_labor"]["open_cases_count"] for c in enriched_companies if c.get("nlrb_labor"))
+    nlrb_rc_total = sum(c["nlrb_labor"]["union_rc_12m"] for c in enriched_companies if c.get("nlrb_labor"))
 
     payload = {
         "generated_at": datetime.now(timezone.utc).isoformat(),
@@ -706,6 +732,10 @@ def rebuild_atlas_json(conn: sqlite3.Connection) -> None:
             "high_say_on_pay_dissent": high_dissent_count,
             "leadership_rosters_tracked": leadership_rosters_tracked,
             "silent_exec_exits_detected": silent_exits_detected,
+            "form4_discretionary_sale_usd": form4_disc_usd_total,
+            "form4_10b5_1_filtered_usd": form4_sched_usd_total,
+            "nlrb_open_cases_sampled": nlrb_open_total,
+            "nlrb_union_petitions_12m": nlrb_rc_total,
         },
         "sectors": sectors,
         "companies": enriched_companies,
